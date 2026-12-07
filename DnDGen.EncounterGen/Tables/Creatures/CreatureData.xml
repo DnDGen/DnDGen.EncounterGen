@@ -2871,67 +2871,67 @@
   </collection>
   <collection>
     <name>Dominated creature[1]</name>
-    <entry>Dominated creature@@1@False@False@0@0@0</entry>
+    <entry>Dominated creature@@1@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[2]</name>
-    <entry>Dominated creature@@2@False@False@0@0@0</entry>
+    <entry>Dominated creature@@2@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[3]</name>
-    <entry>Dominated creature@@3@False@False@0@0@0</entry>
+    <entry>Dominated creature@@3@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[4]</name>
-    <entry>Dominated creature@@4@False@False@0@0@0</entry>
+    <entry>Dominated creature@@4@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[5]</name>
-    <entry>Dominated creature@@5@False@False@0@0@0</entry>
+    <entry>Dominated creature@@5@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[6]</name>
-    <entry>Dominated creature@@6@False@False@0@0@0</entry>
+    <entry>Dominated creature@@6@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[7]</name>
-    <entry>Dominated creature@@7@False@False@0@0@0</entry>
+    <entry>Dominated creature@@7@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[8]</name>
-    <entry>Dominated creature@@8@False@False@0@0@0</entry>
+    <entry>Dominated creature@@8@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[9]</name>
-    <entry>Dominated creature@@9@False@False@0@0@0</entry>
+    <entry>Dominated creature@@9@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[10]</name>
-    <entry>Dominated creature@@10@False@False@0@0@0</entry>
+    <entry>Dominated creature@@10@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[11]</name>
-    <entry>Dominated creature@@11@False@False@0@0@0</entry>
+    <entry>Dominated creature@@11@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[12]</name>
-    <entry>Dominated creature@@12@False@False@0@0@0</entry>
+    <entry>Dominated creature@@12@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[13]</name>
-    <entry>Dominated creature@@13@False@False@0@0@0</entry>
+    <entry>Dominated creature@@13@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[14]</name>
-    <entry>Dominated creature@@14@False@False@0@0@0</entry>
+    <entry>Dominated creature@@14@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[15]</name>
-    <entry>Dominated creature@@15@False@False@0@0@0</entry>
+    <entry>Dominated creature@@15@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Dominated creature[16]</name>
-    <entry>Dominated creature@@16@False@False@0@0@0</entry>
+    <entry>Dominated creature@@16@False@True@0@0@0</entry>
   </collection>
   <collection>
     <name>Donkey</name>
@@ -5131,7 +5131,7 @@
   </collection>
   <collection>
     <name>Mephit[3]</name>
-    <entry>Mephit@@3@False@False@1@1@1</entry>
+    <entry>Mephit@@3@False@True@1@1@1</entry>
   </collection>
   <collection>
     <name>Mephit(Air)</name>

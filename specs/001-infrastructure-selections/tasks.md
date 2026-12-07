@@ -122,6 +122,9 @@ encoded strings: characters still parse theirs for base race, metarace, classes,
     The character CR, noncombatant, and treasure checks move here from the deleted tests.
     `Skeleton$Red dragon$Young adult$$` nests a sub-creature; it flattens to `Skeleton` /
     `Red dragon, Young adult`
+  - Review: the 17 group rows have `IsGroup` `True` already (not `False` until Phase 5), so the
+    table says what they are and `NoCreatureIsBothACharacterAndAGroup` checks something. Nothing
+    reads `IsGroup` until Phase 5
 - [X] T017 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CreatureData.xml` with the script
   from the old tables, keyed by today's encoded strings, and add it as an `<EmbeddedResource>` in
   `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj`
@@ -144,6 +147,8 @@ encoded strings: characters still parse theirs for base race, metarace, classes,
   - `ChallengeRatingSelector` then has no use for its collection selector, so it goes.
     `AverageEncounterLevelsTests` stands a non-character creature in for each creature, as its GUID
     did, because the level selector now looks every name up
+  - Review: Infrastructure parses a fresh selection on every read (only the table strings are
+    cached), so the rates' copies guard nothing shared; the unit test for it was dropped
 - [X] T021 [US3] Delete `TreasureRates.xml` and its `<EmbeddedResource>`, `ITreasureRatesSelector`,
   `TreasureRatesSelector`, `TreasureRatesSelection`, `Selectors/TreasureConstants.cs`, the
   `TreasureRates` table name, and their tests (`TreasureRatesTests`, `TreasureRatesSelectorTests`,
@@ -269,7 +274,7 @@ expansion; integration tests see members with the group in their description.
   level selector, and treasure generator unit tests for group expansion: a group of quantity 0, 1,
   and many; repeats merged into one `EncounterCreature`; a member that is a character; a member
   that is itself a group; the member's description joined with the group's; see them fail
-- [ ] T049 [US3] Set `IsGroup` `True`, the group `Description`, and `0` rates on the 17 group rows
+- [ ] T049 [US3] Set the group `Description` and `0` rates on the 17 group rows (`IsGroup` is `True` since Phase 3a)
   of `CreatureData.xml`; add the member collections to `CreatureGroups.xml`; delete the `Mephit`,
   `Dominated creature`, `Requires Sub-creature`, and `Use Sub-creature for Treasure` collections
   and the group keys from the creature-type groups (`Mephit CR 3` from `Outsider`). Delete what is

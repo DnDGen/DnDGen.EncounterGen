@@ -60,7 +60,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockAnyNPCClassNameRandomizer = new Mock<IClassNameRandomizer>();
             mockDice = new Mock<Dice>();
             mockEncounterFormatter = new Mock<IEncounterFormatter>();
-            mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>();
+            mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>(MockBehavior.Strict);
             mockSetBaseRaceRandomizer = new Mock<ISetBaseRaceRandomizer>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
 
@@ -86,10 +86,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.Last());
 
-            mockCreatureDataSelector
-                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, It.IsAny<string>()))
-                .Returns(new CreatureDataSelection());
-
             SetUpCreatureData(creatures[0].Creature.Name, true);
             mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("1337");
 
@@ -109,7 +105,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             mockCreatureDataSelector
                 .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature))
-                .Returns(new CreatureDataSelection { IsCharacter = isCharacter });
+                .Returns(new CreatureDataSelection { Name = creature, IsCharacter = isCharacter });
         }
 
         private static PartialRoll ParseRoll(string roll)
@@ -566,6 +562,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 Name = "creature"
             };
 
+            SetUpCreatureData("other creature", false);
+
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
                     mockAnyAlignmentRandomizer.Object,
@@ -660,16 +658,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var levels = Enumerable.Range(1, 67);
             Assert.That(characters.Select(c => c.Class.Level), Is.EquivalentTo(levels));
-        }
-
-        [Test]
-        public void WholeCreatureMustMatchToBeCharacter()
-        {
-            creatures[0].Creature.Name = $"{CreatureDataConstants.Character} but not really[6789]";
-
-            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
-            Assert.That(characters, Is.Not.Null);
-            Assert.That(characters, Is.Empty);
         }
 
         [Test]

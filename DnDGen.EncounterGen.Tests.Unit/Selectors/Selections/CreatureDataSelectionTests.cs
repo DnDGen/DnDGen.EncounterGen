@@ -1,6 +1,7 @@
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
+using System.Collections.Generic;
 
 namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
 {
@@ -8,6 +9,27 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
     public class CreatureDataSelectionTests
     {
         private CreatureDataSelection selection;
+
+        private static readonly string[] descriptions = ["my description", ""];
+        private static readonly string[] challengeRatings = ["0", "1/2", "9"];
+        private static readonly bool[] booleans = [true, false];
+        //INFO: 0.1, 0.25, and 0.5 were the partial rates of the old treasure constants
+        private static readonly double[] rates = [0, 0.1, 0.25, 0.5, 1, 2];
+
+        private static IEnumerable<TestCaseData> AllSelections
+        {
+            get
+            {
+                foreach (var description in descriptions)
+                    foreach (var challengeRating in challengeRatings)
+                        foreach (var isCharacter in booleans)
+                            foreach (var isGroup in booleans)
+                                foreach (var coin in rates)
+                                    foreach (var goods in rates)
+                                        foreach (var items in rates)
+                                            yield return new TestCaseData(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+            }
+        }
 
         [SetUp]
         public void Setup()
@@ -34,13 +56,43 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
             Assert.That(selection.SectionCount, Is.EqualTo(8));
         }
 
-        [TestCase("my description", "9", false, false, 2, 1, 0.5)]
-        [TestCase("", "9", false, false, 2, 1, 0.5)]
-        [TestCase("my description", "1/2", false, false, 2, 1, 0.5)]
-        [TestCase("my description", "0", false, false, 0, 0, 0)]
-        [TestCase("my description", "9", true, false, 2, 1, 0.5)]
-        [TestCase("my description", "9", false, true, 0, 0, 0)]
+        [TestCaseSource(nameof(AllSelections))]
         public void Map_FromString_ReturnsSelection(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
+        {
+            var data = BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+
+            var newSelection = CreatureDataSelection.Map(data);
+            AssertSelection(newSelection, description, challengeRating, isCharacter, isGroup, coin, goods, items);
+        }
+
+        [TestCaseSource(nameof(AllSelections))]
+        public void Map_FromSelection_ReturnsString(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
+        {
+            var newSelection = BuildSelection(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+
+            var data = CreatureDataSelection.Map(newSelection);
+            Assert.That(data, Is.EqualTo(BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items)));
+        }
+
+        [TestCaseSource(nameof(AllSelections))]
+        public void MapTo_ReturnsSelection(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
+        {
+            var data = BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+
+            var newSelection = selection.MapTo(data);
+            AssertSelection(newSelection, description, challengeRating, isCharacter, isGroup, coin, goods, items);
+        }
+
+        [TestCaseSource(nameof(AllSelections))]
+        public void MapFrom_ReturnsString(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
+        {
+            var newSelection = BuildSelection(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+
+            var data = selection.MapFrom(newSelection);
+            Assert.That(data, Is.EqualTo(BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items)));
+        }
+
+        private string[] BuildData(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
         {
             var data = new string[selection.SectionCount];
             data[DataIndexConstants.CreatureData.Name] = "my creature";
@@ -52,26 +104,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
             data[DataIndexConstants.CreatureData.GoodsRate] = goods.ToString();
             data[DataIndexConstants.CreatureData.ItemsRate] = items.ToString();
 
-            var newSelection = CreatureDataSelection.Map(data);
-            Assert.That(newSelection.Name, Is.EqualTo("my creature"));
-            Assert.That(newSelection.Description, Is.EqualTo(description));
-            Assert.That(newSelection.ChallengeRating, Is.EqualTo(challengeRating));
-            Assert.That(newSelection.IsCharacter, Is.EqualTo(isCharacter));
-            Assert.That(newSelection.IsGroup, Is.EqualTo(isGroup));
-            Assert.That(newSelection.CoinRate, Is.EqualTo(coin));
-            Assert.That(newSelection.GoodsRate, Is.EqualTo(goods));
-            Assert.That(newSelection.ItemsRate, Is.EqualTo(items));
+            return data;
         }
 
-        [TestCase("my description", "9", false, false, 2, 1, 0.5)]
-        [TestCase("", "9", false, false, 2, 1, 0.5)]
-        [TestCase("my description", "1/2", false, false, 2, 1, 0.5)]
-        [TestCase("my description", "0", false, false, 0, 0, 0)]
-        [TestCase("my description", "9", true, false, 2, 1, 0.5)]
-        [TestCase("my description", "9", false, true, 0, 0, 0)]
-        public void Map_FromSelection_ReturnsString(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
+        private static CreatureDataSelection BuildSelection(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
         {
-            var newSelection = new CreatureDataSelection
+            return new CreatureDataSelection
             {
                 Name = "my creature",
                 Description = description,
@@ -82,54 +120,18 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
                 GoodsRate = goods,
                 ItemsRate = items,
             };
-
-            var data = CreatureDataSelection.Map(newSelection);
-            Assert.That(data, Is.EqualTo(new[]
-            {
-                "my creature",
-                description,
-                challengeRating,
-                isCharacter.ToString(),
-                isGroup.ToString(),
-                coin.ToString(),
-                goods.ToString(),
-                items.ToString(),
-            }));
         }
 
-        [Test]
-        public void MapTo_ReturnsSelection()
+        private static void AssertSelection(CreatureDataSelection actual, string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
         {
-            var data = new[] { "my creature", "my description", "1/2", "True", "False", "2", "1", "0.5" };
-
-            var newSelection = selection.MapTo(data);
-            Assert.That(newSelection.Name, Is.EqualTo("my creature"));
-            Assert.That(newSelection.Description, Is.EqualTo("my description"));
-            Assert.That(newSelection.ChallengeRating, Is.EqualTo("1/2"));
-            Assert.That(newSelection.IsCharacter, Is.True);
-            Assert.That(newSelection.IsGroup, Is.False);
-            Assert.That(newSelection.CoinRate, Is.EqualTo(2));
-            Assert.That(newSelection.GoodsRate, Is.EqualTo(1));
-            Assert.That(newSelection.ItemsRate, Is.EqualTo(0.5));
-        }
-
-        [Test]
-        public void MapFrom_ReturnsString()
-        {
-            var newSelection = new CreatureDataSelection
-            {
-                Name = "my creature",
-                Description = "my description",
-                ChallengeRating = "1/2",
-                IsCharacter = true,
-                IsGroup = false,
-                CoinRate = 2,
-                GoodsRate = 1,
-                ItemsRate = 0.5,
-            };
-
-            var data = selection.MapFrom(newSelection);
-            Assert.That(data, Is.EqualTo(new[] { "my creature", "my description", "1/2", "True", "False", "2", "1", "0.5" }));
+            Assert.That(actual.Name, Is.EqualTo("my creature"));
+            Assert.That(actual.Description, Is.EqualTo(description));
+            Assert.That(actual.ChallengeRating, Is.EqualTo(challengeRating));
+            Assert.That(actual.IsCharacter, Is.EqualTo(isCharacter));
+            Assert.That(actual.IsGroup, Is.EqualTo(isGroup));
+            Assert.That(actual.CoinRate, Is.EqualTo(coin));
+            Assert.That(actual.GoodsRate, Is.EqualTo(goods));
+            Assert.That(actual.ItemsRate, Is.EqualTo(items));
         }
     }
 }
