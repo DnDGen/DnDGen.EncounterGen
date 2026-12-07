@@ -41,16 +41,17 @@ labels map to the spec:
 
 ## Phase 1: Setup: coverage and stress baseline (commit 1)
 
-- [ ] T001 Run all five tiers with `--collect "Code Coverage" --settings CodeCoverage.runsettings`
+- [X] T001 Run all five tiers with `--collect "Code Coverage" --settings CodeCoverage.runsettings`
   and confirm each report covers only `DnDGen.EncounterGen.dll` (`CodeCoverage.runsettings` is
   already committed in `d3f59fb`)
-- [ ] T002 Merge the five reports with `dotnet-coverage merge -f cobertura` and record the baseline
+- [X] T002 Merge the five reports with `dotnet-coverage merge -f cobertura` and record the baseline
   line and branch rates as the first row of **Coverage log**
-- [ ] T003 Compare the per-tier reports: list, under **Random-only lines** below, every line and
+- [X] T003 Compare the per-tier reports: list, under **Random-only lines** below, every line and
   branch of `DnDGen.EncounterGen.dll` reached only by the integration or stress tiers. These make
   merged coverage vary between runs, as CharacterGen's Phase 2b found
-- [ ] T004 Run the stress tests ten times on the default configuration and record the median run
-  time and generation count under **Stress log** as the "before" row
+- [X] T004 Run the stress tests ten times on the default (Debug) configuration, without coverage,
+  with `--logger "console;verbosity=detailed"`, and record each test's median "Iterations Per
+  Second" under **Stress log** as the "before" column (CharacterGen's T076 method)
 - [ ] T005 [US4] Commit and stop: "Record the coverage and stress baseline". Wait for the
   maintainer's review. If T003 found random-only lines, the maintainer decides whether a
   deterministic-coverage phase (unit cases for those lines) comes before Phase 3
@@ -278,7 +279,7 @@ expansion; integration tests see members with the group in their description.
 
 ## Phase 7: Polish: release (commit 7)
 
-- [ ] T059 Run the stress tests ten times and record the "after" row of **Stress log**
+- [ ] T059 Run the stress tests ten times as in T004 and record the "after" column of **Stress log**
 - [ ] T060 Update `README.md`: document `Creature` without `SubCreature`, and the
   `CreatureDataConstants` row's new spelling ([contracts/public-api.md](contracts/public-api.md)),
   as far as the README documents them today
@@ -316,14 +317,35 @@ after Phase 4, and #75 after Phase 5.
 
 ## Random-only lines
 
-*(T003)*
+Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tables) with all five
+(scratchpad `gaps.py`):
+
+- **Random-only**: `EncounterVerifier.cs:26-27`, the `!encounterSpecifications.IsValid()` guard in
+  `ValidEncounterExists(EncounterSpecifications)`. The unit tests reach only its false branch; an
+  integration or stress run with invalid specifications reaches the `return false`.
+- **Uncovered by every tier** (the 10 lines missing from the baseline):
+  `EncounterCharacterGenerator.cs:134`, `EncounterGenerator.cs:41`,
+  `EncounterCollectionSelector.cs:206`, `:414`, `:451`, `EncounterFormatter.cs:42-43`, `:75-76`,
+  and one of the two branches of `EncounterConstants.cs:2851`. `EncounterFormatter`'s go with Phase 3b.
+  The rest are missing cases or code that can't run, for the maintainer to decide on.
 
 ## Coverage log
 
 | Commit | Line | Branch | Notes |
 |---|---|---|---|
+| `c515c83` (baseline) | 98.82% (840/850) | 99.37% (314/316) | Release, five tiers merged with `dotnet-coverage merge` |
 
 ## Stress log
 
-| Run | Median run time | Generations | Notes |
+*Iterations per second, median of ten short runs (the fifth and sixth sorted results averaged),
+default Debug configuration, no coverage, on the local machine. Every run passed all 6 tests. The
+spread is wide (min to max shown), so differences within about ±10% mean nothing (I.2.b).*
+
+| Stress test | Before (`c515c83`) | Before min–max | After |
 |---|---|---|---|
+| `BUG_StressEncounterInProblematicEnvironment` | 107.35 | 70.79–122.00 | |
+| `BUG_StressHighLevelEncounter` | 13.05 | 10.08–19.18 | |
+| `StressEncounterGenerator` | 20.62 | 10.02–25.90 | |
+| `StressEncounterGeneratorWithFilter` | 15.69 | 10.70–28.13 | |
+| `StressEncounterVerification` | 211.98 | 121.85–257.95 | |
+| `StressEncounterVerificationWithFilter` | 183.58 | 122.54–191.22 | |
