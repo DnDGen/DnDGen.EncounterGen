@@ -2,6 +2,7 @@
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -176,20 +177,31 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
                 CreatureDataConstants.Mephit_CR3,
             };
 
+            //SRD 3.5 (Types and Subtypes): constructs, plants, and undead are immune to mind-affecting effects,
+            //and oozes and vermin are mindless, so are too, whatever their Intelligence.
+            //A swarm is immune to single-target spells, unless it has an Intelligence score and a hive mind.
+            //Once EncounterGen reads creatures from CreatureGen, this should ask whether the creature is immune to mind-affecting effects.
             var constructs = ExplodeCollection(CreatureDataConstants.Types.Construct);
             var oozes = ExplodeCollection(CreatureDataConstants.Types.Ooze);
             var plants = ExplodeCollection(CreatureDataConstants.Types.Plant);
             var undead = ExplodeCollection(CreatureDataConstants.Types.Undead);
+            var vermin = ExplodeCollection(CreatureDataConstants.Types.Vermin);
 
-            var creaturesWithBrains = allCreatures
+            var swarms = allCreatures.Where(c => c.Contains("swarm", StringComparison.OrdinalIgnoreCase));
+            var swarmsWithHiveMinds = new[] { CreatureDataConstants.Hellwasp_Swarm };
+            Assert.That(swarms, Is.SupersetOf(swarmsWithHiveMinds));
+
+            var dominatableCreatures = allCreatures
                 .Except(creatureTemplates)
                 .Except(constructs)
                 .Except(oozes)
                 .Except(plants)
-                .Except(undead);
+                .Except(undead)
+                .Except(vermin)
+                .Except(swarms.Except(swarmsWithHiveMinds))
+                .Distinct();
 
-            var dominatedCreatures = ExplodeCollection(CreatureDataConstants.DominatedCreature);
-            AssertCollection(creaturesWithBrains, dominatedCreatures);
+            AssertDistinctCollection(CreatureDataConstants.DominatedCreature, [.. dominatableCreatures]);
         }
 
         [TestCase(CreatureDataConstants.Types.Construct)]

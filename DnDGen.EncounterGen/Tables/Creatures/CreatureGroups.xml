@@ -1051,7 +1051,6 @@
 	  <entry>Dire badger</entry>
 	  <entry>Bat</entry>
 	  <entry>Dire bat</entry>
-	  <entry>Bat swarm</entry>
 	  <entry>Black bear</entry>
 	  <entry>Brown bear</entry>
 	  <entry>Dire bear</entry>
@@ -1098,7 +1097,6 @@
 	  <entry>Warpony</entry>
 	  <entry>Porpoise</entry>
 	  <entry>Rat</entry>
-	  <entry>Rat swarm</entry>
 	  <entry>Dire rat</entry>
 	  <entry>Raven</entry>
 	  <entry>Rhinoceras</entry>
@@ -2542,39 +2540,6 @@
 	  <entry>Tojanida$Elder$</entry>
     <entry>Triton</entry>
     <entry>Vargouille</entry>
-	  <entry>Centipede swarm</entry>
-	  <entry>Giant ant$Queen$</entry>
-	  <entry>Giant ant$Soldier$</entry>
-	  <entry>Giant ant$Worker$</entry>
-	  <entry>Giant bee</entry>
-	  <entry>Giant bombardier beetle</entry>
-	  <entry>Giant fire beetle</entry>
-	  <entry>Giant praying mantis</entry>
-	  <entry>Giant stag beetle</entry>
-	  <entry>Giant wasp</entry>
-	  <entry>Locust swarm</entry>
-	  <entry>Monstrous centipede$Tiny$</entry>
-	  <entry>Monstrous centipede$Small$</entry>
-	  <entry>Monstrous centipede$Medium$</entry>
-	  <entry>Monstrous centipede$Large$</entry>
-	  <entry>Monstrous centipede$Huge$</entry>
-	  <entry>Monstrous centipede$Gargantuan$</entry>
-	  <entry>Monstrous centipede$Colossal$</entry>
-	  <entry>Monstrous scorpion$Tiny$</entry>
-	  <entry>Monstrous scorpion$Small$</entry>
-	  <entry>Monstrous scorpion$Medium$</entry>
-	  <entry>Monstrous scorpion$Large$</entry>
-	  <entry>Monstrous scorpion$Huge$</entry>
-	  <entry>Monstrous scorpion$Gargantuan$</entry>
-	  <entry>Monstrous scorpion$Colossal$</entry>
-	  <entry>Monstrous spider$Tiny$</entry>
-	  <entry>Monstrous spider$Small$</entry>
-	  <entry>Monstrous spider$Medium$</entry>
-	  <entry>Monstrous spider$Large$</entry>
-	  <entry>Monstrous spider$Huge$</entry>
-	  <entry>Monstrous spider$Gargantuan$</entry>
-	  <entry>Monstrous spider$Colossal$</entry>
-	  <entry>Spider swarm</entry>
     <entry>Vrock</entry>
     <entry>Xill</entry>
 	  <entry>Xorn$Average$</entry>

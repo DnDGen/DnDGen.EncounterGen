@@ -190,6 +190,10 @@ collection has to be known.
   creatures; every CR from 1 to 16 keeps at least 53 members (CR 1: 76 → 70; CR 2: 107 → 100).
 - **Data for the stricter rule**: the types are in `CreatureGroups`; the swarm exception is not
   modelled anywhere, so it would be two named exclusions in the test or a new collection.
-- **Decision**: open; the maintainer chooses before Phase 5 (T045). Either way the test computes
-  the members from the rule and `CreatureData`'s challenge ratings, and the stored 1,588-creature
-  collection can go.
+- **Decision** (maintainer, 2026-12-08): the strict 3.5 rule. `NoMissingCreaturesFromDominatedCreatureGroup`
+  computes it: all creatures, less the groups, the Construct, Ooze, Plant, Undead, and Vermin types,
+  and every swarm (a key containing "swarm") except the hellwasp swarm, the one with a hive mind.
+  The `Dominated creature` collection lost the 35 others and has 1,553 members; the stored-list test
+  `DominatedCreatureSubgroup` went, as the computed test covers it. Phase 5 (T045) filters these by
+  `CreatureData`'s CR. Once EncounterGen reads creatures from CreatureGen, the rule becomes "not
+  immune to mind-affecting effects", read from the creature.

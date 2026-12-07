@@ -184,6 +184,9 @@ verifier's key-reading checks leave the public contract.
 - [X] T024f Move the `GetValid…` cascade and the parameter-list `ValidEncounterExists` overload to
   `IEncounterValidator` too, leaving `ValidEncounterExists(EncounterSpecifications)` the only public
   member; the stress tests get `InternalsVisibleTo`
+- [X] T024g `NoMissingCreaturesFromDominatedCreatureGroup` computes the strict 3.5 dominate rule
+  (research R12); the 33 vermin and the bat and rat swarms leave `Dominated creature`, and the
+  stored-list test `DominatedCreatureSubgroup` goes
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 
@@ -285,7 +288,8 @@ expansion; integration tests see members with the group in their description.
   are exactly the old `CreatureGroups` group ∩ the old `AverageChallengeRatings` collection for its
   CR, none of them the group itself
   - The maintainer wants the members computed in the test, not compared with a stored list: the
-    dominatable creatures (rule in research R12, choice pending) filtered by `CreatureData`'s CR
+    dominatable creatures (the strict 3.5 rule, research R12, as `NoMissingCreaturesFromDominatedCreatureGroup`
+    computes it) filtered by `CreatureData`'s CR
 - [ ] T046 [P] [US1] Add a tables case that each `Mephit CR 3` member has the same coin, goods, and
   items rates as the old `Mephit[3]` row (`1`/`1`/`1`) and no set items in `TreasureGroups`
   (research R5). If one differs, stop and ask the maintainer: the mephits' treasure would change
