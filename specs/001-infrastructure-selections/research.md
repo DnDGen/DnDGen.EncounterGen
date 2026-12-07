@@ -155,3 +155,26 @@ Each creature lookup changes from several collection reads plus string parsing t
 `ICollectionDataSelector<T>` read, and random group members no longer need a CR intersection over
 1,588 members. Generation is expected to be no slower. The stress tests' run time is recorded
 before and after, as in CharacterGen; it isn't a success criterion (I.2.b).
+
+## R12. Which creatures can be dominated
+
+The maintainer wants Phase 5's tables test to compute each dominated group's members rather than
+compare against a stored list, so the rule behind the 1,588-creature `Dominated creature`
+collection has to be known.
+
+- **Today's rule**: `CrossCreatureGroupsTests.NoMissingCreaturesFromDominatedCreatureGroup` already
+  computes it: every creature except the 17 groups and the Construct, Ooze, Plant, and Undead
+  types. Each table creature has exactly one type, and the stored list matches this rule exactly.
+- **The 3.5 rules** (SRD): *dominate monster* is a single-target, mind-affecting compulsion "not
+  restricted by creature type". Constructs, plants, and undead are immune to mind-affecting
+  effects; oozes and vermin are mindless, which also makes them immune. A swarm is immune to
+  single-target spells unless it has an Intelligence score and a hive mind.
+- **Where they differ**: today's list includes the 33 vermin (all untemplated; fiendish and
+  celestial vermin are magical beasts with Intelligence 3, and stay) and the bat and rat swarms
+  (no hive mind). The hellwasp swarm has a hive mind and stays. The stricter rule leaves 1,553
+  creatures; every CR from 1 to 16 keeps at least 53 members (CR 1: 76 → 70; CR 2: 107 → 100).
+- **Data for the stricter rule**: the types are in `CreatureGroups`; the swarm exception is not
+  modelled anywhere, so it would be two named exclusions in the test or a new collection.
+- **Decision**: open; the maintainer chooses before Phase 5 (T045). Either way the test computes
+  the members from the rule and `CreatureData`'s challenge ratings, and the stored 1,588-creature
+  collection can go.

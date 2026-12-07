@@ -263,6 +263,8 @@ expansion; integration tests see members with the group in their description.
   equal to its name's; each group has a `CreatureGroups` collection named by its key whose members
   are exactly the old `CreatureGroups` group ∩ the old `AverageChallengeRatings` collection for its
   CR, none of them the group itself
+  - The maintainer wants the members computed in the test, not compared with a stored list: the
+    dominatable creatures (rule in research R12, choice pending) filtered by `CreatureData`'s CR
 - [ ] T046 [P] [US1] Add a tables case that each `Mephit CR 3` member has the same coin, goods, and
   items rates as the old `Mephit[3]` row (`1`/`1`/`1`) and no set items in `TreasureGroups`
   (research R5). If one differs, stop and ask the maintainer: the mephits' treasure would change
