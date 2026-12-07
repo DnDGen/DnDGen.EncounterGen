@@ -6,11 +6,12 @@
     <Company>DnDGen</Company>
     <Product>EncounterGen</Product>
     <Description>This generates encounters for the Dungeons and Dragons 3.5 system.  One can generate encounters of particular levels, times of day, and environments.  One can also filter creature types.  Treasure and equipment are generated.</Description>
-    <PackageReleaseNotes>.NET 10, GitHub Actions, updated package icon</PackageReleaseNotes>
+    <PackageReleaseNotes>.NET 10, GitHub Actions, updated package icon. EncounterGenModuleLoader.LoadModules is now static.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.EncounterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.EncounterGen</RepositoryUrl>
     <PackageTags>encounter npc character equipment treasure generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>
 	  <PackageIcon>avatar-128.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	  <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

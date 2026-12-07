@@ -19,7 +19,7 @@ You can obtain generators from the bootstrapper project.  Because the generators
 
 ```C#
 var kernel = new StandardKernel();
-encounterGenModuleLoader.LoadModules(kernel);
+EncounterGenModuleLoader.LoadModules(kernel);
 ```
 
 Your particular syntax for how the Ninject injection should work will depend on your project (class library, web site, etc.)
