@@ -2,6 +2,7 @@
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 {
@@ -39,6 +40,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 
             AssertNamesAreComplete(entries);
         }
-        protected IEnumerable<string> GetAllCreatures() => ExplodeCollections(table.Keys);
+        protected IEnumerable<string> GetAllCreatures() => table.Values.SelectMany(c => c).Distinct();
     }
 }

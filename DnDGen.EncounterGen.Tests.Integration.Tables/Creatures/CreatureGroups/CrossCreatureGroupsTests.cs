@@ -181,11 +181,11 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             //and oozes and vermin are mindless, so are too, whatever their Intelligence.
             //A swarm is immune to single-target spells, unless it has an Intelligence score and a hive mind.
             //Once EncounterGen reads creatures from CreatureGen, this should ask whether the creature is immune to mind-affecting effects.
-            var constructs = ExplodeCollection(CreatureDataConstants.Types.Construct);
-            var oozes = ExplodeCollection(CreatureDataConstants.Types.Ooze);
-            var plants = ExplodeCollection(CreatureDataConstants.Types.Plant);
-            var undead = ExplodeCollection(CreatureDataConstants.Types.Undead);
-            var vermin = ExplodeCollection(CreatureDataConstants.Types.Vermin);
+            var constructs = GetCollection(CreatureDataConstants.Types.Construct);
+            var oozes = GetCollection(CreatureDataConstants.Types.Ooze);
+            var plants = GetCollection(CreatureDataConstants.Types.Plant);
+            var undead = GetCollection(CreatureDataConstants.Types.Undead);
+            var vermin = GetCollection(CreatureDataConstants.Types.Vermin);
 
             var swarms = allCreatures.Where(c => c.Contains("swarm", StringComparison.OrdinalIgnoreCase));
             var swarmsWithHiveMinds = new[] { CreatureDataConstants.Hellwasp_Swarm };
@@ -210,8 +210,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
         [TestCase(CreatureDataConstants.Types.Undead)]
         public void CreatureTypeCannotBeDominated(string creatureType)
         {
-            var creatures = ExplodeCollection(creatureType);
-            var dominatedCreatues = ExplodeCollection(CreatureDataConstants.DominatedCreature);
+            var creatures = GetCollection(creatureType);
+            var dominatedCreatues = GetCollection(CreatureDataConstants.DominatedCreature);
             Assert.That(creatures.Intersect(dominatedCreatues), Is.Empty);
         }
 

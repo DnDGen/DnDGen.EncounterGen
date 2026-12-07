@@ -47,27 +47,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
             return table[entry];
         }
 
-        protected IEnumerable<string> ExplodeCollection(string name)
-        {
-            if (collectionSelector.IsCollection(Config.Name, tableName, name))
-                return collectionSelector.SelectFrom(Config.Name, tableName, name);
-
-            return [name];
-        }
-
-        protected IEnumerable<string> ExplodeCollections(IEnumerable<string> names)
-        {
-            var collection = new List<string>();
-
-            foreach (var name in names)
-            {
-                var explodedCollection = ExplodeCollection(name);
-                collection.AddRange(explodedCollection);
-            }
-
-            return collection.Distinct();
-        }
-
         protected IEnumerable<string> GetAllCreaturesFromEncounters(bool addExtra = true) => GetAllCreaturesFromEncounterGroup(GroupConstants.All, addExtra);
 
         protected IEnumerable<string> GetAllCreaturesFromEncounterGroup(string group, bool addExtra = true)
