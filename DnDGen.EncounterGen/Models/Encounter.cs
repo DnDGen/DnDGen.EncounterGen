@@ -1,7 +1,6 @@
 ﻿using DnDGen.CharacterGen.Characters;
 using DnDGen.TreasureGen;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Models
 {
@@ -20,9 +19,9 @@ namespace DnDGen.EncounterGen.Models
 
         public Encounter()
         {
-            Creatures = Enumerable.Empty<EncounterCreature>();
-            Characters = Enumerable.Empty<Character>();
-            Treasures = Enumerable.Empty<Treasure>();
+            Creatures = [];
+            Characters = [];
+            Treasures = [];
         }
 
         private string GetDifficulty(int encounterLevel)
