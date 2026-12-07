@@ -71,7 +71,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
             var newSelection = BuildSelection(description, challengeRating, isCharacter, isGroup, coin, goods, items);
 
             var data = CreatureDataSelection.Map(newSelection);
-            Assert.That(data, Is.EqualTo(BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items)));
+            var expected = BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+            Assert.That(data, Is.EqualTo(expected));
         }
 
         [TestCaseSource(nameof(AllSelections))]
@@ -89,7 +90,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
             var newSelection = BuildSelection(description, challengeRating, isCharacter, isGroup, coin, goods, items);
 
             var data = selection.MapFrom(newSelection);
-            Assert.That(data, Is.EqualTo(BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items)));
+            var expected = BuildData(description, challengeRating, isCharacter, isGroup, coin, goods, items);
+            Assert.That(data, Is.EqualTo(expected));
         }
 
         private string[] BuildData(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
