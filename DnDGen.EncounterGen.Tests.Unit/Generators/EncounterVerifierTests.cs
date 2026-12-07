@@ -52,18 +52,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void PublicVerifierHasOnlyConsumerMethods()
         {
-            var methods = typeof(IEncounterVerifier).GetMethods().Select(m => m.Name);
-            Assert.That(methods, Is.EquivalentTo(new[]
-            {
-                nameof(IEncounterVerifier.ValidEncounterExists),
-                nameof(IEncounterVerifier.ValidEncounterExists),
-                nameof(IEncounterVerifier.GetValidTemperatues),
-                nameof(IEncounterVerifier.GetValidTimesOfDay),
-                nameof(IEncounterVerifier.GetValidLevels),
-                nameof(IEncounterVerifier.GetValidAllowAquatic),
-                nameof(IEncounterVerifier.GetValidAllowUnderground),
-                nameof(IEncounterVerifier.GetValidFilters),
-            }));
+            var methods = typeof(IEncounterVerifier).GetMethods();
+            Assert.That(methods, Has.Length.EqualTo(1));
+            Assert.That(methods[0].Name, Is.EqualTo(nameof(IEncounterVerifier.ValidEncounterExists)));
+            Assert.That(methods[0].GetParameters().Select(p => p.ParameterType), Is.EqualTo(new[] { typeof(EncounterSpecifications) }));
         }
 
         private void SetupEncounter(string encounter, int setupLevel)

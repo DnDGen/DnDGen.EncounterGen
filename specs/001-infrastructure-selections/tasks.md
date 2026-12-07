@@ -1,4 +1,4 @@
----
+﻿---
 
 description: "Task list for moving EncounterGen to Infrastructure's data and type-and-amount selectors, with creature data in a table"
 ---
@@ -181,6 +181,9 @@ verifier's key-reading checks leave the public contract.
   `IEncounterValidator : IEncounterVerifier`, bound in `GeneratorsModule`; a unit test pins the
   public interface's members
 - [X] T024e Run all tiers, record coverage, commit
+- [X] T024f Move the `GetValid…` cascade and the parameter-list `ValidEncounterExists` overload to
+  `IEncounterValidator` too, leaving `ValidEncounterExists(EncounterSpecifications)` the only public
+  member; the stress tests get `InternalsVisibleTo`
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 

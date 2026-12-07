@@ -16,7 +16,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
     {
         protected Dice dice;
         protected ICollectionSelector collectionSelector;
-        protected IEncounterVerifier encounterVerifier;
+        private protected IEncounterValidator encounterVerifier;
 
         protected Stressor stressor;
 
@@ -94,7 +94,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
         {
             dice = GetNewInstanceOf<Dice>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            encounterVerifier = GetNewInstanceOf<IEncounterValidator>();
         }
 
         protected EncounterSpecifications RandomizeSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", string filter = "", bool useFilter = false)
