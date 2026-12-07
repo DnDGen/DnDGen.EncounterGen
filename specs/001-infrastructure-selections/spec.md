@@ -140,8 +140,8 @@ at least the baseline.
   As `Creature@Roll`, `ICollectionTypeAndAmountSelector` rolls them on every read, which matches
   today's `dice.Roll(amount)` per generation. A quantity of 0 or less still drops the creature
   (`1d2-1`).
-- **Level rolls**: A character's `[level]` is a roll today (`Character(Adventurer)[1d4]` style
-  values are rolled in `GetCharacterLevel`). The level section stays a roll and is rolled with
+- **Level rolls**: A character's `[level]` is a roll today (`Character(Leader)[1d3+3]{Gnoll}` is
+  rolled in `GetCharacterLevel`). The level section stays a roll and is rolled with
   `Dice`.
 - **Fractional challenge ratings**: `1/2`, `1/3`, and so on stay strings, converted by
   `ChallengeRatingSelector` as today.
