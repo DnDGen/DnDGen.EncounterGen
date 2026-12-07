@@ -41,7 +41,6 @@
     <EmbeddedResource Include="Tables\Creatures\EncounterGroups.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Tables\EncounterDifficulty.xml" />
     <EmbeddedResource Include="Tables\EncounterLevelModifiers.xml" />
     <EmbeddedResource Include="Tables\Treasures\TreasureGroups.xml">
       <SubType>Designer</SubType>

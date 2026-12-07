@@ -329,13 +329,6 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             return collectionSelector.SelectRandomFrom(weightedEncounters.Common, weightedEncounters.Uncommon, weightedEncounters.Rare);
         }
 
-        //public IEnumerable<string> SelectAllWeightedEncountersFrom(EncounterSpecifications encounterSpecifications)
-        //{
-        //    var weightedEncounters = GetWeightedEncounters(encounterSpecifications);
-
-        //    return collectionSelector.CreateWeighted(weightedEncounters.Common, weightedEncounters.Uncommon, weightedEncounters.Rare);
-        //}
-
         public IEnumerable<string> SelectPossibleEncountersFrom(
             string environment = "",
             string temperature = "",

@@ -76,12 +76,12 @@ labels map to the spec:
 - [X] T007 Trace the commented-out `SelectAllWeightedEncountersFrom` in
   `DnDGen.EncounterGen/Selectors/Collections/EncounterCollectionSelector.cs` the same way, and add
   its row
-- [ ] T008 Ask the maintainer to agree to each row. Record the date in the row's **Maintainer**
+- [X] T008 Ask the maintainer to agree to each row. Record the date in the row's **Maintainer**
   column. Skip T009–T010 for any row not agreed
-- [ ] T009 Remove `EncounterDifficulty.xml` and its `<EmbeddedResource>` in
+- [X] T009 Remove `EncounterDifficulty.xml` and its `<EmbeddedResource>` in
   `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj`, and the commented-out method
-- [ ] T010 [US4] Verify. Coverage must be unchanged (nothing removed was compiled or read)
-- [ ] T011 Commit and stop: "Remove the unread difficulty table and commented-out code". Wait for
+- [X] T010 [US4] Verify. Coverage must be unchanged (nothing removed was compiled or read)
+- [X] T011 Commit and stop: "Remove the unread difficulty table and commented-out code". Wait for
   the maintainer's review
 
 ## Phase 3a: User Stories 3 and 2: creature data (commit 3a)
@@ -347,6 +347,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 |---|---|---|---|
 | `c515c83` (baseline) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Release, five tiers merged with `dotnet-coverage merge` |
 | Guard cases (Phase 1b) | 98.82% (840/850) | 99.29% (278/280) merged; 97.56% (320/328) union | Same uncovered lines and branches. The merged branch total is a merge artefact: see below |
+| Removals (Phase 2) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Nothing removed was compiled or read |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
