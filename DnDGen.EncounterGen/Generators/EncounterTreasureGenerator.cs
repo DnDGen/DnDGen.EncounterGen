@@ -175,12 +175,12 @@ namespace DnDGen.EncounterGen.Generators
         {
             var useSubcreatureForTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.UseSubcreatureForTreasure);
 
-            if (useSubcreatureForTreasure.Contains(creature.Name))
+            if (useSubcreatureForTreasure.Contains(creature.Key))
             {
                 return GetCreatureNameForTreasure(creature.SubCreature);
             }
 
-            return creature.Name;
+            return creature.Key;
         }
     }
 }

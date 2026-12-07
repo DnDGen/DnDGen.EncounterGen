@@ -10,13 +10,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
     [TestFixture]
     public class CrossEncounterGroupsTests : EncounterGroupsTableTests
     {
-        private IEncounterVerifier encounterVerifier;
+        private IEncounterValidator encounterVerifier;
         private IEncounterCollectionSelector encounterCollectionSelector;
 
         [SetUp]
         public void Setup()
         {
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            encounterVerifier = GetNewInstanceOf<IEncounterValidator>();
             encounterCollectionSelector = GetNewInstanceOf<IEncounterCollectionSelector>();
         }
 

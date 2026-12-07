@@ -13,7 +13,7 @@ namespace DnDGen.EncounterGen.Generators
         private readonly IPercentileSelector percentileSelector;
         private readonly IEncounterCharacterGenerator encounterCharacterGenerator;
         private readonly IEncounterTreasureGenerator encounterTreasureGenerator;
-        private readonly IEncounterVerifier encounterVerifier;
+        private readonly IEncounterValidator encounterVerifier;
         private readonly ICreatureGenerator creatureGenerator;
         private readonly IEncounterCollectionSelector encounterCollectionSelector;
 
@@ -21,7 +21,7 @@ namespace DnDGen.EncounterGen.Generators
             IPercentileSelector percentileSelector,
             IEncounterCharacterGenerator encounterCharacterGenerator,
             IEncounterTreasureGenerator encounterTreasureGenerator,
-            IEncounterVerifier encounterVerifier,
+            IEncounterValidator encounterVerifier,
             ICreatureGenerator creatureGenerator,
             IEncounterCollectionSelector encounterCollectionSelector)
         {
@@ -47,7 +47,6 @@ namespace DnDGen.EncounterGen.Generators
             encounter.Characters = encounterCharacterGenerator.GenerateFrom(encounter.Creatures);
             encounter.ActualEncounterLevel = amountSelector.Select(encounter);
             encounter.Treasures = encounterTreasureGenerator.GenerateFor(encounter.Creatures, encounter.ActualEncounterLevel);
-            encounter.Creatures = creatureGenerator.CleanCreatures(encounter.Creatures);
 
             return encounter;
         }

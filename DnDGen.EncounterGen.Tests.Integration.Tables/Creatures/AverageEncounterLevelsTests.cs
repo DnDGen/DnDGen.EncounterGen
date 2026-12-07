@@ -55,7 +55,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
                     var averageQuantity = dice.Roll(amount).AsPotentialAverage();
 
                     //INFO: Using a non-character creature and not the actual creature name so that characters are computed like other creatures
-                    creature.Creature.Name = CreatureDataConstants.Aboleth;
+                    creature.Creature.Key = CreatureDataConstants.Aboleth;
                     creature.ChallengeRating = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName).ChallengeRating;
 
                     //INFO: Rounding away from zero, so that we over-estimate the CR of encounters

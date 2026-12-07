@@ -20,7 +20,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private const string TimeOfDay = "time of day";
         private const string Filter = "filter";
 
-        private IEncounterVerifier encounterVerifier;
+        private IEncounterValidator encounterVerifier;
         private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<IEncounterCollectionSelector> mockEncounterCollectionSelector;
         private Mock<IEncounterLevelSelector> mockAmountSelector;
@@ -46,6 +46,24 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             filterGroup = ["creature", "other creature"];
 
             mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, Filter)).Returns(filterGroup);
+        }
+
+        //INFO: The checks that read creatures by table key are internal (IEncounterValidator), not part of the public contract
+        [Test]
+        public void PublicVerifierHasOnlyConsumerMethods()
+        {
+            var methods = typeof(IEncounterVerifier).GetMethods().Select(m => m.Name);
+            Assert.That(methods, Is.EquivalentTo(new[]
+            {
+                nameof(IEncounterVerifier.ValidEncounterExists),
+                nameof(IEncounterVerifier.ValidEncounterExists),
+                nameof(IEncounterVerifier.GetValidTemperatues),
+                nameof(IEncounterVerifier.GetValidTimesOfDay),
+                nameof(IEncounterVerifier.GetValidLevels),
+                nameof(IEncounterVerifier.GetValidAllowAquatic),
+                nameof(IEncounterVerifier.GetValidAllowUnderground),
+                nameof(IEncounterVerifier.GetValidFilters),
+            }));
         }
 
         private void SetupEncounter(string encounter, int setupLevel)
@@ -249,8 +267,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             {
                 Creatures =
                 [
-                    new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 9266 },
-                    new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 90210 },
+                    new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 9266 },
+                    new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 90210 },
                 ]
             };
 
@@ -267,7 +285,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             {
                 Creatures =
                 [
-                    new EncounterCreature { Creature = new Creature { Name = "bogus creature" }, Quantity = 9266 },
+                    new EncounterCreature { Creature = new Creature { Key = "bogus creature" }, Quantity = 9266 },
                 ]
             };
 
@@ -284,7 +302,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             {
                 Creatures =
                 [
-                    new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 9266 },
+                    new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 9266 },
                 ]
             };
 
@@ -314,8 +332,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             {
                 Creatures =
                 [
-                    new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 9266 },
-                    new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 90210 },
+                    new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 9266 },
+                    new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 90210 },
                 ]
             };
 
@@ -335,8 +353,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             {
                 Creatures =
                 [
-                    new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 9266 },
-                    new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 90210 },
+                    new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 9266 },
+                    new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 90210 },
                 ]
             };
 

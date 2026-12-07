@@ -16,26 +16,14 @@ namespace DnDGen.EncounterGen.Generators
         IEncounterFormatter encounterFormatter,
         ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : ICreatureGenerator
     {
-        public IEnumerable<EncounterCreature> CleanCreatures(IEnumerable<EncounterCreature> creatures)
+        private Creature GetCreature(string key, CreatureDataSelection creatureData)
         {
-            foreach (var creature in creatures)
+            return new Creature
             {
-                creature.Creature = CleanCreature(creature.Creature);
-            }
-
-            return creatures;
-        }
-
-        private Creature CleanCreature(Creature creature)
-        {
-            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature.Name);
-            creature.Name = creatureData.Name;
-            creature.Description = creatureData.Description;
-
-            if (creature.SubCreature != null)
-                creature.SubCreature = CleanCreature(creature.SubCreature);
-
-            return creature;
+                Key = key,
+                Name = creatureData.Name,
+                Description = creatureData.Description,
+            };
         }
 
         private IEnumerable<EncounterCreature> GetCreatures(string fullCreature, string amountRoll)
@@ -48,7 +36,7 @@ namespace DnDGen.EncounterGen.Generators
             var creature = new EncounterCreature
             {
                 Quantity = quantity,
-                Creature = new Creature { Name = fullCreature },
+                Creature = GetCreature(fullCreature, creatureData),
                 ChallengeRating = creatureData.ChallengeRating
             };
 
@@ -75,8 +63,13 @@ namespace DnDGen.EncounterGen.Generators
                     {
                         ChallengeRating = sourceCreature.ChallengeRating
                     };
-                    creature.Creature.SubCreature = subcreature;
-                    creature.Creature.Name = sourceCreature.Creature.Name;
+                    creature.Creature = new Creature
+                    {
+                        Key = sourceCreature.Creature.Key,
+                        Name = sourceCreature.Creature.Name,
+                        Description = sourceCreature.Creature.Description,
+                        SubCreature = subcreature,
+                    };
                     creature.Quantity = 0;
 
                     creatures.Add(creature);
@@ -90,12 +83,12 @@ namespace DnDGen.EncounterGen.Generators
 
         private Creature GetRandomSubcreature(Creature sourceCreature)
         {
-            var setChallengeRating = encounterFormatter.SelectChallengeRatingFrom(sourceCreature.Name);
+            var setChallengeRating = encounterFormatter.SelectChallengeRatingFrom(sourceCreature.Key);
 
             if (string.IsNullOrEmpty(setChallengeRating))
-                throw new InvalidOperationException($"Cannot generate random sub-creature of {sourceCreature.Name} without a set challenge rating");
+                throw new InvalidOperationException($"Cannot generate random sub-creature of {sourceCreature.Key} without a set challenge rating");
 
-            var name = encounterFormatter.SelectNameFrom(sourceCreature.Name);
+            var name = encounterFormatter.SelectNameFrom(sourceCreature.Key);
             var subcreatureNames = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, name);
 
             var challengeRatingCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, setChallengeRating);
@@ -103,7 +96,8 @@ namespace DnDGen.EncounterGen.Generators
 
             var fullSubcreature = collectionSelector.SelectRandomFrom(validSubcreatureNames);
 
-            return new Creature { Name = fullSubcreature };
+            var subcreatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, fullSubcreature);
+            return GetCreature(fullSubcreature, subcreatureData);
         }
 
         public IEnumerable<EncounterCreature> GenerateFor(string encounter)

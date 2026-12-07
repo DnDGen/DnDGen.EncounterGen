@@ -62,7 +62,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 90210, ChallengeRating = "42" }
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" }
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
@@ -1033,7 +1033,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = quantity, ChallengeRating = challengeRating }
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = quantity, ChallengeRating = challengeRating }
             };
 
             var computedEncounterLevel = encounterLevelSelector.Select(encounter);
@@ -1073,8 +1073,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             var numericChallengeRating = Convert.ToInt32(challengeRating);
             var difference = numericChallengeRating - 2;
 
-            var creature = new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 0, ChallengeRating = challengeRating };
-            var cr2Creature = new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 0, ChallengeRating = ChallengeRatingConstants.Two };
+            var creature = new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 0, ChallengeRating = challengeRating };
+            var cr2Creature = new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 0, ChallengeRating = ChallengeRatingConstants.Two };
             encounter.Creatures = new[] { creature };
 
             var cr2Encounter = new Encounter();
@@ -1097,8 +1097,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 1337, ChallengeRating = "600" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 1337, ChallengeRating = "600" },
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
@@ -1110,15 +1110,15 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 1337, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 1337, ChallengeRating = "42" },
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
 
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 90210 + 1337, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210 + 1337, ChallengeRating = "42" },
             };
 
             var doubledEncounterLevel = encounterLevelSelector.Select(encounter);
@@ -1132,8 +1132,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 100, ChallengeRating = ChallengeRatingConstants.Zero },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 100, ChallengeRating = ChallengeRatingConstants.Zero },
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
@@ -1145,8 +1145,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 0, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 0, ChallengeRating = "42" },
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
@@ -1158,8 +1158,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = -1, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = -1, ChallengeRating = "42" },
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
@@ -1171,8 +1171,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 2, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = -1, ChallengeRating = ChallengeRatingConstants.One },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 2, ChallengeRating = ChallengeRatingConstants.One },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = -1, ChallengeRating = ChallengeRatingConstants.One },
             };
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
@@ -1184,8 +1184,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = CreatureDataConstants.Character }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Name = CreatureDataConstants.Character }, Quantity = 1337, ChallengeRating = "600" },
+                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 90210, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 1337, ChallengeRating = "600" },
             };
 
             encounter.Characters = new[]
@@ -1208,8 +1208,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 1337, ChallengeRating = "600" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 1337, ChallengeRating = "600" },
             };
 
             encounter.Characters = new[]
@@ -1239,10 +1239,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             encounter.Creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Name = "creature" }, Quantity = 90, ChallengeRating = "21" },
-                new EncounterCreature { Creature = new Creature { Name = "other creature" }, Quantity = 13, ChallengeRating = "37" },
-                new EncounterCreature { Creature = new Creature { Name = CreatureDataConstants.Character }, Quantity = 12, ChallengeRating = "34" },
-                new EncounterCreature { Creature = new Creature { Name = CreatureDataConstants.Character }, Quantity = 23, ChallengeRating = "45" },
+                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90, ChallengeRating = "21" },
+                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 13, ChallengeRating = "37" },
+                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 12, ChallengeRating = "34" },
+                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 23, ChallengeRating = "45" },
             };
 
             encounter.Characters = new[]
@@ -1267,15 +1267,15 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             {
                 new EncounterCreature { Creature = new Creature 
                 { 
-                    Name = "creature", 
-                    SubCreature = new Creature { Name = CreatureDataConstants.Character } },
+                    Key = "creature", 
+                    SubCreature = new Creature { Key = CreatureDataConstants.Character } },
                     Quantity = 90210, 
                     ChallengeRating = "42"
                 },
                 new EncounterCreature { Creature = new Creature 
                 { 
-                    Name = "creature",
-                    SubCreature = new Creature { Name = CreatureDataConstants.Character } },
+                    Key = "creature",
+                    SubCreature = new Creature { Key = CreatureDataConstants.Character } },
                     Quantity = 1337, 
                     ChallengeRating = "600"
                 },

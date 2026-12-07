@@ -107,16 +107,26 @@ character is generated as a character.
 - **Notes**: Rates are doubles (`0.5`), written with the invariant culture. The group rows'
   treasure rates are never read (members' are), and are written as `0`.
 
-## R7. During generation, `Creature.Name` holds the key
+## R7. `Creature` carries an internal `Key`
 
-- **Decision**: Keep today's pattern: while an encounter is generated and verified, each
-  `Creature.Name` is its `CreatureData` key, and `CreatureGenerator.CleanCreatures` replaces it
-  with the row's `Name` and `Description` at the end. The verifier, level selector, character
-  generator, and treasure generator read `CreatureData` by that key.
-- **Rationale**: It is what exists (I.1), so the public model gains no internal member and the
-  pipeline's shape doesn't change. Only what the key looks like, and what is read with it, change.
-- **Alternatives considered**: An internal `Key` property on `Creature`, or an internal model
-  mapped to the public one at the end. Both are bigger changes than the issue needs.
+- **Decision** (revised in the Phase 3a review, 2026-12-08): `Creature` has an `internal` `Key`,
+  its table key. `CreatureGenerator` sets `Key`, `Name`, and `Description` when it generates a
+  creature, so there is no clean-up step. The verifier, level selector, character generator, and
+  treasure generator read by `Key`; `AreEqual` compares it too.
+- **Rationale**: `Name` was doing two jobs, the table key during generation and the display name
+  after `CleanCreatures`. That broke the public `IEncounterVerifier.EncounterIsValid(Encounter, …)`:
+  a caller passing back a generated encounter passed display names, and since Phase 3a the level
+  selector threw on any that is not a key (`BUG_Generate_ReturnsEncounterTheVerifierAccepts`).
+  `Key` survives the hand-off, being on the same object, though not a JSON round trip.
+- **Alternatives considered**: Keeping `Name` as the key until a final clean-up (the original
+  decision). Rejected for the reason above. An internal model mapped to the public one at the end:
+  more code for the same result.
+- **Public contract**: nothing outside EncounterGen calls `EncounterIsValid` (either overload) or
+  `CreatureIsValid` (DnDGen.Web calls only `ValidEncounterExists(EncounterSpecifications)`; a
+  GitHub code search of the org finds no other caller). They move to the internal
+  `IEncounterValidator : IEncounterVerifier`. The `GetValid…` cascade and the other
+  `ValidEncounterExists` overload have no outside caller either, but are a consumer feature and
+  stay public pending the maintainer.
 
 ## R8. `EncounterFormatter`
 

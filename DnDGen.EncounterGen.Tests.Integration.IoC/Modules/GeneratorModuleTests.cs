@@ -44,6 +44,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
+        public void EncounterValidatorIsNotASingleton()
+        {
+            AssertNotSingleton<IEncounterValidator>();
+        }
+
+        [Test]
         public void EXTERNAL_CharacterGeneratorIsInjected()
         {
             AssertNotSingleton<ICharacterGenerator>();

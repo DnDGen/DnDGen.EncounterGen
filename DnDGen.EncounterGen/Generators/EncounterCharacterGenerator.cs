@@ -48,7 +48,7 @@ namespace DnDGen.EncounterGen.Generators
 
         private bool IsCharacter(Creature creature)
         {
-            if (IsCharacter(creature.Name))
+            if (IsCharacter(creature.Key))
                 return true;
 
             if (creature.SubCreature != null)
@@ -128,8 +128,8 @@ namespace DnDGen.EncounterGen.Generators
 
         private string GetCharacterTemplate(Creature creature)
         {
-            if (IsCharacter(creature.Name))
-                return creature.Name;
+            if (IsCharacter(creature.Key))
+                return creature.Key;
 
             if (creature.SubCreature != null)
                 return GetCharacterTemplate(creature.SubCreature);

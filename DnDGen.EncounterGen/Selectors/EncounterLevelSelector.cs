@@ -94,7 +94,7 @@ namespace DnDGen.EncounterGen.Selectors
             if (creature == null)
                 return false;
 
-            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature.Name);
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature.Key);
             if (creatureData.IsCharacter)
                 return true;
 

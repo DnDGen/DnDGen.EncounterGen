@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
-    internal class EncounterVerifier : IEncounterVerifier
+    internal class EncounterVerifier : IEncounterValidator
     {
         private readonly ICollectionSelector collectionSelector;
         private readonly IEncounterCollectionSelector encounterCollectionSelector;
@@ -40,7 +40,7 @@ namespace DnDGen.EncounterGen.Generators
 
         public bool EncounterIsValid(Encounter encounter, IEnumerable<string> creatureTypeFilters)
         {
-            var creatureNames = encounter.Creatures.Select(c => c.Creature.Name);
+            var creatureNames = encounter.Creatures.Select(c => c.Creature.Key);
             var level = amountSelector.Select(encounter);
 
             return EncounterSpecifications.LevelIsValid(level) && EncounterIsValid(creatureNames, creatureTypeFilters);

@@ -164,6 +164,24 @@ encoded strings: characters still parse theirs for base race, metarace, classes,
 - [X] T024 [US3] Commit and stop: "Read creature data from a table". Wait for the maintainer's
   review
 
+## Phase 3a review: internal creature key (commit 3a review)
+
+**Goal**: `Creature.Name` stops doubling as the table key (research R7, revised), and the
+verifier's key-reading checks leave the public contract.
+
+- [X] T024a Add `BUG_Generate_ReturnsEncounterTheVerifierAccepts` to
+  `DnDGen.EncounterGen.Tests.Integration/Generators/EncounterGeneratorTests.cs`; see it throw
+  ("Character is not a valid collection in the table CreatureData")
+- [X] T024b Add `internal string Key` to `Creature`, compared by `AreEqual`; unit tests first
+- [X] T024c `CreatureGenerator` sets `Key`, `Name`, and `Description` when generating, for
+  creatures and group members; `CleanCreatures` and its call in `EncounterGenerator` go. The
+  character, treasure, and level readers and the verifier read `Key`; their unit tests set `Key`
+  and leave `Name` empty, so a reader of `Name` fails
+- [X] T024d Move `EncounterIsValid` (both overloads) and `CreatureIsValid` to the internal
+  `IEncounterValidator : IEncounterVerifier`, bound in `GeneratorsModule`; a unit test pins the
+  public interface's members
+- [X] T024e Run all tiers, record coverage, commit
+
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 
 **Goal**: Each character's base race, metarace, classes, and level come from a `CharacterData`
@@ -272,7 +290,7 @@ expansion; integration tests see members with the group in their description.
   creature-type encounter group holding it also holds another creature of that type, or every
   member is of that type (research R5: filtering by members changes no result)
 - [ ] T048 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureTests.cs` for `Creature`
-  without `SubCreature` (`AreEqual` compares `Name` and `Description`), and the generator, verifier,
+  without `SubCreature` (`AreEqual` compares `Key`, `Name`, and `Description`), and the generator, verifier,
   level selector, and treasure generator unit tests for group expansion: a group of quantity 0, 1,
   and many; repeats merged into one `EncounterCreature`; a member that is a character; a member
   that is itself a group; the member's description joined with the group's; see them fail
@@ -369,6 +387,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Guard cases (Phase 1b) | 98.82% (840/850) | 99.29% (278/280) merged; 97.56% (320/328) union | Same uncovered lines and branches. The merged branch total is a merge artefact: see below |
 | Removals (Phase 2) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Nothing removed was compiled or read |
 | Creature data (Phase 3a) | 98.80% (825/835) | 99.33% (296/298) merged; 97.44% (304/312) union | Same 10 uncovered lines and 8 uncovered branches as Phase 2 (shifted 3 lines in `EncounterCharacterGenerator`); the rates dip only because covered code was deleted (15 lines, 16 branches) |
+| Internal creature key (Phase 3a review) | 98.81% (830/840) | 99.32% (292/294) merged; 97.40% (300/308) union | Same 10 uncovered lines and 8 uncovered branches as Phase 3a; `CleanCreatures` and its branches are gone |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines

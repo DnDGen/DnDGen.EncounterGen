@@ -22,7 +22,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<IEncounterCharacterGenerator> mockEncounterCharacterGenerator;
         private Mock<IEncounterTreasureGenerator> mockEncounterTreasureGenerator;
         private Mock<ICreatureGenerator> mockCreatureGenerator;
-        private Mock<IEncounterVerifier> mockEncounterVerifier;
+        private Mock<IEncounterValidator> mockEncounterVerifier;
         private Mock<IEncounterCollectionSelector> mockEncounterCollectionSelector;
         private Treasure treasure;
         private int levelModifier;
@@ -40,7 +40,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockEncounterCharacterGenerator = new Mock<IEncounterCharacterGenerator>();
             mockEncounterTreasureGenerator = new Mock<IEncounterTreasureGenerator>();
-            mockEncounterVerifier = new Mock<IEncounterVerifier>();
+            mockEncounterVerifier = new Mock<IEncounterValidator>();
             mockCreatureGenerator = new Mock<ICreatureGenerator>();
             mockEncounterCollectionSelector = new Mock<IEncounterCollectionSelector>();
 
@@ -79,7 +79,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(g => g.SelectRandomEncounterFrom(It.Is<EncounterSpecifications>(es => es.Level == EncounterLevel)))
                 .Returns("my encounter");
             mockCreatureGenerator.Setup(g => g.GenerateFor("my encounter")).Returns(creatures);
-            mockCreatureGenerator.Setup(g => g.CleanCreatures(It.IsAny<IEnumerable<EncounterCreature>>())).Returns((IEnumerable<EncounterCreature> cc) => cc);
             mockAmountSelector.Setup(d => d.Select(It.IsAny<Encounter>())).Returns(actualEncounterLevel);
 
             mockEncounterVerifier.Setup(v => v.ValidEncounterExists(specifications)).Returns(true);
@@ -153,27 +152,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
 
             Assert.That(encounter.Characters, Is.EquivalentTo(characters));
-        }
-
-        [Test]
-        public void CleanUpCreatures()
-        {
-            var cleanedCreatures = new[]
-            {
-                new EncounterCreature()
-            };
-
-            cleanedCreatures[0].Creature.Name = "cleaned creature";
-            mockCreatureGenerator.Setup(g => g.CleanCreatures(creatures)).Returns(cleanedCreatures);
-
-            var encounter = encounterGenerator.Generate(specifications);
-            Assert.That(encounter, Is.Not.Null);
-            Assert.That(encounter.Description, Is.EqualTo("my encounter"));
-            Assert.That(encounter.Characters, Is.Empty);
-            Assert.That(encounter.Creatures, Is.EqualTo(cleanedCreatures));
-
-            var creature = encounter.Creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("cleaned creature"));
         }
 
         //INFO: This may occur if an encounter has a chance of a creature occurring that matches a filter

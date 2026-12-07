@@ -1,5 +1,4 @@
-﻿using DnDGen.EncounterGen.Models;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace DnDGen.EncounterGen.Generators
 {
@@ -14,9 +13,6 @@ namespace DnDGen.EncounterGen.Generators
             bool allowAquatic = true,
             bool allowUnderground = true,
             params string[] filters);
-        bool EncounterIsValid(IEnumerable<string> creatures, IEnumerable<string> creatureTypeFilters);
-        bool EncounterIsValid(Encounter encounter, IEnumerable<string> creatureTypeFilters);
-        bool CreatureIsValid(string creatureName, IEnumerable<string> creatureTypeFilters);
 
         IEnumerable<string> GetValidTemperatues(string environment);
         IEnumerable<string> GetValidTimesOfDay(string environment, string temperature);

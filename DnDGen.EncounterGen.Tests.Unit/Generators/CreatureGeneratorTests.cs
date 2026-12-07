@@ -74,18 +74,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             challengeRatings[cr].Add(creature);
 
             if (!creatureData.ContainsKey(creature))
-                creatureData[creature] = new CreatureDataSelection();
+                creatureData[creature] = new CreatureDataSelection { Name = $"{creature} name", Description = $"{creature} description" };
 
             creatureData[creature].ChallengeRating = cr;
-        }
-
-        private void AddCreatureData(string creature, string name, string description)
-        {
-            if (!creatureData.ContainsKey(creature))
-                creatureData[creature] = new CreatureDataSelection();
-
-            creatureData[creature].Name = name;
-            creatureData[creature].Description = description;
         }
 
         private PartialRoll ParseRoll(string roll)
@@ -124,8 +115,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures, Is.Not.Empty);
 
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.Empty);
+            Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
+            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
             Assert.That(creature.Creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
@@ -156,8 +148,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures, Is.Not.Empty);
 
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("other creature"));
-            Assert.That(creature.Creature.Description, Is.Empty);
+            Assert.That(creature.Creature.Key, Is.EqualTo("other creature"));
+            Assert.That(creature.Creature.Name, Is.EqualTo("other creature name"));
+            Assert.That(creature.Creature.Description, Is.EqualTo("other creature description"));
             Assert.That(creature.Creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(69));
             Assert.That(creature.ChallengeRating, Is.EqualTo("other challenge rating"));
@@ -182,8 +175,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures, Is.Not.Empty);
 
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.Empty);
+            Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
+            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
             Assert.That(creature.Creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
@@ -218,8 +212,11 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures, Is.Not.Empty);
 
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature"));
+            Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
+            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(creature.Creature.SubCreature.Key, Is.EqualTo("other creature"));
+            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
+            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("other creature description"));
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
         }
@@ -256,14 +253,18 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures.Count, Is.EqualTo(2));
 
             var first = creatures.First();
-            Assert.That(first.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(first.Creature.SubCreature.Name, Is.EqualTo("other creature"));
+            Assert.That(first.Creature.Key, Is.EqualTo("creature"));
+            Assert.That(first.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(first.Creature.SubCreature.Key, Is.EqualTo("other creature"));
+            Assert.That(first.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
             Assert.That(first.Quantity, Is.EqualTo(21));
             Assert.That(first.ChallengeRating, Is.EqualTo("specific challenge rating"));
 
             var last = creatures.Last();
-            Assert.That(last.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(last.Creature.SubCreature.Name, Is.EqualTo("random creature"));
+            Assert.That(last.Creature.Key, Is.EqualTo("creature"));
+            Assert.That(last.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(last.Creature.SubCreature.Key, Is.EqualTo("random creature"));
+            Assert.That(last.Creature.SubCreature.Name, Is.EqualTo("random creature name"));
             Assert.That(last.Quantity, Is.EqualTo(21));
             Assert.That(last.ChallengeRating, Is.EqualTo("specific challenge rating"));
         }
@@ -324,8 +325,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures, Is.Not.Empty);
 
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature"));
+            Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
+            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(creature.Creature.SubCreature.Key, Is.EqualTo("other creature"));
+            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
             Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
@@ -351,124 +354,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creatures, Is.Not.Null);
             Assert.That(creatures, Is.Not.Empty);
 
-            var creature = creatures.Single(c => c.Creature.Name == "creature");
-            var otherCreature = creatures.Single(c => c.Creature.Name == "other creature");
+            var creature = creatures.Single(c => c.Creature.Key == "creature");
+            var otherCreature = creatures.Single(c => c.Creature.Key == "other creature");
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
             Assert.That(otherCreature.Quantity, Is.EqualTo(600));
             Assert.That(otherCreature.ChallengeRating, Is.EqualTo("other challenge rating"));
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpCreatureName()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-
-            AddCreatureData("creature", "creature name", "creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_DescriptionComesFromCreatureData()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.Description = "wrong description";
-
-            AddCreatureData("creature", "creature name", "creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpRandomSubcreature()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "sub-creature"
-            };
-
-            AddCreatureData("creature", "creature name", "creature description");
-            AddCreatureData("sub-creature", "sub-creature name", "sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpRandomSubcreatureWithFurtherRandomSubcreature()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "sub-creature",
-                SubCreature = new Creature()
-            };
-            creatures[0].Creature.SubCreature.SubCreature.Name = "further sub-creature";
-
-            AddCreatureData("creature", "creature name", "creature description");
-            AddCreatureData("sub-creature", "sub-creature name", "sub-creature description");
-            AddCreatureData("further sub-creature", "further sub-creature name", "further sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("further sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Description, Is.EqualTo("further sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature, Is.Null);
         }
 
     }
