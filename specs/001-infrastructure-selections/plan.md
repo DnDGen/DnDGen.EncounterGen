@@ -63,19 +63,20 @@ result (R5).
 
 ## Commits
 
-One commit per model, each pausing for the maintainer's review, in this order:
+One commit per model (eight in all, 3a and 3b separate), each pausing for the maintainer's review, in this order:
 
 1. **Baseline**: record merged coverage and stress run time on `dotnet-10` before any change.
 2. **Removals** (only with the maintainer's agreement): `EncounterDifficulty.xml` and the
    commented-out `SelectAllWeightedEncountersFrom`, each with its II.2.c evidence in the spec.
-3. **Creature data**: add `CreatureData` and `CharacterData`, re-key every creature table to the
-   plain-name `CreatureDataConstants` values, fold in challenge ratings and treasure rates, delete
-   `AverageChallengeRatings`, `TreasureRates`, and the treasure rates selector, and remove the
-   creature-name parsing from `EncounterFormatter`. Split into 3a (keys and `CreatureData` for
-   non-group, non-character creatures, with treasure) and 3b (`CharacterData`) if the diff is too
-   large to review as one.
+3a. **Creature data**: add `CreatureData`, keyed by today's encoded strings, with name,
+   description, `IsCharacter`, and the folded challenge ratings and treasure rates; delete
+   `TreasureRates`, the treasure rates selector, and the creature rows of
+   `AverageChallengeRatings` (its challenge-rating collections stay until commit 5).
+3b. **Character data and keys**: add `CharacterData`, then re-key every creature table to the
+   plain-name `CreatureDataConstants` values, and remove the creature-name parsing from
+   `EncounterFormatter`.
 4. **Encounter creatures**: `EncounterCreatures` entries to `Key@Roll`, read through
-   `ICollectionTypeAndAmountSelector`. This comes after commit 3 because today's character keys
+   `ICollectionTypeAndAmountSelector`. This comes after commit 3b because today's character keys
    contain `@` (`@Warrior@`).
 5. **Groups**: `IsGroup`, precomputed member collections, `SubCreature` removed from `Creature`,
    `Requires Sub-creature` and `Use Sub-creature for Treasure` deleted.

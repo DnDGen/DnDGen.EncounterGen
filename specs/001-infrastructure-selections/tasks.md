@@ -72,137 +72,151 @@ labels map to the spec:
 - [ ] T011 Commit and stop: "Remove the unread difficulty table and commented-out code". Wait for
   the maintainer's review
 
-## Phase 3: User Stories 3 and 2: creature and character data (commit 3, or 3a and 3b)
+## Phase 3a: User Stories 3 and 2: creature data (commit 3a)
 
-**Goal**: Each creature's data is a `CreatureData` row and each character's a `CharacterData` row,
-keyed by the plain-name `CreatureDataConstants` values (FR-003, FR-004; research R3, R4, R6, R7).
-Group creatures keep today's behaviour here and are converted in Phase 5. If the diff is too
-large to review, stop after T027 as commit 3a (non-character creatures) and do T028–T033 as 3b.
+**Goal**: Each creature's name, description, challenge rating, `IsCharacter`, and treasure rates
+come from a `CreatureData` row (FR-003, FR-004; research R4, R6, R7). Keys are still today's
+encoded strings: characters still parse theirs for base race, metarace, classes, and level (Phase
+3b), and groups still pick a random sub-creature (Phase 5).
 
-**Independent test**: The tables tests assert a `CreatureData` row for every constant, a
-`CharacterData` row for every character, and the re-keyed tables; the unit tests mock
-`ICollectionDataSelector<CreatureDataSelection>` and `ICollectionDataSelector<CharacterDataSelection>`.
+**Independent test**: `CreatureDataTests` asserts a row for every creature; the unit tests mock
+`ICollectionDataSelector<CreatureDataSelection>`; `AverageChallengeRatings`' creature rows and
+`TreasureRates` are gone.
 
-### Selections
-
-- [ ] T012 [P] [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CreatureDataSelectionTests.cs`:
+- [ ] T012 [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CreatureDataSelectionTests.cs`:
   defaults, `SectionCountIs8`, and `Map` both ways, including an empty `Description`, fractional
   `ChallengeRating` (`1/2`), and fractional rates (`0.5`) parsed with the invariant culture
-- [ ] T013 [P] [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CharacterDataSelectionTests.cs`:
-  defaults (`Classes` is `[]`), `SectionCountIs4`, and `Map` both ways with 0, 1, and 2 classes
-  (`Druid|Ranger`), empty `BaseRace` and `Metarace`, and a rolled `Level` (`1d3+3`)
-- [ ] T014 [US3] Add `DnDGen.EncounterGen/Tables/DataIndexConstants.cs` with the section positions
-  from [data-model.md](data-model.md): `CreatureData` `Name` 0, `Description` 1,
-  `ChallengeRating` 2, `IsCharacter` 3, `IsGroup` 4, `CoinRate` 5, `GoodsRate` 6, `ItemsRate` 7;
-  `CharacterData` `BaseRace` 0, `Metarace` 1, `Classes` 2, `Level` 3
-- [ ] T015 [P] [US3] Add `DnDGen.EncounterGen/Selectors/Selections/CreatureDataSelection.cs`
-  (8 sections; `IsCharacter`, `IsGroup` bool; rates double)
-- [ ] T016 [P] [US3] Add `DnDGen.EncounterGen/Selectors/Selections/CharacterDataSelection.cs`
-  (4 sections; `Classes` split and joined on `|`, empty section ↔ `[]`)
-- [ ] T017 [US2] Add IoC cases to `DnDGen.EncounterGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
-  that `ICollectionDataSelector<CreatureDataSelection>` and `ICollectionDataSelector<CharacterDataSelection>`
-  resolve; see them fail; bind both with `Kernel.BindDataSelection<T>()` in
-  `DnDGen.EncounterGen/IoC/Modules/SelectorsModule.cs`
-- [ ] T018 [US3] Add `CreatureData` and `CharacterData` to
-  `DnDGen.EncounterGen/Tables/TableNameConstants.cs` and its cases in
-  `DnDGen.EncounterGen.Tests.Unit/Tables/TableNameConstantsTests.cs`
-
-### Keys and tables
-
-- [ ] T019 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureDataConstantsTests.cs` to
-  expect each value to be its identifier in words (research R3: underscores and camel-case humps
-  become spaces, digits split from letters), and add a case that every value outside `Types` is
-  unique; see them fail
-- [ ] T020 [US3] Rewrite every value outside `Types` in
-  `DnDGen.EncounterGen/Models/CreatureDataConstants.cs` with the script. Keep a scratchpad map from
-  each old encoded string to its new key for the table conversions below
-- [ ] T021 [P] [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CreatureDataTests.cs`:
+- [ ] T013 [US3] Add `DnDGen.EncounterGen/Tables/DataIndexConstants.cs` with the `CreatureData`
+  positions from [data-model.md](data-model.md): `Name` 0, `Description` 1, `ChallengeRating` 2,
+  `IsCharacter` 3, `IsGroup` 4, `CoinRate` 5, `GoodsRate` 6, `ItemsRate` 7; and add
+  `DnDGen.EncounterGen/Selectors/Selections/CreatureDataSelection.cs` (8 sections; `IsCharacter`
+  and `IsGroup` bool; rates double)
+- [ ] T014 [US2] Add an IoC case to `DnDGen.EncounterGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
+  that `ICollectionDataSelector<CreatureDataSelection>` resolves; see it fail; bind it with
+  `Kernel.BindDataSelection<CreatureDataSelection>()` in `DnDGen.EncounterGen/IoC/Modules/SelectorsModule.cs`
+- [ ] T015 [US3] Add `CreatureData` to `DnDGen.EncounterGen/Tables/TableNameConstants.cs` and its
+  case in `DnDGen.EncounterGen.Tests.Unit/Tables/TableNameConstantsTests.cs`
+- [ ] T016 [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CreatureDataTests.cs`:
   one case per creature constant (a `TestCaseSource` over `CreatureDataConstants`, excluding
   `Types`), asserting its whole `CreatureData` entry; plus cases that the table's keys equal the
-  constants exactly, that no row has both `IsCharacter` and `IsGroup`, and that every group row's
-  rates are `0`. The expected `Name` and `Description` are what `CleanCreature` produces today with
-  the sub-creature joined to the description by `, ` (research R4); expected CR and rates are the
-  old `AverageChallengeRatings` and `TreasureRates` values
-- [ ] T022 [P] [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CharacterDataTests.cs`:
+  constants exactly and that no row has both `IsCharacter` and `IsGroup`. The expected `Name` and
+  `Description` are what `CleanCreature` produces today with the sub-creature joined to the
+  description by `, ` (research R4); expected CR and rates are the old `AverageChallengeRatings`
+  and `TreasureRates` values. Group rows (`Mephit[3]`, `Dominated creature[N]`) have `IsGroup`
+  `False` until Phase 5; see the tests fail
+- [ ] T017 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CreatureData.xml` with the script
+  from the old tables, keyed by today's encoded strings, and add it as an `<EmbeddedResource>` in
+  `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj`
+- [ ] T018 [US3] Change the unit tests first: `CreatureGeneratorTests`, `EncounterTreasureGeneratorTests`,
+  `EncounterLevelSelectorTests`, `EncounterCharacterGeneratorTests` (for `IsCharacter` only), and
+  `ChallengeRatingSelectorTests` under `DnDGen.EncounterGen.Tests.Unit` mock
+  `ICollectionDataSelector<CreatureDataSelection>` by key instead of `ITreasureRatesSelector`,
+  `SelectAverageForCreature`, and the `Character` name check; see them fail
+- [ ] T019 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: `GenerateFor` keeps
+  `Creature.Name` as the key and sets `EncounterCreature.ChallengeRating` from `CreatureData`;
+  `CleanCreatures` sets `Name` and `Description` from the key's row (research R7). `SubCreature` is
+  still filled for group creatures only; a variant is now in `Description`
+- [ ] T020 [US3] `DnDGen.EncounterGen/Generators/EncounterTreasureGenerator.cs` reads the rates from
+  `CreatureData` (copying them before the goods and items loops decrement them);
+  `EncounterCharacterGenerator` and `DnDGen.EncounterGen/Selectors/EncounterLevelSelector.cs` read
+  `IsCharacter` from `CreatureData` (still following `SubCreature` for groups until Phase 5);
+  `DnDGen.EncounterGen/Selectors/ChallengeRatingSelector.cs` drops `SelectAverageForCreature`
+- [ ] T021 [US3] Delete `TreasureRates.xml` and its `<EmbeddedResource>`, `ITreasureRatesSelector`,
+  `TreasureRatesSelector`, `TreasureRatesSelection`, `Selectors/TreasureConstants.cs`, the
+  `TreasureRates` table name, and their tests (`TreasureRatesTests`, `TreasureRatesSelectorTests`,
+  `TreasureRatesSelectionTests`, `TreasureConstantsTests`). Delete the creature collections of
+  `AverageChallengeRatings.xml` and their cases in `AverageChallengeRatingsTests`, keeping the 37
+  challenge-rating collections the random sub-creature still reads until Phase 5. T016 already
+  asserts every value removed
+- [ ] T022 [US1] Run the integration and stress tiers. They must pass, changed only where they read
+  a variant's `SubCreature` (now `Description`)
+- [ ] T023 [US4] Verify, and record the coverage row
+- [ ] T024 [US3] Commit and stop: "Read creature data from a table". Wait for the maintainer's
+  review
+
+## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
+
+**Goal**: Each character's base race, metarace, classes, and level come from a `CharacterData`
+row, and, with nothing parsing keys any more except the groups' challenge rating, every key
+becomes its plain-name `CreatureDataConstants` value (research R3; Q3, Q4).
+
+**Independent test**: `CharacterDataTests` asserts a row for every character; the constants tests
+assert the new values; every re-keyed table's tests pass.
+
+- [ ] T025 [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CharacterDataSelectionTests.cs`:
+  defaults (`Classes` is `[]`), `SectionCountIs4`, and `Map` both ways with 0, 1, and 2 classes
+  (`Druid|Ranger`), empty `BaseRace` and `Metarace`, and a rolled `Level` (`1d3+3`)
+- [ ] T026 [US3] Add the `CharacterData` positions to `DnDGen.EncounterGen/Tables/DataIndexConstants.cs`
+  (`BaseRace` 0, `Metarace` 1, `Classes` 2, `Level` 3) and add
+  `DnDGen.EncounterGen/Selectors/Selections/CharacterDataSelection.cs` (4 sections; `Classes`
+  split and joined on `|`, empty section ↔ `[]`)
+- [ ] T027 [US2] Add the IoC case for `ICollectionDataSelector<CharacterDataSelection>`; see it fail;
+  bind it in `SelectorsModule`. Add `CharacterData` to `TableNameConstants` and its test
+- [ ] T028 [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CharacterDataTests.cs`:
   one case per character constant asserting its whole `CharacterData` entry (base race, metarace,
   `|`-joined classes, level roll, from today's `{}`, `##`, `@@`, and `[]`), plus cases that its
-  keys are exactly the creatures with `IsCharacter`
-- [ ] T023 [US3] Change `EncounterCreaturesTests`, `CreatureGroupsTests`,
-  `CreatureGroupsTableTests`, `CreatureTypeGroupsTests`, `CrossCreatureGroupsTests`,
-  `CreatureTypeEncounterGroupsTests`, `CrossEncounterGroupsTests`, `EncounterGroupsTableTests`,
-  `EncounterGroupsTests`, `TimeOfDayEncounterGroupsTests`, `TreasureGroupsTests`, and
-  `CollectionTests` under `DnDGen.EncounterGen.Tests.Integration.Tables` to the new keys (they use
-  `CreatureDataConstants`, so most change by recompiling); add a case to `EncounterCreaturesTests`
-  that every `Type` is a `CreatureData` key; see the new tables tests fail
-- [ ] T024 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CreatureData.xml` and
-  `CharacterData.xml` with the script from the old tables, add them as `<EmbeddedResource>` in
-  `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj`, and re-key `EncounterCreatures.xml`,
-  `CreatureGroups.xml`, and `Treasures/TreasureGroups.xml` with the old-to-new map. Group rows
-  (`Mephit CR 3`, `Dominated Creature CR N`) get a `CreatureData` row with `IsGroup` `False` for
-  now; their sub-creature lookups still use `CreatureGroups` and the CR collections until Phase 5
-
-### Code
-
-- [ ] T025 [US3] Change the unit tests first: `CreatureGeneratorTests`, `EncounterCharacterGeneratorTests`,
-  `EncounterTreasureGeneratorTests`, `EncounterLevelSelectorTests`, `ChallengeRatingSelectorTests`,
-  and `EncounterVerifierTests` under `DnDGen.EncounterGen.Tests.Unit` mock the data selectors by key
-  instead of `IEncounterFormatter` and `ITreasureRatesSelector`; see them fail
-- [ ] T026 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: `GenerateFor` sets
-  `Creature.Name` to the key and `EncounterCreature.ChallengeRating` from `CreatureData`;
-  `CleanCreatures` sets `Name` and `Description` from the key's `CreatureData` row (research R7)
-- [ ] T027 [US3] `DnDGen.EncounterGen/Generators/EncounterTreasureGenerator.cs` reads the rates from
-  `CreatureData` (copying them before the goods and items loops decrement them);
-  `DnDGen.EncounterGen/Selectors/ChallengeRatingSelector.cs` drops `SelectAverageForCreature`.
-  Delete `AverageChallengeRatings.xml`, `TreasureRates.xml` and their `<EmbeddedResource>`s,
-  `ITreasureRatesSelector`, `TreasureRatesSelector`, `TreasureRatesSelection`,
-  `Selectors/TreasureConstants.cs`, their `TableNameConstants` values, and their tests
-  (`AverageChallengeRatingsTests`, `TreasureRatesTests`, `TreasureRatesSelectorTests`,
-  `TreasureRatesSelectionTests`, `TreasureConstantsTests`), after T021 asserts every value they held
-- [ ] T028 [US3] `DnDGen.EncounterGen/Generators/EncounterCharacterGenerator.cs` reads
-  `IsCharacter` from `CreatureData` and base race, metarace, classes, and level from
-  `CharacterData`; a random class is picked from `Classes` when there is more than one, none set
-  when there are none, and `AnyNPC` keeps its meaning
-- [ ] T029 [US3] `DnDGen.EncounterGen/Selectors/EncounterLevelSelector.cs` reads `IsCharacter` from
-  `CreatureData` (still following `SubCreature` until Phase 5)
-- [ ] T030 [US3] Remove `EncounterFormatter`'s creature-name parsing that no longer has a caller
-  (`BuildCreature`, `SelectBaseRaceFrom`, `SelectCharacterClassesFrom`, `SelectMetaraceFrom`, and
-  any others now unused), with their tests
-- [ ] T031 [US1] Run the integration and stress tiers. They must pass unchanged except where they
+  keys are exactly the creatures with `IsCharacter`; see them fail
+- [ ] T029 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CharacterData.xml` with the script,
+  keyed by today's encoded strings, and add its `<EmbeddedResource>`
+- [ ] T030 [US3] Change `EncounterCharacterGeneratorTests` to mock `CharacterData` instead of
+  `IEncounterFormatter`; see them fail. Then `DnDGen.EncounterGen/Generators/EncounterCharacterGenerator.cs`
+  reads base race, metarace, classes, and level from `CharacterData`: a random class is picked from
+  `Classes` when there is more than one, none is set when there are none, `AnyNPC` keeps its
+  meaning, and `Level` is rolled with `Dice`
+- [ ] T031 [US3] Change the group sub-creature code in `CreatureGenerator` (and its tests first) to
+  take the group's challenge rating from `CreatureData` instead of parsing `[CR]` from the key
+- [ ] T032 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureDataConstantsTests.cs` to
+  expect each value to be its identifier in words (research R3: underscores and camel-case humps
+  become spaces, digits split from letters), and add a case that every value outside `Types` is
+  unique; see them fail. Rewrite every value outside `Types` in
+  `DnDGen.EncounterGen/Models/CreatureDataConstants.cs` with the script, keeping a scratchpad map
+  from each old encoded string to its new key
+- [ ] T033 [US3] Re-key `CreatureData.xml`, `CharacterData.xml`, `EncounterCreatures.xml`,
+  `CreatureGroups.xml`, `AverageChallengeRatings.xml`'s CR collections, and
+  `Treasures/TreasureGroups.xml` with the map. The tables tests (`EncounterCreaturesTests`, the
+  `CreatureGroups` and `EncounterGroups` tests, `TreasureGroupsTests`, `CollectionTests`) use
+  `CreatureDataConstants`, so most follow by recompiling; add a case to `EncounterCreaturesTests`
+  that every creature is a `CreatureData` key
+- [ ] T034 [US3] Remove `EncounterFormatter`'s creature-name parsing that no longer has a caller
+  (`BuildCreature`, `SelectBaseRaceFrom`, `SelectCharacterClassesFrom`, `SelectMetaraceFrom`,
+  `SelectChallengeRatingFrom`, `SelectDescriptionFrom`, `SelectNameFrom`, and any others now
+  unused), with their tests
+- [ ] T035 [US1] Run the integration and stress tiers. They must pass unchanged except where they
   name `CreatureDataConstants` values (which recompile)
-- [ ] T032 [US4] Verify, and record the coverage row
-- [ ] T033 [US3] Commit and stop: "Read creature and character data from tables". Wait for the
-  maintainer's review
+- [ ] T036 [US4] Verify, and record the coverage row
+- [ ] T037 [US3] Commit and stop: "Read character data from a table, and key creatures by plain
+  names". Wait for the maintainer's review
 
 ## Phase 4: User Story 2: encounter creatures as type and amount (commit 4)
 
-**Goal**: `EncounterCreatures` is read through `ICollectionTypeAndAmountSelector` (FR-002). Keys are already the plain-name `CreatureData` keys from Phase 3, which contain no `@` or `/`.
+**Goal**: `EncounterCreatures` is read through `ICollectionTypeAndAmountSelector` (FR-002). Keys are already the plain-name `CreatureData` keys from Phase 3b, which contain no `@` or `/`.
 
 **Independent test**: `EncounterCreaturesTests` asserts every encounter's `Key@Roll` rows, and
 `CreatureGeneratorTests` mocks `ICollectionTypeAndAmountSelector`.
 
-- [ ] T034 [P] [US2] Change `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/EncounterCreaturesTests.cs`
+- [ ] T038 [P] [US2] Change `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/EncounterCreaturesTests.cs`
   to build each expected entry with `DataHelper.Parse(new TypeAndAmountDataSelection { Type = creature, Roll = roll })`
   and to read the table's raw entries (as CharacterGen's tables tests do); see them fail on the
   `/` entries
-- [ ] T035 [P] [US2] Change `DnDGen.EncounterGen.Tests.Unit/Generators/CreatureGeneratorTests.cs`
+- [ ] T039 [P] [US2] Change `DnDGen.EncounterGen.Tests.Unit/Generators/CreatureGeneratorTests.cs`
   to mock `ICollectionTypeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter)`
   returning selections with `Type`, `Roll`, and a rolled `AmountAsDouble`, and to drop the
   `IEncounterFormatter.SelectCreaturesAndAmountsFrom` and `Dice` quantity setups. Keep a case for a
   rolled quantity of 0 and of -1 (the creature is dropped), 1, and many (II.2.b.i)
-- [ ] T036 [US2] Rewrite `DnDGen.EncounterGen/Tables/Creatures/EncounterCreatures.xml`: each
+- [ ] T040 [US2] Rewrite `DnDGen.EncounterGen/Tables/Creatures/EncounterCreatures.xml`: each
   `creature/roll` entry becomes `creature@roll`, splitting on the *last* `/`. Before converting,
   confirm with the script that no creature string contains `/` or `@` other than the `@class@`
   markers, which are replaced in Phase 4; if any does, stop and ask the maintainer
-- [ ] T037 [US2] Change `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: inject
+- [ ] T041 [US2] Change `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: inject
   `ICollectionTypeAndAmountSelector`, read `EncounterCreatures` with it, and use each selection's
   `Type` and `Amount` instead of `SelectCreaturesAndAmountsFrom` and `dice.Roll(amount)`. Keep
   `Dice` only if another caller in the class still needs it
-- [ ] T038 [US2] Remove both `SelectCreaturesAndAmountsFrom` overloads and `BuildEncounter` from
+- [ ] T042 [US2] Remove both `SelectCreaturesAndAmountsFrom` overloads and `BuildEncounter` from
   `DnDGen.EncounterGen/Selectors/IEncounterFormatter.cs` and `EncounterFormatter.cs`, and their
   cases in `DnDGen.EncounterGen.Tests.Unit/Selectors/EncounterFormatterTests.cs`. Update any
   tables test that used them
-- [ ] T039 [US4] Verify, and record the coverage row
-- [ ] T040 [US2] Commit and stop: "Read encounter creatures through the type and amount selector".
+- [ ] T043 [US4] Verify, and record the coverage row
+- [ ] T044 [US2] Commit and stop: "Read encounter creatures through the type and amount selector".
   Wait for the maintainer's review
 
 ## Phase 5: User Story 3: group creatures (commit 5)
@@ -214,62 +228,65 @@ research R5; [contracts/public-api.md](contracts/public-api.md)).
 **Independent test**: Group tables tests prove the member lists and treasure; unit tests prove
 expansion; integration tests see members with the group in their description.
 
-- [ ] T041 [P] [US3] Add tables cases to `CreatureDataTests`: each group row has `IsGroup` `True`,
+- [ ] T045 [P] [US3] Add tables cases to `CreatureDataTests`: each group row has `IsGroup` `True`,
   a `Description` of `Dominated` for the dominated creatures and empty for `Mephit CR 3`, and a CR
   equal to its name's; each group has a `CreatureGroups` collection named by its key whose members
   are exactly the old `CreatureGroups` group ∩ the old `AverageChallengeRatings` collection for its
   CR, none of them the group itself
-- [ ] T042 [P] [US1] Add a tables case that each `Mephit CR 3` member has the same coin, goods, and
+- [ ] T046 [P] [US1] Add a tables case that each `Mephit CR 3` member has the same coin, goods, and
   items rates as the old `Mephit[3]` row (`1`/`1`/`1`) and no set items in `TreasureGroups`
   (research R5). If one differs, stop and ask the maintainer: the mephits' treasure would change
-- [ ] T043 [P] [US1] Add a tables case that, for every encounter containing a group, each
+- [ ] T047 [P] [US1] Add a tables case that, for every encounter containing a group, each
   creature-type encounter group holding it also holds another creature of that type, or every
   member is of that type (research R5: filtering by members changes no result)
-- [ ] T044 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureTests.cs` for `Creature`
+- [ ] T048 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureTests.cs` for `Creature`
   without `SubCreature` (`AreEqual` compares `Name` and `Description`), and the generator, verifier,
   level selector, and treasure generator unit tests for group expansion: a group of quantity 0, 1,
   and many; repeats merged into one `EncounterCreature`; a member that is a character; a member
   that is itself a group; the member's description joined with the group's; see them fail
-- [ ] T045 [US3] Set `IsGroup` `True`, the group `Description`, and `0` rates on the 17 group rows
+- [ ] T049 [US3] Set `IsGroup` `True`, the group `Description`, and `0` rates on the 17 group rows
   of `CreatureData.xml`; add the member collections to `CreatureGroups.xml`; delete the `Mephit`,
   `Dominated creature`, `Requires Sub-creature`, and `Use Sub-creature for Treasure` collections
-  and the group keys from the creature-type groups (`Mephit CR 3` from `Outsider`)
-- [ ] T046 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: expand groups by picking a
+  and the group keys from the creature-type groups (`Mephit CR 3` from `Outsider`). Delete what is
+  left of `AverageChallengeRatings.xml` (the 37 challenge-rating collections), its
+  `<EmbeddedResource>`, its table name, and `AverageChallengeRatingsTests`, after T045 asserts each
+  group's members
+- [ ] T050 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: expand groups by picking a
   random member from the group's `CreatureGroups` collection per creature generated, recursively;
   remove the sub-creature and set-CR code. Remove `SubCreature` from
   `DnDGen.EncounterGen/Models/Creature.cs`, and the `SubCreature` walks in
   `EncounterCharacterGenerator`, `EncounterLevelSelector`, and `EncounterTreasureGenerator`
-- [ ] T047 [US3] Remove `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure` from
+- [ ] T051 [US3] Remove `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure` from
   `DnDGen.EncounterGen/Tables/GroupConstants.cs` and their cases in `GroupConstantsTests`, and any
   `EncounterFormatter` member now unused (`SelectSubCreatureFrom`, `SelectChallengeRatingFrom`,
   `SelectDescriptionFrom`, `SelectNameFrom`)
-- [ ] T048 [US1] Update the integration and stress tests in `DnDGen.EncounterGen.Tests.Integration`
+- [ ] T052 [US1] Update the integration and stress tests in `DnDGen.EncounterGen.Tests.Integration`
   and `DnDGen.EncounterGen.Tests.Integration.Stress` only where they read `SubCreature`; run them
-- [ ] T049 [US4] Verify, and record the coverage row
-- [ ] T050 [US3] Commit and stop: "Group creatures replace sub-creatures". Wait for the
+- [ ] T053 [US4] Verify, and record the coverage row
+- [ ] T054 [US3] Commit and stop: "Group creatures replace sub-creatures". Wait for the
   maintainer's review
 
 ## Phase 6: Polish: cleanup (commit 6)
 
-- [ ] T051 If nothing calls `IEncounterFormatter` any more, delete it, `EncounterFormatter`, its
+- [ ] T055 If nothing calls `IEncounterFormatter` any more, delete it, `EncounterFormatter`, its
   binding in `SelectorsModule`, `EncounterFormatterTests`, and its IoC case
-- [ ] T052 [US2] Confirm SC-001: a search of `DnDGen.EncounterGen` for `EncounterFormatter`,
+- [ ] T056 [US2] Confirm SC-001: a search of `DnDGen.EncounterGen` for `EncounterFormatter`,
   `TreasureRatesSelector`, `AverageChallengeRatings`, `SubCreature`, `RequiresSubcreature`, and
   `/`-splitting finds nothing; record the result here
-- [ ] T053 [US4] Verify, and record the coverage row
-- [ ] T054 Commit and stop: "Remove the encounter formatter". Wait for the maintainer's review
+- [ ] T057 [US4] Verify, and record the coverage row
+- [ ] T058 Commit and stop: "Remove the encounter formatter". Wait for the maintainer's review
 
 ## Phase 7: Polish: release (commit 7)
 
-- [ ] T055 Run the stress tests ten times and record the "after" row of **Stress log**
-- [ ] T056 Update `README.md`: document `Creature` without `SubCreature`, and the
+- [ ] T059 Run the stress tests ten times and record the "after" row of **Stress log**
+- [ ] T060 Update `README.md`: document `Creature` without `SubCreature`, and the
   `CreatureDataConstants` row's new spelling ([contracts/public-api.md](contracts/public-api.md)),
   as far as the README documents them today
-- [ ] T057 Replace `<PackageReleaseNotes>` in `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj` with
+- [ ] T061 Replace `<PackageReleaseNotes>` in `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj` with
   7.0.0 notes covering the .NET 10 work and the three public changes
-- [ ] T058 [US4] Verify, and record the final coverage row
-- [ ] T059 Commit and stop: "7.0.0 release notes: creature data and Infrastructure selectors"
-- [ ] T060 Write the PR #100 description from the diff against `main` (250 words or fewer):
+- [ ] T062 [US4] Verify, and record the final coverage row
+- [ ] T063 Commit and stop: "7.0.0 release notes: creature data and Infrastructure selectors"
+- [ ] T064 Write the PR #100 description from the diff against `main` (250 words or fewer):
   what changed, what was verified, what wasn't; closes #75 and #81. Show it to the maintainer
   before `gh pr edit 100`
 
@@ -277,23 +294,24 @@ expansion; integration tests see members with the group in their description.
 
 - Phase 1 before everything (the baseline). Phase 2 is independent of 3–5 but goes second so
   the baseline is compared against the smallest change.
-- Phase 3 before Phase 4: until Phase 3 re-keys them, character keys contain `@` (`@Warrior@`),
+- Phase 3a before Phase 3b: 3b re-keys `CreatureData`, which 3a adds.
+- Phase 3b before Phase 4: until Phase 3b re-keys them, character keys contain `@` (`@Warrior@`),
   so `EncounterCreatures` can't become `Key@Roll` rows before then.
-- Phase 3 before Phase 5: groups need `CreatureData` and the new keys. Phases 4 and 5 are
+- Phase 3b before Phase 5: groups need `CreatureData` and the new keys. Phases 4 and 5 are
   independent of each other.
 - Phase 6 after Phase 5; Phase 7 last.
 - Within a phase, tests before code (II); `[P]` tasks touch different files.
 
 ## Parallel opportunities
 
-- Phase 3: T012 and T013; T015 and T016; T021 and T022.
-- Phase 4: T034 and T035.
-- Phase 5: T041, T042, and T043.
+- Phases 3a and 3b: none; each step builds on the one before.
+- Phase 4: T038 and T039.
+- Phase 5: T045, T046, and T047.
 
 ## Implementation strategy
 
 Each phase is one reviewable, green commit, and the maintainer reviews each before the next. The
-smallest useful stop is after Phase 3 (creature data in a table, the core of #75). #81 is done
+smallest useful stop is after Phase 3a (creature data in a table, the core of #75). #81 is done
 after Phase 4, and #75 after Phase 5.
 
 ## Random-only lines
