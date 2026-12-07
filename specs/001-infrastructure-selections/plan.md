@@ -68,14 +68,15 @@ One commit per model, each pausing for the maintainer's review, in this order:
 1. **Baseline**: record merged coverage and stress run time on `dotnet-10` before any change.
 2. **Removals** (only with the maintainer's agreement): `EncounterDifficulty.xml` and the
    commented-out `SelectAllWeightedEncountersFrom`, each with its II.2.c evidence in the spec.
-3. **Encounter creatures**: `EncounterCreatures` entries to `Key@Roll`, read through
-   `ICollectionTypeAndAmountSelector`. Keys are still today's encoded strings at this point.
-4. **Creature data**: add `CreatureData` and `CharacterData`, re-key every creature table to the
+3. **Creature data**: add `CreatureData` and `CharacterData`, re-key every creature table to the
    plain-name `CreatureDataConstants` values, fold in challenge ratings and treasure rates, delete
    `AverageChallengeRatings`, `TreasureRates`, and the treasure rates selector, and remove the
-   creature-name parsing from `EncounterFormatter`. Split into 4a (keys and `CreatureData` for
-   non-group, non-character creatures, with treasure) and 4b (`CharacterData`) if the diff is too
+   creature-name parsing from `EncounterFormatter`. Split into 3a (keys and `CreatureData` for
+   non-group, non-character creatures, with treasure) and 3b (`CharacterData`) if the diff is too
    large to review as one.
+4. **Encounter creatures**: `EncounterCreatures` entries to `Key@Roll`, read through
+   `ICollectionTypeAndAmountSelector`. This comes after commit 3 because today's character keys
+   contain `@` (`@Warrior@`).
 5. **Groups**: `IsGroup`, precomputed member collections, `SubCreature` removed from `Creature`,
    `Requires Sub-creature` and `Use Sub-creature for Treasure` deleted.
 6. **Cleanup**: delete `IEncounterFormatter`/`EncounterFormatter` if anything is left, and confirm
