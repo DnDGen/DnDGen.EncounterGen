@@ -5,7 +5,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft — awaiting the maintainer's answers to the open questions
+**Status**: Draft, clarified 2026-12-07
 
 **Input**: "Update Infrastructure: use the new TypeAndAmount selectors and Data selectors"
 ([#81](https://github.com/DnDGen/DnDGen.EncounterGen/issues/81)), and "Have Creature Data in table,
@@ -33,33 +33,30 @@ treasure rates, treasure groups, creature groups), and the public `CreatureDataC
 
 ### Session 2026-12-07
 
-Open. See **Open Questions** below; answers are recorded here as they are given.
+- Q1: Sub-creatures? → A: `Creature.SubCreature` is removed. Variants become the creature's
+  `Description`. `Mephit[3]` and `Dominated creature[1]`–`[16]` become the first group creatures
+  (`IsGroup`), added now rather than later. Breaking, and already within 7.0.0.
+- Q2: What the creature data row holds? → A: The challenge rating and treasure rates (coin, goods,
+  items) fold into the `CreatureData` row, as CharacterGen folded feat requirements into its feat
+  rows. `AverageChallengeRatings` (creature → CR) and `TreasureRates` are deleted. A group's
+  random pick at a challenge rating must still be possible.
+- Q3: `CreatureDataConstants`? → A: Kept, with plain-name values that are the `CreatureData` keys,
+  as `EncounterConstants` keys `EncounterCreatures`. `CreatureDataConstants.Types` is unchanged.
+- Q4: Character classes? → A: One `|`-joined section (`Druid|Ranger`), empty for any class.
 
-## Open Questions
+### Background to the questions
 
-- **Q1 — Sub-creatures in the public model**: `Creature.SubCreature` is public. Of the 1,706
-  creatures in `EncounterCreatures`, 332 use `$sub-creature$`. Almost all are really a variant or
-  description (`Black dragon$Adult$`, `Animated object$Large$`, `Aboleth$Mage$`). The exceptions are
-  the creatures in `Requires Sub-creature` (`Mephit[3]` and `Dominated creature[1]`–`[16]`), which
-  pick a random creature of a set challenge rating, and `Use Sub-creature for Treasure`, which
-  takes the dominated creature's treasure. [NEEDS CLARIFICATION: Does `SubCreature` go now, with
-  variants becoming `Description` and the dominated/random cases becoming the first "group"
-  creatures (#75's future `IsGroup`)? Or does `SubCreature` stay for those cases until `IsGroup`
-  is its own change?]
-- **Q2 — What the creature data table holds**: #75 lists name and `IsCharacter`, with a separate
-  character data table (base race, metarace, class, level). The creature string also carries the
-  description, the challenge rating, and (by key) the treasure rates and set treasure. [NEEDS
-  CLARIFICATION: Do challenge rating and treasure rates (coin, goods, items) fold into the
-  `CreatureData` row, as CharacterGen folded feat requirements into its feat rows, or stay in
-  their own tables re-keyed by the new creature name?]
-- **Q3 — `CreatureDataConstants`**: It is public. Once the data is in a table, its values would be
-  plain names (`Aboleth Mage`, `Doctor`). [NEEDS CLARIFICATION: Keep it, with plain-name values, as
-  the keys of `CreatureData` (as `EncounterConstants` keys `EncounterCreatures`)? Or remove it,
-  keeping only `CreatureDataConstants.Types`, the creature-type filters consumers pass in?]
-- **Q4 — Character classes**: `@Druid&Ranger@` picks one class at random, and some characters
-  have no class at all (`Character(Adventurer)[1]`, any class). [NEEDS CLARIFICATION: Is
-  `CharacterData`'s class a `|`-joined list (empty for any class), as CharacterGen joins nested
-  items?]
+- **Sub-creatures (Q1)**: Of the 1,706 creatures in `EncounterCreatures`, 332 use
+  `$sub-creature$`. Almost all are a variant (`Black dragon$Adult$`, `Animated object$Large$`,
+  `Aboleth$Mage$`). The exceptions are the `Requires Sub-creature` group (`Mephit[3]` and
+  `Dominated creature[1]`–`[16]`), which picks a random creature at a set challenge rating, and
+  `Use Sub-creature for Treasure`, which takes the dominated creature's treasure.
+- **Creature data (Q2)**: #75 lists the name and `IsCharacter`, with a separate character data
+  table (base race, metarace, class, level). The creature string also carries the description and
+  the challenge rating, and is the key of the treasure rates and set treasure.
+- **Constants (Q3)**: `CreatureDataConstants` is public, with about 1,800 encoded strings.
+- **Classes (Q4)**: `@Druid&Ranger@` picks one class at random. Some characters have no class
+  (`Character(Adventurer)[1]`) and get any class.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -67,9 +64,9 @@ Open. See **Open Questions** below; answers are recorded here as they are given.
 
 As a consumer, I expect encounters to be generated as before: the same encounters for the same
 specifications, with the same creatures, quantities, challenge ratings, encounter levels,
-characters, and treasure. The only differences are those the maintainer agrees to in the open
-questions (the shape of `Creature`, and the values of `CreatureDataConstants`), which 7.0.0
-already allows as a MAJOR version.
+characters, and treasure. The only differences are those agreed in Clarifications: `Creature`
+loses `SubCreature` (variants are in `Description`, group creatures are their random members), and
+`CreatureDataConstants` values are plain names. 7.0.0 already allows both as a MAJOR version.
 
 **Why this priority**: Apart from the agreed model changes, the change is internal. Any other
 difference a consumer can see is a defect.
@@ -148,6 +145,9 @@ at least the baseline.
 - **The reverse challenge-rating lookup**: `AverageChallengeRatings` is read both by creature
   (creature → CR) and by CR (CR → creatures, 37 collections) for random sub-creatures. Whatever Q1
   and Q2 decide, the random-creature-at-a-CR lookup must still be possible.
+- **A description and a variant together**: Elementals carry both (`Elemental(Air)$Elder$`). With
+  `SubCreature` gone, `Creature` has one `Description` for both, so the plan must say how they
+  combine (for example, a name of `Air elemental` with a description of `Elder`).
 - **Empty sections**: Rows with no description, no metarace, or no class have empty sections, and
   still have exactly `SectionCount` sections, or `DataHelper` throws.
 - **Separators**: No table contains `@` as data today except inside the creature-name encoding,
@@ -182,9 +182,9 @@ Counts are from `DnDGen.EncounterGen.csproj` and the test projects on `dotnet-10
 
 | # | Model today | Replacement | Tables | Source touched | Tests touched |
 |---|---|---|---|---|---|
-| 1 | `TreasureRatesSelection` (3 indexed `<entry>`s, `TreasureConstants` indices) via `ITreasureRatesSelector` | `TreasureRatesDataSelection` (`Coin@Goods@Items`) via `ICollectionDataSelector<T>`, or folded into `CreatureData` (Q2) | `TreasureRates` | `EncounterTreasureGenerator`, `SelectorsModule`, `TreasureConstants` | `TreasureRatesTests`, `TreasureConstantsTests`, `TreasureRatesSelectorTests`, `EncounterTreasureGeneratorTests` |
+| 1 | `TreasureRatesSelection` (3 indexed `<entry>`s, `TreasureConstants` indices) via `ITreasureRatesSelector` | folded into `CreatureDataSelection` (Q2) | `TreasureRates` | `EncounterTreasureGenerator`, `SelectorsModule`, `TreasureConstants` | `TreasureRatesTests`, `TreasureConstantsTests`, `TreasureRatesSelectorTests`, `EncounterTreasureGeneratorTests` |
 | 2 | `creature/amount` strings, split by `EncounterFormatter.SelectCreaturesAndAmountsFrom` | `TypeAndAmountDataSelection` (`Creature@Roll`) via `ICollectionTypeAndAmountSelector` | `EncounterCreatures` | `CreatureGenerator`, `EncounterFormatter` | `EncounterCreaturesTests`, `EncounterFormatterTests`, `CreatureGeneratorTests` |
-| 3 | Creature names parsed by delimiter (`EncounterFormatter`), keys of every creature table; public `CreatureDataConstants` | `CreatureDataSelection` and `CharacterDataSelection` via `ICollectionDataSelector<T>` (#75) | new `CreatureData`, `CharacterData`; re-keyed `AverageChallengeRatings`, `TreasureRates`, `TreasureGroups`, `CreatureGroups`, `EncounterCreatures` | `CreatureGenerator`, `EncounterCharacterGenerator`, `EncounterTreasureGenerator`, `EncounterLevelSelector`, `ChallengeRatingSelector`, `EncounterFormatter`, `Creature` (Q1), `CreatureDataConstants` (Q3) | nearly every tables test, the generator and selector unit tests, integration and stress tests where they read creature names |
+| 3 | Creature names parsed by delimiter (`EncounterFormatter`), keys of every creature table; public `CreatureDataConstants` | `CreatureDataSelection` and `CharacterDataSelection` via `ICollectionDataSelector<T>` (#75) | new `CreatureData`, `CharacterData`; `AverageChallengeRatings` and `TreasureRates` deleted (Q2); re-keyed `TreasureGroups`, `CreatureGroups`, `EncounterCreatures` | `CreatureGenerator`, `EncounterCharacterGenerator`, `EncounterTreasureGenerator`, `EncounterLevelSelector`, `ChallengeRatingSelector`, `EncounterFormatter`, `Creature` (`SubCreature` removed, Q1), `CreatureDataConstants` (plain-name values, Q3) | nearly every tables test, the generator and selector unit tests, integration and stress tests where they read creature names |
 
 Not in scope: plain collections (`EncounterGroups`, `AverageEncounterLevels`, the type and
 environment groups of `CreatureGroups`), the `EncounterLevelModifiers` percentile table,
