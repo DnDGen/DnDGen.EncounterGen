@@ -43,6 +43,9 @@ treasure rates, treasure groups, creature groups), and the public `CreatureDataC
 - Q3: `CreatureDataConstants`? → A: Kept, with plain-name values that are the `CreatureData` keys,
   as `EncounterConstants` keys `EncounterCreatures`. `CreatureDataConstants.Types` is unchanged.
 - Q4: Character classes? → A: One `|`-joined section (`Druid|Ranger`), empty for any class.
+- Q: How does a group creature show in the public model? → A: The member is the creature, with
+  the group in its `Description` (`Ogre` / `Dominated`). A mephit is `Mephit` / `Air`, like any
+  other variant. No new public member.
 
 ### Background to the questions
 
