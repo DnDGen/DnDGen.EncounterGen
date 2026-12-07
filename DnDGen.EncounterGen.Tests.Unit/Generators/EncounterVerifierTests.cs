@@ -98,10 +98,68 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [TestCase(-1)]
         [TestCase(-2)]
         [TestCase(31)]
+        [TestCase(32)]
+        [TestCase(100)]
         public void ValidEncounterDoesNotExistAtLevelIfLevelInvalid(int level)
         {
-            specifications.CreatureTypeFilters = [Filter];
+            specifications.Level = level;
             SetupEncounter("my encounter", level);
+
+            var isValid = encounterVerifier.ValidEncounterExists(specifications);
+            Assert.That(isValid, Is.False);
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(29)]
+        [TestCase(30)]
+        public void ValidEncounterExistsAtLevelIfLevelValid(int level)
+        {
+            specifications.Level = level;
+            SetupEncounter("my encounter", level);
+
+            var isValid = encounterVerifier.ValidEncounterExists(specifications);
+            Assert.That(isValid, Is.True);
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void ValidEncounterDoesNotExistIfEnvironmentMissing(string environment)
+        {
+            specifications.Environment = environment;
+            SetupEncounter("my encounter", Level);
+
+            var isValid = encounterVerifier.ValidEncounterExists(specifications);
+            Assert.That(isValid, Is.False);
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void ValidEncounterDoesNotExistIfTemperatureMissing(string temperature)
+        {
+            specifications.Temperature = temperature;
+            SetupEncounter("my encounter", Level);
+
+            var isValid = encounterVerifier.ValidEncounterExists(specifications);
+            Assert.That(isValid, Is.False);
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void ValidEncounterDoesNotExistIfTimeOfDayMissing(string timeOfDay)
+        {
+            specifications.TimeOfDay = timeOfDay;
+            SetupEncounter("my encounter", Level);
+
+            var isValid = encounterVerifier.ValidEncounterExists(specifications);
+            Assert.That(isValid, Is.False);
+        }
+
+        [Test]
+        public void ValidEncounterDoesNotExistIfCreatureTypeFiltersMissing()
+        {
+            specifications.CreatureTypeFilters = null;
+            SetupEncounter("my encounter", Level);
 
             var isValid = encounterVerifier.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);

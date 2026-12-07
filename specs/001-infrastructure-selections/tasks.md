@@ -56,6 +56,17 @@ labels map to the spec:
   maintainer's review. If T003 found random-only lines, the maintainer decides whether a
   deterministic-coverage phase (unit cases for those lines) comes before Phase 3
 
+## Phase 1b: Deterministic coverage of the specifications guard (commit 1b)
+
+- [X] T005a [US4] In `DnDGen.EncounterGen.Tests.Unit/Generators/EncounterVerifierTests.cs`, make
+  `ValidEncounterDoesNotExistAtLevelIfLevelInvalid` set `specifications.Level` (levels 0, -1, -2,
+  31, 32, 100) and add cases for valid levels at the limits (1, 2, 29, 30), and for a null or empty
+  environment, temperature, or time of day, and null creature-type filters. Mutation check:
+  removing the guard fails all 13 invalid cases; restoring it passes all 72
+- [X] T005b [US4] Verify: all tiers pass, no random-only lines remain, and the union coverage is
+  unchanged (the guard was already covered by the random tiers)
+- [ ] T005c Commit and stop: "Cover the invalid-specifications guard deterministically"
+
 ## Phase 2: Foundational: removals (commit 2, only with the maintainer's agreement)
 
 - [ ] T006 Trace `DnDGen.EncounterGen/Tables/EncounterDifficulty.xml` through git history (start
@@ -321,8 +332,9 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 (scratchpad `gaps.py`):
 
 - **Random-only**: `EncounterVerifier.cs:26-27`, the `!encounterSpecifications.IsValid()` guard in
-  `ValidEncounterExists(EncounterSpecifications)`. The unit tests reach only its false branch; an
-  integration or stress run with invalid specifications reaches the `return false`.
+  `ValidEncounterExists(EncounterSpecifications)`. `ValidEncounterDoesNotExistAtLevelIfLevelInvalid`
+  set up its encounter at the invalid level but never set `specifications.Level`, so it passed
+  without reaching the guard. Fixed in Phase 1b (T005b); none remain.
 - **Uncovered by every tier** (the 10 lines missing from the baseline):
   `EncounterCharacterGenerator.cs:134`, `EncounterGenerator.cs:41`,
   `EncounterCollectionSelector.cs:206`, `:414`, `:451`, `EncounterFormatter.cs:42-43`, `:75-76`,
@@ -333,7 +345,15 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 
 | Commit | Line | Branch | Notes |
 |---|---|---|---|
-| `c515c83` (baseline) | 98.82% (840/850) | 99.37% (314/316) | Release, five tiers merged with `dotnet-coverage merge` |
+| `c515c83` (baseline) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Release, five tiers merged with `dotnet-coverage merge` |
+| Guard cases (Phase 1b) | 98.82% (840/850) | 99.29% (278/280) merged; 97.56% (320/328) union | Same uncovered lines and branches. The merged branch total is a merge artefact: see below |
+
+*The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
+whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
+(12 branches) at the baseline, 21 lines (48 branches) after the guard cases, though the per-tier
+reports are identical except for the verifier. The union (each line's best branch coverage across
+the five per-tier reports, scratchpad `branches.py`) is stable, so a drop is judged on the union,
+and the merged figure is recorded because it is what CI compares.*
 
 ## Stress log
 
