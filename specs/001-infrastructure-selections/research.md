@@ -1,0 +1,155 @@
+# Research: Infrastructure Selections and Creature Data Table
+
+Every finding below was checked against `dotnet-10` on 2026-12-07. The tables are under
+`DnDGen.EncounterGen/Tables`.
+
+## R1. Infrastructure 8.0.1's selectors cover every row shape
+
+- **Decision**: Use `ICollectionDataSelector<T>` for creature and character rows, and
+  `ICollectionTypeAndAmountSelector` for encounter creatures. No Infrastructure change is needed.
+- **Rationale**: `DataSelection<T>` (`MapTo`, `MapFrom`, `SectionCount`, `Separator` `@`) covers
+  every multi-field row. `CollectionTypeAndAmountSelector.SelectFrom` rolls each row's `Roll` into
+  `AmountAsDouble` on every call, as `CreatureGenerator` rolls `dice.Roll(amount)` today, so the
+  rolled quantity stays fresh per generation. `Kernel.BindDataSelection<T>()` binds each new type.
+- **Alternatives considered**: Rolling in `CreatureGenerator` from a `DataSelection` that keeps
+  the roll unrolled. Rejected: `TypeAndAmountDataSelection` is the agreed shape for name-to-roll
+  rows in TreasureGen, CreatureGen, and CharacterGen (I.1).
+
+## R2. The creature string and what consumers see today
+
+A creature string is `Name(description)$sub-creature$[CR or level roll]{base race}#metarace#@class&class@`.
+`CreatureGenerator.CleanCreature` turns it into the public `Creature` at the end of generation:
+
+- `Name` is the base race if there is one, else the metarace, else the text before the first
+  delimiter (`Character` for a character with neither).
+- `Description` is the `(description)`.
+- `SubCreature` is the `$sub-creature$`, cleaned the same way.
+
+Counts: 1,885 `CreatureDataConstants` values (one value, `Elemental`, is also a type; no other
+duplicates). Every one of the 1,706 creatures in `EncounterCreatures` is a constant value. 332 use
+`$sub-creature$`. Elementals carry both a description and a sub-creature
+(`Elemental(Air)$Elder$`). Character levels are fixed numbers or rolls (`[1d3+3]`). Metaraces
+appear alone (`Character[1]#Ghost#`) and with a description and class
+(`Character(Werewolf Lord)[10]#Dire Werewolf#@Fighter@`).
+
+## R3. Keys: `CreatureDataConstants` values become plain names derived from their identifiers
+
+- **Decision**: Each constant's new value is its identifier in words: underscores and camel-case
+  humps become spaces, and digits are split from letters. For example, `Aboleth_Mage` →
+  `Aboleth Mage`, `Elemental_Air_Elder` → `Elemental Air Elder`, `Adept_Doctor_Level3` →
+  `Adept Doctor Level 3`, `Gnoll_Leader_4thTo6th` → `Gnoll Leader 4th To 6th`,
+  `DominatedCreature_CR3` → `Dominated Creature CR 3`. The identifiers don't change.
+- **Rationale**: Identifiers are already unique and already describe the creature, so the values
+  are unique and readable with no hand-naming of 1,885 rows. The conversion is mechanical and
+  checkable: a tables test asserts that every value is unique and is a `CreatureData` key (Q3).
+- **Alternatives considered**: Hand-written names in the style of `EncounterConstants`
+  (`Doctor [Level 3 Adept]`). Rejected for this change: 1,885 hand-written names are a large
+  review for no behaviour gain. They can be renamed later one table at a time.
+
+## R4. Variants become `Description`, and what consumers see is otherwise unchanged
+
+- **Decision**: `CreatureData` holds each creature's public `Name` and `Description` directly.
+  They are what `CleanCreature` produces today, except that the sub-creature is appended to the
+  description, joined with `, `: `Aboleth$Mage$` → `Aboleth` / `Mage`; `Elemental(Air)$Elder$` →
+  `Elemental` / `Air, Elder`; `Character(Doctor)[3]@Adept@` → `Character` / `Doctor`.
+- **Rationale**: Q1 removes `SubCreature` and makes variants descriptions. Writing the cleaned
+  name and description into the table means nothing is parsed at run time, and every other
+  consumer-visible value stays the same.
+- **Alternatives considered**: Folding the description into the name (`Air elemental` / `Elder`).
+  Rejected: it changes `Name` for the 24 elementals beyond what Q1 asked for.
+
+## R5. Group creatures replace `Requires Sub-creature`
+
+Today `Mephit[3]` and `Dominated creature[1]`–`[16]` are in `Requires Sub-creature`. For each one
+generated, `CreatureGenerator` picks a random member: the intersection of the `CreatureGroups`
+collection named by the creature (`Mephit`, 10 members; `Dominated creature`, 1,588 members, of
+which 1,031 are characters) with the `AverageChallengeRatings` collection named by its `[CR]`. A
+quantity of N picks N members, merging repeats into one `EncounterCreature` each. `Use Sub-creature
+for Treasure` (the 16 dominated creatures) takes the member's treasure. A member that is a
+character is generated as a character.
+
+- **Decision**: `CreatureData` has an `IsGroup` section. A group's members are the `CreatureGroups`
+  collection named by the group's key, holding exactly the members at its challenge rating
+  (computed once, when the table is converted). Each member generated becomes its own
+  `EncounterCreature`, with the member's `Name`, its `Description` joined with the group's
+  `Description` (`Dominated` for the dominated creatures, empty for the mephits), the member's
+  challenge rating (equal to the group's, by construction), and the member's treasure and
+  character data. A member that is itself a group is expanded the same way.
+- **Rationale**: Q1 and the follow-up answer: the member is the creature, and the group is in its
+  description. Precomputed member lists remove the run-time CR intersection, which is what lets
+  Q2 fold the challenge rating into `CreatureData` and delete `AverageChallengeRatings`.
+- **Consequences**:
+  - Treasure: the dominated creatures already use the member's treasure. `Mephit[3]` uses its own
+    rates today (`1`/`1`/`1`, no set items). Its ten members must have the same rates and no set
+    items, or the mephits' treasure changes; a tables test asserts this before the old row goes.
+  - Creature-type filters: `EncounterVerifier.EncounterIsValid` needs *any* creature to be of a
+    filtered type. Only 16 encounters contain a group. In every creature-type encounter group that
+    holds one (Humanoid: the Famous Researcher encounters; Outsider: the Formian and Mephit
+    encounters), another creature is already of that type, or (Mephit) every member is. So
+    checking members rather than the group changes no result. Group keys leave the type groups.
+  - Encounter level: character members are excluded from the creature sum and counted by their
+    generated level, as `EncounterLevelSelector` does today through `SubCreature`.
+- **Alternatives considered**: Keeping the run-time CR intersection with a reverse CR collection.
+  Rejected: it keeps a second copy of every challenge rating that a tables test would have to keep
+  in step with `CreatureData`.
+
+## R6. Challenge rating and treasure rates fold into `CreatureData`
+
+- **Decision**: `CreatureData` holds the average challenge rating and the coin, goods, and items
+  rates (Q2). `AverageChallengeRatings`, `TreasureRates`, `ITreasureRatesSelector`,
+  `TreasureRatesSelector`, `TreasureRatesSelection`, and `TreasureConstants` are deleted.
+  `TreasureGroups` (set items) stays as its own table, re-keyed, because its rows are lists of item
+  templates in `ItemSelector`'s own format.
+- **Rationale**: Every creature has exactly one challenge rating and one set of rates, so they are
+  fields of the creature, as CharacterGen folded feat requirements into its feat rows.
+- **Notes**: Rates are doubles (`0.5`), written with the invariant culture. The group rows'
+  treasure rates are never read (members' are), and are written as `0`.
+
+## R7. During generation, `Creature.Name` holds the key
+
+- **Decision**: Keep today's pattern: while an encounter is generated and verified, each
+  `Creature.Name` is its `CreatureData` key, and `CreatureGenerator.CleanCreatures` replaces it
+  with the row's `Name` and `Description` at the end. The verifier, level selector, character
+  generator, and treasure generator read `CreatureData` by that key.
+- **Rationale**: It is what exists (I.1), so the public model gains no internal member and the
+  pipeline's shape doesn't change. Only what the key looks like, and what is read with it, change.
+- **Alternatives considered**: An internal `Key` property on `Creature`, or an internal model
+  mapped to the public one at the end. Both are bigger changes than the issue needs.
+
+## R8. `EncounterFormatter`
+
+`BuildCreature`, `SelectBaseRaceFrom`, `SelectChallengeRatingFrom`, `SelectCharacterClassesFrom`,
+`SelectDescriptionFrom`, `SelectMetaraceFrom`, `SelectNameFrom`, `SelectSubCreatureFrom`, and both
+`SelectCreaturesAndAmountsFrom` overloads parse the encoding this change removes.
+`BuildEncounter` builds `/`-joined strings that only tests read.
+
+- **Decision**: Delete `IEncounterFormatter` and `EncounterFormatter` once nothing calls them, with
+  their tests. Each method goes in the commit that removes its last caller.
+
+## R9. Tables tests
+
+The tables tests build expected rows from `CreatureDataConstants` strings today. Afterwards they
+build them with `DataHelper.Parse(new CreatureDataSelection { ... })`, as CharacterGen's do, and
+assert, for every creature: it has a `CreatureData` row; a character has a `CharacterData` row and
+a non-character doesn't; a group has a non-empty member collection, every member has its CR, and
+no member is the group itself; and every `EncounterCreatures` row names a `CreatureData` key. The
+values come from the old tables, converted once by a script in the commit that converts each
+table. The script is not kept.
+
+## R10. Removal candidates (II.2.c), traced so far
+
+- `Tables/EncounterDifficulty.xml`: embedded since the first commit of this repository's layout
+  (`eba9caf`, 2024-04-10, moved from `EncounterGen.Domain`). No `TableNameConstants` value names it
+  and no code reads it. Its last reader found so far is a test of embedded-resource loading,
+  removed in `6146494` (2017-09-20, "Efficiency"). `Encounter.GetDifficulty` computes the same
+  bands in code. Full tracing is task work, and removal waits for the maintainer.
+- `EncounterCollectionSelector`'s commented-out `SelectAllWeightedEncountersFrom`: to be traced.
+- `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure`, and those two groups: not
+  dead today. They are replaced by `IsGroup` (R5) and go with that commit.
+
+## R11. Performance
+
+Each creature lookup changes from several collection reads plus string parsing to one
+`ICollectionDataSelector<T>` read, and random group members no longer need a CR intersection over
+1,588 members. Generation is expected to be no slower. The stress tests' run time is recorded
+before and after, as in CharacterGen; it isn't a success criterion (I.2.b).

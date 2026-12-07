@@ -1,0 +1,66 @@
+# Data Model: Infrastructure Selections and Creature Data Table
+
+All selection types are `internal`, in `DnDGen.EncounterGen/Selectors/Selections`, with section
+positions in `DnDGen.EncounterGen/Tables/DataIndexConstants.cs`. Each is bound in
+`SelectorsModule` with `Kernel.BindDataSelection<T>()`. Sections are separated by `@`; items
+within a section by `|`.
+
+## `CreatureDataSelection` — table `CreatureData`
+
+One collection per creature, named by its `CreatureDataConstants` value (research R3), with one
+entry.
+
+| # | Section | Type | Example (`Aboleth Mage`) | Notes |
+|---|---|---|---|---|
+| 0 | `Name` | string | `Aboleth` | The public `Creature.Name` (R4) |
+| 1 | `Description` | string | `Mage` | The public `Creature.Description`; may be empty |
+| 2 | `ChallengeRating` | string | `17` | Fractions stay strings (`1/2`) |
+| 3 | `IsCharacter` | bool | `False` | `True` → a `CharacterData` row exists |
+| 4 | `IsGroup` | bool | `False` | `True` → a `CreatureGroups` member collection exists |
+| 5 | `CoinRate` | double | `2` | Invariant culture |
+| 6 | `GoodsRate` | double | `2` | |
+| 7 | `ItemsRate` | double | `2` | |
+
+Entry: `Aboleth@Mage@17@False@False@2@2@2`.
+
+Validation (tables tests): exactly 8 sections; `IsCharacter` and `IsGroup` are never both true;
+a group's rates are `0`.
+
+## `CharacterDataSelection` — table `CharacterData`
+
+One collection per character creature, named by the same key, with one entry.
+
+| # | Section | Type | Example (`Gnoll Leader 4th To 6th`) | Notes |
+|---|---|---|---|---|
+| 0 | `BaseRace` | string | `Gnoll` | Empty → any base race |
+| 1 | `Metarace` | string | *(empty)* | Empty → the default metarace randomizer |
+| 2 | `Classes` | string list | *(empty)* | `\|`-joined (`Druid\|Ranger`); empty → any class (Q4). `AnyNPC` keeps its meaning |
+| 3 | `Level` | roll | `1d3+3` | Rolled with `Dice` per character |
+
+Entry: `Gnoll@@@1d3+3`.
+
+## `TypeAndAmountDataSelection` — table `EncounterCreatures`
+
+Unchanged collection names (the `EncounterConstants` values). Each entry changes from
+`creature/roll` to `CreatureKey@Roll`: `Aboleth@1d3+1`. Read through
+`ICollectionTypeAndAmountSelector`, which rolls `Amount`.
+
+## Collections that stay plain, re-keyed
+
+- `CreatureGroups`: the creature-type groups (`Aberration`, …), `Character`, and one member
+  collection per group creature (`Dominated Creature CR 3`, `Mephit CR 3`), all
+  listing `CreatureData` keys. `Mephit` and `Dominated creature` (the unfiltered member lists),
+  `Requires Sub-creature`, and `Use Sub-creature for Treasure` are deleted (R5).
+- `TreasureGroups`: set item templates, re-keyed by `CreatureData` key. The item template format
+  is unchanged.
+- `EncounterGroups`, `AverageEncounterLevels`, `EncounterLevelModifiers`: unchanged.
+
+## Tables deleted
+
+`AverageChallengeRatings`, `TreasureRates` (folded into `CreatureData`). `EncounterDifficulty`
+if the maintainer agrees (research R10).
+
+## Public model
+
+`Creature` loses `SubCreature`; `AreEqual` compares `Name` and `Description`. See
+[contracts/public-api.md](contracts/public-api.md).
