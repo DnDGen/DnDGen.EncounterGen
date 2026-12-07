@@ -40,15 +40,15 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             Console.WriteLine($"Did not stress the following filters: {string.Join(", ", untestedFilters.OrderBy(f => f))}");
         }
 
-        private void AssertEncounterInRandomEnvironment(string environment = "", string temperature = "", string timeOfDay = "", int level = 0, string filter = "", bool useFilter = false)
+        private void AssertEncounterInRandomEnvironment(string environment = "", string temperature = "", string timeOfDay = "", int level = 0, bool useFilter = false)
         {
-            var encounter = MakeEncounterInRandomEnvironment(level, environment, temperature, timeOfDay, filter, useFilter);
+            var encounter = MakeEncounterInRandomEnvironment(level, environment, temperature, timeOfDay, useFilter);
             AssertEncounter(encounter);
         }
 
-        private Encounter MakeEncounterInRandomEnvironment(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", string filter = "", bool useFilter = false)
+        private Encounter MakeEncounterInRandomEnvironment(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)
         {
-            var specifications = RandomizeSpecifications(level, environment, temperature, timeOfDay, filter, useFilter);
+            var specifications = RandomizeSpecifications(level, environment, temperature, timeOfDay, useFilter);
 
             if (specifications.CreatureTypeFilters.Any())
                 testedFilters.Add(specifications.CreatureTypeFilters.Single());

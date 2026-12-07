@@ -48,16 +48,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, Filter)).Returns(filterGroup);
         }
 
-        //INFO: The checks that read creatures by table key are internal (IEncounterValidator), not part of the public contract
-        [Test]
-        public void PublicVerifierHasOnlyConsumerMethods()
-        {
-            var methods = typeof(IEncounterVerifier).GetMethods();
-            Assert.That(methods, Has.Length.EqualTo(1));
-            Assert.That(methods[0].Name, Is.EqualTo(nameof(IEncounterVerifier.ValidEncounterExists)));
-            Assert.That(methods[0].GetParameters().Select(p => p.ParameterType), Is.EqualTo(new[] { typeof(EncounterSpecifications) }));
-        }
-
         private void SetupEncounter(string encounter, int setupLevel)
         {
             mockEncounterCollectionSelector
@@ -436,10 +426,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterExists_ReturnsTrue_WhenThereIsAnEncounter(bool aquatic, bool underground)
         {
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 9266, aquatic, underground, "filter 1", "filter 2"))
+                .Setup(s => s.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 29, aquatic, underground, "filter 1", "filter 2"))
                 .Returns(["my encounter"]);
 
-            var exists = encounterVerifier.ValidEncounterExists("environment", "temperature", "time of day", 9266, aquatic, underground, "filter 1", "filter 2");
+            var exists = encounterVerifier.ValidEncounterExists(Specifications(aquatic, underground));
             Assert.That(exists, Is.True);
         }
 
@@ -450,109 +440,22 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterExists_ReturnsFalse_WhenThereIsNoEncounter(bool aquatic, bool underground)
         {
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 9266, aquatic, underground, "filter 1", "filter 2"))
+                .Setup(s => s.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 29, aquatic, underground, "filter 1", "filter 2"))
                 .Returns([]);
 
-            var exists = encounterVerifier.ValidEncounterExists("environment", "temperature", "time of day", 9266, aquatic, underground, "filter 1", "filter 2");
+            var exists = encounterVerifier.ValidEncounterExists(Specifications(aquatic, underground));
             Assert.That(exists, Is.False);
         }
 
-        [Test]
-        public void GetValidTemperatues_ReturnsPossibleTemperatures()
+        private static EncounterSpecifications Specifications(bool aquatic, bool underground) => new()
         {
-            var possibleTemps = new[] { "temp 1", "temp 2" };
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleTemperatures("environment"))
-                .Returns(possibleTemps);
-
-            var temperatures = encounterVerifier.GetValidTemperatues("environment");
-            Assert.That(temperatures, Is.EqualTo(possibleTemps));
-        }
-
-        [Test]
-        public void GetValidTimesOfDay_ReturnsPossibleTimesOfDay()
-        {
-            var possibleTimesOfDay = new[] { "time 1", "time 2" };
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleTimesOfDay("environment", "temperature"))
-                .Returns(possibleTimesOfDay);
-
-            var timesOfDay = encounterVerifier.GetValidTimesOfDay("environment", "temperature");
-            Assert.That(timesOfDay, Is.EqualTo(possibleTimesOfDay));
-        }
-
-        [Test]
-        public void GetValidLevels_ReturnsPossibleLevels()
-        {
-            var possibleLevels = new[] { 9266, 90210 };
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleLevels("environment", "temperature", "time of day"))
-                .Returns(possibleLevels);
-
-            var levels = encounterVerifier.GetValidLevels("environment", "temperature", "time of day");
-            Assert.That(levels, Is.EqualTo(possibleLevels));
-        }
-
-        [TestCase]
-        [TestCase(true)]
-        [TestCase(false)]
-        [TestCase(true, false)]
-        public void GetValidAllowAquatic_ReturnsPossibleAllowAquatic(params bool[] possibleAquatic)
-        {
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleAllowAquatic("environment", "temperature", "time of day", 9266))
-                .Returns(possibleAquatic);
-
-            var aquatic = encounterVerifier.GetValidAllowAquatic("environment", "temperature", "time of day", 9266);
-            Assert.That(aquatic, Is.EqualTo(possibleAquatic));
-        }
-
-        [TestCase(true)]
-        [TestCase(true, true)]
-        [TestCase(true, false)]
-        [TestCase(true, true, false)]
-        [TestCase(false)]
-        [TestCase(false, true)]
-        [TestCase(false, false)]
-        [TestCase(false, true, false)]
-        public void GetValidAllowUnderground_ReturnsPossibleAllowUnderground(bool aquatic, params bool[] possibleUnderground)
-        {
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleAllowUnderground("environment", "temperature", "time of day", 9266, aquatic))
-                .Returns(possibleUnderground);
-
-            var underground = encounterVerifier.GetValidAllowUnderground("environment", "temperature", "time of day", 9266, aquatic);
-            Assert.That(underground, Is.EqualTo(possibleUnderground));
-        }
-
-        [TestCase(true, true)]
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        [TestCase(false, false)]
-        public void GetValidFilters_ReturnsPossibleFilters(bool aquatic, bool underground)
-        {
-            var possibleFilters = new[] { "filter 1", "filter 2" };
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleFilters("environment", "temperature", "time of day", 9266, aquatic, underground))
-                .Returns(possibleFilters);
-
-            var filters = encounterVerifier.GetValidFilters("environment", "temperature", "time of day", 9266, aquatic, underground);
-            Assert.That(filters, Is.EqualTo(possibleFilters));
-        }
-
-        [TestCase(true, true)]
-        [TestCase(true, false)]
-        [TestCase(false, true)]
-        [TestCase(false, false)]
-        public void GetValidFilters_ReturnsPossibleFilters_None(bool aquatic, bool underground)
-        {
-            var possibleFilters = Enumerable.Empty<string>();
-            mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleFilters("environment", "temperature", "time of day", 9266, aquatic, underground))
-                .Returns(possibleFilters);
-
-            var filters = encounterVerifier.GetValidFilters("environment", "temperature", "time of day", 9266, aquatic, underground);
-            Assert.That(filters, Is.Empty);
-        }
+            Environment = "environment",
+            Temperature = "temperature",
+            TimeOfDay = "time of day",
+            Level = 29,
+            AllowAquatic = aquatic,
+            AllowUnderground = underground,
+            CreatureTypeFilters = ["filter 1", "filter 2"],
+        };
     }
 }

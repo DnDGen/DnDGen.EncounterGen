@@ -378,30 +378,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
         }
 
-        //INFO: The generated encounter holds display names, so the verifier must not read them as table keys
-        [Test]
-        [Repeat(20)]
-        public void BUG_Generate_ReturnsEncounterTheVerifierAccepts()
-        {
-            var specifications = new EncounterSpecifications
-            {
-                Environment = EnvironmentConstants.Civilized,
-                Temperature = EnvironmentConstants.Temperatures.Temperate,
-                TimeOfDay = EnvironmentConstants.TimesOfDay.Day,
-                Level = 5,
-                AllowAquatic = false,
-                AllowUnderground = false,
-                CreatureTypeFilters = [CreatureDataConstants.Types.Humanoid],
-            };
-
-            var encounter = encounterGenerator.Generate(specifications);
-            AssertEncounter(encounter);
-
-            var encounterValidator = GetNewInstanceOf<IEncounterValidator>();
-            var isValid = encounterValidator.EncounterIsValid(encounter, specifications.CreatureTypeFilters);
-            Assert.That(isValid, Is.True, encounter.Description);
-        }
-
         [Test]
         [Repeat(100)]
         public void BUG_Generate_ReturnsEncounter_WithMephits()

@@ -19,7 +19,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
 
         private void VerifyRandomEncounter(bool withFilter)
         {
-            var specifications = RandomizeSpecifications(useFilter: withFilter);
+            var specifications = DrawSpecifications(useFilter: withFilter);
             var isValid = encounterVerifier.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.True.Or.False);
         }

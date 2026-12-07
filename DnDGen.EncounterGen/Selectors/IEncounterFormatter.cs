@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("DnDGen.EncounterGen.Tests.Integration")]
 [assembly: InternalsVisibleTo("DnDGen.EncounterGen.Tests.Integration.IoC")]
 [assembly: InternalsVisibleTo("DnDGen.EncounterGen.Tests.Integration.Tables")]
-[assembly: InternalsVisibleTo("DnDGen.EncounterGen.Tests.Integration.Stress")]
 namespace DnDGen.EncounterGen.Selectors
 {
     internal interface IEncounterFormatter

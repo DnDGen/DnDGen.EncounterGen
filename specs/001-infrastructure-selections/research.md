@@ -125,9 +125,10 @@ character is generated as a character.
   `CreatureIsValid` (DnDGen.Web calls only `ValidEncounterExists(EncounterSpecifications)`; a
   GitHub code search of the org finds no other caller). They move to the internal
   `IEncounterValidator : IEncounterVerifier`. The `GetValid…` cascade and the other
-  `ValidEncounterExists` overload have no outside caller either, so they move too (maintainer,
-  2026-12-08: no use by DungeonGen or DnDGen.Web means no valid use; they can be made public
-  again if one appears). The stress tests, which use the cascade, see internals.
+  `ValidEncounterExists` overload have no outside caller either (maintainer, 2026-12-08: no use by
+  DungeonGen or DnDGen.Web means no valid use; they can be made public again if one appears).
+  Their only other user was the stress tests, which do not see internals, so they are deleted and
+  the stress tests draw random specifications until `ValidEncounterExists` accepts one.
 
 ## R8. `EncounterFormatter`
 

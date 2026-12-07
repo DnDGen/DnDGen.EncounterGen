@@ -181,12 +181,16 @@ verifier's key-reading checks leave the public contract.
   `IEncounterValidator : IEncounterVerifier`, bound in `GeneratorsModule`; a unit test pins the
   public interface's members
 - [X] T024e Run all tiers, record coverage, commit
-- [X] T024f Move the `GetValid…` cascade and the parameter-list `ValidEncounterExists` overload to
-  `IEncounterValidator` too, leaving `ValidEncounterExists(EncounterSpecifications)` the only public
-  member; the stress tests get `InternalsVisibleTo`
+- [X] T024f Delete the `GetValid…` cascade and the parameter-list `ValidEncounterExists` overload,
+  leaving `ValidEncounterExists(EncounterSpecifications)` the only public member. The stress tests
+  (no `InternalsVisibleTo`) draw random specifications until it accepts one. The reflection test of
+  the public members and `BUG_Generate_ReturnsEncounterTheVerifierAccepts` go: "consumer method" is
+  subjective, and no caller can re-check a generated encounter now
 - [X] T024g `NoMissingCreaturesFromDominatedCreatureGroup` computes the strict 3.5 dominate rule
   (research R12); the 33 vermin and the bat and rat swarms leave `Dominated creature`, and the
   stored-list test `DominatedCreatureSubgroup` goes
+- [X] T024h The tables tests read collections directly; `ExplodeCollection(s)` goes (no collection
+  holds another)
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 

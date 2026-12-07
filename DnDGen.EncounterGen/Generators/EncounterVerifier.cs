@@ -26,7 +26,7 @@ namespace DnDGen.EncounterGen.Generators
             if (!encounterSpecifications.IsValid())
                 return false;
 
-            var exists = ValidEncounterExists(
+            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(
                 encounterSpecifications.Environment,
                 encounterSpecifications.Temperature,
                 encounterSpecifications.TimeOfDay,
@@ -35,7 +35,7 @@ namespace DnDGen.EncounterGen.Generators
                 encounterSpecifications.AllowUnderground,
                 encounterSpecifications.CreatureTypeFilters.ToArray());
 
-            return exists;
+            return possibleEncounters.Any();
         }
 
         public bool EncounterIsValid(Encounter encounter, IEnumerable<string> creatureTypeFilters)
@@ -72,56 +72,6 @@ namespace DnDGen.EncounterGen.Generators
             }
 
             return creatureNames.Distinct();
-        }
-
-        public bool ValidEncounterExists(
-            string environment = "",
-            string temperature = "",
-            string timeOfDay = "",
-            int level = 0,
-            bool allowAquatic = true,
-            bool allowUnderground = true,
-            params string[] filters)
-        {
-            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(
-                environment,
-                temperature,
-                timeOfDay,
-                level,
-                allowAquatic,
-                allowUnderground,
-                filters);
-            return possibleEncounters.Any();
-        }
-
-        public IEnumerable<string> GetValidTemperatues(string environment)
-        {
-            return encounterCollectionSelector.SelectPossibleTemperatures(environment);
-        }
-
-        public IEnumerable<string> GetValidTimesOfDay(string environment, string temperature)
-        {
-            return encounterCollectionSelector.SelectPossibleTimesOfDay(environment, temperature);
-        }
-
-        public IEnumerable<int> GetValidLevels(string environment, string temperature, string timeOfDay)
-        {
-            return encounterCollectionSelector.SelectPossibleLevels(environment, temperature, timeOfDay);
-        }
-
-        public IEnumerable<bool> GetValidAllowAquatic(string environment, string temperature, string timeOfDay, int level)
-        {
-            return encounterCollectionSelector.SelectPossibleAllowAquatic(environment, temperature, timeOfDay, level);
-        }
-
-        public IEnumerable<bool> GetValidAllowUnderground(string environment, string temperature, string timeOfDay, int level, bool allowAquatic)
-        {
-            return encounterCollectionSelector.SelectPossibleAllowUnderground(environment, temperature, timeOfDay, level, allowAquatic);
-        }
-
-        public IEnumerable<string> GetValidFilters(string environment, string temperature, string timeOfDay, int level, bool allowAquatic, bool allowUnderground)
-        {
-            return encounterCollectionSelector.SelectPossibleFilters(environment, temperature, timeOfDay, level, allowAquatic, allowUnderground);
         }
     }
 }
