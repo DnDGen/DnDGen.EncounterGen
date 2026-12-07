@@ -194,14 +194,18 @@ environment groups of `CreatureGroups`), the `EncounterLevelModifiers` percentil
 `ItemSelector`'s set-item templates in `TreasureGroups` (their own format, not delimiter-parsed
 creature data), and `IsGroup` and CreatureGen templates, which #75 names as future work.
 
-### Removal candidates (II.2.c)
+### Removals (II.2.c)
 
-Each needs the three points of II.2.c and the maintainer's agreement before it goes.
+II.2.c lets something that can never run be removed only after showing why it can't run, what it
+was originally there for, and that removing it changes nothing a consumer can observe, with the
+maintainer's agreement. Traced through git history on 2026-12-08. Both are internal: the tables are
+undocumented embedded resources, and `IEncounterCollectionSelector` is `internal`, so neither
+removal is visible to a consumer.
 
-| Candidate | Why it can't run | Originally for | Maintainer |
+| Removed | Why it can't run | Originally for | Maintainer |
 |---|---|---|---|
-| `Tables/EncounterDifficulty.xml` | Embedded, but no `TableNameConstants` value and no reader. `Encounter.GetDifficulty` computes the same bands in code. | To be traced through git history. | Pending |
-| `EncounterCollectionSelector`'s commented-out `SelectAllWeightedEncountersFrom` | Commented out. | To be traced. | Pending |
+| `Tables/EncounterDifficulty.xml` and its `<EmbeddedResource>` | No `TableNameConstants` value names it, and no production code has ever read it: it was added in `bb97c32` (2016-09-29, "Feature #21 - Remove amount modifiers") alongside `EncounterGenerator.GetDifficulty`, which computed the difficulty bands in code from the start (today `Encounter.GetDifficulty`). | Its only reader was `EmbeddedResourceStreamLoaderTests`, which used it as a fixture for loading an embedded table. That test went with the stream loader in `6146494` (2017-09-20, "Efficiency"), when loading moved to the shared Core package. The table also covers only differences of -7 to 6, where the code covers every difference. | Pending |
+| `EncounterCollectionSelector`'s commented-out `SelectAllWeightedEncountersFrom`, and its commented-out declaration in `IEncounterCollectionSelector` | Commented out in `06fe9da` (2024-07-06, "Bug/explicit assembly (#74)"). It also can't compile any more: it calls `ICollectionSelector.CreateWeighted`, which Infrastructure no longer has. | Returning the whole weighted encounter list. Before #74 its only callers were tests; `SelectRandomEncounterFrom` built the weighted list itself. #74 switched that to Infrastructure's `SelectRandomFrom(common, uncommon, rare)`, which weights internally, so the method had no use left. | Pending |
 
 ## Success Criteria *(mandatory)*
 

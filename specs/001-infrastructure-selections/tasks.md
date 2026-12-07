@@ -52,7 +52,7 @@ labels map to the spec:
 - [X] T004 Run the stress tests ten times on the default (Debug) configuration, without coverage,
   with `--logger "console;verbosity=detailed"`, and record each test's median "Iterations Per
   Second" under **Stress log** as the "before" column (CharacterGen's T076 method)
-- [ ] T005 [US4] Commit and stop: "Record the coverage and stress baseline". Wait for the
+- [X] T005 [US4] Commit and stop: "Record the coverage and stress baseline". Wait for the
   maintainer's review. If T003 found random-only lines, the maintainer decides whether a
   deterministic-coverage phase (unit cases for those lines) comes before Phase 3
 
@@ -65,15 +65,15 @@ labels map to the spec:
   removing the guard fails all 13 invalid cases; restoring it passes all 72
 - [X] T005b [US4] Verify: all tiers pass, no random-only lines remain, and the union coverage is
   unchanged (the guard was already covered by the random tiers)
-- [ ] T005c Commit and stop: "Cover the invalid-specifications guard deterministically"
+- [X] T005c Commit and stop: "Cover the invalid-specifications guard deterministically"
 
 ## Phase 2: Foundational: removals (commit 2, only with the maintainer's agreement)
 
-- [ ] T006 Trace `DnDGen.EncounterGen/Tables/EncounterDifficulty.xml` through git history (start
+- [X] T006 Trace `DnDGen.EncounterGen/Tables/EncounterDifficulty.xml` through git history (start
   from research R10: `eba9caf`, `6146494`, and the old `EncounterGen.Domain` paths) and record why
   it can't be read, what it was for, and that no consumer can observe it, as a row of a new
   **Removals** table in [spec.md](spec.md)
-- [ ] T007 Trace the commented-out `SelectAllWeightedEncountersFrom` in
+- [X] T007 Trace the commented-out `SelectAllWeightedEncountersFrom` in
   `DnDGen.EncounterGen/Selectors/Collections/EncounterCollectionSelector.cs` the same way, and add
   its row
 - [ ] T008 Ask the maintainer to agree to each row. Record the date in the row's **Maintainer**
