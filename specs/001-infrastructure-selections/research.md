@@ -1,4 +1,4 @@
-# Research: Infrastructure Selections and Creature Data Table
+﻿# Research: Infrastructure Selections and Creature Data Table
 
 Every finding below was checked against `dotnet-10` on 2026-12-07. The tables are under
 `DnDGen.EncounterGen/Tables`.
@@ -178,7 +178,11 @@ collection has to be known.
 - **The 3.5 rules** (SRD): *dominate monster* is a single-target, mind-affecting compulsion "not
   restricted by creature type". Constructs, plants, and undead are immune to mind-affecting
   effects; oozes and vermin are mindless, which also makes them immune. A swarm is immune to
-  single-target spells unless it has an Intelligence score and a hive mind.
+  single-target spells unless it has an Intelligence score and a hive mind. Sources: the spell
+  (https://www.d20srd.org/srd/spells/dominateMonster.htm) says only that it is not restricted by
+  type; the immunities are type and subtype traits
+  (https://www.d20srd.org/srd/typesSubtypes.htm), so they hold for intelligent members too
+  (treant, inevitables, bodak). Bat and rat swarms are animals, but the swarm trait decides.
 - **Where they differ**: today's list includes the 33 vermin (all untemplated; fiendish and
   celestial vermin are magical beasts with Intelligence 3, and stay) and the bat and rat swarms
   (no hive mind). The hellwasp swarm has a hive mind and stays. The stricter rule leaves 1,553
