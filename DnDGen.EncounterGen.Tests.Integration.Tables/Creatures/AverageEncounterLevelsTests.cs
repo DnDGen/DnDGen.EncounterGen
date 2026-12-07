@@ -1,6 +1,7 @@
 ﻿using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
@@ -15,7 +16,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
     public class AverageEncounterLevelsTests : CollectionTests
     {
         internal IEncounterLevelSelector encounterLevelSelector;
-        internal IChallengeRatingSelector challengeRatingSelector;
+        internal ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
         private Dice dice;
         private Dictionary<int, List<string>> encounterLevels;
 
@@ -25,7 +26,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         public void OneTimeSetup()
         {
             encounterLevelSelector = GetNewInstanceOf<IEncounterLevelSelector>();
-            challengeRatingSelector = GetNewInstanceOf<IChallengeRatingSelector>();
+            creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
             encounterFormatter = GetNewInstanceOf<IEncounterFormatter>();
             dice = GetNewInstanceOf<Dice>();
@@ -53,9 +54,9 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
                     var creature = new EncounterCreature();
                     var averageQuantity = dice.Roll(amount).AsPotentialAverage();
 
-                    //INFO: Using a GUID and not the actual creature name so that characters are computed like other creatures
-                    creature.Creature.Name = Guid.NewGuid().ToString();
-                    creature.ChallengeRating = challengeRatingSelector.SelectAverageForCreature(creatureName);
+                    //INFO: Using a non-character creature and not the actual creature name so that characters are computed like other creatures
+                    creature.Creature.Name = CreatureDataConstants.Aboleth;
+                    creature.ChallengeRating = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName).ChallengeRating;
 
                     //INFO: Rounding away from zero, so that we over-estimate the CR of encounters
                     //Otherwise, you have Adult White Dragon (Solitary) [1] and Adult White Dragons (Family) [1d2 + kids] have the same average CR,

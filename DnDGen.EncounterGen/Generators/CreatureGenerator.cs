@@ -1,5 +1,6 @@
 ﻿using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
@@ -13,7 +14,7 @@ namespace DnDGen.EncounterGen.Generators
         Dice dice,
         ICollectionSelector collectionSelector,
         IEncounterFormatter encounterFormatter,
-        IChallengeRatingSelector challengeRatingSelector) : ICreatureGenerator
+        ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : ICreatureGenerator
     {
         public IEnumerable<EncounterCreature> CleanCreatures(IEnumerable<EncounterCreature> creatures)
         {
@@ -27,27 +28,9 @@ namespace DnDGen.EncounterGen.Generators
 
         private Creature CleanCreature(Creature creature)
         {
-            var baseRace = encounterFormatter.SelectBaseRaceFrom(creature.Name);
-            var metarace = encounterFormatter.SelectMetaraceFrom(creature.Name);
-            var subcreature = encounterFormatter.SelectSubCreatureFrom(creature.Name);
-
-            if (string.IsNullOrEmpty(creature.Description))
-                creature.Description = encounterFormatter.SelectDescriptionFrom(creature.Name);
-
-            if (!string.IsNullOrEmpty(subcreature) && creature.SubCreature == null)
-            {
-                creature.SubCreature = new Creature
-                {
-                    Name = subcreature
-                };
-            }
-
-            if (!string.IsNullOrEmpty(baseRace))
-                creature.Name = baseRace;
-            else if (!string.IsNullOrEmpty(metarace))
-                creature.Name = metarace;
-            else
-                creature.Name = encounterFormatter.SelectNameFrom(creature.Name);
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature.Name);
+            creature.Name = creatureData.Name;
+            creature.Description = creatureData.Description;
 
             if (creature.SubCreature != null)
                 creature.SubCreature = CleanCreature(creature.SubCreature);
@@ -61,36 +44,20 @@ namespace DnDGen.EncounterGen.Generators
             if (quantity <= 0)
                 return [];
 
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, fullCreature);
             var creature = new EncounterCreature
             {
                 Quantity = quantity,
-                Creature = GetCreature(fullCreature),
-                ChallengeRating = challengeRatingSelector.SelectAverageForCreature(fullCreature)
+                Creature = new Creature { Name = fullCreature },
+                ChallengeRating = creatureData.ChallengeRating
             };
 
             var creaturesRequiringSubcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.RequiresSubcreature);
 
-            if (creaturesRequiringSubcreatures.Contains(fullCreature) && SubcreatureNotFilled(creature))
+            if (creaturesRequiringSubcreatures.Contains(fullCreature))
                 return GetCreaturesWithRandomSubcreature(creature);
 
             return [creature];
-        }
-
-        private static bool SubcreatureNotFilled(EncounterCreature creature) => string.IsNullOrEmpty(creature.Creature.SubCreature?.Name);
-
-        private Creature GetCreature(string fullCreature)
-        {
-            var creature = new Creature
-            {
-                Name = fullCreature,
-                Description = encounterFormatter.SelectDescriptionFrom(fullCreature)
-            };
-
-            var subcreature = encounterFormatter.SelectSubCreatureFrom(fullCreature);
-            if (!string.IsNullOrEmpty(subcreature))
-                creature.SubCreature = GetCreature(subcreature);
-
-            return creature;
         }
 
         private IEnumerable<EncounterCreature> GetCreaturesWithRandomSubcreature(EncounterCreature sourceCreature)
@@ -110,7 +77,6 @@ namespace DnDGen.EncounterGen.Generators
                     };
                     creature.Creature.SubCreature = subcreature;
                     creature.Creature.Name = sourceCreature.Creature.Name;
-                    creature.Creature.Description = sourceCreature.Creature.Description;
                     creature.Quantity = 0;
 
                     creatures.Add(creature);
@@ -137,25 +103,7 @@ namespace DnDGen.EncounterGen.Generators
 
             var fullSubcreature = collectionSelector.SelectRandomFrom(validSubcreatureNames);
 
-            var subcreature = new Creature
-            {
-                Name = fullSubcreature,
-                Description = encounterFormatter.SelectDescriptionFrom(fullSubcreature)
-            };
-
-            var creaturesRequiringSubcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.RequiresSubcreature);
-            var furtherFullSubcreature = encounterFormatter.SelectSubCreatureFrom(fullSubcreature);
-
-            if (!string.IsNullOrEmpty(furtherFullSubcreature))
-            {
-                subcreature.SubCreature = GetCreature(furtherFullSubcreature);
-            }
-            else if (creaturesRequiringSubcreatures.Contains(fullSubcreature))
-            {
-                subcreature.SubCreature = GetRandomSubcreature(subcreature);
-            }
-
-            return subcreature;
+            return new Creature { Name = fullSubcreature };
         }
 
         public IEnumerable<EncounterCreature> GenerateFor(string encounter)

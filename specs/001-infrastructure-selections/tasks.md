@@ -95,20 +95,20 @@ encoded strings: characters still parse theirs for base race, metarace, classes,
 `ICollectionDataSelector<CreatureDataSelection>`; `AverageChallengeRatings`' creature rows and
 `TreasureRates` are gone.
 
-- [ ] T012 [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CreatureDataSelectionTests.cs`:
+- [X] T012 [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CreatureDataSelectionTests.cs`:
   defaults, `SectionCountIs8`, and `Map` both ways, including an empty `Description`, fractional
-  `ChallengeRating` (`1/2`), and fractional rates (`0.5`) parsed with the invariant culture
-- [ ] T013 [US3] Add `DnDGen.EncounterGen/Tables/DataIndexConstants.cs` with the `CreatureData`
+  `ChallengeRating` (`1/2`), and fractional rates (`0.5`) parsed without a culture, as CreatureGen does (I.1)
+- [X] T013 [US3] Add `DnDGen.EncounterGen/Tables/DataIndexConstants.cs` with the `CreatureData`
   positions from [data-model.md](data-model.md): `Name` 0, `Description` 1, `ChallengeRating` 2,
   `IsCharacter` 3, `IsGroup` 4, `CoinRate` 5, `GoodsRate` 6, `ItemsRate` 7; and add
   `DnDGen.EncounterGen/Selectors/Selections/CreatureDataSelection.cs` (8 sections; `IsCharacter`
   and `IsGroup` bool; rates double)
-- [ ] T014 [US2] Add an IoC case to `DnDGen.EncounterGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
+- [X] T014 [US2] Add an IoC case to `DnDGen.EncounterGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
   that `ICollectionDataSelector<CreatureDataSelection>` resolves; see it fail; bind it with
   `Kernel.BindDataSelection<CreatureDataSelection>()` in `DnDGen.EncounterGen/IoC/Modules/SelectorsModule.cs`
-- [ ] T015 [US3] Add `CreatureData` to `DnDGen.EncounterGen/Tables/TableNameConstants.cs` and its
+- [X] T015 [US3] Add `CreatureData` to `DnDGen.EncounterGen/Tables/TableNameConstants.cs` and its
   case in `DnDGen.EncounterGen.Tests.Unit/Tables/TableNameConstantsTests.cs`
-- [ ] T016 [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CreatureDataTests.cs`:
+- [X] T016 [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CreatureDataTests.cs`:
   one case per creature constant (a `TestCaseSource` over `CreatureDataConstants`, excluding
   `Types`), asserting its whole `CreatureData` entry; plus cases that the table's keys equal the
   constants exactly and that no row has both `IsCharacter` and `IsGroup`. The expected `Name` and
@@ -116,34 +116,47 @@ encoded strings: characters still parse theirs for base race, metarace, classes,
   description by `, ` (research R4); expected CR and rates are the old `AverageChallengeRatings`
   and `TreasureRates` values. Group rows (`Mephit[3]`, `Dominated creature[N]`) have `IsGroup`
   `False` until Phase 5; see the tests fail
-- [ ] T017 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CreatureData.xml` with the script
+  - Done as one `[TestCase]` per table creature (1,721, named by their constants) rather than a
+    `TestCaseSource`: 150 constants are parts of keys (`Aasimar`, `Character`), not creatures.
+    `EntriesAreComplete` checks the keys equal the creatures in encounters plus the group members.
+    The character CR, noncombatant, and treasure checks move here from the deleted tests.
+    `Skeleton$Red dragon$Young adult$$` nests a sub-creature; it flattens to `Skeleton` /
+    `Red dragon, Young adult`
+- [X] T017 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CreatureData.xml` with the script
   from the old tables, keyed by today's encoded strings, and add it as an `<EmbeddedResource>` in
   `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj`
-- [ ] T018 [US3] Change the unit tests first: `CreatureGeneratorTests`, `EncounterTreasureGeneratorTests`,
+- [X] T018 [US3] Change the unit tests first: `CreatureGeneratorTests`, `EncounterTreasureGeneratorTests`,
   `EncounterLevelSelectorTests`, `EncounterCharacterGeneratorTests` (for `IsCharacter` only), and
   `ChallengeRatingSelectorTests` under `DnDGen.EncounterGen.Tests.Unit` mock
   `ICollectionDataSelector<CreatureDataSelection>` by key instead of `ITreasureRatesSelector`,
   `SelectAverageForCreature`, and the `Character` name check; see them fail
-- [ ] T019 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: `GenerateFor` keeps
+- [X] T019 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: `GenerateFor` keeps
   `Creature.Name` as the key and sets `EncounterCreature.ChallengeRating` from `CreatureData`;
   `CleanCreatures` sets `Name` and `Description` from the key's row (research R7). `SubCreature` is
   still filled for group creatures only; a variant is now in `Description`
-- [ ] T020 [US3] `DnDGen.EncounterGen/Generators/EncounterTreasureGenerator.cs` reads the rates from
+  - No group member is itself a group, and no group key has a set sub-creature, so the nested
+    random sub-creature branch and the "set sub-creature wins" check go, with their unit tests
+- [X] T020 [US3] `DnDGen.EncounterGen/Generators/EncounterTreasureGenerator.cs` reads the rates from
   `CreatureData` (copying them before the goods and items loops decrement them);
   `EncounterCharacterGenerator` and `DnDGen.EncounterGen/Selectors/EncounterLevelSelector.cs` read
   `IsCharacter` from `CreatureData` (still following `SubCreature` for groups until Phase 5);
   `DnDGen.EncounterGen/Selectors/ChallengeRatingSelector.cs` drops `SelectAverageForCreature`
-- [ ] T021 [US3] Delete `TreasureRates.xml` and its `<EmbeddedResource>`, `ITreasureRatesSelector`,
+  - `ChallengeRatingSelector` then has no use for its collection selector, so it goes.
+    `AverageEncounterLevelsTests` stands a non-character creature in for each creature, as its GUID
+    did, because the level selector now looks every name up
+- [X] T021 [US3] Delete `TreasureRates.xml` and its `<EmbeddedResource>`, `ITreasureRatesSelector`,
   `TreasureRatesSelector`, `TreasureRatesSelection`, `Selectors/TreasureConstants.cs`, the
   `TreasureRates` table name, and their tests (`TreasureRatesTests`, `TreasureRatesSelectorTests`,
   `TreasureRatesSelectionTests`, `TreasureConstantsTests`). Delete the creature collections of
   `AverageChallengeRatings.xml` and their cases in `AverageChallengeRatingsTests`, keeping the 37
   challenge-rating collections the random sub-creature still reads until Phase 5. T016 already
   asserts every value removed
-- [ ] T022 [US1] Run the integration and stress tiers. They must pass, changed only where they read
+- [X] T022 [US1] Run the integration and stress tiers. They must pass, changed only where they read
   a variant's `SubCreature` (now `Description`)
-- [ ] T023 [US4] Verify, and record the coverage row
-- [ ] T024 [US3] Commit and stop: "Read creature data from a table". Wait for the maintainer's
+  - All five tiers pass, Debug and Release; no integration or stress test read a variant's
+    `SubCreature`, so none changed
+- [X] T023 [US4] Verify, and record the coverage row
+- [X] T024 [US3] Commit and stop: "Read creature data from a table". Wait for the maintainer's
   review
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
@@ -348,6 +361,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | `c515c83` (baseline) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Release, five tiers merged with `dotnet-coverage merge` |
 | Guard cases (Phase 1b) | 98.82% (840/850) | 99.29% (278/280) merged; 97.56% (320/328) union | Same uncovered lines and branches. The merged branch total is a merge artefact: see below |
 | Removals (Phase 2) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Nothing removed was compiled or read |
+| Creature data (Phase 3a) | 98.80% (825/835) | 99.33% (296/298) merged; 97.44% (304/312) union | Same 10 uncovered lines and 8 uncovered branches as Phase 2 (shifted 3 lines in `EncounterCharacterGenerator`); the rates dip only because covered code was deleted (15 lines, 16 branches) |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines

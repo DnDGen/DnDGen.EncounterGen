@@ -32,6 +32,9 @@
     <EmbeddedResource Include="Tables\Creatures\AverageEncounterLevels.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Tables\Creatures\CreatureData.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Tables\Creatures\CreatureGroups.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -43,9 +46,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Tables\EncounterLevelModifiers.xml" />
     <EmbeddedResource Include="Tables\Treasures\TreasureGroups.xml">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Tables\Treasures\TreasureRates.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>

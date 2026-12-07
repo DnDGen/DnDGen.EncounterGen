@@ -1,5 +1,7 @@
 ﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 
 namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
@@ -11,12 +13,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         public void EncounterLevelSelectorIsNotASingleton()
         {
             AssertNotSingleton<IEncounterLevelSelector>();
-        }
-
-        [Test]
-        public void TreasureAdjustmentSelectorIsNotASingleton()
-        {
-            AssertNotSingleton<ITreasureRatesSelector>();
         }
 
         [Test]
@@ -35,6 +31,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         public void ItemSelectorIsNotASingleton()
         {
             AssertNotSingleton<IItemSelector>();
+        }
+
+        [Test]
+        public void CreatureDataSelectorIsNotASingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<CreatureDataSelection>>();
         }
 
         [Test]

@@ -1,6 +1,9 @@
 ﻿using DnDGen.CharacterGen.Characters;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
 using NUnit.Framework;
 using System;
@@ -13,19 +16,21 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
     {
         private IEncounterLevelSelector encounterLevelSelector;
         private Mock<IChallengeRatingSelector> mockChallengeRatingSelector;
-        private Mock<IEncounterFormatter> mockEncounterFormatter;
+        private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
         private Encounter encounter;
 
         [SetUp]
         public void Setup()
         {
             mockChallengeRatingSelector = new Mock<IChallengeRatingSelector>();
-            mockEncounterFormatter = new Mock<IEncounterFormatter>();
-            encounterLevelSelector = new EncounterLevelSelector(mockEncounterFormatter.Object, mockChallengeRatingSelector.Object);
+            mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>();
+            encounterLevelSelector = new EncounterLevelSelector(mockCreatureDataSelector.Object, mockChallengeRatingSelector.Object);
 
             encounter = new Encounter();
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(It.IsAny<string>())).Returns((string s) => s);
+            mockCreatureDataSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, It.IsAny<string>()))
+                .Returns((string a, string t, string c) => new CreatureDataSelection { IsCharacter = c == CreatureDataConstants.Character });
             mockChallengeRatingSelector.Setup(s => s.Select(It.IsAny<string>())).Returns((string s) => Parse(s));
             mockChallengeRatingSelector.Setup(s => s.Select(It.IsAny<double>())).Returns((double d) => Parse(d));
         }
@@ -1218,8 +1223,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             encounter.Characters.Last().Class.Level = 66;
             encounter.Characters.Last().Race.ChallengeRating = 123;
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("creature")).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("other creature")).Returns(CreatureDataConstants.Character);
+            mockCreatureDataSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, "creature"))
+                .Returns(new CreatureDataSelection { IsCharacter = true });
+            mockCreatureDataSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, "other creature"))
+                .Returns(new CreatureDataSelection { IsCharacter = true });
 
             var encounterLevel = encounterLevelSelector.Select(encounter);
             Assert.That(encounterLevel, Is.EqualTo(189));

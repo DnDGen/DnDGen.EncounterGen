@@ -1,4 +1,7 @@
 ﻿using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Selectors.Collections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +12,12 @@ namespace DnDGen.EncounterGen.Selectors
     {
         private const double EncounterLevelCoefficient = 2.885;
 
-        private readonly IEncounterFormatter encounterFormatter;
+        private readonly ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
         private readonly IChallengeRatingSelector challengeRatingSelector;
 
-        public EncounterLevelSelector(IEncounterFormatter encounterFormatter, IChallengeRatingSelector challengeRatingSelector)
+        public EncounterLevelSelector(ICollectionDataSelector<CreatureDataSelection> creatureDataSelector, IChallengeRatingSelector challengeRatingSelector)
         {
-            this.encounterFormatter = encounterFormatter;
+            this.creatureDataSelector = creatureDataSelector;
             this.challengeRatingSelector = challengeRatingSelector;
         }
 
@@ -91,8 +94,8 @@ namespace DnDGen.EncounterGen.Selectors
             if (creature == null)
                 return false;
 
-            var name = encounterFormatter.SelectNameFrom(creature.Name);
-            if (name == CreatureDataConstants.Character)
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature.Name);
+            if (creatureData.IsCharacter)
                 return true;
 
             return IsCharacter(creature.SubCreature);

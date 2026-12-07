@@ -51,7 +51,9 @@ appear alone (`Character[1]#Ghost#`) and with a description and class
 - **Decision**: `CreatureData` holds each creature's public `Name` and `Description` directly.
   They are what `CleanCreature` produces today, except that the sub-creature is appended to the
   description, joined with `, `: `Aboleth$Mage$` → `Aboleth` / `Mage`; `Elemental(Air)$Elder$` →
-  `Elemental` / `Air, Elder`; `Character(Doctor)[3]@Adept@` → `Character` / `Doctor`.
+  `Elemental` / `Air, Elder`; `Character(Doctor)[3]@Adept@` → `Character` / `Doctor`. The one
+  nested sub-creature flattens: `Skeleton$Red dragon$Young adult$$` → `Skeleton` /
+  `Red dragon, Young adult`.
 - **Rationale**: Q1 removes `SubCreature` and makes variants descriptions. Writing the cleaned
   name and description into the table means nothing is parsed at run time, and every other
   consumer-visible value stays the same.

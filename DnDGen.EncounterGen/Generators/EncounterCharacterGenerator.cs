@@ -8,6 +8,8 @@ using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
@@ -22,7 +24,8 @@ namespace DnDGen.EncounterGen.Generators
         Dice dice,
         IEncounterFormatter encounterFormatter,
         JustInTimeFactory justInTimeFactory,
-        ICharacterGenerator characterGenerator) : IEncounterCharacterGenerator
+        ICharacterGenerator characterGenerator,
+        ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : IEncounterCharacterGenerator
     {
         public IEnumerable<Character> GenerateFrom(IEnumerable<EncounterCreature> creatures)
         {
@@ -56,8 +59,8 @@ namespace DnDGen.EncounterGen.Generators
 
         private bool IsCharacter(string creature)
         {
-            var name = encounterFormatter.SelectNameFrom(creature);
-            return name == CreatureDataConstants.Character;
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature);
+            return creatureData.IsCharacter;
         }
 
         private Character GenerateCharacter(EncounterCreature creature)

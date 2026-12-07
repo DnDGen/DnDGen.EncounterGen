@@ -20,7 +20,7 @@ namespace DnDGen.EncounterGen.Generators
 {
     internal class EncounterTreasureGenerator : IEncounterTreasureGenerator
     {
-        private readonly ITreasureRatesSelector treasureAdjustmentSelector;
+        private readonly ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
         private readonly IPercentileSelector percentileSelector;
         private readonly ICollectionSelector collectionSelector;
         private readonly IItemSelector itemSelector;
@@ -29,9 +29,9 @@ namespace DnDGen.EncounterGen.Generators
         private readonly IGoodsGenerator goodsGenerator;
         private readonly IItemsGenerator itemsGenerator;
 
-        public EncounterTreasureGenerator(ITreasureRatesSelector treasureAdjustmentSelector, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IItemSelector itemSelector, JustInTimeFactory justInTimeFactory, ICoinGenerator coinGenerator, IGoodsGenerator goodsGenerator, IItemsGenerator itemsGenerator)
+        public EncounterTreasureGenerator(ICollectionDataSelector<CreatureDataSelection> creatureDataSelector, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IItemSelector itemSelector, JustInTimeFactory justInTimeFactory, ICoinGenerator coinGenerator, IGoodsGenerator goodsGenerator, IItemsGenerator itemsGenerator)
         {
-            this.treasureAdjustmentSelector = treasureAdjustmentSelector;
+            this.creatureDataSelector = creatureDataSelector;
             this.percentileSelector = percentileSelector;
             this.collectionSelector = collectionSelector;
             this.itemSelector = itemSelector;
@@ -59,35 +59,35 @@ namespace DnDGen.EncounterGen.Generators
         private Treasure GenerateFor(EncounterCreature creature, int level)
         {
             var creatureName = GetCreatureNameForTreasure(creature.Creature);
-            var treasureRates = treasureAdjustmentSelector.SelectFor(creatureName);
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName);
 
             var treasure = new Treasure();
-            treasure.Coin = GetCoin(treasureRates, level);
-            treasure.Goods = GetGoods(treasureRates, level);
-            treasure.Items = GetItems(treasureRates, level, creatureName, creature.Quantity);
+            treasure.Coin = GetCoin(creatureData.CoinRate, level);
+            treasure.Goods = GetGoods(creatureData.GoodsRate, level);
+            treasure.Items = GetItems(creatureData.ItemsRate, level, creatureName, creature.Quantity);
 
             return treasure;
         }
 
-        private Coin GetCoin(TreasureRatesSelection treasureRates, int level)
+        private Coin GetCoin(double coinRate, int level)
         {
             var coin = coinGenerator.GenerateAtLevel(level);
 
-            var rawQuantity = treasureRates.Coin * coin.Quantity;
+            var rawQuantity = coinRate * coin.Quantity;
             coin.Quantity = Convert.ToInt32(rawQuantity);
 
             return coin;
         }
 
-        private IEnumerable<Good> GetGoods(TreasureRatesSelection treasureRates, int level)
+        private IEnumerable<Good> GetGoods(double goodsRate, int level)
         {
             var goods = new List<Good>();
 
-            while (treasureRates.Goods > 0)
+            while (goodsRate > 0)
             {
                 //INFO: The rate here might be 25%, meaning only 25% of creatures should have treasure.
                 //The percentile selector wants a threshold, where above is true. So 25% likelihood would translate to threshold of 75%
-                var threshold = 1 - treasureRates.Goods;
+                var threshold = 1 - goodsRate;
                 var hasGoods = percentileSelector.SelectFrom(threshold);
 
                 if (hasGoods)
@@ -96,21 +96,21 @@ namespace DnDGen.EncounterGen.Generators
                     goods.AddRange(generatedGoods);
                 }
 
-                treasureRates.Goods--;
+                goodsRate--;
             }
 
             return goods;
         }
 
-        private IEnumerable<Item> GetItems(TreasureRatesSelection treasureRates, int level, string creatureName, int quantity)
+        private IEnumerable<Item> GetItems(double itemsRate, int level, string creatureName, int quantity)
         {
             var items = new List<Item>();
 
-            while (treasureRates.Items > 0)
+            while (itemsRate > 0)
             {
                 //INFO: The rate here might be 25%, meaning only 25% of creatures should have treasure.
                 //The percentile selector wants a threshold, where above is true. So 25% likelihood would translate to threshold of 75%
-                var threshold = 1 - treasureRates.Items;
+                var threshold = 1 - itemsRate;
                 var hasItems = percentileSelector.SelectFrom(threshold);
 
                 if (hasItems)
@@ -119,7 +119,7 @@ namespace DnDGen.EncounterGen.Generators
                     items.AddRange(generatedItems);
                 }
 
-                treasureRates.Items--;
+                itemsRate--;
             }
 
             var setItems = GetSetItems(creatureName, quantity);

@@ -1,8 +1,5 @@
 ﻿using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
-using DnDGen.EncounterGen.Tables;
-using DnDGen.Infrastructure.Selectors.Collections;
-using Moq;
 using NUnit.Framework;
 using System;
 using System.Linq;
@@ -13,45 +10,11 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
     public class ChallengeRatingSelectorTests
     {
         private IChallengeRatingSelector challengeRatingSelector;
-        private Mock<ICollectionSelector> mockCollectionSelector;
 
         [SetUp]
         public void Setup()
         {
-            mockCollectionSelector = new Mock<ICollectionSelector>();
-            challengeRatingSelector = new ChallengeRatingSelector(mockCollectionSelector.Object);
-        }
-
-        [Test]
-        public void SelectAverageChallengeRatingForCreature()
-        {
-            var creature = Guid.NewGuid().ToString();
-            var averageChallengeRating = Guid.NewGuid().ToString();
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, creature)).Returns([averageChallengeRating]);
-
-            var challengeRating = challengeRatingSelector.SelectAverageForCreature(creature);
-            Assert.That(challengeRating, Is.EqualTo(averageChallengeRating));
-        }
-
-        [Test]
-        public void ThrowExceptionIfNoChallengeRating()
-        {
-            var creature = Guid.NewGuid().ToString();
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, creature)).Returns(Enumerable.Empty<string>());
-
-            Assert.That(() => challengeRatingSelector.SelectAverageForCreature(creature), Throws.Exception);
-        }
-
-        [Test]
-        public void ThrowExceptionIfMultipleChallengeRatings()
-        {
-            var creature = Guid.NewGuid().ToString();
-            var averageChallengeRating = Guid.NewGuid().ToString();
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, creature))
-                .Returns([averageChallengeRating, "other challenge rating"]);
-
-            Assert.That(() => challengeRatingSelector.SelectAverageForCreature(creature), Throws.Exception);
+            challengeRatingSelector = new ChallengeRatingSelector();
         }
 
         [TestCase(ChallengeRatingConstants.OneTenth, .1)]

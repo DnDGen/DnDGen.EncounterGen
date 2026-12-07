@@ -17,7 +17,7 @@ entry.
 | 2 | `ChallengeRating` | string | `17` | Fractions stay strings (`1/2`) |
 | 3 | `IsCharacter` | bool | `False` | `True` → a `CharacterData` row exists |
 | 4 | `IsGroup` | bool | `False` | `True` → a `CreatureGroups` member collection exists |
-| 5 | `CoinRate` | double | `2` | Invariant culture |
+| 5 | `CoinRate` | double | `2` | `Convert.ToDouble`, no culture, as CreatureGen (I.1) |
 | 6 | `GoodsRate` | double | `2` | |
 | 7 | `ItemsRate` | double | `2` | |
 
