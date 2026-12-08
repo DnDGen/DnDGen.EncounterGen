@@ -195,7 +195,7 @@ verifier's key-reading checks leave the public contract.
   `IEncounterVerifier`) keeps `ValidEncounterExists(EncounterSpecifications)`; the internal
   `ICreatureTypeFilter.Matches` replaces `CreatureIsValid` and `EncounterIsValid(creatures)`; the
   generated-encounter check (valid level, a matching creature) moves into `EncounterGenerator`
-- [ ] T024j Delete the `IEncounterCollectionSelector.SelectPossible…` methods and the wildcard
+- [X] T024j Delete the `IEncounterCollectionSelector.SelectPossible…` methods and the wildcard
   branches of `SelectPossibleEncountersFrom`, unreachable since T024f, with their unit tests
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
@@ -414,6 +414,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Removals (Phase 2) | 98.82% (840/850) | 99.37% (314/316) merged; 97.56% (320/328) union | Nothing removed was compiled or read |
 | Creature data (Phase 3a) | 98.80% (825/835) | 99.33% (296/298) merged; 97.44% (304/312) union | Same 10 uncovered lines and 8 uncovered branches as Phase 2 (shifted 3 lines in `EncounterCharacterGenerator`); the rates dip only because covered code was deleted (15 lines, 16 branches) |
 | Internal creature key (Phase 3a review) | 98.81% (830/840) | 99.32% (292/294) merged; 97.40% (300/308) union | Same 10 uncovered lines and 8 uncovered branches as Phase 3a; `CleanCreatures` and its branches are gone |
+| Validator, type filter, and selector cleanup (Phase 3a review) | 98.76% (636/644) | 99.17% (238/240) merged; 97.58% (242/248) union | The same gaps as before less the two in the deleted wildcard branches of `SelectPossibleEncountersFrom`; 8 lines and 6 branches uncovered |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines

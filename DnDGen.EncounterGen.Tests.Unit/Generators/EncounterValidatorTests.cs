@@ -37,28 +37,14 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private void SetupEncounter(string encounter, int setupLevel)
         {
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom(
-                    It.IsAny<string>(),
-                    It.IsAny<string>(),
-                    It.IsAny<string>(),
-                    setupLevel,
-                    It.IsAny<bool>(),
-                    It.IsAny<bool>(),
-                    It.IsAny<string[]>()))
+                .Setup(s => s.SelectPossibleEncountersFrom(It.Is<EncounterSpecifications>(es => es.Level == setupLevel)))
                 .Returns([encounter]);
         }
 
         private void SetupEncounterWithFilters(string encounter, int setupLevel)
         {
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom(
-                    It.IsAny<string>(),
-                    It.IsAny<string>(),
-                    It.IsAny<string>(),
-                    setupLevel,
-                    It.IsAny<bool>(),
-                    It.IsAny<bool>(),
-                    specifications.CreatureTypeFilters.ToArray()))
+                .Setup(s => s.SelectPossibleEncountersFrom(It.Is<EncounterSpecifications>(es => es.Level == setupLevel && es.CreatureTypeFilters.SequenceEqual(specifications.CreatureTypeFilters))))
                 .Returns([encounter]);
         }
 
@@ -167,11 +153,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [TestCase(false, false)]
         public void ValidEncounterExists_ReturnsTrue_WhenThereIsAnEncounter(bool aquatic, bool underground)
         {
+            var specifications = Specifications(aquatic, underground);
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 29, aquatic, underground, "filter 1", "filter 2"))
+                .Setup(s => s.SelectPossibleEncountersFrom(specifications))
                 .Returns(["my encounter"]);
 
-            var exists = encounterValidator.ValidEncounterExists(Specifications(aquatic, underground));
+            var exists = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(exists, Is.True);
         }
 
@@ -181,11 +168,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [TestCase(false, false)]
         public void ValidEncounterExists_ReturnsFalse_WhenThereIsNoEncounter(bool aquatic, bool underground)
         {
+            var specifications = Specifications(aquatic, underground);
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 29, aquatic, underground, "filter 1", "filter 2"))
+                .Setup(s => s.SelectPossibleEncountersFrom(specifications))
                 .Returns([]);
 
-            var exists = encounterValidator.ValidEncounterExists(Specifications(aquatic, underground));
+            var exists = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(exists, Is.False);
         }
 

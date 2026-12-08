@@ -10,14 +10,7 @@ namespace DnDGen.EncounterGen.Generators
             if (!encounterSpecifications.IsValid())
                 return false;
 
-            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(
-                encounterSpecifications.Environment,
-                encounterSpecifications.Temperature,
-                encounterSpecifications.TimeOfDay,
-                encounterSpecifications.Level,
-                encounterSpecifications.AllowAquatic,
-                encounterSpecifications.AllowUnderground,
-                encounterSpecifications.CreatureTypeFilters.ToArray());
+            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(encounterSpecifications);
 
             return possibleEncounters.Any();
         }
