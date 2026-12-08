@@ -7,19 +7,26 @@ namespace DnDGen.EncounterGen.Selectors
 {
     internal class CreatureTypeFilter(ICollectionSelector collectionSelector) : ICreatureTypeFilter
     {
-        public bool Matches(string creature, IEnumerable<string> creatureTypes)
+        public IEnumerable<string> Matches(IEnumerable<string> creatures, IEnumerable<string> creatureTypes)
         {
             if (!creatureTypes.Any())
-                return true;
+                return creatures;
 
+            var creaturesOfTypes = new HashSet<string>();
             foreach (var creatureType in creatureTypes)
             {
                 var creaturesOfType = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, creatureType);
-                if (creaturesOfType.Contains(creature))
-                    return true;
+                creaturesOfTypes.UnionWith(creaturesOfType);
             }
 
-            return false;
+            var matchingCreatures = new List<string>();
+            foreach (var creature in creatures)
+            {
+                if (creaturesOfTypes.Contains(creature))
+                    matchingCreatures.Add(creature);
+            }
+
+            return matchingCreatures;
         }
     }
 }

@@ -87,8 +87,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(specifications)).Returns(true);
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == EncounterLevel))).Returns(true);
-            mockCreatureTypeFilter.Setup(f => f.Matches(It.IsAny<string>(), It.IsAny<IEnumerable<string>>())).Returns(true);
-            mockCreatureTypeFilter.Setup(f => f.Matches(It.Is<string>(c => c.Contains("wrong")), It.IsAny<IEnumerable<string>>())).Returns(false);
+            mockCreatureTypeFilter
+                .Setup(f => f.Matches(It.IsAny<IEnumerable<string>>(), It.IsAny<IEnumerable<string>>()))
+                .Returns((IEnumerable<string> cc, IEnumerable<string> tt) => cc.Where(c => !c.Contains("wrong")));
 
             mockEncounterTreasureGenerator.Setup(g => g.GenerateFor(It.IsAny<IEnumerable<EncounterCreature>>(), It.IsAny<int>())).Returns(Enumerable.Empty<Treasure>());
             mockEncounterTreasureGenerator.Setup(g => g.GenerateFor(creatures, actualEncounterLevel)).Returns(treasures);
@@ -374,7 +375,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void EncounterMustMatchTheRequestedCreatureTypes()
         {
             specifications.CreatureTypeFilters = ["type"];
-            mockCreatureTypeFilter.Setup(f => f.Matches("creature", specifications.CreatureTypeFilters)).Returns(true).Verifiable();
+            mockCreatureTypeFilter
+                .Setup(f => f.Matches(It.Is<IEnumerable<string>>(cc => cc.SequenceEqual(new[] { "creature" })), specifications.CreatureTypeFilters))
+                .Returns(["creature"])
+                .Verifiable();
 
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter.Creatures, Is.EqualTo(creatures));

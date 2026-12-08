@@ -11,6 +11,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
     {
         private ICreatureTypeFilter creatureTypeFilter;
         private Mock<ICollectionSelector> mockCollectionSelector;
+        private string[] creatures;
 
         [SetUp]
         public void Setup()
@@ -18,35 +19,45 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             mockCollectionSelector = new Mock<ICollectionSelector>(MockBehavior.Strict);
             creatureTypeFilter = new CreatureTypeFilter(mockCollectionSelector.Object);
 
+            creatures = ["creature", "other creature", "another creature", "wrong creature"];
+
             mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "type")).Returns(["creature", "other creature"]);
             mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "other type")).Returns(["other creature", "another creature"]);
         }
 
         [Test]
-        public void Matches_AnyCreature_WhenNoTypes()
+        public void Matches_AllCreatures_WhenNoTypes()
         {
-            var matches = creatureTypeFilter.Matches("wrong creature", []);
-            Assert.That(matches, Is.True);
+            var matches = creatureTypeFilter.Matches(creatures, []);
+            Assert.That(matches, Is.EqualTo(creatures));
         }
 
-        [TestCase("creature", true)]
-        [TestCase("other creature", true)]
-        [TestCase("another creature", false)]
-        [TestCase("wrong creature", false)]
-        public void Matches_CreatureOfType(string creature, bool expected)
+        [Test]
+        public void Matches_CreaturesOfType()
         {
-            var matches = creatureTypeFilter.Matches(creature, ["type"]);
-            Assert.That(matches, Is.EqualTo(expected));
+            var matches = creatureTypeFilter.Matches(creatures, ["type"]);
+            Assert.That(matches, Is.EqualTo(new[] { "creature", "other creature" }));
         }
 
-        [TestCase("creature", true)]
-        [TestCase("other creature", true)]
-        [TestCase("another creature", true)]
-        [TestCase("wrong creature", false)]
-        public void Matches_CreatureOfAnyType(string creature, bool expected)
+        [Test]
+        public void Matches_CreaturesOfAnyType()
         {
-            var matches = creatureTypeFilter.Matches(creature, ["type", "other type"]);
-            Assert.That(matches, Is.EqualTo(expected));
+            var matches = creatureTypeFilter.Matches(creatures, ["type", "other type"]);
+            Assert.That(matches, Is.EqualTo(new[] { "creature", "other creature", "another creature" }));
+        }
+
+        [Test]
+        public void Matches_NoCreatures_WhenNoneAreOfType()
+        {
+            var matches = creatureTypeFilter.Matches(["wrong creature", "other wrong creature"], ["type", "other type"]);
+            Assert.That(matches, Is.Empty);
+        }
+
+        [Test]
+        public void Matches_KeepsRepeatedCreatures()
+        {
+            var matches = creatureTypeFilter.Matches(["creature", "wrong creature", "creature"], ["type"]);
+            Assert.That(matches, Is.EqualTo(new[] { "creature", "creature" }));
         }
     }
 }

@@ -64,13 +64,10 @@ namespace DnDGen.EncounterGen.Generators
             if (!EncounterSpecifications.LevelIsValid(level))
                 return false;
 
-            foreach (var creature in encounter.Creatures)
-            {
-                if (creatureTypeFilter.Matches(creature.Creature.Key, creatureTypes))
-                    return true;
-            }
+            var creatures = encounter.Creatures.Select(c => c.Creature.Key);
+            var matchingCreatures = creatureTypeFilter.Matches(creatures, creatureTypes);
 
-            return false;
+            return matchingCreatures.Any();
         }
 
         private Encounter GenerateEncounter(EncounterSpecifications encounterSpecifications)

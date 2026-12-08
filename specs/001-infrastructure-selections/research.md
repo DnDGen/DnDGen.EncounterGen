@@ -221,7 +221,16 @@ level modifier until encounters exist at the modified level, and rerolls the who
 its actual level is valid and a creature matches the type filter; the stress tests draw
 specifications until one is valid.
 
-- **What the tables say** (scratchpad script over today's tables, 2,837 encounters):
+- **What the tables say** (a scratchpad script over today's tables, 2,837 encounters, and a
+  throwaway test through the validator, 2026-12-08):
+  - Unfiltered, every environment, temperature, time of day, and aquatic and underground choice
+    has encounters at levels 1–29; only level 30 has none (no encounter averages level 30). That is
+    all 216 invalid unfiltered specifications of 6,480.
+  - Every valid unfiltered specification has at least one valid type filter (Undead is valid in all
+    of them); the other types are invalid in 1,100 (Humanoid) to 6,088 (Fey) of the 6,264.
+  - The level modifier (−5 to +5) lands on an invalid level in 4.5% of draws unfiltered (3.9% fall
+    outside 1–30 near the ends of the range, 0.6% land on 30) and 11.3% filtered (4.0% outside
+    1–30, 7.2% on a level with no encounter of the type).
   - No encounter can roll zero creatures (69 have a creature that can roll 0, never all of them).
   - Five encounters are in a creature type's encounter group but can roll none of that type:
     *Ravid (with Animated Objects)* for Construct (every animated object roll can be 0), and the
@@ -230,30 +239,32 @@ specifications until one is valid.
   - With every roll at its maximum, the highest actual level of any encounter is 29 (counting a
     character's level as its CR; metarace adjustments are not counted), so a valid level 1–30 is
     not at risk today, with one level of headroom.
-  - The validator costs about 0.12 ms a call: all 6,480 unfiltered specifications in 0.76 s (6,264
-    valid, 97%), all 103,680 with a type filter in 12 s (44,650 valid, 43%).
+  - The validator costs about 0.12 ms a call.
 - **Proposal, generator**:
-  1. Level modifier: check each of the 11 modifiers (−5 to +5) for encounters at `Level + m`
-     (about 1.3 ms), keep the valid ones, and pick by the table's weights. The draw-until-valid loop
-     picks from exactly that conditional distribution, so nothing changes for users. The percentile
-     selector can't pick among a subset, so `EncounterLevelModifiers` becomes a collection with each
-     modifier repeated by its percentile width (2, 6, 7, 8, 9, 50, 4, 4, 4, 3, 3), filtered and
-     passed to `ICollectionSelector.SelectRandomFrom`. (Alternative: a filtered percentile pick in
+  1. Level modifier: check the 11 modifiers for encounters at `Level + m` (about 1.3 ms), keep the
+     valid ones, and pick by the table's weights. Drawing until valid picks from exactly that
+     conditional distribution, so the odds don't change. The percentile selector can't pick among a
+     subset, so `EncounterLevelModifiers` becomes a collection with each modifier repeated by its
+     percentile width (2, 6, 7, 8, 9, 50, 4, 4, 4, 3, 3), filtered and passed to
+     `ICollectionSelector.SelectRandomFrom`. (Alternative: a filtered percentile pick in
      DnDGen.Infrastructure.)
-  2. Type filters: an encounter belongs to a type's encounter group only if it always has a
-     creature of that type, computed by a tables test from each roll's minimum; the five encounters
-     above leave those groups (they still occur unfiltered). The generator then needs no check, and
-     `ICreatureTypeFilter` has no production caller left.
+  2. Type filters, the maintainer's suggestion: when the caller asks for creature types,
+     `CreatureGenerator` rolls the encounter as usual, and only if no creature of those types rolled
+     any does it set one of them (picked at random) to 1. `ICreatureTypeFilter.Matches(creatures,
+     types)` gives the candidates. Today this can only touch the five encounters above, and only on
+     the rolls that would have been rerolled. (Rejected: every creature of the type rolls at least
+     1, which would also change encounters that already have one; dropping the five from the type
+     groups, which loses them under a filter.)
   3. Actual level: a tables test asserts every encounter's highest possible actual level is at most
      30 (with characters' real CRs from `CharacterData` after Phase 3b), and the check goes.
   4. "No creatures": a tables test asserts every encounter always rolls at least one creature.
   With those, `Generate` is straight-line: one modifier pick, one encounter pick, one creature roll.
-- **Proposal, stress tests**: the specification space is small and enumerable, so the stress tests
-  enumerate it through the public `ValidEncounterExists` once (`OneTimeSetUp`), keep the valid
-  specifications, and draw from that list, with no retry. Unfiltered costs 0.76 s; with filters,
-  either all at once (12 s) or one filter at a time when first drawn (about 0.75 s each).
-- **The selector's return** (question 3): nothing uses the list `SelectPossibleEncountersFrom`
-  returns; the validator only asks `.Any()`. It should return `bool` (say `EncounterExists`), which
-  also lets it stop at the first valid encounter. The generator's modifier pick (1) asks the same
-  question per level, and `SelectRandomEncounterFrom` keeps its own list.
+- **Proposal, stress tests**: no enumeration. A tables test asserts every unfiltered specification
+  at levels 1–29 is valid, so the stress tests draw environment, temperature, time of day, aquatic,
+  underground, and a level 1–29 freely, with no check. With a filter, they check the 15 types for
+  that specification (about 2 ms) and pick among the valid ones, which always include Undead.
+- **The selector's return**: nothing uses the list `SelectPossibleEncountersFrom` returns; the
+  validator only asks `.Any()`. It should return `bool` (say `EncounterExists`), which also lets it
+  stop at the first valid encounter. The modifier pick (1) asks the same question per level, and
+  `SelectRandomEncounterFrom` keeps its own list.
 - **Decision**: open.

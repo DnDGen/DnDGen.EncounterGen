@@ -1416,7 +1416,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             Assert.That(encounter, Is.EqualTo("my random encounter"));
             AssertEncounterWeight(["specific underground encounter", "land encounter", "any encounter", "underground encounter"], [], ["extraplanar encounter"]);
-            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay), "Specifications changed");
+            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay).And.Not.EqualTo(EnvironmentConstants.TimesOfDay.Night), "Specifications changed");
         }
 
         [Test]
@@ -1449,7 +1449,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             Assert.That(encounter, Is.EqualTo("my random encounter"));
             AssertEncounterWeight(["specific environment encounter", "land encounter", "any encounter"], ["underground encounter"], ["extraplanar encounter"]);
-            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay), "Specifications changed");
+            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay).And.Not.EqualTo(EnvironmentConstants.TimesOfDay.Night), "Specifications changed");
         }
 
         [Test]
@@ -2143,7 +2143,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             specifications.AllowUnderground = true;
 
             encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
-            Assert.That(specifications.TimeOfDay, Is.EqualTo("time of day"));
+            Assert.That(specifications.TimeOfDay, Is.EqualTo("time of day").And.Not.EqualTo(EnvironmentConstants.TimesOfDay.Night));
         }
 
         private static EncounterSpecifications AllSetSpecifications() => new()

@@ -200,6 +200,9 @@ verifier's key-reading checks leave the public contract.
 - [X] T024k No method call nested in another's arguments or hidden in a LINQ lambda (loops in
   `CreatureTypeFilter` and the generator's reroll condition); the encounter selector no longer sets
   the caller's `TimeOfDay` to night underground, and the night tests assert it is unchanged
+- [X] T024l `ICreatureTypeFilter.Matches(creatures, creatureTypes)` returns the creatures of those
+  types, so callers don't loop; the one-creature form had no caller left and goes. The no-change
+  tests also assert the time of day is not night
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 
@@ -419,6 +422,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Internal creature key (Phase 3a review) | 98.81% (830/840) | 99.32% (292/294) merged; 97.40% (300/308) union | Same 10 uncovered lines and 8 uncovered branches as Phase 3a; `CleanCreatures` and its branches are gone |
 | Validator, type filter, and selector cleanup (Phase 3a review) | 98.76% (636/644) | 99.17% (238/240) merged; 97.58% (242/248) union | The same gaps as before less the two in the deleted wildcard branches of `SelectPossibleEncountersFrom`; 8 lines and 6 branches uncovered |
 | No nested calls; no input mutation (Phase 3a review) | 98.78% (647/655) | 99.19% (246/248) merged; 97.66% (250/256) union | Same gaps (one shifted 5 lines in `EncounterCollectionSelector`); the loops add covered lines and branches |
+| Type filter over creatures (Phase 3a review) | 98.78% (649/657) | 98.79% (245/248) merged; 97.66% (250/256) union | Same gaps; the merged branch total moves between runs, the union does not |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
