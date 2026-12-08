@@ -366,8 +366,20 @@ expansion; integration tests see members with the group in their description.
 - [ ] T056 [US2] Confirm SC-001: a search of `DnDGen.EncounterGen` for `EncounterFormatter`,
   `TreasureRatesSelector`, `AverageChallengeRatings`, `SubCreature`, `RequiresSubcreature`, and
   `/`-splitting finds nothing; record the result here
+- [ ] T056a Remove the last regeneration loop in `EncounterGenerator.Generate` (research R13,
+  items 2–4; after Phases 3b and 5, because characters' real CRs and the groups change what an
+  encounter can roll). Unit tests first; get the maintainer's agreement on R13 before starting:
+  - A tables test asserts every encounter's highest possible actual level is at most 30, with
+    characters' CRs from `CharacterData`, and `MeetsSpecifications` drops the level check
+  - A tables test asserts every encounter always rolls at least one creature
+  - With creature type filters, `CreatureGenerator` sets one creature of those types (picked at
+    random from `ICreatureTypeFilter.Filter`) to 1 when none rolled any, so the filter check goes
+  - With both checks gone, `MeetsSpecifications` and the `while` loop go: one modifier draw, one
+    encounter pick, one creature roll
+- [ ] T056b `IEncounterCollectionSelector.SelectPossibleEncountersFrom` returns `bool` (say
+  `EncounterExists`) and stops at the first valid encounter (research R13), if the maintainer agrees
 - [ ] T057 [US4] Verify, and record the coverage row
-- [ ] T058 Commit and stop: "Remove the encounter formatter". Wait for the maintainer's review
+- [ ] T058 Commit and stop: "Remove the encounter formatter and the regeneration loop". Wait for the maintainer's review
 
 ## Phase 7: Polish: release (commit 7)
 

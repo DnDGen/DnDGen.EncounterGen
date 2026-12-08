@@ -284,6 +284,6 @@ specifications until one is valid.
 - **Decision, stress tests** (maintainer, 2026-12-08): the stress tests draw a level from 1–29 and
   assert the unfiltered specification is valid (no redraw). With a filter, they check the 15 types
   for that specification and pick among the valid ones.
-- **Decision, the rest** (2–4, the selector's return): open. Until 2 and 3 land, `Generate` still
-  regenerates the whole encounter when its rolled level is outside 1–30 or no creature matches the
-  filter.
+- **Decision, the rest** (2–4, the selector's return): open; tasks T056a and T056b in Phase 6.
+  Until 2 and 3 land, `Generate` still regenerates the whole encounter when its rolled level is
+  outside 1–30 or no creature matches the filter.
