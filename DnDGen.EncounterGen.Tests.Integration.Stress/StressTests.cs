@@ -16,7 +16,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
     {
         protected Dice dice;
         protected ICollectionSelector collectionSelector;
-        protected IEncounterVerifier encounterVerifier;
+        protected IEncounterValidator encounterValidator;
 
         protected Stressor stressor;
 
@@ -94,7 +94,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
         {
             dice = GetNewInstanceOf<Dice>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            encounterValidator = GetNewInstanceOf<IEncounterValidator>();
         }
 
         //EncounterGen tells consumers only whether a valid encounter exists for some specifications,
@@ -106,7 +106,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             for (var attempt = 0; attempt < maxAttempts; attempt++)
             {
                 var specifications = DrawSpecifications(level, environment, temperature, timeOfDay, useFilter);
-                if (encounterVerifier.ValidEncounterExists(specifications))
+                if (encounterValidator.ValidEncounterExists(specifications))
                     return specifications;
             }
 

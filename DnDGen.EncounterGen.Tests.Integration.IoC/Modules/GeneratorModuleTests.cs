@@ -38,12 +38,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void EncounterVerifierIsNotASingleton()
-        {
-            AssertNotSingleton<IEncounterVerifier>();
-        }
-
-        [Test]
         public void EncounterValidatorIsNotASingleton()
         {
             AssertNotSingleton<IEncounterValidator>();

@@ -3,7 +3,7 @@
 namespace DnDGen.EncounterGen.Tests.Integration.Stress
 {
     [TestFixture]
-    public class EncounterVerifierTests : StressTests
+    public class EncounterValidatorTests : StressTests
     {
         [Test]
         public void StressEncounterVerification()
@@ -20,7 +20,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
         private void VerifyRandomEncounter(bool withFilter)
         {
             var specifications = DrawSpecifications(useFilter: withFilter);
-            var isValid = encounterVerifier.ValidEncounterExists(specifications);
+            var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.True.Or.False);
         }
     }

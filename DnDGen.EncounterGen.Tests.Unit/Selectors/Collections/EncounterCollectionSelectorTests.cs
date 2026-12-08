@@ -2143,7 +2143,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom();
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -2263,7 +2263,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom();
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -2380,7 +2380,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(environment: "environment");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -2499,7 +2499,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(environment: "environment");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -2589,7 +2589,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(temperature: "temperature");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -2681,7 +2681,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(temperature: "temperature");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -2798,7 +2798,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(timeOfDay: "time of day");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -2917,7 +2917,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(timeOfDay: "time of day");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -3034,7 +3034,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(level: 783);
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -3151,7 +3151,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(level: 783);
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -3269,7 +3269,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(allowAquatic: aquatic);
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -3390,7 +3390,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(allowAquatic: aquatic);
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -3508,7 +3508,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(allowUnderground: underground);
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -3629,7 +3629,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(allowUnderground: underground);
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -3748,7 +3748,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(filters: new[] { "filter 1" });
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -3868,7 +3868,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(filters: new[] { "filter 1" });
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -3988,7 +3988,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(filters: new[] { "filter 1", "filter 2" });
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -4109,7 +4109,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(filters: new[] { "filter 1", "filter 2" });
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -4175,7 +4175,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
                 allowAquatic: false,
                 filters: new[] { "filter 1", "filter 2" });
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -4240,7 +4240,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
                 allowAquatic: false,
                 filters: new[] { "filter 1", "filter 2" });
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 
@@ -4291,7 +4291,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom("environment", "temperature", "time of day", 783, false, false, "filter 1", "filter 2");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
         }
 
@@ -4350,7 +4350,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
                 "filter 1",
                 "filter 2");
 
-            //INFO: Since this method is only used in the EncounterVerifier, and immediately followed with .Any(), we will not assert contents
+            //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
         }
 

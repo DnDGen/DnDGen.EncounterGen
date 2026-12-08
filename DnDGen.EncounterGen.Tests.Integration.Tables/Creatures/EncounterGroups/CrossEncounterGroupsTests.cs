@@ -1,4 +1,4 @@
-﻿using DnDGen.EncounterGen.Generators;
+﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Tables;
@@ -10,13 +10,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
     [TestFixture]
     public class CrossEncounterGroupsTests : EncounterGroupsTableTests
     {
-        private IEncounterValidator encounterVerifier;
+        private ICreatureTypeFilter creatureTypeFilter;
         private IEncounterCollectionSelector encounterCollectionSelector;
 
         [SetUp]
         public void Setup()
         {
-            encounterVerifier = GetNewInstanceOf<IEncounterValidator>();
+            creatureTypeFilter = GetNewInstanceOf<ICreatureTypeFilter>();
             encounterCollectionSelector = GetNewInstanceOf<IEncounterCollectionSelector>();
         }
 
@@ -145,7 +145,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
             var allCreatures = GetAllCreaturesFromEncounters();
             allCreatures = allCreatures.Except(excludedCreatures);
 
-            var creaturesWithType = allCreatures.Where(c => encounterVerifier.CreatureIsValid(c, types));
+            var creaturesWithType = allCreatures.Where(c => creatureTypeFilter.Matches(c, types));
             AssertCollection(allCreatures, creaturesWithType);
         }
     }

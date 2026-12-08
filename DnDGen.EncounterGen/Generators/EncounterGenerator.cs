@@ -4,6 +4,8 @@ using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
@@ -13,7 +15,8 @@ namespace DnDGen.EncounterGen.Generators
         private readonly IPercentileSelector percentileSelector;
         private readonly IEncounterCharacterGenerator encounterCharacterGenerator;
         private readonly IEncounterTreasureGenerator encounterTreasureGenerator;
-        private readonly IEncounterValidator encounterVerifier;
+        private readonly IEncounterValidator encounterValidator;
+        private readonly ICreatureTypeFilter creatureTypeFilter;
         private readonly ICreatureGenerator creatureGenerator;
         private readonly IEncounterCollectionSelector encounterCollectionSelector;
 
@@ -21,7 +24,8 @@ namespace DnDGen.EncounterGen.Generators
             IPercentileSelector percentileSelector,
             IEncounterCharacterGenerator encounterCharacterGenerator,
             IEncounterTreasureGenerator encounterTreasureGenerator,
-            IEncounterValidator encounterVerifier,
+            IEncounterValidator encounterValidator,
+            ICreatureTypeFilter creatureTypeFilter,
             ICreatureGenerator creatureGenerator,
             IEncounterCollectionSelector encounterCollectionSelector)
         {
@@ -29,19 +33,20 @@ namespace DnDGen.EncounterGen.Generators
             this.percentileSelector = percentileSelector;
             this.encounterTreasureGenerator = encounterTreasureGenerator;
             this.encounterCharacterGenerator = encounterCharacterGenerator;
-            this.encounterVerifier = encounterVerifier;
+            this.encounterValidator = encounterValidator;
+            this.creatureTypeFilter = creatureTypeFilter;
             this.creatureGenerator = creatureGenerator;
             this.encounterCollectionSelector = encounterCollectionSelector;
         }
 
         public Encounter Generate(EncounterSpecifications encounterSpecifications)
         {
-            var validEncounterExists = encounterVerifier.ValidEncounterExists(encounterSpecifications);
+            var validEncounterExists = encounterValidator.ValidEncounterExists(encounterSpecifications);
             if (!validEncounterExists)
                 throw new ImpossibleEncounterException();
 
             var encounter = GenerateEncounter(encounterSpecifications);
-            while (!encounterVerifier.EncounterIsValid(encounter, encounterSpecifications.CreatureTypeFilters))
+            while (!MeetsSpecifications(encounter, encounterSpecifications.CreatureTypeFilters))
                 encounter = GenerateEncounter(encounterSpecifications);
 
             encounter.Characters = encounterCharacterGenerator.GenerateFrom(encounter.Creatures);
@@ -49,6 +54,16 @@ namespace DnDGen.EncounterGen.Generators
             encounter.Treasures = encounterTreasureGenerator.GenerateFor(encounter.Creatures, encounter.ActualEncounterLevel);
 
             return encounter;
+        }
+
+        //INFO: An encounter may have a chance of a creature that matches a filter (such as a % chance of a dragon),
+        //and its rolled amounts may put it out of the valid levels, so the generated encounter is checked too
+        private bool MeetsSpecifications(Encounter encounter, IEnumerable<string> creatureTypes)
+        {
+            var level = amountSelector.Select(encounter);
+
+            return EncounterSpecifications.LevelIsValid(level)
+                && encounter.Creatures.Any(c => creatureTypeFilter.Matches(c.Creature.Key, creatureTypes));
         }
 
         private Encounter GenerateEncounter(EncounterSpecifications encounterSpecifications)
@@ -74,7 +89,7 @@ namespace DnDGen.EncounterGen.Generators
                 var encounterLevelModifier = percentileSelector.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers);
                 modifiedSpecifications.Level = source.Level + encounterLevelModifier;
             }
-            while (!encounterVerifier.ValidEncounterExists(modifiedSpecifications));
+            while (!encounterValidator.ValidEncounterExists(modifiedSpecifications));
 
             return modifiedSpecifications;
         }

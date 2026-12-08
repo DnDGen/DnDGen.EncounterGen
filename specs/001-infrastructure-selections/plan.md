@@ -1,4 +1,4 @@
-# Implementation Plan: Infrastructure Selections and Creature Data Table
+﻿# Implementation Plan: Infrastructure Selections and Creature Data Table
 
 **Branch**: `dotnet-10` (feature directory `specs/001-infrastructure-selections`) | **Date**:
 2026-12-07 | **Spec**: [spec.md](spec.md)
@@ -106,7 +106,7 @@ specs/001-infrastructure-selections/
 ```text
 DnDGen.EncounterGen/
 ├── Generators/          # CreatureGenerator, EncounterCharacterGenerator,
-│                        # EncounterTreasureGenerator, EncounterVerifier
+│                        # EncounterTreasureGenerator, EncounterValidator
 ├── IoC/Modules/         # SelectorsModule: BindDataSelection<T>
 ├── Models/              # Creature (SubCreature removed), CreatureDataConstants (values)
 ├── Selectors/

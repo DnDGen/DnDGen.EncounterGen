@@ -44,5 +44,11 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         {
             AssertNotSingleton<IChallengeRatingSelector>();
         }
+
+        [Test]
+        public void CreatureTypeFilterIsNotASingleton()
+        {
+            AssertNotSingleton<ICreatureTypeFilter>();
+        }
     }
 }

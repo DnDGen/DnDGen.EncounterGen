@@ -107,9 +107,17 @@ character is generated as a character.
 - **Notes**: Rates are doubles (`0.5`), written with the invariant culture. The group rows'
   treasure rates are never read (members' are), and are written as `0`.
 
-## R7. `Creature` carries an internal `Key`
+## R7. The table key stays inside EncounterGen
 
-- **Decision** (revised in the Phase 3a review, 2026-12-08): `Creature` has an `internal` `Key`,
+- **Decision** (maintainer, 2026-12-08, second Phase 3a review): the key leaves `Creature`.
+  `CreatureDataSelection` carries its own `Key` (the first section of each row, so a selection is
+  self-contained, as in CharacterGen), and generation passes the selections along: `CreatureGenerator`
+  returns internal records of a selection, an optional sub-creature selection, and a quantity; the
+  character generator, treasure generator, and level selector read `IsCharacter`, the rates, and
+  the CR straight from them, without reading `CreatureData` again; `EncounterGenerator` maps them to
+  the public `Encounter` last. Keys with `@` (all 933 character keys) cannot be a section until
+  Phase 3b re-keys them, so this lands right after T033 (T033a, T033b).
+- **Interim** (in place until then): `Creature` has an `internal` `Key`,
   its table key. `CreatureGenerator` sets `Key`, `Name`, and `Description` when it generates a
   creature, so there is no clean-up step. The verifier, level selector, character generator, and
   treasure generator read by `Key`; `AreEqual` compares it too.
@@ -121,10 +129,16 @@ character is generated as a character.
 - **Alternatives considered**: Keeping `Name` as the key until a final clean-up (the original
   decision). Rejected for the reason above. An internal model mapped to the public one at the end:
   more code for the same result.
+- **Naming** (maintainer, 2026-12-08): "verifier" and "validator" were arbitrary; the names now say
+  what each is for. The public `IEncounterValidator` has one member,
+  `ValidEncounterExists(EncounterSpecifications)`: can EncounterGen make an encounter for these
+  specifications? The internal `ICreatureTypeFilter.Matches(creature, creatureTypes)` says whether
+  a creature is one of the requested types. The check that a generated encounter has a valid level
+  and a matching creature is `EncounterGenerator`'s own reroll condition.
 - **Public contract**: nothing outside EncounterGen calls `EncounterIsValid` (either overload) or
   `CreatureIsValid` (DnDGen.Web calls only `ValidEncounterExists(EncounterSpecifications)`; a
-  GitHub code search of the org finds no other caller). They move to the internal
-  `IEncounterValidator : IEncounterVerifier`. The `GetValid…` cascade and the other
+  GitHub code search of the org finds no other caller). They became internal, then (see Naming)
+  `ICreatureTypeFilter` and the generator's reroll condition. The `GetValid…` cascade and the other
   `ValidEncounterExists` overload have no outside caller either (maintainer, 2026-12-08: no use by
   DungeonGen or DnDGen.Web means no valid use; they can be made public again if one appears).
   Their only other user was the stress tests, which do not see internals, so they are deleted and

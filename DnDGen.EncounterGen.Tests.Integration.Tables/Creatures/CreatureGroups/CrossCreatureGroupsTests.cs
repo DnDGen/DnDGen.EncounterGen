@@ -1,4 +1,4 @@
-﻿using DnDGen.EncounterGen.Generators;
+﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
@@ -11,12 +11,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
     [TestFixture]
     public class CrossCreatureGroupsTests : CreatureGroupsTableTests
     {
-        private IEncounterValidator encounterVerifier;
+        private ICreatureTypeFilter creatureTypeFilter;
 
         [SetUp]
         public void Setup()
         {
-            encounterVerifier = GetNewInstanceOf<IEncounterValidator>();
+            creatureTypeFilter = GetNewInstanceOf<ICreatureTypeFilter>();
         }
 
         [Test]
@@ -140,7 +140,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 
             var creatures = sourceCreatures.Except(excludedCreatures);
 
-            var creaturesWithoutType = creatures.Where(c => encounterVerifier.CreatureIsValid(c, allTypes) == false);
+            var creaturesWithoutType = creatures.Where(c => creatureTypeFilter.Matches(c, allTypes) == false);
             Assert.That(creaturesWithoutType, Is.Empty, "Creatures not in a type category");
         }
 

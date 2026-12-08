@@ -1,4 +1,4 @@
-# DnDGen.EncounterGen Constitution
+﻿# DnDGen.EncounterGen Constitution
 
 > **Read the [DnDGen constitution](https://github.com/DnDGen/.github/blob/main/constitution/CONSTITUTION.md)
 > first, in full, every time this file is read.** Fetch it from
@@ -50,7 +50,7 @@ No additions.
   GitHub release, tagged with `<Version>`, with the package and merged coverage report attached.
   The package icon is the DnDGen avatar, `avatar-128.png`, from DnDGen/.github.
 - **README as contract**: The README documents every public type of `DnDGen.EncounterGen.dll`:
-  every public member of `IEncounterGenerator` and `IEncounterVerifier`, `EncounterSpecifications`,
+  every public member of `IEncounterGenerator` and `IEncounterValidator`, `EncounterSpecifications`,
   `EncounterGenModuleLoader`, `ImpossibleEncounterException`, and the models (`Encounter`,
   `EncounterCreature`, `Creature`), including every overload, property, and optional parameter with
   its default. The `*Constants` classes (and the classes nested in them) are documented one row per

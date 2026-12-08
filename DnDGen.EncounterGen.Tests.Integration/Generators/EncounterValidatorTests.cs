@@ -6,15 +6,15 @@ using System.Diagnostics;
 namespace DnDGen.EncounterGen.Tests.Integration.Generators
 {
     [TestFixture]
-    internal class EncounterVerifierTests : IntegrationTests
+    internal class EncounterValidatorTests : IntegrationTests
     {
-        private IEncounterVerifier encounterVerifier;
+        private IEncounterValidator encounterValidator;
         private Stopwatch stopwatch;
 
         [SetUp]
         public void Setup()
         {
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            encounterValidator = GetNewInstanceOf<IEncounterValidator>();
             stopwatch = new Stopwatch();
         }
 
@@ -35,7 +35,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             };
 
             stopwatch.Start();
-            var valid = encounterVerifier.ValidEncounterExists(specifications);
+            var valid = encounterValidator.ValidEncounterExists(specifications);
             stopwatch.Stop();
 
             Assert.That(valid, Is.True);
@@ -271,7 +271,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             };
 
             stopwatch.Start();
-            var valid = encounterVerifier.ValidEncounterExists(specifications);
+            var valid = encounterValidator.ValidEncounterExists(specifications);
             stopwatch.Stop();
 
             Assert.That(valid, Is.True);
@@ -321,7 +321,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             };
 
             stopwatch.Start();
-            var valid = encounterVerifier.ValidEncounterExists(specifications);
+            var valid = encounterValidator.ValidEncounterExists(specifications);
             stopwatch.Stop();
 
             Assert.That(valid, Is.EqualTo(expectedValid));
@@ -381,7 +381,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             };
 
             stopwatch.Start();
-            var valid = encounterVerifier.ValidEncounterExists(specifications);
+            var valid = encounterValidator.ValidEncounterExists(specifications);
             stopwatch.Stop();
 
             Assert.That(valid, Is.EqualTo(expectedValid));
