@@ -239,7 +239,7 @@ assert the new values; every re-keyed table's tests pass.
   keys are exactly the creatures with `IsCharacter`; see them fail
 - [X] T029 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CharacterData.xml` with the script,
   keyed by today's encoded strings, and add its `<EmbeddedResource>`
-- [ ] T030 [US3] Change `EncounterCharacterGeneratorTests` to mock `CharacterData` instead of
+- [X] T030 [US3] Change `EncounterCharacterGeneratorTests` to mock `CharacterData` instead of
   `IEncounterFormatter`; see them fail. Then `DnDGen.EncounterGen/Generators/EncounterCharacterGenerator.cs`
   reads base race, metarace, classes, and level from `CharacterData`: a random class is picked from
   `Classes` when there is more than one, none is set when there are none, `AnyNPC` keeps its

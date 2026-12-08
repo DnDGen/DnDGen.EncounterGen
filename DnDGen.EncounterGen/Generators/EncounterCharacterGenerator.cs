@@ -7,7 +7,6 @@ using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
@@ -22,7 +21,7 @@ namespace DnDGen.EncounterGen.Generators
     internal class EncounterCharacterGenerator(
         ICollectionSelector collectionSelector,
         Dice dice,
-        IEncounterFormatter encounterFormatter,
+        ICollectionDataSelector<CharacterDataSelection> characterDataSelector,
         JustInTimeFactory justInTimeFactory,
         ICharacterGenerator characterGenerator,
         ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : IEncounterCharacterGenerator
@@ -66,18 +65,15 @@ namespace DnDGen.EncounterGen.Generators
         private Character GenerateCharacter(EncounterCreature creature)
         {
             var characterTemplate = GetCharacterTemplate(creature.Creature);
+            var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, characterTemplate);
 
-            var setBaseRace = encounterFormatter.SelectBaseRaceFrom(characterTemplate);
-            var setMetarace = encounterFormatter.SelectMetaraceFrom(characterTemplate);
-            var setLevel = GetCharacterLevel(characterTemplate);
+            var setLevel = GetCharacterLevel(characterTemplate, characterData.Level);
             var setClassName = string.Empty;
 
-            var classes = encounterFormatter.SelectCharacterClassesFrom(characterTemplate);
+            if (characterData.Classes.Any())
+                setClassName = collectionSelector.SelectRandomFrom(characterData.Classes);
 
-            if (classes.Any())
-                setClassName = collectionSelector.SelectRandomFrom(classes);
-
-            return GenerateCharacter(setLevel, setBaseRace, setMetarace, setClassName);
+            return GenerateCharacter(setLevel, characterData.BaseRace, characterData.Metarace, setClassName);
         }
 
         private Character GenerateCharacter(int setLevel, string setBaseRace = "", string setMetarace = "", string setClass = "")
@@ -137,14 +133,12 @@ namespace DnDGen.EncounterGen.Generators
             return string.Empty;
         }
 
-        private int GetCharacterLevel(string characterTemplate)
+        private int GetCharacterLevel(string characterTemplate, string levelRoll)
         {
-            var challengeRatingRoll = encounterFormatter.SelectChallengeRatingFrom(characterTemplate);
+            if (string.IsNullOrEmpty(levelRoll))
+                throw new ArgumentException($"Character level was not provided for the character {characterTemplate}");
 
-            if (string.IsNullOrEmpty(challengeRatingRoll))
-                throw new ArgumentException($"Character level was not provided for a character {characterTemplate}");
-
-            return dice.Roll(challengeRatingRoll).AsSum();
+            return dice.Roll(levelRoll).AsSum();
         }
     }
 }

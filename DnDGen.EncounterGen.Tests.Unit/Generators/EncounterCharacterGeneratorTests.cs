@@ -8,7 +8,6 @@ using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
@@ -39,7 +38,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<ISetClassNameRandomizer> mockSetClassNameRandomizer;
         private Mock<Dice> mockDice;
-        private Mock<IEncounterFormatter> mockEncounterFormatter;
+        private Mock<ICollectionDataSelector<CharacterDataSelection>> mockCharacterDataSelector;
+        private Dictionary<string, CharacterDataSelection> characterData;
         private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
         private List<EncounterCreature> creatures;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
@@ -59,7 +59,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockSetClassNameRandomizer = new Mock<ISetClassNameRandomizer>();
             mockAnyNPCClassNameRandomizer = new Mock<IClassNameRandomizer>();
             mockDice = new Mock<Dice>();
-            mockEncounterFormatter = new Mock<IEncounterFormatter>();
+            mockCharacterDataSelector = new Mock<ICollectionDataSelector<CharacterDataSelection>>(MockBehavior.Strict);
+            characterData = [];
             mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>(MockBehavior.Strict);
             mockSetBaseRaceRandomizer = new Mock<ISetBaseRaceRandomizer>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
@@ -67,7 +68,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             encounterCharacterGenerator = new EncounterCharacterGenerator(
                 mockCollectionSelector.Object,
                 mockDice.Object,
-                mockEncounterFormatter.Object,
+                mockCharacterDataSelector.Object,
                 mockJustInTimeFactory.Object,
                 mockCharacterGenerator.Object,
                 mockCreatureDataSelector.Object);
@@ -87,7 +88,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.Last());
 
             SetUpCreatureData(creatures[0].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns("1337");
 
             mockJustInTimeFactory.Setup(f => f.Build<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Default)).Returns(mockAnyAlignmentRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.Default)).Returns(mockAnyPlayerClassNameRandomizer.Object);
@@ -106,6 +106,14 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCreatureDataSelector
                 .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature))
                 .Returns(new CreatureDataSelection { Name = creature, IsCharacter = isCharacter });
+
+            if (!isCharacter)
+                return;
+
+            characterData[creature] = new CharacterDataSelection { Level = "1337" };
+            mockCharacterDataSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, creature))
+                .Returns(characterData[creature]);
         }
 
         private static PartialRoll ParseRoll(string roll)
@@ -168,7 +176,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateCharactersWithVariableLevels()
         {
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns("13d37");
+            characterData[creatures[0].Creature.Key].Level = "13d37";
             mockDice.Setup(d => d.Roll("13d37")).Returns(ParseRoll("1337"));
 
             mockCharacterGenerator
@@ -193,7 +201,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void VariableLevelsAreUniquePerCharacter()
         {
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns("13d37");
+            characterData[creatures[0].Creature.Key].Level = "13d37";
             creatures[0].Quantity = 2;
 
             mockDice.SetupSequence(d => d.Roll("13d37")).Returns(ParseRoll("1337")).Returns(ParseRoll("1234"));
@@ -231,7 +239,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetBaseRace()
         {
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Key)).Returns("base race");
+            characterData[creatures[0].Creature.Key].BaseRace = "base race";
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -256,7 +264,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetMetarace()
         {
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Key)).Returns("metarace");
+            characterData[creatures[0].Creature.Key].Metarace = "metarace";
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -281,7 +289,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetClassName()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns(["class name"]);
+            characterData[creatures[0].Creature.Key].Classes = ["class name"];
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -306,7 +314,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetClassNames()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns(["class name", "other class name"]);
+            characterData[creatures[0].Creature.Key].Classes = ["class name", "other class name"];
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -331,7 +339,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithRandomSetClassNames()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns(["class name", "other class name"]);
+            characterData[creatures[0].Creature.Key].Classes = ["class name", "other class name"];
 
             var index = 0;
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.ElementAt(index++ % c.Count()));
@@ -370,7 +378,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateSetToAnyNPC()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns([ClassNameRandomizerTypeConstants.AnyNPC]);
+            characterData[creatures[0].Creature.Key].Classes = [ClassNameRandomizerTypeConstants.AnyNPC];
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -394,10 +402,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithEverything()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns(["class name", "other class name"]);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns("13d37");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Key)).Returns("base race");
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Key)).Returns("metarace");
+            characterData[creatures[0].Creature.Key].Classes = ["class name", "other class name"];
+            characterData[creatures[0].Creature.Key].Level = "13d37";
+            characterData[creatures[0].Creature.Key].BaseRace = "base race";
+            characterData[creatures[0].Creature.Key].Metarace = "metarace";
 
             var roll = 0;
             mockDice.Setup(d => d.Roll("13d37")).Returns(() => ParseRoll($"{roll++ % 2 + 1}"));
@@ -462,10 +470,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithNothingAfterEverything()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns(["class name", "other class name"]);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns("13d37");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Key)).Returns("base race");
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Key)).Returns("metarace");
+            characterData[creatures[0].Creature.Key].Classes = ["class name", "other class name"];
+            characterData[creatures[0].Creature.Key].Level = "13d37";
+            characterData[creatures[0].Creature.Key].BaseRace = "base race";
+            characterData[creatures[0].Creature.Key].Metarace = "metarace";
 
             var roll = 0;
             mockDice.Setup(d => d.Roll("13d37")).Returns(() => ParseRoll($"{roll++ % 2 + 1}"));
@@ -526,10 +534,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(characters.Select(c => c.Race.Metarace), Is.All.EqualTo("metarace"));
             Assert.That(characters.Select(c => c.Race.BaseRace), Is.All.EqualTo("base race"));
 
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Key)).Returns([]);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Key)).Returns(string.Empty);
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Key)).Returns(string.Empty);
+            characterData[creatures[0].Creature.Key].Classes = [];
+            characterData[creatures[0].Creature.Key].Level = "1337";
+            characterData[creatures[0].Creature.Key].BaseRace = string.Empty;
+            characterData[creatures[0].Creature.Key].Metarace = string.Empty;
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -608,27 +616,27 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             creatures[7].Quantity = 13;
 
             SetUpCreatureData(creatures[1].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[1].Creature.Key)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[1].Creature.Key)).Returns([ClassNameRandomizerTypeConstants.AnyNPC]);
+            characterData[creatures[1].Creature.Key].Level = "1337";
+            characterData[creatures[1].Creature.Key].Classes = [ClassNameRandomizerTypeConstants.AnyNPC];
 
             SetUpCreatureData(creatures[2].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[2].Creature.Key)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[2].Creature.Key)).Returns(["class name"]);
+            characterData[creatures[2].Creature.Key].Level = "1337";
+            characterData[creatures[2].Creature.Key].Classes = ["class name"];
 
             SetUpCreatureData(creatures[3].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[3].Creature.Key)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[3].Creature.Key)).Returns("base race");
+            characterData[creatures[3].Creature.Key].Level = "1337";
+            characterData[creatures[3].Creature.Key].BaseRace = "base race";
 
             SetUpCreatureData(creatures[4].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[4].Creature.Key)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[4].Creature.Key)).Returns("metarace");
+            characterData[creatures[4].Creature.Key].Level = "1337";
+            characterData[creatures[4].Creature.Key].Metarace = "metarace";
 
             SetUpCreatureData(creatures[5].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[5].Creature.Key)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[5].Creature.Key)).Returns(["class name", "other class name"]);
+            characterData[creatures[5].Creature.Key].Level = "1337";
+            characterData[creatures[5].Creature.Key].Classes = ["class name", "other class name"];
 
             SetUpCreatureData(creatures[6].Creature.Key, true);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[6].Creature.Key)).Returns("13d37");
+            characterData[creatures[6].Creature.Key].Level = "13d37";
 
             SetUpCreatureData(creatures[7].Creature.Key, false);
 
@@ -663,8 +671,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void NotSpecifyingLevelForCharacterThrowsException()
         {
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Key)).Returns(string.Empty);
-            Assert.That(() => encounterCharacterGenerator.GenerateFrom(creatures), Throws.InstanceOf<ArgumentException>().With.Message.EqualTo("Character level was not provided for a character creature"));
+            characterData[creatures[0].Creature.Key].Level = string.Empty;
+            Assert.That(() => encounterCharacterGenerator.GenerateFrom(creatures), Throws.InstanceOf<ArgumentException>().With.Message.EqualTo("Character level was not provided for the character creature"));
         }
     }
 }
