@@ -8,6 +8,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Tables
     {
         [TestCase(TableNameConstants.AverageChallengeRatings, "AverageChallengeRatings")]
         [TestCase(TableNameConstants.AverageEncounterLevels, "AverageEncounterLevels")]
+        [TestCase(TableNameConstants.CharacterData, "CharacterData")]
         [TestCase(TableNameConstants.CreatureData, "CreatureData")]
         [TestCase(TableNameConstants.CreatureGroups, "CreatureGroups")]
         [TestCase(TableNameConstants.EncounterCreatures, "EncounterCreatures")]

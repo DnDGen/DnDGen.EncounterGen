@@ -40,6 +40,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
+        public void CharacterDataSelectorIsNotASingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<CharacterDataSelection>>();
+        }
+
+        [Test]
         public void ChallengeRatingSelectorIsNotASingleton()
         {
             AssertNotSingleton<IChallengeRatingSelector>();

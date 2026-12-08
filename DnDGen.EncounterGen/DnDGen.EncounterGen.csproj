@@ -32,6 +32,9 @@
     <EmbeddedResource Include="Tables\Creatures\AverageEncounterLevels.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Tables\Creatures\CharacterData.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Tables\Creatures\CreatureData.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>

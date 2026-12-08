@@ -224,20 +224,20 @@ becomes its plain-name `CreatureDataConstants` value (research R3; Q3, Q4).
 **Independent test**: `CharacterDataTests` asserts a row for every character; the constants tests
 assert the new values; every re-keyed table's tests pass.
 
-- [ ] T025 [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CharacterDataSelectionTests.cs`:
+- [X] T025 [US3] Write `DnDGen.EncounterGen.Tests.Unit/Selectors/Selections/CharacterDataSelectionTests.cs`:
   defaults (`Classes` is `[]`), `SectionCountIs4`, and `Map` both ways with 0, 1, and 2 classes
   (`Druid|Ranger`), empty `BaseRace` and `Metarace`, and a rolled `Level` (`1d3+3`)
-- [ ] T026 [US3] Add the `CharacterData` positions to `DnDGen.EncounterGen/Tables/DataIndexConstants.cs`
+- [X] T026 [US3] Add the `CharacterData` positions to `DnDGen.EncounterGen/Tables/DataIndexConstants.cs`
   (`BaseRace` 0, `Metarace` 1, `Classes` 2, `Level` 3) and add
   `DnDGen.EncounterGen/Selectors/Selections/CharacterDataSelection.cs` (4 sections; `Classes`
   split and joined on `|`, empty section ↔ `[]`)
-- [ ] T027 [US2] Add the IoC case for `ICollectionDataSelector<CharacterDataSelection>`; see it fail;
+- [X] T027 [US2] Add the IoC case for `ICollectionDataSelector<CharacterDataSelection>`; see it fail;
   bind it in `SelectorsModule`. Add `CharacterData` to `TableNameConstants` and its test
-- [ ] T028 [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CharacterDataTests.cs`:
+- [X] T028 [US3] Write `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/CharacterDataTests.cs`:
   one case per character constant asserting its whole `CharacterData` entry (base race, metarace,
   `|`-joined classes, level roll, from today's `{}`, `##`, `@@`, and `[]`), plus cases that its
   keys are exactly the creatures with `IsCharacter`; see them fail
-- [ ] T029 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CharacterData.xml` with the script,
+- [X] T029 [US3] Generate `DnDGen.EncounterGen/Tables/Creatures/CharacterData.xml` with the script,
   keyed by today's encoded strings, and add its `<EmbeddedResource>`
 - [ ] T030 [US3] Change `EncounterCharacterGeneratorTests` to mock `CharacterData` instead of
   `IEncounterFormatter`; see them fail. Then `DnDGen.EncounterGen/Generators/EncounterCharacterGenerator.cs`

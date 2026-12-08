@@ -1,4 +1,4 @@
-namespace DnDGen.EncounterGen.Tables
+﻿namespace DnDGen.EncounterGen.Tables
 {
     internal static class DataIndexConstants
     {
@@ -12,6 +12,14 @@ namespace DnDGen.EncounterGen.Tables
             public const int CoinRate = 5;
             public const int GoodsRate = 6;
             public const int ItemsRate = 7;
+        }
+
+        internal static class CharacterData
+        {
+            public const int BaseRace = 0;
+            public const int Metarace = 1;
+            public const int Classes = 2;
+            public const int Level = 3;
         }
     }
 }

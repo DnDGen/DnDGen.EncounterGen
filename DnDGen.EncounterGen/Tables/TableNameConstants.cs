@@ -4,6 +4,7 @@
     {
         public const string AverageChallengeRatings = "AverageChallengeRatings";
         public const string AverageEncounterLevels = "AverageEncounterLevels";
+        public const string CharacterData = "CharacterData";
         public const string CreatureData = "CreatureData";
         public const string CreatureGroups = "CreatureGroups";
         public const string EncounterCreatures = "EncounterCreatures";

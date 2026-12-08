@@ -17,6 +17,7 @@ namespace DnDGen.EncounterGen.IoC.Modules
             Bind<IEncounterCollectionSelector>().To<EncounterCollectionSelector>();
             Bind<ICreatureTypeFilter>().To<CreatureTypeFilter>();
 
+            Kernel.BindDataSelection<CharacterDataSelection>();
             Kernel.BindDataSelection<CreatureDataSelection>();
         }
     }
