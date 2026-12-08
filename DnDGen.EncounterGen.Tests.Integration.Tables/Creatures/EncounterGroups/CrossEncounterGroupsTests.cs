@@ -3,6 +3,7 @@ using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
@@ -145,7 +146,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
             var allCreatures = GetAllCreaturesFromEncounters();
             allCreatures = allCreatures.Except(excludedCreatures);
 
-            var creaturesWithType = allCreatures.Where(c => creatureTypeFilter.Matches(c, types));
+            var creaturesWithType = new List<string>();
+            foreach (var creature in allCreatures)
+            {
+                var hasType = creatureTypeFilter.Matches(creature, types);
+                if (hasType)
+                    creaturesWithType.Add(creature);
+            }
             AssertCollection(allCreatures, creaturesWithType);
         }
     }

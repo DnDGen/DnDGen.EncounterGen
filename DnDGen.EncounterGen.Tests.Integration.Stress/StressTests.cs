@@ -129,7 +129,10 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             };
 
             if (useFilter)
-                specifications.CreatureTypeFilters = [GetRandomFrom(allFilters)];
+            {
+                var filter = GetRandomFrom(allFilters);
+                specifications.CreatureTypeFilters = [filter];
+            }
 
             return specifications;
         }

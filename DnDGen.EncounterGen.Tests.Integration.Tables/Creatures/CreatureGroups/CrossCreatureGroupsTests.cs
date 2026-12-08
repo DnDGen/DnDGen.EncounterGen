@@ -140,7 +140,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 
             var creatures = sourceCreatures.Except(excludedCreatures);
 
-            var creaturesWithoutType = creatures.Where(c => creatureTypeFilter.Matches(c, allTypes) == false);
+            var creaturesWithoutType = new List<string>();
+            foreach (var creature in creatures)
+            {
+                var hasType = creatureTypeFilter.Matches(creature, allTypes);
+                if (!hasType)
+                    creaturesWithoutType.Add(creature);
+            }
             Assert.That(creaturesWithoutType, Is.Empty, "Creatures not in a type category");
         }
 
@@ -190,6 +196,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var swarms = allCreatures.Where(c => c.Contains("swarm", StringComparison.OrdinalIgnoreCase));
             var swarmsWithHiveMinds = new[] { CreatureDataConstants.Hellwasp_Swarm };
             Assert.That(swarms, Is.SupersetOf(swarmsWithHiveMinds));
+            var swarmsWithoutHiveMinds = swarms.Except(swarmsWithHiveMinds);
 
             var dominatableCreatures = allCreatures
                 .Except(creatureTemplates)
@@ -198,7 +205,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
                 .Except(plants)
                 .Except(undead)
                 .Except(vermin)
-                .Except(swarms.Except(swarmsWithHiveMinds))
+                .Except(swarmsWithoutHiveMinds)
                 .Distinct();
 
             AssertDistinctCollection(CreatureDataConstants.DominatedCreature, [.. dominatableCreatures]);

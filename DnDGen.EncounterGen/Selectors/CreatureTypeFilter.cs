@@ -12,7 +12,14 @@ namespace DnDGen.EncounterGen.Selectors
             if (!creatureTypes.Any())
                 return true;
 
-            return creatureTypes.Any(t => collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, t).Contains(creature));
+            foreach (var creatureType in creatureTypes)
+            {
+                var creaturesOfType = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, creatureType);
+                if (creaturesOfType.Contains(creature))
+                    return true;
+            }
+
+            return false;
         }
     }
 }

@@ -61,9 +61,16 @@ namespace DnDGen.EncounterGen.Generators
         private bool MeetsSpecifications(Encounter encounter, IEnumerable<string> creatureTypes)
         {
             var level = amountSelector.Select(encounter);
+            if (!EncounterSpecifications.LevelIsValid(level))
+                return false;
 
-            return EncounterSpecifications.LevelIsValid(level)
-                && encounter.Creatures.Any(c => creatureTypeFilter.Matches(c.Creature.Key, creatureTypes));
+            foreach (var creature in encounter.Creatures)
+            {
+                if (creatureTypeFilter.Matches(creature.Creature.Key, creatureTypes))
+                    return true;
+            }
+
+            return false;
         }
 
         private Encounter GenerateEncounter(EncounterSpecifications encounterSpecifications)

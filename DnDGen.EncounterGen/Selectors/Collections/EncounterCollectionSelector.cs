@@ -79,11 +79,6 @@ namespace DnDGen.EncounterGen.Selectors.Collections
 
         private IEnumerable<string> GetValidEncounters(EncounterSpecifications encounterSpecifications)
         {
-            if (ShouldGetUnderground(encounterSpecifications))
-            {
-                encounterSpecifications.TimeOfDay = EnvironmentConstants.TimesOfDay.Night;
-            }
-
             var extraplanarEncounters = GetEncountersFromEncounterGroup(GroupConstants.Extraplanar);
             var anyEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Any);
             var tempEnvironmentEncounters = GetEncountersFromEncounterGroup(encounterSpecifications.SpecificEnvironment);
@@ -130,9 +125,19 @@ namespace DnDGen.EncounterGen.Selectors.Collections
                 allEncounters = allEncounters.Union(undergroundAquaticEncounters);
             }
 
-            var validEncounters = FilterOutInvalidEncounters(allEncounters, encounterSpecifications);
+            var timeOfDay = GetTimeOfDay(encounterSpecifications);
+            var validEncounters = FilterOutInvalidEncounters(allEncounters, encounterSpecifications, timeOfDay);
 
             return validEncounters;
+        }
+
+        //INFO: It is always night underground
+        private string GetTimeOfDay(EncounterSpecifications specifications)
+        {
+            if (ShouldGetUnderground(specifications))
+                return EnvironmentConstants.TimesOfDay.Night;
+
+            return specifications.TimeOfDay;
         }
 
         private bool ShouldGetUndergroundAquatic(EncounterSpecifications specifications) => ShouldGetUnderground(specifications) && ShouldGetAquatic(specifications);
@@ -148,7 +153,7 @@ namespace DnDGen.EncounterGen.Selectors.Collections
         private IEnumerable<string> GetEncountersFromEncounterGroup(string encounterGroup) =>
             collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterGroups, encounterGroup);
 
-        private IEnumerable<string> FilterOutInvalidEncounters(IEnumerable<string> source, EncounterSpecifications specifications)
+        private IEnumerable<string> FilterOutInvalidEncounters(IEnumerable<string> source, EncounterSpecifications specifications, string timeOfDay)
         {
             var validEncounters = source;
 
@@ -179,7 +184,7 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             if (!validEncounters.Any())
                 return [];
 
-            var timeOfDayEncounters = GetEncountersFromEncounterGroup(specifications.TimeOfDay);
+            var timeOfDayEncounters = GetEncountersFromEncounterGroup(timeOfDay);
             validEncounters = validEncounters.Intersect(timeOfDayEncounters);
 
             return validEncounters;
@@ -210,8 +215,7 @@ namespace DnDGen.EncounterGen.Selectors.Collections
 
         public IEnumerable<string> SelectPossibleEncountersFrom(EncounterSpecifications encounterSpecifications)
         {
-            //INFO: Getting the valid encounters may change the specifications (such as the time of day underground)
-            return GetValidEncounters(encounterSpecifications.Clone());
+            return GetValidEncounters(encounterSpecifications);
         }
     }
 }

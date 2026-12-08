@@ -1384,7 +1384,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
         }
 
         [Test]
-        public void SelectRandomEncounterFrom_IfUndergroundEnvironment_SetTimeOfDayToNight()
+        public void SelectRandomEncounterFrom_IfUndergroundEnvironment_UsesNightEncounters()
         {
             var undergroundEncounters = new[] { "underground encounter", "other underground encounter" };
             var specificUndergroundEncounters = new[] { "specific underground encounter", "other specific underground encounter" };
@@ -1416,10 +1416,11 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             Assert.That(encounter, Is.EqualTo("my random encounter"));
             AssertEncounterWeight(["specific underground encounter", "land encounter", "any encounter", "underground encounter"], [], ["extraplanar encounter"]);
+            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay), "Specifications changed");
         }
 
         [Test]
-        public void SelectRandomEncounterFrom_IfAllowingUnderground_SetTimeOfDayToNight()
+        public void SelectRandomEncounterFrom_IfAllowingUnderground_UsesNightEncounters()
         {
             var undergroundEncounters = new[] { "underground encounter", "other underground encounter" };
             SetUpEncounterGroup(EnvironmentConstants.Underground, undergroundEncounters);
@@ -1448,6 +1449,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
 
             Assert.That(encounter, Is.EqualTo("my random encounter"));
             AssertEncounterWeight(["specific environment encounter", "land encounter", "any encounter"], ["underground encounter"], ["extraplanar encounter"]);
+            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay), "Specifications changed");
         }
 
         [Test]
@@ -2075,7 +2077,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             SetupEncounterFilter("filter 1", "my encounter", "my other encounter");
             SetupEncounterFilter("filter 2", "my other land encounter", "my other any encounter");
 
-            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(AllSetSpecifications());
+            var allSetSpecifications = AllSetSpecifications();
+            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(allSetSpecifications);
 
             //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Not.Empty);
@@ -2126,7 +2129,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             SetupEncounterFilter("filter 1", "my wrong encounter", "my other encounter");
             SetupEncounterFilter("filter 2", "my other wrong encounter", "my other aquatic encounter");
 
-            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(AllSetSpecifications());
+            var allSetSpecifications = AllSetSpecifications();
+            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(allSetSpecifications);
 
             //INFO: Since this method is only used in the EncounterValidator, and immediately followed with .Any(), we will not assert contents
             Assert.That(possibleEncounters, Is.Empty);
