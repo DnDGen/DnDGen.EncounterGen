@@ -1,4 +1,4 @@
-# Data Model: Infrastructure Selections and Creature Data Table
+﻿# Data Model: Infrastructure Selections and Creature Data Table
 
 All selection types are `internal`, in `DnDGen.EncounterGen/Selectors/Selections`, with section
 positions in `DnDGen.EncounterGen/Tables/DataIndexConstants.cs`. Each is bound in
@@ -12,18 +12,19 @@ entry.
 
 | # | Section | Type | Example (`Aboleth Mage`) | Notes |
 |---|---|---|---|---|
-| 0 | `Name` | string | `Aboleth` | The public `Creature.Name` (R4) |
-| 1 | `Description` | string | `Mage` | The public `Creature.Description`; may be empty |
-| 2 | `ChallengeRating` | string | `17` | Fractions stay strings (`1/2`) |
-| 3 | `IsCharacter` | bool | `False` | `True` → a `CharacterData` row exists |
-| 4 | `IsGroup` | bool | `False` | `True` → a `CreatureGroups` member collection exists |
-| 5 | `CoinRate` | double | `2` | `Convert.ToDouble`, no culture, as CreatureGen (I.1) |
-| 6 | `GoodsRate` | double | `2` | |
-| 7 | `ItemsRate` | double | `2` | |
+| 0 | `Key` | string | `Aboleth Mage` | The row's own key, so a selection is self-contained (R7) |
+| 1 | `Name` | string | `Aboleth` | The public `Creature.Name` (R4) |
+| 2 | `Description` | string | `Mage` | The public `Creature.Description`; may be empty |
+| 3 | `ChallengeRating` | string | `17` | Fractions stay strings (`1/2`) |
+| 4 | `IsCharacter` | bool | `False` | `True` → a `CharacterData` row exists |
+| 5 | `IsGroup` | bool | `False` | `True` → a `CreatureGroups` member collection exists |
+| 6 | `CoinRate` | double | `2` | `Convert.ToDouble`, no culture, as CreatureGen (I.1) |
+| 7 | `GoodsRate` | double | `2` | |
+| 8 | `ItemsRate` | double | `2` | |
 
-Entry: `Aboleth@Mage@17@False@False@2@2@2`.
+Entry: `Aboleth Mage@Aboleth@Mage@17@False@False@2@2@2`.
 
-Validation (tables tests): exactly 8 sections; `IsCharacter` and `IsGroup` are never both true;
+Validation (tables tests): exactly 9 sections; `Key` is the row's key; `IsCharacter` and `IsGroup` are never both true;
 a group's rates are `0`.
 
 ## `CharacterDataSelection` — table `CharacterData`

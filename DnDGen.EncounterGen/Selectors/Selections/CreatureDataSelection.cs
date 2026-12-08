@@ -1,4 +1,4 @@
-using DnDGen.EncounterGen.Tables;
+﻿using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Models;
 using System;
 
@@ -6,6 +6,7 @@ namespace DnDGen.EncounterGen.Selectors.Selections
 {
     internal class CreatureDataSelection : DataSelection<CreatureDataSelection>
     {
+        public string Key { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
         public string ChallengeRating { get; set; }
@@ -18,10 +19,11 @@ namespace DnDGen.EncounterGen.Selectors.Selections
         public override Func<string[], CreatureDataSelection> MapTo => Map;
         public override Func<CreatureDataSelection, string[]> MapFrom => Map;
 
-        public override int SectionCount => 8;
+        public override int SectionCount => 9;
 
         public CreatureDataSelection()
         {
+            Key = string.Empty;
             Name = string.Empty;
             Description = string.Empty;
             ChallengeRating = string.Empty;
@@ -31,6 +33,7 @@ namespace DnDGen.EncounterGen.Selectors.Selections
         {
             return new CreatureDataSelection
             {
+                Key = splitData[DataIndexConstants.CreatureData.Key],
                 Name = splitData[DataIndexConstants.CreatureData.Name],
                 Description = splitData[DataIndexConstants.CreatureData.Description],
                 ChallengeRating = splitData[DataIndexConstants.CreatureData.ChallengeRating],
@@ -45,6 +48,7 @@ namespace DnDGen.EncounterGen.Selectors.Selections
         public static string[] Map(CreatureDataSelection selection)
         {
             var data = new string[selection.SectionCount];
+            data[DataIndexConstants.CreatureData.Key] = selection.Key;
             data[DataIndexConstants.CreatureData.Name] = selection.Name;
             data[DataIndexConstants.CreatureData.Description] = selection.Description;
             data[DataIndexConstants.CreatureData.ChallengeRating] = selection.ChallengeRating;

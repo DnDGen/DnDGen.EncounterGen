@@ -1,4 +1,4 @@
-using DnDGen.EncounterGen.Selectors.Selections;
+﻿using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
@@ -40,6 +40,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
         [Test]
         public void CreatureDataSelectionIsInitialized()
         {
+            Assert.That(selection.Key, Is.Empty);
             Assert.That(selection.Name, Is.Empty);
             Assert.That(selection.Description, Is.Empty);
             Assert.That(selection.ChallengeRating, Is.Empty);
@@ -51,9 +52,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
         }
 
         [Test]
-        public void SectionCountIs8()
+        public void SectionCountIs9()
         {
-            Assert.That(selection.SectionCount, Is.EqualTo(8));
+            Assert.That(selection.SectionCount, Is.EqualTo(9));
         }
 
         [TestCaseSource(nameof(AllSelections))]
@@ -97,6 +98,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
         private string[] BuildData(string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
         {
             var data = new string[selection.SectionCount];
+            data[DataIndexConstants.CreatureData.Key] = "my creature key";
             data[DataIndexConstants.CreatureData.Name] = "my creature";
             data[DataIndexConstants.CreatureData.Description] = description;
             data[DataIndexConstants.CreatureData.ChallengeRating] = challengeRating;
@@ -113,6 +115,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
         {
             return new CreatureDataSelection
             {
+                Key = "my creature key",
                 Name = "my creature",
                 Description = description,
                 ChallengeRating = challengeRating,
@@ -126,6 +129,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
 
         private static void AssertSelection(CreatureDataSelection actual, string description, string challengeRating, bool isCharacter, bool isGroup, double coin, double goods, double items)
         {
+            Assert.That(actual.Key, Is.EqualTo("my creature key"));
             Assert.That(actual.Name, Is.EqualTo("my creature"));
             Assert.That(actual.Description, Is.EqualTo(description));
             Assert.That(actual.ChallengeRating, Is.EqualTo(challengeRating));

@@ -1775,6 +1775,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         {
             var selection = new CreatureDataSelection
             {
+                Key = creature,
                 Name = name,
                 Description = description,
                 ChallengeRating = challengeRating,

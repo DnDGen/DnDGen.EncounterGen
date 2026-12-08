@@ -4,14 +4,15 @@
     {
         internal static class CreatureData
         {
-            public const int Name = 0;
-            public const int Description = 1;
-            public const int ChallengeRating = 2;
-            public const int IsCharacter = 3;
-            public const int IsGroup = 4;
-            public const int CoinRate = 5;
-            public const int GoodsRate = 6;
-            public const int ItemsRate = 7;
+            public const int Key = 0;
+            public const int Name = 1;
+            public const int Description = 2;
+            public const int ChallengeRating = 3;
+            public const int IsCharacter = 4;
+            public const int IsGroup = 5;
+            public const int CoinRate = 6;
+            public const int GoodsRate = 7;
+            public const int ItemsRate = 8;
         }
 
         internal static class CharacterData

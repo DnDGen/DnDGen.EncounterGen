@@ -266,7 +266,7 @@ assert the new values; every re-keyed table's tests pass.
     `CreatureData` name (T031); its tests name it `DominatedCreatureGroup` until Phase 5 replaces
     the list. `CreatureDataTests` and `TreasureGroupsTests` find characters through
     `CharacterData` instead of parsing keys
-- [ ] T033a [US3] Add `Key` as the first `CreatureData` section (`DataIndexConstants` shift by one;
+- [X] T033a [US3] Add `Key` as the first `CreatureData` section (`DataIndexConstants` shift by one;
   `CreatureDataSelectionTests`' permutations include it); write it into every row with the script;
   `CreatureDataTests` asserts each row's `Key` is its own key (research R7)
 - [ ] T033b [US3] Carry selections through generation (research R7): `CreatureGenerator` returns
