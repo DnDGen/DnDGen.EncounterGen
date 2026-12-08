@@ -213,7 +213,7 @@ collection has to be known.
   `CreatureData`'s CR. Once EncounterGen reads creatures from CreatureGen, the rule becomes "not
   immune to mind-affecting effects", read from the creature.
 
-## R13. Filter to what is valid instead of rerolling (open, for discussion)
+## R13. Filter to what is valid instead of rerolling (level modifier decided; the rest open)
 
 The maintainer wants EncounterGen, like the lower libraries, to narrow choices to what is valid
 before generating, not generate and retry. Three loops retry today: `EncounterGenerator` rerolls the
@@ -267,4 +267,14 @@ specifications until one is valid.
   validator only asks `.Any()`. It should return `bool` (say `EncounterExists`), which also lets it
   stop at the first valid encounter. The modifier pick (1) asks the same question per level, and
   `SelectRandomEncounterFrom` keeps its own list.
-- **Decision**: open.
+- **Decision, level modifier** (maintainer, 2026-12-08): neither the filtered pick (1) nor
+  rerolling. The modifier is drawn once and the modified level is clamped to
+  `EncounterGenerator.MinimumAverageLevel` (1) and `MaximumAverageLevel` (29), the lowest and
+  highest levels any encounter averages; a tables test fails if the tables change either end (a
+  level-0 encounter, or epic levels). If the clamped level still has no encounters (only with type
+  filters), the encounter uses the target level, as if the modifier were 0: `Generate` has already
+  checked the target level, so the fallback always works and the loop goes. The distribution
+  changes slightly: draws that used to be redrawn now land on the nearest end or the target level.
+  `ICreatureTypeFilter` keeps both forms, one creature (`bool`) and a collection (its matches), for
+  callers to use whichever they need.
+- **Decision, the rest** (2–4, stress tests, the selector's return): open.

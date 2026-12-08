@@ -26,6 +26,33 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         }
 
         [Test]
+        public void Matches_AnyCreature_WhenNoTypes()
+        {
+            var matches = creatureTypeFilter.Matches("wrong creature", []);
+            Assert.That(matches, Is.True);
+        }
+
+        [TestCase("creature", true)]
+        [TestCase("other creature", true)]
+        [TestCase("another creature", false)]
+        [TestCase("wrong creature", false)]
+        public void Matches_CreatureOfType(string creature, bool expected)
+        {
+            var matches = creatureTypeFilter.Matches(creature, ["type"]);
+            Assert.That(matches, Is.EqualTo(expected));
+        }
+
+        [TestCase("creature", true)]
+        [TestCase("other creature", true)]
+        [TestCase("another creature", true)]
+        [TestCase("wrong creature", false)]
+        public void Matches_CreatureOfAnyType(string creature, bool expected)
+        {
+            var matches = creatureTypeFilter.Matches(creature, ["type", "other type"]);
+            Assert.That(matches, Is.EqualTo(expected));
+        }
+
+        [Test]
         public void Matches_AllCreatures_WhenNoTypes()
         {
             var matches = creatureTypeFilter.Matches(creatures, []);

@@ -203,6 +203,12 @@ verifier's key-reading checks leave the public contract.
 - [X] T024l `ICreatureTypeFilter.Matches(creatures, creatureTypes)` returns the creatures of those
   types, so callers don't loop; the one-creature form had no caller left and goes. The no-change
   tests also assert the time of day is not night
+- [X] T024m `ICreatureTypeFilter` has both forms again, one creature (`bool`) and a collection;
+  callers use whichever they need
+- [X] T024n The level modifier is drawn once, clamped to the generator's `MinimumAverageLevel` (1)
+  and `MaximumAverageLevel` (29), which a tables test checks against the average encounter levels,
+  and falls back to the target level when the modified level has no encounters (research R13);
+  the redraw loop goes
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 
@@ -423,6 +429,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Validator, type filter, and selector cleanup (Phase 3a review) | 98.76% (636/644) | 99.17% (238/240) merged; 97.58% (242/248) union | The same gaps as before less the two in the deleted wildcard branches of `SelectPossibleEncountersFrom`; 8 lines and 6 branches uncovered |
 | No nested calls; no input mutation (Phase 3a review) | 98.78% (647/655) | 99.19% (246/248) merged; 97.66% (250/256) union | Same gaps (one shifted 5 lines in `EncounterCollectionSelector`); the loops add covered lines and branches |
 | Type filter over creatures (Phase 3a review) | 98.78% (649/657) | 98.79% (245/248) merged; 97.66% (250/256) union | Same gaps; the merged branch total moves between runs, the union does not |
+| Level clamp and fallback (Phase 3a review) | 98.80% (661/669) | 98.66% (221/224) merged; 97.71% (256/262) union | Same gaps (two shifted 5 lines in `EncounterGenerator`); the clamp, the fallback, and the one-creature filter add covered lines and branches |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines

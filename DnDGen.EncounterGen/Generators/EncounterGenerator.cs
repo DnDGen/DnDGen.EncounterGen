@@ -4,6 +4,7 @@ using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -11,6 +12,10 @@ namespace DnDGen.EncounterGen.Generators
 {
     internal class EncounterGenerator : IEncounterGenerator
     {
+        //INFO: The lowest and highest average encounter levels any encounter has; the tables tests confirm them
+        internal const int MinimumAverageLevel = 1;
+        internal const int MaximumAverageLevel = 29;
+
         private readonly IEncounterLevelSelector amountSelector;
         private readonly IPercentileSelector percentileSelector;
         private readonly IEncounterCharacterGenerator encounterCharacterGenerator;
@@ -86,14 +91,17 @@ namespace DnDGen.EncounterGen.Generators
 
         private EncounterSpecifications ModifySpecificationsWithEncounterLevel(EncounterSpecifications source)
         {
-            var modifiedSpecifications = source.Clone();
+            var encounterLevelModifier = percentileSelector.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers);
+            var modifiedLevel = source.Level + encounterLevelModifier;
+            modifiedLevel = Math.Max(modifiedLevel, MinimumAverageLevel);
+            modifiedLevel = Math.Min(modifiedLevel, MaximumAverageLevel);
 
-            do
-            {
-                var encounterLevelModifier = percentileSelector.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers);
-                modifiedSpecifications.Level = source.Level + encounterLevelModifier;
-            }
-            while (!encounterValidator.ValidEncounterExists(modifiedSpecifications));
+            var modifiedSpecifications = source.Clone();
+            modifiedSpecifications.Level = modifiedLevel;
+
+            //INFO: Generate has already checked the target level, so it is the fallback when the modified level has no encounters
+            if (!encounterValidator.ValidEncounterExists(modifiedSpecifications))
+                modifiedSpecifications.Level = source.Level;
 
             return modifiedSpecifications;
         }

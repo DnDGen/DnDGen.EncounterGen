@@ -1,4 +1,5 @@
 ﻿using DnDGen.EncounterGen.Generators;
+using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
@@ -80,6 +81,17 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         {
             var levels = Enumerable.Range(EncounterSpecifications.MinimumLevel, EncounterSpecifications.MaximumLevel).Select(l => l.ToString());
             AssertNamesAreComplete(levels);
+        }
+
+        [Test]
+        public void AverageLevelsWithEncountersMatchTheGenerator()
+        {
+            var levelsWithEncounters = encounterLevels.Where(kvp => kvp.Value.Any()).Select(kvp => kvp.Key);
+            var lowestLevel = levelsWithEncounters.Min();
+            var highestLevel = levelsWithEncounters.Max();
+
+            Assert.That(lowestLevel, Is.EqualTo(EncounterGenerator.MinimumAverageLevel), "Change EncounterGenerator.MinimumAverageLevel");
+            Assert.That(highestLevel, Is.EqualTo(EncounterGenerator.MaximumAverageLevel), "Change EncounterGenerator.MaximumAverageLevel");
         }
 
         [TestCase(EncounterSpecifications.MinimumLevel)]

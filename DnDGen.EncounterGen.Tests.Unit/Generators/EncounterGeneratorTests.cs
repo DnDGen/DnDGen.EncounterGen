@@ -117,27 +117,47 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
-        [Test]
-        public void EncounterLevelMustBeValid()
+        [TestCase(10, 1, 11)]
+        [TestCase(2, -1, 1)]
+        [TestCase(2, -4, 1)]
+        [TestCase(1, -5, 1)]
+        [TestCase(5, -5, 1)]
+        [TestCase(28, 1, 29)]
+        [TestCase(25, 5, 29)]
+        [TestCase(29, 5, 29)]
+        public void ModifiedLevelStaysWithinTheAverageLevels(int target, int modifier, int expected)
         {
-            mockPercentileSelector.SetupSequence(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers)).Returns(9999).Returns(levelModifier);
-            mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(s => s.Level == 10009))).Returns(false);
+            specifications.Level = target;
+            levelModifier = modifier;
+
+            mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == expected))).Returns(true);
+            mockEncounterCollectionSelector
+                .Setup(g => g.SelectRandomEncounterFrom(It.Is<EncounterSpecifications>(es => es.Level == expected)))
+                .Returns("my encounter");
 
             var encounter = encounterGenerator.Generate(specifications);
-            Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Description, Is.EqualTo("my encounter"));
-            Assert.That(encounter.Characters, Is.Empty);
-            Assert.That(encounter.AverageDifficulty, Is.EqualTo(DifficultyConstants.VeryDifficult));
-            Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(11));
-            Assert.That(encounter.ActualDifficulty, Is.EqualTo(DifficultyConstants.VeryDifficult));
-            Assert.That(encounter.ActualEncounterLevel, Is.EqualTo(12));
+            Assert.That(encounter.TargetEncounterLevel, Is.EqualTo(target));
+            Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(expected));
+        }
 
-            var creature = encounter.Creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.Empty);
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+        [Test]
+        public void ModifiedLevelFallsBackToTargetLevel_WhenItHasNoEncounters()
+        {
+            levelModifier = 2;
+
+            mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == 12))).Returns(false);
+            mockEncounterCollectionSelector
+                .Setup(g => g.SelectRandomEncounterFrom(It.Is<EncounterSpecifications>(es => es.Level == 10)))
+                .Returns("my target level encounter");
+            mockCreatureGenerator.Setup(g => g.GenerateFor("my target level encounter")).Returns(creatures);
+
+            var encounter = encounterGenerator.Generate(specifications);
+            Assert.That(encounter.Description, Is.EqualTo("my target level encounter"));
+            Assert.That(encounter.TargetEncounterLevel, Is.EqualTo(10));
+            Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(10));
+            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            mockPercentileSelector.Verify(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers), Times.Once);
         }
 
         [Test]
@@ -267,7 +287,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void RerollEncounterLevelIfEncounterMustBeRerolledForFilter()
+        public void RedrawLevelModifier_WhenEncounterIsRegeneratedForFilter()
         {
             specifications.CreatureTypeFilters = new[] { "filter" };
 
@@ -309,12 +329,14 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCreatureGenerator.Setup(s => s.GenerateFor("my wrong encounter")).Returns(wrongCreatures);
 
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == specifications.Level + 4))).Returns(true);
-            mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == specifications.Level - 4))).Returns(false);
+            mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == specifications.Level - 4))).Returns(true);
 
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Description, Is.EqualTo("my other encounter"));
+            Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(14));
             Assert.That(encounter.Creatures, Is.EqualTo(otherCreatures));
+            mockCreatureGenerator.Verify(s => s.GenerateFor("my wrong encounter"), Times.Once);
         }
 
         [TestCase(0)]
