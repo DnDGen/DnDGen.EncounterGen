@@ -54,7 +54,7 @@
   <ItemGroup>
     <PackageReference Include="DnDGen.CharacterGen" Version="16.0.4" />
     <PackageReference Include="DnDGen.Infrastructure" Version="7.0.6" />
-    <PackageReference Include="DnDGen.RollGen" Version="16.0.6" />
+    <PackageReference Include="DnDGen.RollGen" Version="16.0.7" />
     <PackageReference Include="DnDGen.TreasureGen" Version="12.0.6" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
   </ItemGroup>
