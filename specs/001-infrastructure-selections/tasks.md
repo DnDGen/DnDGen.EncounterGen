@@ -244,8 +244,11 @@ assert the new values; every re-keyed table's tests pass.
   reads base race, metarace, classes, and level from `CharacterData`: a random class is picked from
   `Classes` when there is more than one, none is set when there are none, `AnyNPC` keeps its
   meaning, and `Level` is rolled with `Dice`
-- [ ] T031 [US3] Change the group sub-creature code in `CreatureGenerator` (and its tests first) to
-  take the group's challenge rating from `CreatureData` instead of parsing `[CR]` from the key
+- [X] T031 [US3] Change the group sub-creature code in `CreatureGenerator` (and its tests first) to
+  take the group's challenge rating from `CreatureData` instead of parsing `[CR]` from the key. Its
+  member collection comes from the group's `CreatureData` name too (`Dominated creature`, `Mephit`),
+  so nothing is parsed, and the "no set challenge rating" exception and its test go (every row has
+  one, asserted by `CreatureDataTests`)
 - [ ] T032 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureDataConstantsTests.cs` to
   expect each value to be its identifier in words (research R3: underscores and camel-case humps
   become spaces, digits split from letters), and add a case that every value outside `Types` is

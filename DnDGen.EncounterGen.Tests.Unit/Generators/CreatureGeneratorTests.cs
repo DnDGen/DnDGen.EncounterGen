@@ -60,8 +60,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCreatureDataSelector
                 .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, It.IsAny<string>()))
                 .Returns((string a, string t, string c) => creatureData[c]);
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(It.IsAny<string>())).Returns((string s) => s);
         }
 
         private void AddChallengeRating(string creature, string cr)
@@ -159,9 +157,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateForEncounter_SetSubcreatureIsNotASubcreature()
         {
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creaturesAndAmounts.First().Key)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom(creaturesAndAmounts.First().Key)).Returns("sub-creature");
-
             var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
             mockCollectionSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
@@ -184,7 +179,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureShouldUseSetAmountAndSetChallengeRating()
+        public void GenerateForEncounter_CreatureWithRandomSubcreature_PicksFromItsGroupAtItsChallengeRating()
         {
             var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
             mockCollectionSelector
@@ -194,18 +189,17 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
                 .Returns(creaturesAndAmounts);
 
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
 
             requiresSubcreature.Add("creature");
 
             var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature name")).Returns(subcreatures);
 
             mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
 
             AddChallengeRating("other creature", "challenge rating");
             AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
+            AddChallengeRating(creaturesAndAmounts.Keys.First(), "challenge rating");
 
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
@@ -218,7 +212,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
             Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("other creature description"));
             Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
+            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]
@@ -232,12 +226,11 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
                 .Returns(creaturesAndAmounts);
 
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
 
             requiresSubcreature.Add("creature");
 
             var subcreatures = new[] { "other creature", "random creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature name")).Returns(subcreatures);
 
             var count = 0;
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(subcreatures)).Returns((IEnumerable<string> c) => c.ElementAt(GetIndex(count++)));
@@ -245,7 +238,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             AddChallengeRating("other creature", "challenge rating");
             AddChallengeRating("wrong creature", "wrong challenge rating");
             AddChallengeRating("random creature", "challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
+            AddChallengeRating(creaturesAndAmounts.Keys.First(), "challenge rating");
 
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
@@ -258,7 +251,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(first.Creature.SubCreature.Key, Is.EqualTo("other creature"));
             Assert.That(first.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
             Assert.That(first.Quantity, Is.EqualTo(21));
-            Assert.That(first.ChallengeRating, Is.EqualTo("specific challenge rating"));
+            Assert.That(first.ChallengeRating, Is.EqualTo("challenge rating"));
 
             var last = creatures.Last();
             Assert.That(last.Creature.Key, Is.EqualTo("creature"));
@@ -266,33 +259,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(last.Creature.SubCreature.Key, Is.EqualTo("random creature"));
             Assert.That(last.Creature.SubCreature.Name, Is.EqualTo("random creature name"));
             Assert.That(last.Quantity, Is.EqualTo(21));
-            Assert.That(last.ChallengeRating, Is.EqualTo("specific challenge rating"));
-        }
-
-        [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureWithoutSetChallengeRatingThrowsException()
-        {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            requiresSubcreature.Add("creature");
-
-            var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
-
-            mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-
-            Assert.That(
-                () => creatureGenerator.GenerateFor("my encounter"),
-                Throws.InvalidOperationException.With.Message.EqualTo("Cannot generate random sub-creature of creature without a set challenge rating"));
+            Assert.That(last.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]
@@ -306,19 +273,17 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
                 .Returns(creaturesAndAmounts);
 
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom("other creature")).Returns("sub-creature");
 
             requiresSubcreature.Add("creature");
 
             var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature name")).Returns(subcreatures);
 
             mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
 
             AddChallengeRating("other creature", "challenge rating");
             AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
+            AddChallengeRating(creaturesAndAmounts.Keys.First(), "challenge rating");
 
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
@@ -331,7 +296,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
             Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
+            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]

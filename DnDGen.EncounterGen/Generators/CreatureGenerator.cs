@@ -4,7 +4,6 @@ using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -43,18 +42,18 @@ namespace DnDGen.EncounterGen.Generators
             var creaturesRequiringSubcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.RequiresSubcreature);
 
             if (creaturesRequiringSubcreatures.Contains(fullCreature))
-                return GetCreaturesWithRandomSubcreature(creature);
+                return GetCreaturesWithRandomSubcreature(creature, creatureData);
 
             return [creature];
         }
 
-        private IEnumerable<EncounterCreature> GetCreaturesWithRandomSubcreature(EncounterCreature sourceCreature)
+        private IEnumerable<EncounterCreature> GetCreaturesWithRandomSubcreature(EncounterCreature sourceCreature, CreatureDataSelection groupData)
         {
             var creatures = new List<EncounterCreature>();
 
             while (creatures.Sum(c => c.Quantity) < sourceCreature.Quantity)
             {
-                var subcreature = GetRandomSubcreature(sourceCreature.Creature);
+                var subcreature = GetRandomSubcreature(groupData);
                 var creature = creatures.FirstOrDefault(c => Creature.AreEqual(c.Creature.SubCreature, subcreature));
 
                 if (creature == null)
@@ -81,17 +80,11 @@ namespace DnDGen.EncounterGen.Generators
             return creatures;
         }
 
-        private Creature GetRandomSubcreature(Creature sourceCreature)
+        //INFO: A group's name is the creature group of its members, and its challenge rating is theirs
+        private Creature GetRandomSubcreature(CreatureDataSelection groupData)
         {
-            var setChallengeRating = encounterFormatter.SelectChallengeRatingFrom(sourceCreature.Key);
-
-            if (string.IsNullOrEmpty(setChallengeRating))
-                throw new InvalidOperationException($"Cannot generate random sub-creature of {sourceCreature.Key} without a set challenge rating");
-
-            var name = encounterFormatter.SelectNameFrom(sourceCreature.Key);
-            var subcreatureNames = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, name);
-
-            var challengeRatingCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, setChallengeRating);
+            var subcreatureNames = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, groupData.Name);
+            var challengeRatingCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, groupData.ChallengeRating);
             var validSubcreatureNames = subcreatureNames.Intersect(challengeRatingCreatures);
 
             var fullSubcreature = collectionSelector.SelectRandomFrom(validSubcreatureNames);
