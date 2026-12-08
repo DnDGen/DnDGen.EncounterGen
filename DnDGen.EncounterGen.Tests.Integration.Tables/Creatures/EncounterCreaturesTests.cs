@@ -4459,6 +4459,27 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         }
 
         [Test]
+        public void EveryCreatureIsACreatureDataKey()
+        {
+            var creatures = new HashSet<string>();
+
+            foreach (var kvp in table)
+            {
+                foreach (var creatureAndAmount in kvp.Value)
+                {
+                    var parts = creatureAndAmount.Split('/');
+                    creatures.Add(parts[0]);
+                }
+            }
+
+            var creatureData = collectionSelector.SelectAllFrom(Config.Name, TableNameConstants.CreatureData);
+            var creaturesWithoutData = creatures.Except(creatureData.Keys);
+
+            Assert.That(creatures, Is.Not.Empty);
+            Assert.That(creaturesWithoutData, Is.Empty);
+        }
+
+        [Test]
         public void BUG_NoEncountersHaveMultipleEntriesOfSameCreature()
         {
             foreach (var kvp in table)

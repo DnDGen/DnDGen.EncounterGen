@@ -17,6 +17,7 @@ using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
 using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
@@ -30,6 +31,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         private JustInTimeFactory justInTimeFactory;
         private ICharacterGenerator characterGenerator;
         private ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
+        private ICollectionDataSelector<CharacterDataSelection> characterDataSelector;
 
         [SetUp]
         public void Setup()
@@ -38,6 +40,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             justInTimeFactory = GetNewInstanceOf<JustInTimeFactory>();
             characterGenerator = GetNewInstanceOf<ICharacterGenerator>();
             creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
+            characterDataSelector = GetNewInstanceOf<ICollectionDataSelector<CharacterDataSelection>>();
         }
 
         [Test]
@@ -1813,7 +1816,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [Test]
         public void CharactersWithoutBaseRacesOrMetaracesHaveNoTreasure()
         {
-            var characters = GetEntries().Where(e => IsCharacter(e, false, false));
+            var characters = GetCharacters(false, false);
             Assert.That(characters, Is.Not.Empty);
 
             foreach (var character in characters)
@@ -1826,7 +1829,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [Test]
         public void CharactersWithBaseRacesHaveTreasure()
         {
-            var characters = GetEntries().Where(e => IsCharacter(e, true, false));
+            var characters = GetCharacters(true, false);
             Assert.That(characters, Is.Not.Empty);
 
             foreach (var character in characters)
@@ -1849,38 +1852,40 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             }
         }
 
-        private bool IsCharacter(string creature, bool hasBaseRace, bool hasMetarace)
+        private List<string> GetCharacters(bool hasBaseRace, bool hasMetarace)
         {
-            var name = encounterFormatter.SelectNameFrom(creature);
-            var baseRace = encounterFormatter.SelectBaseRaceFrom(creature);
-            var metarace = encounterFormatter.SelectMetaraceFrom(creature);
+            var characterData = characterDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CharacterData);
+            var characters = new List<string>();
 
-            return name == CreatureDataConstants.Character && baseRace.Any() == hasBaseRace && metarace.Any() == hasMetarace;
+            foreach (var kvp in characterData)
+            {
+                var data = kvp.Value.Single();
+                var baseRaceMatches = data.BaseRace.Any() == hasBaseRace;
+                var metaraceMatches = data.Metarace.Any() == hasMetarace;
+
+                if (baseRaceMatches && metaraceMatches)
+                    characters.Add(kvp.Key);
+            }
+
+            return characters;
         }
 
-        private Character GenerateCharacter(string characterTemplate)
+        private Character GenerateCharacter(string creature)
         {
-            var setBaseRace = encounterFormatter.SelectBaseRaceFrom(characterTemplate);
-            var setMetarace = encounterFormatter.SelectMetaraceFrom(characterTemplate);
-            var setLevel = GetCharacterLevel(characterTemplate);
+            var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, creature);
+            var setLevel = GetCharacterLevel(characterData.Level);
             var setClassName = string.Empty;
 
-            var classes = encounterFormatter.SelectCharacterClassesFrom(characterTemplate);
+            if (characterData.Classes.Any())
+                setClassName = collectionSelector.SelectRandomFrom(characterData.Classes);
 
-            if (classes.Any())
-                setClassName = collectionSelector.SelectRandomFrom(classes);
-
-            return GenerateCharacter(setLevel, setBaseRace, setMetarace, setClassName);
+            return GenerateCharacter(setLevel, characterData.BaseRace, characterData.Metarace, setClassName);
         }
 
-        private int GetCharacterLevel(string characterTemplate)
+        private int GetCharacterLevel(string levelRoll)
         {
-            var challengeRatingRoll = encounterFormatter.SelectChallengeRatingFrom(characterTemplate);
-
-            if (string.IsNullOrEmpty(challengeRatingRoll))
-                Assert.Fail($"Character level was not provided for a character {characterTemplate}");
-
-            var average = dice.Roll(challengeRatingRoll).AsPotentialAverage();
+            var roll = dice.Roll(levelRoll);
+            var average = roll.AsPotentialAverage();
             return Convert.ToInt32(Math.Floor(average));
         }
 

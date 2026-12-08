@@ -18,6 +18,9 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
 
         protected Dictionary<string, IEnumerable<string>> table;
 
+        //INFO: The dominated creatures' members are listed under the group's CreatureData name until Phase 5 replaces the list
+        protected const string DominatedCreatureGroup = "Dominated creature";
+
         [SetUp]
         public void CollectionSetup()
         {

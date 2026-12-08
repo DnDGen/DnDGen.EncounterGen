@@ -249,18 +249,23 @@ assert the new values; every re-keyed table's tests pass.
   member collection comes from the group's `CreatureData` name too (`Dominated creature`, `Mephit`),
   so nothing is parsed, and the "no set challenge rating" exception and its test go (every row has
   one, asserted by `CreatureDataTests`)
-- [ ] T032 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureDataConstantsTests.cs` to
+- [X] T032 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureDataConstantsTests.cs` to
   expect each value to be its identifier in words (research R3: underscores and camel-case humps
   become spaces, digits split from letters), and add a case that every value outside `Types` is
   unique; see them fail. Rewrite every value outside `Types` in
   `DnDGen.EncounterGen/Models/CreatureDataConstants.cs` with the script, keeping a scratchpad map
   from each old encoded string to its new key
-- [ ] T033 [US3] Re-key `CreatureData.xml`, `CharacterData.xml`, `EncounterCreatures.xml`,
+- [X] T033 [US3] Re-key `CreatureData.xml`, `CharacterData.xml`, `EncounterCreatures.xml`,
   `CreatureGroups.xml`, `AverageChallengeRatings.xml`'s CR collections, and
   `Treasures/TreasureGroups.xml` with the map. The tables tests (`EncounterCreaturesTests`, the
   `CreatureGroups` and `EncounterGroups` tests, `TreasureGroupsTests`, `CollectionTests`) use
   `CreatureDataConstants`, so most follow by recompiling; add a case to `EncounterCreaturesTests`
   that every creature is a `CreatureData` key
+  - Done: 1,871 constants and every key in the six tables. The `Dominated creature` member list in
+    `CreatureGroups` keeps its name, because `CreatureGenerator` looks it up by the group's
+    `CreatureData` name (T031); its tests name it `DominatedCreatureGroup` until Phase 5 replaces
+    the list. `CreatureDataTests` and `TreasureGroupsTests` find characters through
+    `CharacterData` instead of parsing keys
 - [ ] T033a [US3] Add `Key` as the first `CreatureData` section (`DataIndexConstants` shift by one;
   `CreatureDataSelectionTests`' permutations include it); write it into every row with the script;
   `CreatureDataTests` asserts each row's `Key` is its own key (research R7)

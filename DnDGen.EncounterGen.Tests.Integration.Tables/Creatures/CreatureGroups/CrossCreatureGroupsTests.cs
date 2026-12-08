@@ -203,7 +203,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
                 .Except(swarmsWithoutHiveMinds)
                 .Distinct();
 
-            AssertDistinctCollection(CreatureDataConstants.DominatedCreature, [.. dominatableCreatures]);
+            AssertDistinctCollection(DominatedCreatureGroup, [.. dominatableCreatures]);
         }
 
         [TestCase(CreatureDataConstants.Types.Construct)]
@@ -213,7 +213,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
         public void CreatureTypeCannotBeDominated(string creatureType)
         {
             var creatures = GetCollection(creatureType);
-            var dominatedCreatues = GetCollection(CreatureDataConstants.DominatedCreature);
+            var dominatedCreatues = GetCollection(DominatedCreatureGroup);
             Assert.That(creatures.Intersect(dominatedCreatues), Is.Empty);
         }
 
