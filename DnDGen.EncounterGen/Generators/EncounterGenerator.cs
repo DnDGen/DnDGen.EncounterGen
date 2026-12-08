@@ -70,7 +70,7 @@ namespace DnDGen.EncounterGen.Generators
                 return false;
 
             var creatures = encounter.Creatures.Select(c => c.Creature.Key);
-            var matchingCreatures = creatureTypeFilter.Matches(creatures, creatureTypes);
+            var matchingCreatures = creatureTypeFilter.Filter(creatures, creatureTypes);
 
             return matchingCreatures.Any();
         }

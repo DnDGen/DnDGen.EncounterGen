@@ -88,7 +88,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(specifications)).Returns(true);
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == EncounterLevel))).Returns(true);
             mockCreatureTypeFilter
-                .Setup(f => f.Matches(It.IsAny<IEnumerable<string>>(), It.IsAny<IEnumerable<string>>()))
+                .Setup(f => f.Filter(It.IsAny<IEnumerable<string>>(), It.IsAny<IEnumerable<string>>()))
                 .Returns((IEnumerable<string> cc, IEnumerable<string> tt) => cc.Where(c => !c.Contains("wrong")));
 
             mockEncounterTreasureGenerator.Setup(g => g.GenerateFor(It.IsAny<IEnumerable<EncounterCreature>>(), It.IsAny<int>())).Returns(Enumerable.Empty<Treasure>());
@@ -117,13 +117,45 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
-        [TestCase(10, 1, 11)]
-        [TestCase(2, -1, 1)]
-        [TestCase(2, -4, 1)]
         [TestCase(1, -5, 1)]
+        [TestCase(1, -1, 1)]
+        [TestCase(1, 0, 1)]
+        [TestCase(1, 1, 2)]
+        [TestCase(1, 5, 6)]
+        [TestCase(2, -5, 1)]
+        [TestCase(2, -1, 1)]
+        [TestCase(2, 0, 2)]
+        [TestCase(2, 1, 3)]
+        [TestCase(2, 5, 7)]
         [TestCase(5, -5, 1)]
-        [TestCase(28, 1, 29)]
+        [TestCase(5, -1, 4)]
+        [TestCase(5, 0, 5)]
+        [TestCase(5, 1, 6)]
+        [TestCase(5, 5, 10)]
+        [TestCase(6, -5, 1)]
+        [TestCase(6, -1, 5)]
+        [TestCase(6, 0, 6)]
+        [TestCase(6, 1, 7)]
+        [TestCase(6, 5, 11)]
+        [TestCase(10, -5, 5)]
+        [TestCase(10, -1, 9)]
+        [TestCase(10, 0, 10)]
+        [TestCase(10, 1, 11)]
+        [TestCase(10, 5, 15)]
+        [TestCase(24, -5, 19)]
+        [TestCase(24, -1, 23)]
+        [TestCase(24, 0, 24)]
+        [TestCase(24, 1, 25)]
+        [TestCase(24, 5, 29)]
+        [TestCase(25, -5, 20)]
+        [TestCase(25, -1, 24)]
+        [TestCase(25, 0, 25)]
+        [TestCase(25, 1, 26)]
         [TestCase(25, 5, 29)]
+        [TestCase(29, -5, 24)]
+        [TestCase(29, -1, 28)]
+        [TestCase(29, 0, 29)]
+        [TestCase(29, 1, 29)]
         [TestCase(29, 5, 29)]
         public void ModifiedLevelStaysWithinTheAverageLevels(int target, int modifier, int expected)
         {
@@ -139,6 +171,25 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(encounter.Description, Is.EqualTo("my encounter"));
             Assert.That(encounter.TargetEncounterLevel, Is.EqualTo(target));
             Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ModifiedLevelIsUsed_WhenItHasEncounters()
+        {
+            levelModifier = 2;
+
+            mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == 12))).Returns(true);
+            mockEncounterCollectionSelector
+                .Setup(g => g.SelectRandomEncounterFrom(It.Is<EncounterSpecifications>(es => es.Level == 10)))
+                .Returns("my target level encounter");
+            mockCreatureGenerator.Setup(g => g.GenerateFor("my target level encounter")).Returns(creatures);
+
+            var encounter = encounterGenerator.Generate(specifications);
+            Assert.That(encounter.Description, Is.EqualTo("my encounter"));
+            Assert.That(encounter.TargetEncounterLevel, Is.EqualTo(10));
+            Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(12));
+            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            mockPercentileSelector.Verify(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers), Times.Once);
         }
 
         [Test]
@@ -398,7 +449,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             specifications.CreatureTypeFilters = ["type"];
             mockCreatureTypeFilter
-                .Setup(f => f.Matches(It.Is<IEnumerable<string>>(cc => cc.SequenceEqual(new[] { "creature" })), specifications.CreatureTypeFilters))
+                .Setup(f => f.Filter(It.Is<IEnumerable<string>>(cc => cc.SequenceEqual(new[] { "creature" })), specifications.CreatureTypeFilters))
                 .Returns(["creature"])
                 .Verifiable();
 

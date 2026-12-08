@@ -97,21 +97,46 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             encounterValidator = GetNewInstanceOf<IEncounterValidator>();
         }
 
-        //EncounterGen tells consumers only whether a valid encounter exists for some specifications,
-        //so draw specifications until one does
+        //INFO: No encounter averages level 30, and without a filter every other level has encounters
+        //in every environment, temperature, and time of day
+        private const int MaximumAverageLevel = EncounterSpecifications.MaximumLevel - 1;
+
         protected EncounterSpecifications RandomizeSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)
         {
-            const int maxAttempts = 1_000;
-
-            for (var attempt = 0; attempt < maxAttempts; attempt++)
+            if (level == 0)
             {
-                var specifications = DrawSpecifications(level, environment, temperature, timeOfDay, useFilter);
-                if (encounterValidator.ValidEncounterExists(specifications))
-                    return specifications;
+                var levels = Enumerable.Range(EncounterSpecifications.MinimumLevel, MaximumAverageLevel);
+                level = collectionSelector.SelectRandomFrom(levels);
             }
 
-            Assert.Fail($"No valid encounter in {maxAttempts} attempts for: {environment}, {temperature}, {timeOfDay}, {level}, filter {useFilter}");
-            return null;
+            var specifications = DrawSpecifications(level, environment, temperature, timeOfDay);
+            var validEncounterExists = encounterValidator.ValidEncounterExists(specifications);
+            Assert.That(validEncounterExists, Is.True, specifications.Description);
+
+            if (!useFilter)
+                return specifications;
+
+            var validFilters = GetValidFilters(specifications);
+            var filter = GetRandomFrom(validFilters);
+            specifications.CreatureTypeFilters = [filter];
+
+            return specifications;
+        }
+
+        private IEnumerable<string> GetValidFilters(EncounterSpecifications specifications)
+        {
+            var validFilters = new List<string>();
+            foreach (var filter in allFilters)
+            {
+                var filteredSpecifications = specifications.Clone();
+                filteredSpecifications.CreatureTypeFilters = [filter];
+
+                if (encounterValidator.ValidEncounterExists(filteredSpecifications))
+                    validFilters.Add(filter);
+            }
+
+            Assert.That(validFilters, Is.Not.Empty, specifications.Description);
+            return validFilters;
         }
 
         protected EncounterSpecifications DrawSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)

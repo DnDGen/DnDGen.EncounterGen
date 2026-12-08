@@ -22,22 +22,12 @@ namespace DnDGen.EncounterGen.Selectors
             return false;
         }
 
-        public IEnumerable<string> Matches(IEnumerable<string> creatures, IEnumerable<string> creatureTypes)
+        public IEnumerable<string> Filter(IEnumerable<string> creatures, IEnumerable<string> creatureTypes)
         {
-            if (!creatureTypes.Any())
-                return creatures;
-
-            var creaturesOfTypes = new HashSet<string>();
-            foreach (var creatureType in creatureTypes)
-            {
-                var creaturesOfType = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, creatureType);
-                creaturesOfTypes.UnionWith(creaturesOfType);
-            }
-
             var matchingCreatures = new List<string>();
             foreach (var creature in creatures)
             {
-                if (creaturesOfTypes.Contains(creature))
+                if (Matches(creature, creatureTypes))
                     matchingCreatures.Add(creature);
             }
 

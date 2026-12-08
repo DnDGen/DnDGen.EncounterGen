@@ -275,6 +275,15 @@ specifications until one is valid.
   filters), the encounter uses the target level, as if the modifier were 0: `Generate` has already
   checked the target level, so the fallback always works and the loop goes. The distribution
   changes slightly: draws that used to be redrawn now land on the nearest end or the target level.
-  `ICreatureTypeFilter` keeps both forms, one creature (`bool`) and a collection (its matches), for
-  callers to use whichever they need.
-- **Decision, the rest** (2–4, stress tests, the selector's return): open.
+  `ICreatureTypeFilter` keeps both forms, `Matches` for one creature (`bool`) and `Filter` for a
+  collection (the creatures that match), for callers to use whichever they need. `Filter` reuses
+  `Matches` rather than building its own set: the generator filters a handful of creatures, and the
+  tables tests that filter every creature take no measurably longer. It returns a list, not a
+  `yield` sequence: its callers enumerate it once, so laziness would save little and would repeat
+  the lookups for any caller that enumerated it twice.
+- **Decision, stress tests** (maintainer, 2026-12-08): the stress tests draw a level from 1–29 and
+  assert the unfiltered specification is valid (no redraw). With a filter, they check the 15 types
+  for that specification and pick among the valid ones.
+- **Decision, the rest** (2–4, the selector's return): open. Until 2 and 3 land, `Generate` still
+  regenerates the whole encounter when its rolled level is outside 1–30 or no creature matches the
+  filter.

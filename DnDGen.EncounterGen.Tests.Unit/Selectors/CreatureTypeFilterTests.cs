@@ -53,37 +53,37 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         }
 
         [Test]
-        public void Matches_AllCreatures_WhenNoTypes()
+        public void Filter_KeepsAllCreatures_WhenNoTypes()
         {
-            var matches = creatureTypeFilter.Matches(creatures, []);
+            var matches = creatureTypeFilter.Filter(creatures, []);
             Assert.That(matches, Is.EqualTo(creatures));
         }
 
         [Test]
-        public void Matches_CreaturesOfType()
+        public void Filter_KeepsCreaturesOfType()
         {
-            var matches = creatureTypeFilter.Matches(creatures, ["type"]);
+            var matches = creatureTypeFilter.Filter(creatures, ["type"]);
             Assert.That(matches, Is.EqualTo(new[] { "creature", "other creature" }));
         }
 
         [Test]
-        public void Matches_CreaturesOfAnyType()
+        public void Filter_KeepsCreaturesOfAnyType()
         {
-            var matches = creatureTypeFilter.Matches(creatures, ["type", "other type"]);
+            var matches = creatureTypeFilter.Filter(creatures, ["type", "other type"]);
             Assert.That(matches, Is.EqualTo(new[] { "creature", "other creature", "another creature" }));
         }
 
         [Test]
-        public void Matches_NoCreatures_WhenNoneAreOfType()
+        public void Filter_KeepsNoCreatures_WhenNoneAreOfType()
         {
-            var matches = creatureTypeFilter.Matches(["wrong creature", "other wrong creature"], ["type", "other type"]);
+            var matches = creatureTypeFilter.Filter(["wrong creature", "other wrong creature"], ["type", "other type"]);
             Assert.That(matches, Is.Empty);
         }
 
         [Test]
-        public void Matches_KeepsRepeatedCreatures()
+        public void Filter_KeepsRepeatedCreatures()
         {
-            var matches = creatureTypeFilter.Matches(["creature", "wrong creature", "creature"], ["type"]);
+            var matches = creatureTypeFilter.Filter(["creature", "wrong creature", "creature"], ["type"]);
             Assert.That(matches, Is.EqualTo(new[] { "creature", "creature" }));
         }
     }

@@ -140,7 +140,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 
             var creatures = sourceCreatures.Except(excludedCreatures);
 
-            var creaturesWithType = creatureTypeFilter.Matches(creatures, allTypes);
+            var creaturesWithType = creatureTypeFilter.Filter(creatures, allTypes);
             var creaturesWithoutType = creatures.Except(creaturesWithType);
             Assert.That(creaturesWithoutType, Is.Empty, "Creatures not in a type category");
         }

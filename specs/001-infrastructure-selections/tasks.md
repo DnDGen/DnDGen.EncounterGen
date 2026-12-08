@@ -209,6 +209,11 @@ verifier's key-reading checks leave the public contract.
   and `MaximumAverageLevel` (29), which a tables test checks against the average encounter levels,
   and falls back to the target level when the modified level has no encounters (research R13);
   the redraw loop goes
+- [X] T024o The collection form of the type filter is `Filter`, built on `Matches`; the clamp test
+  covers every target level 1, 2, 5, 6, 10, 24, 25, 29 with every modifier −5, −1, 0, 1, 5, and the
+  fallback test has its counterpart (the modified level is used when it has encounters)
+- [X] T024p The stress tests draw a level from 1–29 with no redraw and pick among the type filters
+  valid for the specification (research R13)
 
 ## Phase 3b: User Stories 3 and 2: character data and plain-name keys (commit 3b)
 
@@ -430,6 +435,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | No nested calls; no input mutation (Phase 3a review) | 98.78% (647/655) | 99.19% (246/248) merged; 97.66% (250/256) union | Same gaps (one shifted 5 lines in `EncounterCollectionSelector`); the loops add covered lines and branches |
 | Type filter over creatures (Phase 3a review) | 98.78% (649/657) | 98.79% (245/248) merged; 97.66% (250/256) union | Same gaps; the merged branch total moves between runs, the union does not |
 | Level clamp and fallback (Phase 3a review) | 98.80% (661/669) | 98.66% (221/224) merged; 97.71% (256/262) union | Same gaps (two shifted 5 lines in `EncounterGenerator`); the clamp, the fallback, and the one-creature filter add covered lines and branches |
+| Filter built on Matches; stress picks valid filters (Phase 3a review) | 98.79% (655/663) | 99.11% (222/224) merged; 97.67% (252/258) union | Same gaps; `Filter` no longer builds its own set |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
