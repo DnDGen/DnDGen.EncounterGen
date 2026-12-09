@@ -314,29 +314,31 @@ assert the new values; every re-keyed table's tests pass.
 **Independent test**: `EncounterCreaturesTests` asserts every encounter's `Key@Roll` rows, and
 `CreatureGeneratorTests` mocks `ICollectionTypeAndAmountSelector`.
 
-- [ ] T038 [P] [US2] Change `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/EncounterCreaturesTests.cs`
+- [X] T038 [P] [US2] Change `DnDGen.EncounterGen.Tests.Integration.Tables/Creatures/EncounterCreaturesTests.cs`
   to build each expected entry with `DataHelper.Parse(new TypeAndAmountDataSelection { Type = creature, Roll = roll })`
   and to read the table's raw entries (as CharacterGen's tables tests do); see them fail on the
   `/` entries
-- [ ] T039 [P] [US2] Change `DnDGen.EncounterGen.Tests.Unit/Generators/CreatureGeneratorTests.cs`
+- [X] T039 [P] [US2] Change `DnDGen.EncounterGen.Tests.Unit/Generators/CreatureGeneratorTests.cs`
   to mock `ICollectionTypeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter)`
   returning selections with `Type`, `Roll`, and a rolled `AmountAsDouble`, and to drop the
   `IEncounterFormatter.SelectCreaturesAndAmountsFrom` and `Dice` quantity setups. Keep a case for a
   rolled quantity of 0 and of -1 (the creature is dropped), 1, and many (II.2.b.i)
-- [ ] T040 [US2] Rewrite `DnDGen.EncounterGen/Tables/Creatures/EncounterCreatures.xml`: each
+- [X] T040 [US2] Rewrite `DnDGen.EncounterGen/Tables/Creatures/EncounterCreatures.xml`: each
   `creature/roll` entry becomes `creature@roll`, splitting on the *last* `/`. Before converting,
   confirm with the script that no creature string contains `/` or `@` other than the `@class@`
   markers, which are replaced in Phase 4; if any does, stop and ask the maintainer
-- [ ] T041 [US2] Change `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: inject
+- [X] T041 [US2] Change `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: inject
   `ICollectionTypeAndAmountSelector`, read `EncounterCreatures` with it, and use each selection's
   `Type` and `Amount` instead of `SelectCreaturesAndAmountsFrom` and `dice.Roll(amount)`. Keep
   `Dice` only if another caller in the class still needs it
-- [ ] T042 [US2] Remove both `SelectCreaturesAndAmountsFrom` overloads and `BuildEncounter` from
+- [X] T042 [US2] Remove both `SelectCreaturesAndAmountsFrom` overloads and `BuildEncounter` from
   `DnDGen.EncounterGen/Selectors/IEncounterFormatter.cs` and `EncounterFormatter.cs`, and their
   cases in `DnDGen.EncounterGen.Tests.Unit/Selectors/EncounterFormatterTests.cs`. Update any
-  tables test that used them
-- [ ] T043 [US4] Verify, and record the coverage row
-- [ ] T044 [US2] Commit and stop: "Read encounter creatures through the type and amount selector".
+  tables test that used them. Done: that was the formatter's last member, so T055 is done here
+  too; the tables tests read `EncounterCreatures` through
+  `ICollectionDataSelector<TypeAndAmountDataSelection>`, which parses rows without rolling
+- [X] T043 [US4] Verify, and record the coverage row
+- [X] T044 [US2] Commit and stop: "Read encounter creatures through the type and amount selector".
   Wait for the maintainer's review
 
 ## Phase 5: User Story 3: group creatures (commit 5)
@@ -401,7 +403,7 @@ expansion; integration tests see members with the group in their description.
 
 ## Phase 6: Polish: cleanup (commit 6)
 
-- [ ] T055 If nothing calls `IEncounterFormatter` any more, delete it, `EncounterFormatter`, its
+- [X] T055 (Done in Phase 4, T042) If nothing calls `IEncounterFormatter` any more, delete it, `EncounterFormatter`, its
   binding in `SelectorsModule`, `EncounterFormatterTests`, and its IoC case
 - [ ] T055a Sweep for leftovers (maintainer, Phase 3b review), deleting each with its tests:
   - `EncounterCreatureConstants` no table or code uses, such as the old partial names
@@ -500,6 +502,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Level clamp and fallback (Phase 3a review) | 98.80% (661/669) | 98.66% (221/224) merged; 97.71% (256/262) union | Same gaps (two shifted 5 lines in `EncounterGenerator`); the clamp, the fallback, and the one-creature filter add covered lines and branches |
 | Filter built on Matches; stress picks valid filters (Phase 3a review) | 98.79% (655/663) | 99.11% (222/224) merged; 97.67% (252/258) union | Same gaps; `Filter` no longer builds its own set |
 | Character data and plain-name keys (Phase 3b) | 99.69% (645/647) | 100.00% (240/240) merged; 98.79% (245/248) union | The formatter's parsing gaps and the character generator's template fallback are gone; 5 lines and 3 branches remain uncovered in a single tier, all from before |
+| Encounter creatures as type and amount (Phase 4) | 99.69% (634/636) | 100.00% (202/202) merged; 98.74% (235/238) union | Same 5 uncovered lines and 3 branches as Phase 3b; the formatter is gone, so the totals drop |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines

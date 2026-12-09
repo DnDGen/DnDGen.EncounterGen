@@ -3,11 +3,10 @@ using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
-using DnDGen.RollGen;
 using Moq;
 using NUnit.Framework;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -17,10 +16,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
     public class CreatureGeneratorTests
     {
         private ICreatureGenerator creatureGenerator;
-        private Mock<Dice> mockDice;
         private Mock<ICollectionSelector> mockCollectionSelector;
-        private Mock<IEncounterFormatter> mockEncounterFormatter;
-        private Dictionary<string, string> creaturesAndAmounts;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
+        private List<TypeAndAmountDataSelection> encounterCreatures;
         private List<string> requiresSubcreature;
         private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
         private Dictionary<string, List<string>> challengeRatings;
@@ -29,27 +27,26 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [SetUp]
         public void Setup()
         {
-            mockDice = new Mock<Dice>();
             mockCollectionSelector = new Mock<ICollectionSelector>();
-            mockEncounterFormatter = new Mock<IEncounterFormatter>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>();
 
             creatureGenerator = new CreatureGenerator(
-                mockDice.Object,
                 mockCollectionSelector.Object,
-                mockEncounterFormatter.Object,
+                mockTypeAndAmountSelector.Object,
                 mockCreatureDataSelector.Object);
 
-            creaturesAndAmounts = [];
+            encounterCreatures = [];
             requiresSubcreature = [];
             challengeRatings = [];
             creatureData = [];
 
-            creaturesAndAmounts["creature"] = "creature amount";
+            AddEncounterCreature("creature", 42);
             AddChallengeRating("creature", "challenge rating");
 
-            mockDice.Setup(d => d.Roll(It.IsAny<string>())).Returns(ParseRoll);
-            mockDice.Setup(d => d.Roll("creature amount")).Returns(ParseRoll("42"));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
+                .Returns(encounterCreatures);
 
             mockCollectionSelector
                 .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, It.IsAny<string>()))
@@ -77,17 +74,16 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             creatureData[creature].ChallengeRating = cr;
         }
 
-        private PartialRoll ParseRoll(string roll)
+        private void AddEncounterCreature(string creature, int quantity)
         {
-            var mockPartialRoll = new Mock<PartialRoll>();
-
-            if (int.TryParse(roll, out var value))
+            var selection = new TypeAndAmountDataSelection
             {
-                mockPartialRoll.Setup(r => r.AsSum<int>()).Returns(value);
-                return mockPartialRoll.Object;
-            }
+                Type = creature,
+                Roll = $"{creature} roll",
+                AmountAsDouble = quantity,
+            };
 
-            throw new ArgumentException("This roll was not set up to be parsed: " + roll);
+            encounterCreatures.Add(selection);
         }
 
         private static int GetIndex(int count) => (count % 6) switch
@@ -100,14 +96,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateForEncounter_GenerateCreatures()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
             Assert.That(creatures, Is.Not.Empty);
@@ -121,32 +109,26 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
-        [Test]
-        public void GenerateForEncounter_IfCreatureHasCountOf0OrLess_ThenRemoveCreature()
+        [TestCase(-1, false)]
+        [TestCase(0, false)]
+        [TestCase(1, true)]
+        [TestCase(2, true)]
+        [TestCase(42, true)]
+        public void GenerateForEncounter_DropsCreaturesWithNoQuantity(int quantity, bool kept)
         {
-            creaturesAndAmounts["other creature"] = "other amount";
-            creaturesAndAmounts["another creature"] = "another amount";
+            encounterCreatures[0].AmountAsDouble = quantity;
+            AddEncounterCreature("other creature", 69);
             AddChallengeRating("other creature", "other challenge rating");
-            AddChallengeRating("another creature", "another challenge rating");
-
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            mockDice.Setup(d => d.Roll("creature amount")).Returns(ParseRoll("0"));
-            mockDice.Setup(d => d.Roll("another amount")).Returns(ParseRoll("-42"));
-            mockDice.Setup(d => d.Roll("other amount")).Returns(ParseRoll("69"));
 
             var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
+            var keys = creatures.Select(c => c.Creature.Key);
 
-            var creature = creatures.Single();
-            Assert.That(creature.Creature.Key, Is.EqualTo("other creature"));
+            if (kept)
+                Assert.That(keys, Is.EqualTo(new[] { "creature", "other creature" }));
+            else
+                Assert.That(keys, Is.EqualTo(new[] { "other creature" }));
+
+            var creature = creatures.Last();
             Assert.That(creature.Creature.Name, Is.EqualTo("other creature name"));
             Assert.That(creature.Creature.Description, Is.EqualTo("other creature description"));
             Assert.That(creature.SubCreature, Is.Null);
@@ -157,14 +139,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateForEncounter_SetSubcreatureIsNotASubcreature()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
             Assert.That(creatures, Is.Not.Empty);
@@ -181,15 +155,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateForEncounter_CreatureWithRandomSubcreature_PicksFromItsGroupAtItsChallengeRating()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-
             requiresSubcreature.Add("creature");
 
             var subcreatures = new[] { "wrong creature", "other creature" };
@@ -199,7 +164,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             AddChallengeRating("other creature", "challenge rating");
             AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "challenge rating");
+            AddChallengeRating("creature", "challenge rating");
 
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
@@ -218,15 +183,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateForEncounter_CreatureWithRandomSubcreatureShouldPickNewSubtypeForEachInQuantity()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-
             requiresSubcreature.Add("creature");
 
             var subcreatures = new[] { "other creature", "random creature" };
@@ -238,7 +194,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             AddChallengeRating("other creature", "challenge rating");
             AddChallengeRating("wrong creature", "wrong challenge rating");
             AddChallengeRating("random creature", "challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "challenge rating");
+            AddChallengeRating("creature", "challenge rating");
 
             var creatures = creatureGenerator.GenerateFor("my encounter");
             Assert.That(creatures, Is.Not.Null);
@@ -265,16 +221,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateForEncounter_GetMultipleCreatures()
         {
-            creaturesAndAmounts["other creature"] = "other creature amount";
-            mockDice.Setup(d => d.Roll("other creature amount")).Returns(ParseRoll("600"));
-
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+            AddEncounterCreature("other creature", 600);
 
             AddChallengeRating("other creature", "other challenge rating");
 

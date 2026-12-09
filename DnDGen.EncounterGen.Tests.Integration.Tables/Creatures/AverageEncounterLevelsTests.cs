@@ -3,6 +3,7 @@ using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
 using NUnit.Framework;
@@ -28,7 +29,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             encounterLevelSelector = GetNewInstanceOf<IEncounterLevelSelector>();
             creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
-            encounterFormatter = GetNewInstanceOf<IEncounterFormatter>();
+            encounterCreatureSelector = GetNewInstanceOf<ICollectionDataSelector<TypeAndAmountDataSelection>>();
             dice = GetNewInstanceOf<Dice>();
 
             encounterLevels = [];
@@ -43,14 +44,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
 
             foreach (var encounter in encounters)
             {
-                var rawCreaturesAndAmounts = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
-                var creaturesAndAmounts = encounterFormatter.SelectCreaturesAndAmountsFrom(rawCreaturesAndAmounts);
+                var creaturesAndAmounts = encounterCreatureSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
                 var creatures = new List<RolledCreature>();
 
-                foreach (var kvp in creaturesAndAmounts)
+                foreach (var creatureAndAmount in creaturesAndAmounts)
                 {
-                    var creatureName = kvp.Key;
-                    var amount = kvp.Value;
+                    var creatureName = creatureAndAmount.Type;
+                    var amount = creatureAndAmount.Roll;
                     var averageQuantity = dice.Roll(amount).AsPotentialAverage();
                     var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName);
 

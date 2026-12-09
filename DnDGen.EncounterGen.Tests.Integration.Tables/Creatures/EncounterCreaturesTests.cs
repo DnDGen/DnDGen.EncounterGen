@@ -1,6 +1,8 @@
 ﻿using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Helpers;
+using DnDGen.Infrastructure.Models;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
@@ -4453,9 +4455,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             var formattedTypesAndAmounts = new List<string>();
 
             for (var i = 0; i < creaturesAndAmounts.Length; i += 2)
-                formattedTypesAndAmounts.Add($"{creaturesAndAmounts[i]}/{creaturesAndAmounts[i + 1]}");
+            {
+                var selection = new TypeAndAmountDataSelection { Type = creaturesAndAmounts[i], Roll = creaturesAndAmounts[i + 1] };
+                var entry = DataHelper.Parse(selection);
+                formattedTypesAndAmounts.Add(entry);
+            }
 
-            return formattedTypesAndAmounts.ToArray();
+            return [.. formattedTypesAndAmounts];
         }
 
         [Test]
@@ -4467,8 +4473,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             {
                 foreach (var creatureAndAmount in kvp.Value)
                 {
-                    var parts = creatureAndAmount.Split('/');
-                    creatures.Add(parts[0]);
+                    var selection = DataHelper.Parse<TypeAndAmountDataSelection>(creatureAndAmount);
+                    creatures.Add(selection.Type);
                 }
             }
 

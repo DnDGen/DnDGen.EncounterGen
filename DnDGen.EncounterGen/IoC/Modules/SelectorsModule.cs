@@ -10,7 +10,6 @@ namespace DnDGen.EncounterGen.IoC.Modules
     {
         public override void Load()
         {
-            Bind<IEncounterFormatter>().To<EncounterFormatter>();
             Bind<IEncounterLevelSelector>().To<EncounterLevelSelector>();
             Bind<IItemSelector>().To<ItemSelector>();
             Bind<IChallengeRatingSelector>().To<ChallengeRatingSelector>();

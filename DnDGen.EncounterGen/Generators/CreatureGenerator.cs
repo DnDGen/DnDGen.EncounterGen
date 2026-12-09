@@ -1,37 +1,32 @@
-﻿using DnDGen.EncounterGen.Selectors;
-using DnDGen.EncounterGen.Selectors.Selections;
+﻿using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
-using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
     internal class CreatureGenerator(
-        Dice dice,
         ICollectionSelector collectionSelector,
-        IEncounterFormatter encounterFormatter,
+        ICollectionTypeAndAmountSelector typeAndAmountSelector,
         ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : ICreatureGenerator
     {
         public IEnumerable<RolledCreature> GenerateFor(string encounter)
         {
-            var creatureData = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
-            var creaturesAndAmounts = encounterFormatter.SelectCreaturesAndAmountsFrom(creatureData);
+            var creaturesAndAmounts = typeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
             var creatures = new List<RolledCreature>();
 
-            foreach (var kvp in creaturesAndAmounts)
+            foreach (var creatureAndAmount in creaturesAndAmounts)
             {
-                var rolledCreatures = GetCreatures(kvp.Key, kvp.Value);
+                var rolledCreatures = GetCreatures(creatureAndAmount.Type, creatureAndAmount.Amount);
                 creatures.AddRange(rolledCreatures);
             }
 
             return creatures;
         }
 
-        private IEnumerable<RolledCreature> GetCreatures(string creature, string amountRoll)
+        private IEnumerable<RolledCreature> GetCreatures(string creature, int quantity)
         {
-            var quantity = dice.Roll(amountRoll).AsSum();
             if (quantity <= 0)
                 return [];
 

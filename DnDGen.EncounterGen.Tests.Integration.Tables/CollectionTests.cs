@@ -1,7 +1,7 @@
 ﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Mappers.Collections;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
     {
         internal CollectionMapper collectionMapper;
         internal ICollectionSelector collectionSelector;
-        internal IEncounterFormatter encounterFormatter;
+        internal ICollectionDataSelector<TypeAndAmountDataSelection> encounterCreatureSelector;
 
         protected Dictionary<string, IEnumerable<string>> table;
 
@@ -26,7 +26,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
         {
             collectionMapper = GetNewInstanceOf<CollectionMapper>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
-            encounterFormatter = GetNewInstanceOf<IEncounterFormatter>();
+            encounterCreatureSelector = GetNewInstanceOf<ICollectionDataSelector<TypeAndAmountDataSelection>>();
 
             table = collectionMapper.Map(Config.Name, tableName);
         }
@@ -55,10 +55,11 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
         protected IEnumerable<string> GetAllCreaturesFromEncounterGroup(string group, bool addExtra = true)
         {
             var encounters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterGroups, group);
-            var creaturesAndAmounts = collectionSelector.SelectAllFrom(Config.Name, TableNameConstants.EncounterCreatures);
+            var creaturesAndAmounts = encounterCreatureSelector.SelectAllFrom(Config.Name, TableNameConstants.EncounterCreatures);
             var allCreatures = creaturesAndAmounts
                 .Where(kvp => encounters.Contains(kvp.Key))
-                .SelectMany(kvp => encounterFormatter.SelectCreaturesAndAmountsFrom(kvp.Value).Keys)
+                .SelectMany(kvp => kvp.Value)
+                .Select(s => s.Type)
                 .Distinct();
 
             if (group == GroupConstants.All && addExtra)

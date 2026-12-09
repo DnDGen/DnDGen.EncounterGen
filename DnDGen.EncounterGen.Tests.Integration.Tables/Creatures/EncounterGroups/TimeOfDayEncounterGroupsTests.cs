@@ -227,8 +227,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
 
         private IEnumerable<string> GetCreaturesInEncounter(string encounter)
         {
-            var encounterCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
-            var creatures = encounterFormatter.SelectCreaturesAndAmountsFrom(encounterCreatures).Keys;
+            var encounterCreatures = encounterCreatureSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
+            var creatures = encounterCreatures.Select(c => c.Type);
 
             return creatures;
         }

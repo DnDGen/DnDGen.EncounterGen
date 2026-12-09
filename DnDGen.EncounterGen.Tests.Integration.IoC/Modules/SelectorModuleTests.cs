@@ -22,12 +22,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void EncounterFormatterIsNotASingleton()
-        {
-            AssertNotSingleton<IEncounterFormatter>();
-        }
-
-        [Test]
         public void ItemSelectorIsNotASingleton()
         {
             AssertNotSingleton<IItemSelector>();
