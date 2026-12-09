@@ -10,133 +10,92 @@ namespace DnDGen.EncounterGen.Selectors.Collections
 {
     internal class EncounterCollectionSelector(ICollectionSelector collectionSelector) : IEncounterCollectionSelector
     {
-        private (string[] Common, string[] Uncommon, string[] Rare) GetWeightedEncounters(EncounterSpecifications encounterSpecifications)
+        public string SelectRandomEncounterFrom(EncounterSpecifications encounterSpecifications)
         {
             var validEncounters = GetValidEncounters(encounterSpecifications);
             if (validEncounters.Length == 0)
-            {
-                return ([], [], []);
-            }
+                throw new ArgumentException($"No valid encounters exist for {encounterSpecifications.Description}");
 
-            var extraplanarEncounters = GetEncountersFromEncounterGroup(GroupConstants.Extraplanar);
-            var aquaticEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Aquatic);
-            var tempAquaticEncounters = GetEncountersFromEncounterGroup(encounterSpecifications.Temperature + EnvironmentConstants.Aquatic);
-            var undergroundAquaticEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
-            var undergroundEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground);
-            var undeadEncounters = GetEncountersFromEncounterGroup(EncounterCreatureConstants.Types.Undead);
-            var anyEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Any);
-            var landEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Land);
-            var characterEncounters = GetEncountersFromEncounterGroup(GroupConstants.Character);
+            var common = GetCommonEncounters(validEncounters, encounterSpecifications);
+            var uncommon = GetUncommonEncounters(validEncounters, common, encounterSpecifications);
+            var rare = GetRareEncounters(validEncounters, encounterSpecifications);
 
-            var commonEncounters = validEncounters.Except(extraplanarEncounters).ToArray();
-
-            if (encounterSpecifications.Environment != EnvironmentConstants.Aquatic)
-            {
-                var toRemove = aquaticEncounters
-                    .Union(tempAquaticEncounters).Union(undergroundAquaticEncounters)
-                    .Except(anyEncounters).Except(landEncounters)
-                    .ToArray();
-                commonEncounters = commonEncounters.Except(toRemove).ToArray();
-            }
-
-            if (encounterSpecifications.Environment != EnvironmentConstants.Underground)
-            {
-                var toRemove = undergroundEncounters
-                    .Union(undergroundAquaticEncounters)
-                    .Except(anyEncounters).Except(landEncounters)
-                    .ToArray();
-                commonEncounters = commonEncounters.Except(toRemove).ToArray();
-            }
-
-            if (encounterSpecifications.Environment == EnvironmentConstants.Civilized)
-                commonEncounters = commonEncounters.Except(undeadEncounters).ToArray();
-            else
-                commonEncounters = commonEncounters.Except(characterEncounters).ToArray();
-
-
-            var potentialUncommonEncounters = aquaticEncounters
-                .Union(undergroundEncounters).Union(tempAquaticEncounters).Union(undergroundAquaticEncounters)
-                .Except(anyEncounters).Except(landEncounters)
-                .ToArray();
-
-            if (encounterSpecifications.Environment == EnvironmentConstants.Civilized)
-            {
-                potentialUncommonEncounters = potentialUncommonEncounters.Except(undeadEncounters).ToArray();
-            }
-            else
-            {
-                var validCharacterEncounters = validEncounters.Intersect(characterEncounters);
-                potentialUncommonEncounters = potentialUncommonEncounters.Union(validCharacterEncounters).ToArray();
-            }
-
-            var uncommonEncounters = validEncounters.Except(commonEncounters).Intersect(potentialUncommonEncounters).ToArray();
-            var rareEncounters = validEncounters.Intersect(extraplanarEncounters).ToArray();
-
-            if (encounterSpecifications.Environment == EnvironmentConstants.Civilized)
-            {
-                var validUndeadEncounters = validEncounters.Intersect(undeadEncounters);
-                rareEncounters = rareEncounters.Union(validUndeadEncounters).ToArray();
-            }
-
-            return (commonEncounters, uncommonEncounters, rareEncounters);
+            return collectionSelector.SelectRandomFrom(common, uncommon, rare);
         }
 
-        private string[] GetValidEncounters(EncounterSpecifications encounterSpecifications)
+        public IEnumerable<string> SelectPossibleEncountersFrom(EncounterSpecifications encounterSpecifications)
         {
-            var extraplanarEncounters = GetEncountersFromEncounterGroup(GroupConstants.Extraplanar);
-            var anyEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Any);
-            var tempEnvironmentEncounters = GetEncountersFromEncounterGroup(encounterSpecifications.SpecificEnvironment);
+            return GetValidEncounters(encounterSpecifications);
+        }
 
-            var allEncounters = tempEnvironmentEncounters.Union(anyEncounters).Union(extraplanarEncounters).ToArray();
+        //INFO: Step 1, valid encounters: everything the environment allows, then narrowed by the specifications
+        private string[] GetValidEncounters(EncounterSpecifications specifications)
+        {
+            var encounters = GetEnvironmentEncounters(specifications);
+            encounters = FilterByLevel(encounters, specifications.Level);
+            encounters = FilterByCreatureTypes(encounters, specifications.CreatureTypeFilters);
 
-            if (encounterSpecifications.Environment != EnvironmentConstants.Aquatic)
+            if (specifications.Environment == EnvironmentConstants.Civilized)
+                encounters = ExceptEncountersFrom(encounters, GroupConstants.Wilderness);
+
+            var timeOfDay = GetTimeOfDay(specifications);
+            encounters = IntersectEncountersFrom(encounters, timeOfDay);
+
+            return encounters;
+        }
+
+        private string[] GetEnvironmentEncounters(EncounterSpecifications specifications)
+        {
+            var encounters = GetEncountersFromEncounterGroup(specifications.SpecificEnvironment);
+            encounters = UnionEncountersFrom(encounters, EnvironmentConstants.Any);
+            encounters = UnionEncountersFrom(encounters, GroupConstants.Extraplanar);
+
+            if (specifications.Environment != EnvironmentConstants.Aquatic)
+                encounters = UnionEncountersFrom(encounters, EnvironmentConstants.Land);
+
+            if (specifications.Environment == EnvironmentConstants.Civilized)
+                encounters = UnionEncountersFrom(encounters, EnvironmentConstants.Civilized);
+
+            //INFO: When the environment is aquatic, its specific environment already is the temperature's aquatic group
+            if (ShouldGetAquatic(specifications))
             {
-                var landEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Land);
-                allEncounters = allEncounters.Union(landEncounters).ToArray();
+                encounters = UnionEncountersFrom(encounters, EnvironmentConstants.Aquatic);
+                encounters = UnionEncountersFrom(encounters, specifications.Temperature + EnvironmentConstants.Aquatic);
             }
 
-            if (ShouldGetCivilized(encounterSpecifications))
+            if (ShouldGetUnderground(specifications))
+                encounters = UnionEncountersFrom(encounters, EnvironmentConstants.Underground);
+
+            if (ShouldGetUnderground(specifications) && ShouldGetAquatic(specifications))
+                encounters = UnionEncountersFrom(encounters, EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
+
+            return encounters;
+        }
+
+        private string[] FilterByLevel(string[] encounters, int level)
+        {
+            var levelEncounters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageEncounterLevels, level.ToString());
+            return encounters.Intersect(levelEncounters).ToArray();
+        }
+
+        private string[] FilterByCreatureTypes(string[] encounters, IEnumerable<string> creatureTypeFilters)
+        {
+            if (!creatureTypeFilters.Any())
+                return encounters;
+
+            var filterEncounters = new List<string>();
+
+            foreach (var filter in creatureTypeFilters)
             {
-                var civilizedEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Civilized);
-                allEncounters = allEncounters.Union(civilizedEncounters).ToArray();
+                var encountersOfFilter = GetEncountersFromEncounterGroup(filter);
+                filterEncounters.AddRange(encountersOfFilter);
             }
 
-            if (ShouldGetAquatic(encounterSpecifications))
-            {
-                var aquaticEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Aquatic);
-                allEncounters = allEncounters.Union(aquaticEncounters).ToArray();
-
-                //INFO: If the environment is aquatic, we already have these encounters as the specific environment
-                if (encounterSpecifications.Environment != EnvironmentConstants.Aquatic)
-                {
-                    var aquaticSpecifications = encounterSpecifications.Clone();
-                    aquaticSpecifications.Environment = EnvironmentConstants.Aquatic;
-                    var tempAquaticEncounters = GetEncountersFromEncounterGroup(aquaticSpecifications.SpecificEnvironment);
-
-                    allEncounters = allEncounters.Union(tempAquaticEncounters).ToArray();
-                }
-            }
-
-            if (ShouldGetUnderground(encounterSpecifications))
-            {
-                var undergroundEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground);
-                allEncounters = allEncounters.Union(undergroundEncounters).ToArray();
-            }
-
-            if (ShouldGetUndergroundAquatic(encounterSpecifications))
-            {
-                var undergroundAquaticEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
-                allEncounters = allEncounters.Union(undergroundAquaticEncounters).ToArray();
-            }
-
-            var timeOfDay = GetTimeOfDay(encounterSpecifications);
-            var validEncounters = FilterOutInvalidEncounters(allEncounters, encounterSpecifications, timeOfDay);
-
-            return validEncounters;
+            return encounters.Intersect(filterEncounters).ToArray();
         }
 
         //INFO: It is always night underground
-        private string GetTimeOfDay(EncounterSpecifications specifications)
+        private static string GetTimeOfDay(EncounterSpecifications specifications)
         {
             if (ShouldGetUnderground(specifications))
                 return EnvironmentConstants.TimesOfDay.Night;
@@ -144,82 +103,114 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             return specifications.TimeOfDay;
         }
 
-        private bool ShouldGetUndergroundAquatic(EncounterSpecifications specifications) => ShouldGetUnderground(specifications) && ShouldGetAquatic(specifications);
+        //INFO: Step 2, weighting. Common: the environment's own encounters.
+        //Not common: extraplanar encounters, encounters found only in water or only underground (unless that is the environment),
+        //and, outside civilization, characters; in civilization, undead.
+        private string[] GetCommonEncounters(string[] validEncounters, EncounterSpecifications specifications)
+        {
+            var common = ExceptEncountersFrom(validEncounters, GroupConstants.Extraplanar);
 
-        private bool ShouldGetCivilized(EncounterSpecifications specifications) => specifications.Environment == EnvironmentConstants.Civilized;
+            if (specifications.Environment != EnvironmentConstants.Aquatic)
+            {
+                var onlyAquatic = GetOnlyAquaticEncounters(specifications);
+                common = common.Except(onlyAquatic).ToArray();
+            }
 
-        private bool ShouldGetUnderground(EncounterSpecifications specifications) =>
+            if (specifications.Environment != EnvironmentConstants.Underground)
+            {
+                var onlyUnderground = GetOnlyUndergroundEncounters();
+                common = common.Except(onlyUnderground).ToArray();
+            }
+
+            if (specifications.Environment == EnvironmentConstants.Civilized)
+                return ExceptEncountersFrom(common, EncounterCreatureConstants.Types.Undead);
+
+            return ExceptEncountersFrom(common, GroupConstants.Character);
+        }
+
+        //INFO: Uncommon: valid encounters that are not common and are found only in water or only underground,
+        //plus, outside civilization, characters. In civilization, undead are rare instead.
+        private string[] GetUncommonEncounters(string[] validEncounters, string[] commonEncounters, EncounterSpecifications specifications)
+        {
+            var onlyAquatic = GetOnlyAquaticEncounters(specifications);
+            var onlyUnderground = GetOnlyUndergroundEncounters();
+            var potentialUncommon = onlyAquatic.Union(onlyUnderground).ToArray();
+
+            if (specifications.Environment == EnvironmentConstants.Civilized)
+                potentialUncommon = ExceptEncountersFrom(potentialUncommon, EncounterCreatureConstants.Types.Undead);
+            else
+                potentialUncommon = UnionEncountersFrom(potentialUncommon, GroupConstants.Character);
+
+            return validEncounters
+                .Except(commonEncounters)
+                .Intersect(potentialUncommon)
+                .ToArray();
+        }
+
+        //INFO: Rare: extraplanar encounters, plus undead in civilization
+        private string[] GetRareEncounters(string[] validEncounters, EncounterSpecifications specifications)
+        {
+            var rare = IntersectEncountersFrom(validEncounters, GroupConstants.Extraplanar);
+
+            if (specifications.Environment == EnvironmentConstants.Civilized)
+            {
+                var undead = IntersectEncountersFrom(validEncounters, EncounterCreatureConstants.Types.Undead);
+                rare = rare.Union(undead).ToArray();
+            }
+
+            return rare;
+        }
+
+        //INFO: Aquatic encounters that are not also found on land or anywhere
+        private string[] GetOnlyAquaticEncounters(EncounterSpecifications specifications)
+        {
+            var aquatic = GetEncountersFromEncounterGroup(EnvironmentConstants.Aquatic);
+            aquatic = UnionEncountersFrom(aquatic, specifications.Temperature + EnvironmentConstants.Aquatic);
+            aquatic = UnionEncountersFrom(aquatic, EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
+
+            return ExceptLandAndAnyEncounters(aquatic);
+        }
+
+        //INFO: Underground encounters that are not also found on land or anywhere
+        private string[] GetOnlyUndergroundEncounters()
+        {
+            var underground = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground);
+            underground = UnionEncountersFrom(underground, EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
+
+            return ExceptLandAndAnyEncounters(underground);
+        }
+
+        private string[] ExceptLandAndAnyEncounters(string[] encounters)
+        {
+            encounters = ExceptEncountersFrom(encounters, EnvironmentConstants.Any);
+            return ExceptEncountersFrom(encounters, EnvironmentConstants.Land);
+        }
+
+        private static bool ShouldGetUnderground(EncounterSpecifications specifications) =>
             specifications.Environment == EnvironmentConstants.Underground || specifications.AllowUnderground;
 
-        private bool ShouldGetAquatic(EncounterSpecifications specifications) =>
+        private static bool ShouldGetAquatic(EncounterSpecifications specifications) =>
             specifications.Environment == EnvironmentConstants.Aquatic || specifications.AllowAquatic;
 
         private string[] GetEncountersFromEncounterGroup(string encounterGroup) =>
             collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterGroups, encounterGroup).ToArray();
 
-        private string[] FilterOutInvalidEncounters(string[] source, EncounterSpecifications specifications, string timeOfDay)
+        private string[] UnionEncountersFrom(string[] encounters, string encounterGroup)
         {
-            var validEncounters = source;
-
-            if (validEncounters.Length == 0)
-                return [];
-
-            var levelEncounters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageEncounterLevels, specifications.Level.ToString());
-            validEncounters = validEncounters.Intersect(levelEncounters).ToArray();
-
-            if (validEncounters.Length == 0)
-                return [];
-
-            if (specifications.CreatureTypeFilters.Any())
-            {
-                var filterEncounters = GetEncountersFromFilters(specifications.CreatureTypeFilters);
-                validEncounters = validEncounters.Intersect(filterEncounters).ToArray();
-            }
-
-            if (validEncounters.Length == 0)
-                return [];
-
-            if (specifications.Environment == EnvironmentConstants.Civilized)
-            {
-                var wildlife = GetEncountersFromEncounterGroup(GroupConstants.Wilderness);
-                validEncounters = validEncounters.Except(wildlife).ToArray();
-            }
-
-            if (validEncounters.Length == 0)
-                return [];
-
-            var timeOfDayEncounters = GetEncountersFromEncounterGroup(timeOfDay);
-            validEncounters = validEncounters.Intersect(timeOfDayEncounters).ToArray();
-
-            return validEncounters;
+            var groupEncounters = GetEncountersFromEncounterGroup(encounterGroup);
+            return encounters.Union(groupEncounters).ToArray();
         }
 
-        private string[] GetEncountersFromFilters(IEnumerable<string> creatureTypeFilters)
+        private string[] IntersectEncountersFrom(string[] encounters, string encounterGroup)
         {
-            var encounters = new List<string>();
-
-            foreach (var filter in creatureTypeFilters)
-            {
-                var filterCreatures = GetEncountersFromEncounterGroup(filter);
-                encounters.AddRange(filterCreatures);
-            }
-
-            return encounters.Distinct().ToArray();
+            var groupEncounters = GetEncountersFromEncounterGroup(encounterGroup);
+            return encounters.Intersect(groupEncounters).ToArray();
         }
 
-        public string SelectRandomEncounterFrom(EncounterSpecifications encounterSpecifications)
+        private string[] ExceptEncountersFrom(string[] encounters, string encounterGroup)
         {
-            var weightedEncounters = GetWeightedEncounters(encounterSpecifications);
-
-            if (weightedEncounters.Common.Length == 0 && weightedEncounters.Uncommon.Length == 0 && weightedEncounters.Rare.Length == 0)
-                throw new ArgumentException($"No valid encounters exist for {encounterSpecifications.Description}");
-
-            return collectionSelector.SelectRandomFrom(weightedEncounters.Common, weightedEncounters.Uncommon, weightedEncounters.Rare);
-        }
-
-        public IEnumerable<string> SelectPossibleEncountersFrom(EncounterSpecifications encounterSpecifications)
-        {
-            return GetValidEncounters(encounterSpecifications);
+            var groupEncounters = GetEncountersFromEncounterGroup(encounterGroup);
+            return encounters.Except(groupEncounters).ToArray();
         }
     }
 }
