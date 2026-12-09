@@ -17,6 +17,13 @@
 	  <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="DnDGen.EncounterGen.Tests.Unit" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+    <InternalsVisibleTo Include="DnDGen.EncounterGen.Tests.Integration" />
+    <InternalsVisibleTo Include="DnDGen.EncounterGen.Tests.Integration.IoC" />
+    <InternalsVisibleTo Include="DnDGen.EncounterGen.Tests.Integration.Tables" />
+  </ItemGroup>
+  <ItemGroup>
 	  <None Include="avatar-128.png">
 		  <Pack>True</Pack>
 		  <PackagePath>

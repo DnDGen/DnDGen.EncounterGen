@@ -49,14 +49,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
 
                 foreach (var creatureAndAmount in creaturesAndAmounts)
                 {
-                    var creatureName = creatureAndAmount.Type;
-                    var amount = creatureAndAmount.Roll;
-                    var averageQuantity = dice.Roll(amount).AsPotentialAverage();
-                    var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName);
+                    var averageQuantity = dice.Roll(creatureAndAmount.Roll).AsPotentialAverage();
+                    var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureAndAmount.Type);
 
                     //INFO: Not marking characters, so that characters are computed like other creatures
                     var creature = new RolledCreature();
-                    creature.Creature.Key = creatureName;
+                    creature.Creature.Key = creatureAndAmount.Type;
                     creature.Creature.ChallengeRating = creatureData.ChallengeRating;
 
                     //INFO: Rounding away from zero, so that we over-estimate the CR of encounters
