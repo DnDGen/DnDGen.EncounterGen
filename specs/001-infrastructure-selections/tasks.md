@@ -440,6 +440,10 @@ expansion; integration tests see members with the group in their description.
     encounter pick, one creature roll
 - [ ] T056b `IEncounterCollectionSelector.SelectPossibleEncountersFrom` returns `bool` (say
   `EncounterExists`) and stops at the first valid encounter (research R13), if the maintainer agrees
+- [ ] T056c Close the coverage gaps (maintainer, Phase 6), once the cleanup above is done: list every
+  line and branch no tier covers, then for each either add a test that covers it or remove the
+  code if nothing can reach it. The aim is 100% line and branch coverage across the tiers; any gap
+  left gets a reason in the coverage log
 - [ ] T057 [US4] Verify, and record the coverage row
 - [ ] T058 Commit and stop: "Remove the encounter formatter and the regeneration loop". Wait for the maintainer's review
 
