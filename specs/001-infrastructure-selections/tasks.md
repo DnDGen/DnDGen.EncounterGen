@@ -278,14 +278,15 @@ assert the new values; every re-keyed table's tests pass.
   level deep, so the tests of a sub-creature's own sub-creature (one in `CreatureGeneratorTests`,
   three in `EncounterTreasureGeneratorTests`) went, and the level selector takes the creatures
   and characters
-- [ ] T034 [US3] Remove `EncounterFormatter`'s creature-name parsing that no longer has a caller
+- [X] T034 [US3] Remove `EncounterFormatter`'s creature-name parsing that no longer has a caller
   (`BuildCreature`, `SelectBaseRaceFrom`, `SelectCharacterClassesFrom`, `SelectMetaraceFrom`,
   `SelectChallengeRatingFrom`, `SelectDescriptionFrom`, `SelectNameFrom`, and any others now
-  unused), with their tests
-- [ ] T035 [US1] Run the integration and stress tiers. They must pass unchanged except where they
+  unused), with their tests. Done: `BuildEncounter` and the string overload of
+  `SelectCreaturesAndAmountsFrom` went too; only the list overload stays, until Phase 4
+- [X] T035 [US1] Run the integration and stress tiers. They must pass unchanged except where they
   name `CreatureDataConstants` values (which recompile)
-- [ ] T036 [US4] Verify, and record the coverage row
-- [ ] T037 [US3] Commit and stop: "Read character data from a table, and key creatures by plain
+- [X] T036 [US4] Verify, and record the coverage row
+- [X] T037 [US3] Commit and stop: "Read character data from a table, and key creatures by plain
   names". Wait for the maintainer's review
 
 ## Phase 4: User Story 2: encounter creatures as type and amount (commit 4)
@@ -459,6 +460,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Type filter over creatures (Phase 3a review) | 98.78% (649/657) | 98.79% (245/248) merged; 97.66% (250/256) union | Same gaps; the merged branch total moves between runs, the union does not |
 | Level clamp and fallback (Phase 3a review) | 98.80% (661/669) | 98.66% (221/224) merged; 97.71% (256/262) union | Same gaps (two shifted 5 lines in `EncounterGenerator`); the clamp, the fallback, and the one-creature filter add covered lines and branches |
 | Filter built on Matches; stress picks valid filters (Phase 3a review) | 98.79% (655/663) | 99.11% (222/224) merged; 97.67% (252/258) union | Same gaps; `Filter` no longer builds its own set |
+| Character data and plain-name keys (Phase 3b) | 99.69% (645/647) | 100.00% (240/240) merged; 98.79% (245/248) union | The formatter's parsing gaps and the character generator's template fallback are gone; 5 lines and 3 branches remain uncovered in a single tier, all from before |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
