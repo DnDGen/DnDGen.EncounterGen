@@ -23,25 +23,25 @@
     <name>Ankheg</name>
   </collection>
   <collection>
-    <name>Animated Object Colossal</name>
+    <name>Animated Object, Colossal</name>
   </collection>
   <collection>
-    <name>Animated Object Gargantuan</name>
+    <name>Animated Object, Gargantuan</name>
   </collection>
   <collection>
-    <name>Animated Object Huge</name>
+    <name>Animated Object, Huge</name>
   </collection>
   <collection>
-    <name>Animated Object Large</name>
+    <name>Animated Object, Large</name>
   </collection>
   <collection>
-    <name>Animated Object Medium</name>
+    <name>Animated Object, Medium</name>
   </collection>
   <collection>
-    <name>Animated Object Small</name>
+    <name>Animated Object, Small</name>
   </collection>
   <collection>
-    <name>Animated Object Tiny</name>
+    <name>Animated Object, Tiny</name>
   </collection>
   <collection>
     <name>Annis</name>
@@ -50,31 +50,31 @@
     <name>Sea Hag</name>
   </collection>
   <collection>
-    <name>Ant Giant Soldier</name>
+    <name>Giant Ant, Soldier</name>
   </collection>
   <collection>
-    <name>Ant Giant Worker</name>
+    <name>Giant Ant, Worker</name>
   </collection>
   <collection>
-    <name>Ant Giant Queen</name>
+    <name>Giant Ant, Queen</name>
   </collection>
   <collection>
     <name>Ape</name>
   </collection>
   <collection>
-    <name>Ape Dire</name>
+    <name>Dire Ape</name>
   </collection>
   <collection>
     <name>Aranea</name>
   </collection>
   <collection>
-    <name>Arrowhawk Adult</name>
+    <name>Adult Arrowhawk</name>
   </collection>
   <collection>
-    <name>Arrowhawk Elder</name>
+    <name>Elder Arrowhawk</name>
   </collection>
   <collection>
-    <name>Arrowhawk Juvenile</name>
+    <name>Juvenile Arrowhawk</name>
   </collection>
   <collection>
     <name>Astral Deva</name>
@@ -122,10 +122,10 @@
     <name>Badger</name>
   </collection>
   <collection>
-    <name>Badger Dire</name>
+    <name>Dire Badger</name>
   </collection>
   <collection>
-    <name>Badger Celestial</name>
+    <name>Celestial Badger</name>
   </collection>
   <collection>
     <name>Balor</name>
@@ -136,44 +136,44 @@
     <name>Barghest</name>
   </collection>
   <collection>
-    <name>Barghest Greater</name>
+    <name>Greater Barghest</name>
   </collection>
   <collection>
     <name>Basilisk</name>
   </collection>
   <collection>
-    <name>Basilisk Abyssal Greater</name>
+    <name>Greater Abyssal Basilisk</name>
   </collection>
   <collection>
     <name>Bat</name>
   </collection>
   <collection>
-    <name>Bat Dire</name>
+    <name>Dire Bat</name>
   </collection>
   <collection>
     <name>Bat Swarm</name>
   </collection>
   <collection>
-    <name>Bearded Devil Barbazu</name>
+    <name>Bearded Devil (Barbazu)</name>
     <entry>Glaive@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Bear Black</name>
+    <name>Black Bear</name>
   </collection>
   <collection>
-    <name>Bear Brown</name>
+    <name>Brown Bear</name>
   </collection>
   <collection>
-    <name>Bear Dire</name>
+    <name>Dire Bear</name>
   </collection>
   <collection>
-    <name>Bear Polar</name>
+    <name>Polar Bear</name>
   </collection>
   <collection>
     <name>Bebilith</name>
   </collection>
   <collection>
-    <name>Bee Giant</name>
+    <name>Giant Bee</name>
   </collection>
   <collection>
     <name>Behir</name>
@@ -191,7 +191,7 @@
     <name>Black Pudding</name>
   </collection>
   <collection>
-    <name>Black Pudding Elder</name>
+    <name>Elder Black Pudding</name>
   </collection>
   <collection>
     <name>Blink Dog</name>
@@ -200,13 +200,13 @@
     <name>Boar</name>
   </collection>
   <collection>
-    <name>Boar Dire</name>
+    <name>Dire Boar</name>
   </collection>
   <collection>
     <name>Bodak</name>
   </collection>
   <collection>
-    <name>Bombardier Beetle Giant</name>
+    <name>Giant Bombardier Beetle</name>
   </collection>
   <collection>
     <name>Bralani</name>
@@ -248,10 +248,10 @@
     <name>Centaur Noncombatant</name>
   </collection>
   <collection>
-    <name>Centaur Leader 2nd To 5th</name>
+    <name>Centaur Leader (2nd to 5th level)</name>
   </collection>
   <collection>
-    <name>Centaur Leader 5th To 9th</name>
+    <name>Centaur Leader (5th to 9th level)</name>
   </collection>
   <collection>
     <name>Centaur Lieutenant</name>
@@ -260,40 +260,40 @@
     <name>Centaur Sergeant</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Colossal</name>
+    <name>Monstrous Centipede, Colossal</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Gargantuan</name>
+    <name>Monstrous Centipede, Gargantuan</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Huge</name>
+    <name>Monstrous Centipede, Huge</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Large</name>
+    <name>Monstrous Centipede, Large</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Medium</name>
+    <name>Monstrous Centipede, Medium</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Small</name>
+    <name>Monstrous Centipede, Small</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Tiny</name>
+    <name>Monstrous Centipede, Tiny</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Fiendish Colossal</name>
+    <name>Fiendish Monstrous Centipede, Colossal</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Fiendish Gargantuan</name>
+    <name>Fiendish Monstrous Centipede, Gargantuan</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Fiendish Huge</name>
+    <name>Fiendish Monstrous Centipede, Huge</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Fiendish Large</name>
+    <name>Fiendish Monstrous Centipede, Large</name>
   </collection>
   <collection>
-    <name>Centipede Monstrous Fiendish Medium</name>
+    <name>Fiendish Monstrous Centipede, Medium</name>
   </collection>
   <collection>
     <name>Centipede Swarm</name>
@@ -302,2503 +302,2503 @@
     <name>Chaos Beast</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 1</name>
+    <name>Adventurer (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 2</name>
+    <name>Adventurer (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 3</name>
+    <name>Adventurer (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 4</name>
+    <name>Adventurer (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 5</name>
+    <name>Adventurer (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 6</name>
+    <name>Adventurer (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 7</name>
+    <name>Adventurer (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 8</name>
+    <name>Adventurer (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 9</name>
+    <name>Adventurer (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 10</name>
+    <name>Adventurer (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 11</name>
+    <name>Adventurer (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 12</name>
+    <name>Adventurer (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 13</name>
+    <name>Adventurer (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 14</name>
+    <name>Adventurer (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 15</name>
+    <name>Adventurer (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 16</name>
+    <name>Adventurer (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 17</name>
+    <name>Adventurer (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 18</name>
+    <name>Adventurer (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 19</name>
+    <name>Adventurer (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Adventurer Level 20</name>
+    <name>Adventurer (Level 20)</name>
   </collection>
   <collection>
-    <name>Expert Adviser Level 1</name>
+    <name>Adviser (Expert Level 1)</name>
   </collection>
 	<collection>
-		<name>Expert Adviser Level 2</name>
+		<name>Adviser (Expert Level 2)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 3</name>
+		<name>Adviser (Expert Level 3)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 4</name>
+		<name>Adviser (Expert Level 4)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 5</name>
+		<name>Adviser (Expert Level 5)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 6</name>
+		<name>Adviser (Expert Level 6)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 7</name>
+		<name>Adviser (Expert Level 7)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 8</name>
+		<name>Adviser (Expert Level 8)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 9</name>
+		<name>Adviser (Expert Level 9)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 10</name>
+		<name>Adviser (Expert Level 10)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 11</name>
+		<name>Adviser (Expert Level 11)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 12</name>
+		<name>Adviser (Expert Level 12)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 13</name>
+		<name>Adviser (Expert Level 13)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 14</name>
+		<name>Adviser (Expert Level 14)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 15</name>
+		<name>Adviser (Expert Level 15)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 16</name>
+		<name>Adviser (Expert Level 16)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 17</name>
+		<name>Adviser (Expert Level 17)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 18</name>
+		<name>Adviser (Expert Level 18)</name>
 	</collection>
 	<collection>
-		<name>Expert Adviser Level 19</name>
+		<name>Adviser (Expert Level 19)</name>
 	</collection>
   <collection>
-    <name>Expert Adviser Level 20</name>
+    <name>Adviser (Expert Level 20)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 1</name>
+    <name>Animal Trainer (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 2</name>
+    <name>Animal Trainer (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 3</name>
+    <name>Animal Trainer (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 4</name>
+    <name>Animal Trainer (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 5</name>
+    <name>Animal Trainer (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 6</name>
+    <name>Animal Trainer (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 7</name>
+    <name>Animal Trainer (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 8</name>
+    <name>Animal Trainer (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 9</name>
+    <name>Animal Trainer (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 10</name>
+    <name>Animal Trainer (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 11</name>
+    <name>Animal Trainer (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 12</name>
+    <name>Animal Trainer (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 13</name>
+    <name>Animal Trainer (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 14</name>
+    <name>Animal Trainer (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 15</name>
+    <name>Animal Trainer (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 16</name>
+    <name>Animal Trainer (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 17</name>
+    <name>Animal Trainer (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 18</name>
+    <name>Animal Trainer (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 19</name>
+    <name>Animal Trainer (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Animal Trainer Level 20</name>
+    <name>Animal Trainer (Level 20)</name>
   </collection>
   <collection>
-    <name>Expert Architect Level 1</name>
+    <name>Architect (Expert Level 1)</name>
   </collection>
 	<collection>
-		<name>Expert Architect Level 2</name>
+		<name>Architect (Expert Level 2)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 3</name>
+		<name>Architect (Expert Level 3)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 4</name>
+		<name>Architect (Expert Level 4)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 5</name>
+		<name>Architect (Expert Level 5)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 6</name>
+		<name>Architect (Expert Level 6)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 7</name>
+		<name>Architect (Expert Level 7)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 8</name>
+		<name>Architect (Expert Level 8)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 9</name>
+		<name>Architect (Expert Level 9)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 10</name>
+		<name>Architect (Expert Level 10)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 11</name>
+		<name>Architect (Expert Level 11)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 12</name>
+		<name>Architect (Expert Level 12)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 13</name>
+		<name>Architect (Expert Level 13)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 14</name>
+		<name>Architect (Expert Level 14)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 15</name>
+		<name>Architect (Expert Level 15)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 16</name>
+		<name>Architect (Expert Level 16)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 17</name>
+		<name>Architect (Expert Level 17)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 18</name>
+		<name>Architect (Expert Level 18)</name>
 	</collection>
 	<collection>
-		<name>Expert Architect Level 19</name>
+		<name>Architect (Expert Level 19)</name>
 	</collection>
   <collection>
-    <name>Expert Architect Level 20</name>
+    <name>Architect (Expert Level 20)</name>
   </collection>
   <collection>
-    <name>Expert Artisan Level 1</name>
+    <name>Artisan (Expert Level 1)</name>
   </collection>
 	<collection>
-		<name>Expert Artisan Level 2</name>
+		<name>Artisan (Expert Level 2)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 3</name>
+		<name>Artisan (Expert Level 3)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 4</name>
+		<name>Artisan (Expert Level 4)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 5</name>
+		<name>Artisan (Expert Level 5)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 6</name>
+		<name>Artisan (Expert Level 6)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 7</name>
+		<name>Artisan (Expert Level 7)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 8</name>
+		<name>Artisan (Expert Level 8)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 9</name>
+		<name>Artisan (Expert Level 9)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 10</name>
+		<name>Artisan (Expert Level 10)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 11</name>
+		<name>Artisan (Expert Level 11)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 12</name>
+		<name>Artisan (Expert Level 12)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 13</name>
+		<name>Artisan (Expert Level 13)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 14</name>
+		<name>Artisan (Expert Level 14)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 15</name>
+		<name>Artisan (Expert Level 15)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 16</name>
+		<name>Artisan (Expert Level 16)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 17</name>
+		<name>Artisan (Expert Level 17)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 18</name>
+		<name>Artisan (Expert Level 18)</name>
 	</collection>
 	<collection>
-		<name>Expert Artisan Level 19</name>
+		<name>Artisan (Expert Level 19)</name>
 	</collection>
   <collection>
-    <name>Expert Artisan Level 20</name>
+    <name>Artisan (Expert Level 20)</name>
   </collection>
   <collection>
-    <name>Warrior Bandit Level 1</name>
+    <name>Bandit (Warrior Level 1)</name>
   </collection>
 	<collection>
-		<name>Warrior Bandit Level 2</name>
+		<name>Bandit (Warrior Level 2)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 3</name>
+		<name>Bandit (Warrior Level 3)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 4</name>
+		<name>Bandit (Warrior Level 4)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 5</name>
+		<name>Bandit (Warrior Level 5)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 6</name>
+		<name>Bandit (Warrior Level 6)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 7</name>
+		<name>Bandit (Warrior Level 7)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 8</name>
+		<name>Bandit (Warrior Level 8)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 9</name>
+		<name>Bandit (Warrior Level 9)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 10</name>
+		<name>Bandit (Warrior Level 10)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 11</name>
+		<name>Bandit (Warrior Level 11)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 12</name>
+		<name>Bandit (Warrior Level 12)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 13</name>
+		<name>Bandit (Warrior Level 13)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 14</name>
+		<name>Bandit (Warrior Level 14)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 15</name>
+		<name>Bandit (Warrior Level 15)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 16</name>
+		<name>Bandit (Warrior Level 16)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 17</name>
+		<name>Bandit (Warrior Level 17)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 18</name>
+		<name>Bandit (Warrior Level 18)</name>
 	</collection>
 	<collection>
-		<name>Warrior Bandit Level 19</name>
+		<name>Bandit (Warrior Level 19)</name>
 	</collection>
   <collection>
-    <name>Warrior Bandit Level 20</name>
+    <name>Bandit (Warrior Level 20)</name>
   </collection>
   <collection>
-    <name>Commoner Beggar Level 1</name>
+    <name>Beggar (Commoner Level 1)</name>
   </collection>
 	<collection>
-		<name>Commoner Beggar Level 2</name>
+		<name>Beggar (Commoner Level 2)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 3</name>
+		<name>Beggar (Commoner Level 3)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 4</name>
+		<name>Beggar (Commoner Level 4)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 5</name>
+		<name>Beggar (Commoner Level 5)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 6</name>
+		<name>Beggar (Commoner Level 6)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 7</name>
+		<name>Beggar (Commoner Level 7)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 8</name>
+		<name>Beggar (Commoner Level 8)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 9</name>
+		<name>Beggar (Commoner Level 9)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 10</name>
+		<name>Beggar (Commoner Level 10)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 11</name>
+		<name>Beggar (Commoner Level 11)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 12</name>
+		<name>Beggar (Commoner Level 12)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 13</name>
+		<name>Beggar (Commoner Level 13)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 14</name>
+		<name>Beggar (Commoner Level 14)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 15</name>
+		<name>Beggar (Commoner Level 15)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 16</name>
+		<name>Beggar (Commoner Level 16)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 17</name>
+		<name>Beggar (Commoner Level 17)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 18</name>
+		<name>Beggar (Commoner Level 18)</name>
 	</collection>
 	<collection>
-		<name>Commoner Beggar Level 19</name>
+		<name>Beggar (Commoner Level 19)</name>
 	</collection>
   <collection>
-    <name>Commoner Beggar Level 20</name>
+    <name>Beggar (Commoner Level 20)</name>
   </collection>
   <collection>
-    <name>Aristocrat Business Person Level 1</name>
+    <name>Business Person (Aristocrat Level 1)</name>
   </collection>
 	<collection>
-		<name>Aristocrat Business Person Level 2</name>
+		<name>Business Person (Aristocrat Level 2)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 3</name>
+		<name>Business Person (Aristocrat Level 3)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 4</name>
+		<name>Business Person (Aristocrat Level 4)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 5</name>
+		<name>Business Person (Aristocrat Level 5)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 6</name>
+		<name>Business Person (Aristocrat Level 6)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 7</name>
+		<name>Business Person (Aristocrat Level 7)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 8</name>
+		<name>Business Person (Aristocrat Level 8)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 9</name>
+		<name>Business Person (Aristocrat Level 9)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 10</name>
+		<name>Business Person (Aristocrat Level 10)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 11</name>
+		<name>Business Person (Aristocrat Level 11)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 12</name>
+		<name>Business Person (Aristocrat Level 12)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 13</name>
+		<name>Business Person (Aristocrat Level 13)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 14</name>
+		<name>Business Person (Aristocrat Level 14)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 15</name>
+		<name>Business Person (Aristocrat Level 15)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 16</name>
+		<name>Business Person (Aristocrat Level 16)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 17</name>
+		<name>Business Person (Aristocrat Level 17)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 18</name>
+		<name>Business Person (Aristocrat Level 18)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Business Person Level 19</name>
+		<name>Business Person (Aristocrat Level 19)</name>
 	</collection>
   <collection>
-    <name>Aristocrat Business Person Level 20</name>
+    <name>Business Person (Aristocrat Level 20)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 12</name>
+    <name>Captain (Fighter Level 12)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 13</name>
+    <name>Captain (Fighter Level 13)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 14</name>
+    <name>Captain (Fighter Level 14)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 15</name>
+    <name>Captain (Fighter Level 15)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 16</name>
+    <name>Captain (Fighter Level 16)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 17</name>
+    <name>Captain (Fighter Level 17)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 18</name>
+    <name>Captain (Fighter Level 18)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 19</name>
+    <name>Captain (Fighter Level 19)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 20</name>
+    <name>Captain (Fighter Level 20)</name>
   </collection>
   <collection>
-    <name>Fighter Captain Level 11</name>
+    <name>Captain (Fighter Level 11)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 6</name>
+    <name>Lieutenant (Warrior Level 6)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 7</name>
+    <name>Lieutenant (Warrior Level 7)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 8</name>
+    <name>Lieutenant (Warrior Level 8)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 9</name>
+    <name>Lieutenant (Warrior Level 9)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 10</name>
+    <name>Lieutenant (Warrior Level 10)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 11</name>
+    <name>Lieutenant (Warrior Level 11)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 12</name>
+    <name>Lieutenant (Warrior Level 12)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 13</name>
+    <name>Lieutenant (Warrior Level 13)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 14</name>
+    <name>Lieutenant (Warrior Level 14)</name>
   </collection>
   <collection>
-    <name>Warrior Lieutenant Level 15</name>
+    <name>Lieutenant (Warrior Level 15)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 1</name>
+    <name>Construction Worker (Commoner Level 1)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 2</name>
+    <name>Construction Worker (Commoner Level 2)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 3</name>
+    <name>Construction Worker (Commoner Level 3)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 4</name>
+    <name>Construction Worker (Commoner Level 4)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 5</name>
+    <name>Construction Worker (Commoner Level 5)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 6</name>
+    <name>Construction Worker (Commoner Level 6)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 7</name>
+    <name>Construction Worker (Commoner Level 7)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 8</name>
+    <name>Construction Worker (Commoner Level 8)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 9</name>
+    <name>Construction Worker (Commoner Level 9)</name>
   </collection>
   <collection>
-    <name>Commoner Construction Worker Level 10</name>
+    <name>Construction Worker (Commoner Level 10)</name>
   </collection>
 	<collection>
-		<name>Commoner Construction Worker Level 11</name>
+		<name>Construction Worker (Commoner Level 11)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 12</name>
+		<name>Construction Worker (Commoner Level 12)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 13</name>
+		<name>Construction Worker (Commoner Level 13)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 14</name>
+		<name>Construction Worker (Commoner Level 14)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 15</name>
+		<name>Construction Worker (Commoner Level 15)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 16</name>
+		<name>Construction Worker (Commoner Level 16)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 17</name>
+		<name>Construction Worker (Commoner Level 17)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 18</name>
+		<name>Construction Worker (Commoner Level 18)</name>
 	</collection>
 	<collection>
-		<name>Commoner Construction Worker Level 19</name>
+		<name>Construction Worker (Commoner Level 19)</name>
 	</collection>
   <collection>
-    <name>Commoner Construction Worker Level 20</name>
+    <name>Construction Worker (Commoner Level 20)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 1</name>
+    <name>Crusader (Paladin Level 1)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 2</name>
+    <name>Crusader (Paladin Level 2)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 3</name>
+    <name>Crusader (Paladin Level 3)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 4</name>
+    <name>Crusader (Paladin Level 4)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 5</name>
+    <name>Crusader (Paladin Level 5)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 6</name>
+    <name>Crusader (Paladin Level 6)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 7</name>
+    <name>Crusader (Paladin Level 7)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 8</name>
+    <name>Crusader (Paladin Level 8)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 9</name>
+    <name>Crusader (Paladin Level 9)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 10</name>
+    <name>Crusader (Paladin Level 10)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 11</name>
+    <name>Crusader (Paladin Level 11)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 12</name>
+    <name>Crusader (Paladin Level 12)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 13</name>
+    <name>Crusader (Paladin Level 13)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 14</name>
+    <name>Crusader (Paladin Level 14)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 15</name>
+    <name>Crusader (Paladin Level 15)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 16</name>
+    <name>Crusader (Paladin Level 16)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 17</name>
+    <name>Crusader (Paladin Level 17)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 18</name>
+    <name>Crusader (Paladin Level 18)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 19</name>
+    <name>Crusader (Paladin Level 19)</name>
   </collection>
   <collection>
-    <name>Paladin Crusader Level 20</name>
+    <name>Crusader (Paladin Level 20)</name>
   </collection>
   <collection>
-    <name>Adept Doctor Level 1</name>
+    <name>Doctor (Adept Level 1)</name>
   </collection>
 	<collection>
-		<name>Adept Doctor Level 2</name>
+		<name>Doctor (Adept Level 2)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 3</name>
+		<name>Doctor (Adept Level 3)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 4</name>
+		<name>Doctor (Adept Level 4)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 5</name>
+		<name>Doctor (Adept Level 5)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 6</name>
+		<name>Doctor (Adept Level 6)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 7</name>
+		<name>Doctor (Adept Level 7)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 8</name>
+		<name>Doctor (Adept Level 8)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 9</name>
+		<name>Doctor (Adept Level 9)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 10</name>
+		<name>Doctor (Adept Level 10)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 11</name>
+		<name>Doctor (Adept Level 11)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 12</name>
+		<name>Doctor (Adept Level 12)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 13</name>
+		<name>Doctor (Adept Level 13)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 14</name>
+		<name>Doctor (Adept Level 14)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 15</name>
+		<name>Doctor (Adept Level 15)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 16</name>
+		<name>Doctor (Adept Level 16)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 17</name>
+		<name>Doctor (Adept Level 17)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 18</name>
+		<name>Doctor (Adept Level 18)</name>
 	</collection>
 	<collection>
-		<name>Adept Doctor Level 19</name>
+		<name>Doctor (Adept Level 19)</name>
 	</collection>
   <collection>
-    <name>Adept Doctor Level 20</name>
+    <name>Doctor (Adept Level 20)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 1</name>
+    <name>Doctor (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 2</name>
+    <name>Doctor (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 3</name>
+    <name>Doctor (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 4</name>
+    <name>Doctor (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 5</name>
+    <name>Doctor (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 6</name>
+    <name>Doctor (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 7</name>
+    <name>Doctor (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 8</name>
+    <name>Doctor (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 9</name>
+    <name>Doctor (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 10</name>
+    <name>Doctor (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 11</name>
+    <name>Doctor (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 12</name>
+    <name>Doctor (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 13</name>
+    <name>Doctor (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 14</name>
+    <name>Doctor (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 15</name>
+    <name>Doctor (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 16</name>
+    <name>Doctor (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 17</name>
+    <name>Doctor (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 18</name>
+    <name>Doctor (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 19</name>
+    <name>Doctor (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Doctor Level 20</name>
+    <name>Doctor (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 11</name>
+    <name>Famous Entertainer (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 12</name>
+    <name>Famous Entertainer (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 13</name>
+    <name>Famous Entertainer (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 14</name>
+    <name>Famous Entertainer (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 15</name>
+    <name>Famous Entertainer (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 16</name>
+    <name>Famous Entertainer (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 17</name>
+    <name>Famous Entertainer (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 18</name>
+    <name>Famous Entertainer (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 19</name>
+    <name>Famous Entertainer (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Famous Entertainer Level 20</name>
+    <name>Famous Entertainer (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 11</name>
+    <name>Famous Priest (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 12</name>
+    <name>Famous Priest (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 13</name>
+    <name>Famous Priest (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 14</name>
+    <name>Famous Priest (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 15</name>
+    <name>Famous Priest (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 16</name>
+    <name>Famous Priest (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 17</name>
+    <name>Famous Priest (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 18</name>
+    <name>Famous Priest (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 19</name>
+    <name>Famous Priest (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Famous Priest Level 20</name>
+    <name>Famous Priest (Level 20)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 11</name>
+    <name>Famous Researcher (Wizard Level 11)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 12</name>
+    <name>Famous Researcher (Wizard Level 12)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 13</name>
+    <name>Famous Researcher (Wizard Level 13)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 14</name>
+    <name>Famous Researcher (Wizard Level 14)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 15</name>
+    <name>Famous Researcher (Wizard Level 15)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 16</name>
+    <name>Famous Researcher (Wizard Level 16)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 17</name>
+    <name>Famous Researcher (Wizard Level 17)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 18</name>
+    <name>Famous Researcher (Wizard Level 18)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 19</name>
+    <name>Famous Researcher (Wizard Level 19)</name>
   </collection>
   <collection>
-    <name>Wizard Famous Researcher Level 20</name>
+    <name>Famous Researcher (Wizard Level 20)</name>
   </collection>
   <collection>
-    <name>Commoner Farmer Level 1</name>
+    <name>Farmer (Commoner Level 1)</name>
   </collection>
 	<collection>
-		<name>Commoner Farmer Level 2</name>
+		<name>Farmer (Commoner Level 2)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 3</name>
+		<name>Farmer (Commoner Level 3)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 4</name>
+		<name>Farmer (Commoner Level 4)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 5</name>
+		<name>Farmer (Commoner Level 5)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 6</name>
+		<name>Farmer (Commoner Level 6)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 7</name>
+		<name>Farmer (Commoner Level 7)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 8</name>
+		<name>Farmer (Commoner Level 8)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 9</name>
+		<name>Farmer (Commoner Level 9)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 10</name>
+		<name>Farmer (Commoner Level 10)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 11</name>
+		<name>Farmer (Commoner Level 11)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 12</name>
+		<name>Farmer (Commoner Level 12)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 13</name>
+		<name>Farmer (Commoner Level 13)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 14</name>
+		<name>Farmer (Commoner Level 14)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 15</name>
+		<name>Farmer (Commoner Level 15)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 16</name>
+		<name>Farmer (Commoner Level 16)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 17</name>
+		<name>Farmer (Commoner Level 17)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 18</name>
+		<name>Farmer (Commoner Level 18)</name>
 	</collection>
 	<collection>
-		<name>Commoner Farmer Level 19</name>
+		<name>Farmer (Commoner Level 19)</name>
 	</collection>
   <collection>
-    <name>Commoner Farmer Level 20</name>
+    <name>Farmer (Commoner Level 20)</name>
   </collection>
   <collection>
-    <name>Adept Fortuneteller Level 1</name>
+    <name>Fortuneteller (Adept Level 1)</name>
   </collection>
 	<collection>
-		<name>Adept Fortuneteller Level 2</name>
+		<name>Fortuneteller (Adept Level 2)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 3</name>
+		<name>Fortuneteller (Adept Level 3)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 4</name>
+		<name>Fortuneteller (Adept Level 4)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 5</name>
+		<name>Fortuneteller (Adept Level 5)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 6</name>
+		<name>Fortuneteller (Adept Level 6)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 7</name>
+		<name>Fortuneteller (Adept Level 7)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 8</name>
+		<name>Fortuneteller (Adept Level 8)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 9</name>
+		<name>Fortuneteller (Adept Level 9)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 10</name>
+		<name>Fortuneteller (Adept Level 10)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 11</name>
+		<name>Fortuneteller (Adept Level 11)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 12</name>
+		<name>Fortuneteller (Adept Level 12)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 13</name>
+		<name>Fortuneteller (Adept Level 13)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 14</name>
+		<name>Fortuneteller (Adept Level 14)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 15</name>
+		<name>Fortuneteller (Adept Level 15)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 16</name>
+		<name>Fortuneteller (Adept Level 16)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 17</name>
+		<name>Fortuneteller (Adept Level 17)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 18</name>
+		<name>Fortuneteller (Adept Level 18)</name>
 	</collection>
 	<collection>
-		<name>Adept Fortuneteller Level 19</name>
+		<name>Fortuneteller (Adept Level 19)</name>
 	</collection>
   <collection>
-    <name>Adept Fortuneteller Level 20</name>
+    <name>Fortuneteller (Adept Level 20)</name>
   </collection>
   <collection>
-    <name>Aristocrat Gentry Level 1</name>
+    <name>Gentry (Aristocrat Level 1)</name>
   </collection>
 	<collection>
-		<name>Aristocrat Gentry Level 2</name>
+		<name>Gentry (Aristocrat Level 2)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 3</name>
+		<name>Gentry (Aristocrat Level 3)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 4</name>
+		<name>Gentry (Aristocrat Level 4)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 5</name>
+		<name>Gentry (Aristocrat Level 5)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 6</name>
+		<name>Gentry (Aristocrat Level 6)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 7</name>
+		<name>Gentry (Aristocrat Level 7)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 8</name>
+		<name>Gentry (Aristocrat Level 8)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 9</name>
+		<name>Gentry (Aristocrat Level 9)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 10</name>
+		<name>Gentry (Aristocrat Level 10)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 11</name>
+		<name>Gentry (Aristocrat Level 11)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 12</name>
+		<name>Gentry (Aristocrat Level 12)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 13</name>
+		<name>Gentry (Aristocrat Level 13)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 14</name>
+		<name>Gentry (Aristocrat Level 14)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 15</name>
+		<name>Gentry (Aristocrat Level 15)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 16</name>
+		<name>Gentry (Aristocrat Level 16)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 17</name>
+		<name>Gentry (Aristocrat Level 17)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 18</name>
+		<name>Gentry (Aristocrat Level 18)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Gentry Level 19</name>
+		<name>Gentry (Aristocrat Level 19)</name>
 	</collection>
   <collection>
-    <name>Aristocrat Gentry Level 20</name>
+    <name>Gentry (Aristocrat Level 20)</name>
   </collection>
   <collection>
-    <name>Warrior Guard Level 1</name>
+    <name>Guard (Warrior Level 1)</name>
   </collection>
 	<collection>
-		<name>Warrior Guard Level 2</name>
+		<name>Guard (Warrior Level 2)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 3</name>
+		<name>Guard (Warrior Level 3)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 4</name>
+		<name>Guard (Warrior Level 4)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 5</name>
+		<name>Guard (Warrior Level 5)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 6</name>
+		<name>Guard (Warrior Level 6)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 7</name>
+		<name>Guard (Warrior Level 7)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 8</name>
+		<name>Guard (Warrior Level 8)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 9</name>
+		<name>Guard (Warrior Level 9)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 10</name>
+		<name>Guard (Warrior Level 10)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 11</name>
+		<name>Guard (Warrior Level 11)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 12</name>
+		<name>Guard (Warrior Level 12)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 13</name>
+		<name>Guard (Warrior Level 13)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 14</name>
+		<name>Guard (Warrior Level 14)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 15</name>
+		<name>Guard (Warrior Level 15)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 16</name>
+		<name>Guard (Warrior Level 16)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 17</name>
+		<name>Guard (Warrior Level 17)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 18</name>
+		<name>Guard (Warrior Level 18)</name>
 	</collection>
 	<collection>
-		<name>Warrior Guard Level 19</name>
+		<name>Guard (Warrior Level 19)</name>
 	</collection>
   <collection>
-    <name>Warrior Guard Level 20</name>
+    <name>Guard (Warrior Level 20)</name>
   </collection>
   <collection>
-    <name>Commoner Herder Level 1</name>
+    <name>Herder (Commoner Level 1)</name>
   </collection>
 	<collection>
-		<name>Commoner Herder Level 2</name>
+		<name>Herder (Commoner Level 2)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 3</name>
+		<name>Herder (Commoner Level 3)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 4</name>
+		<name>Herder (Commoner Level 4)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 5</name>
+		<name>Herder (Commoner Level 5)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 6</name>
+		<name>Herder (Commoner Level 6)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 7</name>
+		<name>Herder (Commoner Level 7)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 8</name>
+		<name>Herder (Commoner Level 8)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 9</name>
+		<name>Herder (Commoner Level 9)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 10</name>
+		<name>Herder (Commoner Level 10)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 11</name>
+		<name>Herder (Commoner Level 11)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 12</name>
+		<name>Herder (Commoner Level 12)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 13</name>
+		<name>Herder (Commoner Level 13)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 14</name>
+		<name>Herder (Commoner Level 14)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 15</name>
+		<name>Herder (Commoner Level 15)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 16</name>
+		<name>Herder (Commoner Level 16)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 17</name>
+		<name>Herder (Commoner Level 17)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 18</name>
+		<name>Herder (Commoner Level 18)</name>
 	</collection>
 	<collection>
-		<name>Commoner Herder Level 19</name>
+		<name>Herder (Commoner Level 19)</name>
 	</collection>
   <collection>
-    <name>Commoner Herder Level 20</name>
+    <name>Herder (Commoner Level 20)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 1</name>
+    <name>Contract Killer (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 2</name>
+    <name>Contract Killer (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 3</name>
+    <name>Contract Killer (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 4</name>
+    <name>Contract Killer (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 5</name>
+    <name>Contract Killer (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 6</name>
+    <name>Contract Killer (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 7</name>
+    <name>Contract Killer (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 8</name>
+    <name>Contract Killer (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 9</name>
+    <name>Contract Killer (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 10</name>
+    <name>Contract Killer (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 11</name>
+    <name>Contract Killer (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 12</name>
+    <name>Contract Killer (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 13</name>
+    <name>Contract Killer (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 14</name>
+    <name>Contract Killer (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 15</name>
+    <name>Contract Killer (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 16</name>
+    <name>Contract Killer (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 17</name>
+    <name>Contract Killer (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 18</name>
+    <name>Contract Killer (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 19</name>
+    <name>Contract Killer (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Contract Killer Level 20</name>
+    <name>Contract Killer (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Hunter Level 1</name>
+    <name>Hunter (Level 1)</name>
   </collection>
 	<collection>
-		<name>Character Hunter Level 2</name>
+		<name>Hunter (Level 2)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 3</name>
+		<name>Hunter (Level 3)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 4</name>
+		<name>Hunter (Level 4)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 5</name>
+		<name>Hunter (Level 5)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 6</name>
+		<name>Hunter (Level 6)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 7</name>
+		<name>Hunter (Level 7)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 8</name>
+		<name>Hunter (Level 8)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 9</name>
+		<name>Hunter (Level 9)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 10</name>
+		<name>Hunter (Level 10)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 11</name>
+		<name>Hunter (Level 11)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 12</name>
+		<name>Hunter (Level 12)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 13</name>
+		<name>Hunter (Level 13)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 14</name>
+		<name>Hunter (Level 14)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 15</name>
+		<name>Hunter (Level 15)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 16</name>
+		<name>Hunter (Level 16)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 17</name>
+		<name>Hunter (Level 17)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 18</name>
+		<name>Hunter (Level 18)</name>
 	</collection>
 	<collection>
-		<name>Character Hunter Level 19</name>
+		<name>Hunter (Level 19)</name>
 	</collection>
   <collection>
-    <name>Character Hunter Level 20</name>
+    <name>Hunter (Level 20)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 1</name>
+    <name>Leader (Bard Level 1)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 2</name>
+    <name>Leader (Bard Level 2)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 3</name>
+    <name>Leader (Bard Level 3)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 4</name>
+    <name>Leader (Bard Level 4)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 5</name>
+    <name>Leader (Bard Level 5)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 6</name>
+    <name>Leader (Bard Level 6)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 7</name>
+    <name>Leader (Bard Level 7)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 8</name>
+    <name>Leader (Bard Level 8)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 9</name>
+    <name>Leader (Bard Level 9)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 10</name>
+    <name>Leader (Bard Level 10)</name>
   </collection>
   <collection>
-    <name>Bard Leader Level 11</name>
+    <name>Leader (Bard Level 11)</name>
   </collection>
 	<collection>
-		<name>Bard Leader Level 12</name>
+		<name>Leader (Bard Level 12)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 13</name>
+		<name>Leader (Bard Level 13)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 14</name>
+		<name>Leader (Bard Level 14)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 15</name>
+		<name>Leader (Bard Level 15)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 16</name>
+		<name>Leader (Bard Level 16)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 17</name>
+		<name>Leader (Bard Level 17)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 18</name>
+		<name>Leader (Bard Level 18)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 19</name>
+		<name>Leader (Bard Level 19)</name>
 	</collection>
 	<collection>
-		<name>Bard Leader Level 20</name>
+		<name>Leader (Bard Level 20)</name>
 	</collection>
   <collection>
-    <name>Cleric Leader Level 11</name>
+    <name>Leader (Cleric Level 11)</name>
   </collection>
 	<collection>
-		<name>Cleric Leader Level 12</name>
+		<name>Leader (Cleric Level 12)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 13</name>
+		<name>Leader (Cleric Level 13)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 14</name>
+		<name>Leader (Cleric Level 14)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 15</name>
+		<name>Leader (Cleric Level 15)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 16</name>
+		<name>Leader (Cleric Level 16)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 17</name>
+		<name>Leader (Cleric Level 17)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 18</name>
+		<name>Leader (Cleric Level 18)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 19</name>
+		<name>Leader (Cleric Level 19)</name>
 	</collection>
 	<collection>
-		<name>Cleric Leader Level 20</name>
+		<name>Leader (Cleric Level 20)</name>
 	</collection>
   <collection>
-    <name>Fighter Leader Level 2</name>
+    <name>Leader (Fighter Level 2)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 3</name>
+    <name>Leader (Fighter Level 3)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 4</name>
+    <name>Leader (Fighter Level 4)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 5</name>
+    <name>Leader (Fighter Level 5)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 6</name>
+    <name>Leader (Fighter Level 6)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 7</name>
+    <name>Leader (Fighter Level 7)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 8</name>
+    <name>Leader (Fighter Level 8)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 9</name>
+    <name>Leader (Fighter Level 9)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 10</name>
+    <name>Leader (Fighter Level 10)</name>
   </collection>
   <collection>
-    <name>Fighter Leader Level 11</name>
+    <name>Leader (Fighter Level 11)</name>
   </collection>
 	<collection>
-		<name>Fighter Leader Level 12</name>
+		<name>Leader (Fighter Level 12)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 13</name>
+		<name>Leader (Fighter Level 13)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 14</name>
+		<name>Leader (Fighter Level 14)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 15</name>
+		<name>Leader (Fighter Level 15)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 16</name>
+		<name>Leader (Fighter Level 16)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 17</name>
+		<name>Leader (Fighter Level 17)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 18</name>
+		<name>Leader (Fighter Level 18)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 19</name>
+		<name>Leader (Fighter Level 19)</name>
 	</collection>
 	<collection>
-		<name>Fighter Leader Level 20</name>
+		<name>Leader (Fighter Level 20)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 2</name>
+		<name>Leader (Warrior Level 2)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 3</name>
+		<name>Leader (Warrior Level 3)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 4</name>
+		<name>Leader (Warrior Level 4)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 5</name>
+		<name>Leader (Warrior Level 5)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 6</name>
+		<name>Leader (Warrior Level 6)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 7</name>
+		<name>Leader (Warrior Level 7)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 8</name>
+		<name>Leader (Warrior Level 8)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 9</name>
+		<name>Leader (Warrior Level 9)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 10</name>
+		<name>Leader (Warrior Level 10)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 11</name>
+		<name>Leader (Warrior Level 11)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 12</name>
+		<name>Leader (Warrior Level 12)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 13</name>
+		<name>Leader (Warrior Level 13)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 14</name>
+		<name>Leader (Warrior Level 14)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 15</name>
+		<name>Leader (Warrior Level 15)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 16</name>
+		<name>Leader (Warrior Level 16)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 17</name>
+		<name>Leader (Warrior Level 17)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 18</name>
+		<name>Leader (Warrior Level 18)</name>
 	</collection>
 	<collection>
-		<name>Warrior Leader Level 19</name>
+		<name>Leader (Warrior Level 19)</name>
 	</collection>
   <collection>
-    <name>Warrior Leader Level 20</name>
+    <name>Leader (Warrior Level 20)</name>
   </collection>
   <collection>
-    <name>Character Merchant Level 1</name>
+    <name>Merchant (Level 1)</name>
   </collection>
 	<collection>
-		<name>Character Merchant Level 2</name>
+		<name>Merchant (Level 2)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 3</name>
+		<name>Merchant (Level 3)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 4</name>
+		<name>Merchant (Level 4)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 5</name>
+		<name>Merchant (Level 5)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 6</name>
+		<name>Merchant (Level 6)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 7</name>
+		<name>Merchant (Level 7)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 8</name>
+		<name>Merchant (Level 8)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 9</name>
+		<name>Merchant (Level 9)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 10</name>
+		<name>Merchant (Level 10)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 11</name>
+		<name>Merchant (Level 11)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 12</name>
+		<name>Merchant (Level 12)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 13</name>
+		<name>Merchant (Level 13)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 14</name>
+		<name>Merchant (Level 14)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 15</name>
+		<name>Merchant (Level 15)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 16</name>
+		<name>Merchant (Level 16)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 17</name>
+		<name>Merchant (Level 17)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 18</name>
+		<name>Merchant (Level 18)</name>
 	</collection>
 	<collection>
-		<name>Character Merchant Level 19</name>
+		<name>Merchant (Level 19)</name>
 	</collection>
   <collection>
-    <name>Character Merchant Level 20</name>
+    <name>Merchant (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Minstrel Level 1</name>
+    <name>Minstrel (Level 1)</name>
   </collection>
 	<collection>
-		<name>Character Minstrel Level 2</name>
+		<name>Minstrel (Level 2)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 3</name>
+		<name>Minstrel (Level 3)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 4</name>
+		<name>Minstrel (Level 4)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 5</name>
+		<name>Minstrel (Level 5)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 6</name>
+		<name>Minstrel (Level 6)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 7</name>
+		<name>Minstrel (Level 7)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 8</name>
+		<name>Minstrel (Level 8)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 9</name>
+		<name>Minstrel (Level 9)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 10</name>
+		<name>Minstrel (Level 10)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 11</name>
+		<name>Minstrel (Level 11)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 12</name>
+		<name>Minstrel (Level 12)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 13</name>
+		<name>Minstrel (Level 13)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 14</name>
+		<name>Minstrel (Level 14)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 15</name>
+		<name>Minstrel (Level 15)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 16</name>
+		<name>Minstrel (Level 16)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 17</name>
+		<name>Minstrel (Level 17)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 18</name>
+		<name>Minstrel (Level 18)</name>
 	</collection>
 	<collection>
-		<name>Character Minstrel Level 19</name>
+		<name>Minstrel (Level 19)</name>
 	</collection>
   <collection>
-    <name>Character Minstrel Level 20</name>
+    <name>Minstrel (Level 20)</name>
   </collection>
   <collection>
-    <name>Adept Missionary Level 1</name>
+    <name>Missionary (Adept Level 1)</name>
   </collection>
 	<collection>
-		<name>Adept Missionary Level 2</name>
+		<name>Missionary (Adept Level 2)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 3</name>
+		<name>Missionary (Adept Level 3)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 4</name>
+		<name>Missionary (Adept Level 4)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 5</name>
+		<name>Missionary (Adept Level 5)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 6</name>
+		<name>Missionary (Adept Level 6)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 7</name>
+		<name>Missionary (Adept Level 7)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 8</name>
+		<name>Missionary (Adept Level 8)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 9</name>
+		<name>Missionary (Adept Level 9)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 10</name>
+		<name>Missionary (Adept Level 10)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 11</name>
+		<name>Missionary (Adept Level 11)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 12</name>
+		<name>Missionary (Adept Level 12)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 13</name>
+		<name>Missionary (Adept Level 13)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 14</name>
+		<name>Missionary (Adept Level 14)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 15</name>
+		<name>Missionary (Adept Level 15)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 16</name>
+		<name>Missionary (Adept Level 16)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 17</name>
+		<name>Missionary (Adept Level 17)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 18</name>
+		<name>Missionary (Adept Level 18)</name>
 	</collection>
 	<collection>
-		<name>Adept Missionary Level 19</name>
+		<name>Missionary (Adept Level 19)</name>
 	</collection>
   <collection>
-    <name>Adept Missionary Level 20</name>
+    <name>Missionary (Adept Level 20)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 1</name>
+    <name>Missionary (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 2</name>
+    <name>Missionary (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 3</name>
+    <name>Missionary (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 4</name>
+    <name>Missionary (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 5</name>
+    <name>Missionary (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 6</name>
+    <name>Missionary (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 7</name>
+    <name>Missionary (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 8</name>
+    <name>Missionary (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 9</name>
+    <name>Missionary (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 10</name>
+    <name>Missionary (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 11</name>
+    <name>Missionary (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 12</name>
+    <name>Missionary (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 13</name>
+    <name>Missionary (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 14</name>
+    <name>Missionary (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 15</name>
+    <name>Missionary (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 16</name>
+    <name>Missionary (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 17</name>
+    <name>Missionary (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 18</name>
+    <name>Missionary (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 19</name>
+    <name>Missionary (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Missionary Level 20</name>
+    <name>Missionary (Level 20)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 1</name>
+    <name>Pickpocket (Rogue Level 1)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 2</name>
+    <name>Pickpocket (Rogue Level 2)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 3</name>
+    <name>Pickpocket (Rogue Level 3)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 4</name>
+    <name>Pickpocket (Rogue Level 4)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 5</name>
+    <name>Pickpocket (Rogue Level 5)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 6</name>
+    <name>Pickpocket (Rogue Level 6)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 7</name>
+    <name>Pickpocket (Rogue Level 7)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 8</name>
+    <name>Pickpocket (Rogue Level 8)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 9</name>
+    <name>Pickpocket (Rogue Level 9)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 10</name>
+    <name>Pickpocket (Rogue Level 10)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 11</name>
+    <name>Pickpocket (Rogue Level 11)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 12</name>
+    <name>Pickpocket (Rogue Level 12)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 13</name>
+    <name>Pickpocket (Rogue Level 13)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 14</name>
+    <name>Pickpocket (Rogue Level 14)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 15</name>
+    <name>Pickpocket (Rogue Level 15)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 16</name>
+    <name>Pickpocket (Rogue Level 16)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 17</name>
+    <name>Pickpocket (Rogue Level 17)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 18</name>
+    <name>Pickpocket (Rogue Level 18)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 19</name>
+    <name>Pickpocket (Rogue Level 19)</name>
   </collection>
   <collection>
-    <name>Rogue Pickpocket Level 20</name>
+    <name>Pickpocket (Rogue Level 20)</name>
   </collection>
   <collection>
-    <name>Commoner Pilgrim Level 1</name>
+    <name>Pilgrim (Commoner Level 1)</name>
   </collection>
 	<collection>
-		<name>Commoner Pilgrim Level 2</name>
+		<name>Pilgrim (Commoner Level 2)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 3</name>
+		<name>Pilgrim (Commoner Level 3)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 4</name>
+		<name>Pilgrim (Commoner Level 4)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 5</name>
+		<name>Pilgrim (Commoner Level 5)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 6</name>
+		<name>Pilgrim (Commoner Level 6)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 7</name>
+		<name>Pilgrim (Commoner Level 7)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 8</name>
+		<name>Pilgrim (Commoner Level 8)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 9</name>
+		<name>Pilgrim (Commoner Level 9)</name>
 	</collection>
 	<collection>
-		<name>Commoner Pilgrim Level 10</name>
+		<name>Pilgrim (Commoner Level 10)</name>
 	</collection>
   <collection>
-    <name>Aristocrat Politician Level 1</name>
+    <name>Politician (Aristocrat Level 1)</name>
   </collection>
 	<collection>
-		<name>Aristocrat Politician Level 2</name>
+		<name>Politician (Aristocrat Level 2)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 3</name>
+		<name>Politician (Aristocrat Level 3)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 4</name>
+		<name>Politician (Aristocrat Level 4)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 5</name>
+		<name>Politician (Aristocrat Level 5)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 6</name>
+		<name>Politician (Aristocrat Level 6)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 7</name>
+		<name>Politician (Aristocrat Level 7)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 8</name>
+		<name>Politician (Aristocrat Level 8)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 9</name>
+		<name>Politician (Aristocrat Level 9)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 10</name>
+		<name>Politician (Aristocrat Level 10)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 11</name>
+		<name>Politician (Aristocrat Level 11)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 12</name>
+		<name>Politician (Aristocrat Level 12)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 13</name>
+		<name>Politician (Aristocrat Level 13)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 14</name>
+		<name>Politician (Aristocrat Level 14)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 15</name>
+		<name>Politician (Aristocrat Level 15)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 16</name>
+		<name>Politician (Aristocrat Level 16)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 17</name>
+		<name>Politician (Aristocrat Level 17)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 18</name>
+		<name>Politician (Aristocrat Level 18)</name>
 	</collection>
 	<collection>
-		<name>Aristocrat Politician Level 19</name>
+		<name>Politician (Aristocrat Level 19)</name>
 	</collection>
   <collection>
-    <name>Aristocrat Politician Level 20</name>
+    <name>Politician (Aristocrat Level 20)</name>
   </collection>
   <collection>
-    <name>Commoner Protestor Level 1</name>
+    <name>Protestor (Commoner Level 1)</name>
   </collection>
 	<collection>
-		<name>Commoner Protestor Level 2</name>
+		<name>Protestor (Commoner Level 2)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 3</name>
+		<name>Protestor (Commoner Level 3)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 4</name>
+		<name>Protestor (Commoner Level 4)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 5</name>
+		<name>Protestor (Commoner Level 5)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 6</name>
+		<name>Protestor (Commoner Level 6)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 7</name>
+		<name>Protestor (Commoner Level 7)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 8</name>
+		<name>Protestor (Commoner Level 8)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 9</name>
+		<name>Protestor (Commoner Level 9)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 10</name>
+		<name>Protestor (Commoner Level 10)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 11</name>
+		<name>Protestor (Commoner Level 11)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 12</name>
+		<name>Protestor (Commoner Level 12)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 13</name>
+		<name>Protestor (Commoner Level 13)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 14</name>
+		<name>Protestor (Commoner Level 14)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 15</name>
+		<name>Protestor (Commoner Level 15)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 16</name>
+		<name>Protestor (Commoner Level 16)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 17</name>
+		<name>Protestor (Commoner Level 17)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 18</name>
+		<name>Protestor (Commoner Level 18)</name>
 	</collection>
 	<collection>
-		<name>Commoner Protestor Level 19</name>
+		<name>Protestor (Commoner Level 19)</name>
 	</collection>
   <collection>
-    <name>Commoner Protestor Level 20</name>
+    <name>Protestor (Commoner Level 20)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 11</name>
+    <name>Retired Adventurer (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 12</name>
+    <name>Retired Adventurer (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 13</name>
+    <name>Retired Adventurer (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 14</name>
+    <name>Retired Adventurer (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 15</name>
+    <name>Retired Adventurer (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 16</name>
+    <name>Retired Adventurer (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 17</name>
+    <name>Retired Adventurer (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 18</name>
+    <name>Retired Adventurer (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 19</name>
+    <name>Retired Adventurer (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Retired Adventurer Level 20</name>
+    <name>Retired Adventurer (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 1</name>
+    <name>Scholar (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 2</name>
+    <name>Scholar (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 3</name>
+    <name>Scholar (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 4</name>
+    <name>Scholar (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 5</name>
+    <name>Scholar (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 6</name>
+    <name>Scholar (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 7</name>
+    <name>Scholar (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 8</name>
+    <name>Scholar (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 9</name>
+    <name>Scholar (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 10</name>
+    <name>Scholar (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 11</name>
+    <name>Scholar (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 12</name>
+    <name>Scholar (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 13</name>
+    <name>Scholar (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 14</name>
+    <name>Scholar (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 15</name>
+    <name>Scholar (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 16</name>
+    <name>Scholar (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 17</name>
+    <name>Scholar (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 18</name>
+    <name>Scholar (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 19</name>
+    <name>Scholar (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Scholar Level 20</name>
+    <name>Scholar (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 1</name>
+    <name>Sellsword (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 2</name>
+    <name>Sellsword (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 3</name>
+    <name>Sellsword (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 4</name>
+    <name>Sellsword (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 5</name>
+    <name>Sellsword (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 6</name>
+    <name>Sellsword (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 7</name>
+    <name>Sellsword (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 8</name>
+    <name>Sellsword (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 9</name>
+    <name>Sellsword (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 10</name>
+    <name>Sellsword (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 11</name>
+    <name>Sellsword (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 12</name>
+    <name>Sellsword (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 13</name>
+    <name>Sellsword (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 14</name>
+    <name>Sellsword (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 15</name>
+    <name>Sellsword (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 16</name>
+    <name>Sellsword (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 17</name>
+    <name>Sellsword (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 18</name>
+    <name>Sellsword (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 19</name>
+    <name>Sellsword (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Sellsword Level 20</name>
+    <name>Sellsword (Level 20)</name>
   </collection>
   <collection>
-    <name>Commoner Servant Level 1</name>
+    <name>Servant (Commoner Level 1)</name>
   </collection>
 	<collection>
-		<name>Commoner Servant Level 2</name>
+		<name>Servant (Commoner Level 2)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 3</name>
+		<name>Servant (Commoner Level 3)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 4</name>
+		<name>Servant (Commoner Level 4)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 5</name>
+		<name>Servant (Commoner Level 5)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 6</name>
+		<name>Servant (Commoner Level 6)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 7</name>
+		<name>Servant (Commoner Level 7)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 8</name>
+		<name>Servant (Commoner Level 8)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 9</name>
+		<name>Servant (Commoner Level 9)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 10</name>
+		<name>Servant (Commoner Level 10)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 11</name>
+		<name>Servant (Commoner Level 11)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 12</name>
+		<name>Servant (Commoner Level 12)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 13</name>
+		<name>Servant (Commoner Level 13)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 14</name>
+		<name>Servant (Commoner Level 14)</name>
 	</collection>
 	<collection>
-		<name>Commoner Servant Level 15</name>
+		<name>Servant (Commoner Level 15)</name>
 	</collection>
   <collection>
-    <name>Character Star Student Level 11</name>
+    <name>Star Student (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 12</name>
+    <name>Star Student (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 13</name>
+    <name>Star Student (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 14</name>
+    <name>Star Student (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 15</name>
+    <name>Star Student (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 6</name>
+    <name>Star Student (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 7</name>
+    <name>Star Student (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 8</name>
+    <name>Star Student (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 9</name>
+    <name>Star Student (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Star Student Level 10</name>
+    <name>Star Student (Level 10)</name>
   </collection>
   <collection>
-    <name>Adept Street Performer Level 1</name>
+    <name>Street Performer (Adept Level 1)</name>
   </collection>
 	<collection>
-		<name>Adept Street Performer Level 2</name>
+		<name>Street Performer (Adept Level 2)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 3</name>
+		<name>Street Performer (Adept Level 3)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 4</name>
+		<name>Street Performer (Adept Level 4)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 5</name>
+		<name>Street Performer (Adept Level 5)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 6</name>
+		<name>Street Performer (Adept Level 6)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 7</name>
+		<name>Street Performer (Adept Level 7)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 8</name>
+		<name>Street Performer (Adept Level 8)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 9</name>
+		<name>Street Performer (Adept Level 9)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 10</name>
+		<name>Street Performer (Adept Level 10)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 11</name>
+		<name>Street Performer (Adept Level 11)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 12</name>
+		<name>Street Performer (Adept Level 12)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 13</name>
+		<name>Street Performer (Adept Level 13)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 14</name>
+		<name>Street Performer (Adept Level 14)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 15</name>
+		<name>Street Performer (Adept Level 15)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 16</name>
+		<name>Street Performer (Adept Level 16)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 17</name>
+		<name>Street Performer (Adept Level 17)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 18</name>
+		<name>Street Performer (Adept Level 18)</name>
 	</collection>
 	<collection>
-		<name>Adept Street Performer Level 19</name>
+		<name>Street Performer (Adept Level 19)</name>
 	</collection>
   <collection>
-    <name>Adept Street Performer Level 20</name>
+    <name>Street Performer (Adept Level 20)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 1</name>
+    <name>Street Performer (Level 1)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 2</name>
+    <name>Street Performer (Level 2)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 3</name>
+    <name>Street Performer (Level 3)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 4</name>
+    <name>Street Performer (Level 4)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 5</name>
+    <name>Street Performer (Level 5)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 6</name>
+    <name>Street Performer (Level 6)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 7</name>
+    <name>Street Performer (Level 7)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 8</name>
+    <name>Street Performer (Level 8)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 9</name>
+    <name>Street Performer (Level 9)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 10</name>
+    <name>Street Performer (Level 10)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 11</name>
+    <name>Street Performer (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 12</name>
+    <name>Street Performer (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 13</name>
+    <name>Street Performer (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 14</name>
+    <name>Street Performer (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 15</name>
+    <name>Street Performer (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 16</name>
+    <name>Street Performer (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 17</name>
+    <name>Street Performer (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 18</name>
+    <name>Street Performer (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 19</name>
+    <name>Street Performer (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Street Performer Level 20</name>
+    <name>Street Performer (Level 20)</name>
   </collection>
   <collection>
-    <name>Character Student Level 1</name>
+    <name>Student (Level 1)</name>
   </collection>
 	<collection>
-		<name>Character Student Level 2</name>
+		<name>Student (Level 2)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 3</name>
+		<name>Student (Level 3)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 4</name>
+		<name>Student (Level 4)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 5</name>
+		<name>Student (Level 5)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 6</name>
+		<name>Student (Level 6)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 7</name>
+		<name>Student (Level 7)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 8</name>
+		<name>Student (Level 8)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 9</name>
+		<name>Student (Level 9)</name>
 	</collection>
 	<collection>
-		<name>Character Student Level 10</name>
+		<name>Student (Level 10)</name>
 	</collection>
   <collection>
-    <name>Character Teacher Level 11</name>
+    <name>Teacher (Level 11)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 12</name>
+    <name>Teacher (Level 12)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 13</name>
+    <name>Teacher (Level 13)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 14</name>
+    <name>Teacher (Level 14)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 15</name>
+    <name>Teacher (Level 15)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 16</name>
+    <name>Teacher (Level 16)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 17</name>
+    <name>Teacher (Level 17)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 18</name>
+    <name>Teacher (Level 18)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 19</name>
+    <name>Teacher (Level 19)</name>
   </collection>
   <collection>
-    <name>Character Teacher Level 20</name>
+    <name>Teacher (Level 20)</name>
   </collection>
   <collection>
-    <name>NPC Traveler Level 1</name>
+    <name>Traveler (NPC Level 1)</name>
   </collection>
 	<collection>
-		<name>NPC Traveler Level 2</name>
+		<name>Traveler (NPC Level 2)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 3</name>
+		<name>Traveler (NPC Level 3)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 4</name>
+		<name>Traveler (NPC Level 4)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 5</name>
+		<name>Traveler (NPC Level 5)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 6</name>
+		<name>Traveler (NPC Level 6)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 7</name>
+		<name>Traveler (NPC Level 7)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 8</name>
+		<name>Traveler (NPC Level 8)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 9</name>
+		<name>Traveler (NPC Level 9)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 10</name>
+		<name>Traveler (NPC Level 10)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 11</name>
+		<name>Traveler (NPC Level 11)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 12</name>
+		<name>Traveler (NPC Level 12)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 13</name>
+		<name>Traveler (NPC Level 13)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 14</name>
+		<name>Traveler (NPC Level 14)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 15</name>
+		<name>Traveler (NPC Level 15)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 16</name>
+		<name>Traveler (NPC Level 16)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 17</name>
+		<name>Traveler (NPC Level 17)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 18</name>
+		<name>Traveler (NPC Level 18)</name>
 	</collection>
 	<collection>
-		<name>NPC Traveler Level 19</name>
+		<name>Traveler (NPC Level 19)</name>
 	</collection>
   <collection>
-    <name>NPC Traveler Level 20</name>
+    <name>Traveler (NPC Level 20)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 11</name>
+    <name>War Hero (Level 11)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 12</name>
+    <name>War Hero (Level 12)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 13</name>
+    <name>War Hero (Level 13)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 14</name>
+    <name>War Hero (Level 14)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 15</name>
+    <name>War Hero (Level 15)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 16</name>
+    <name>War Hero (Level 16)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 17</name>
+    <name>War Hero (Level 17)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 18</name>
+    <name>War Hero (Level 18)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 19</name>
+    <name>War Hero (Level 19)</name>
   </collection>
   <collection>
-    <name>Character War Hero Level 20</name>
+    <name>War Hero (Level 20)</name>
   </collection>
   <collection>
-    <name>NPC Level 1</name>
+    <name>NPC (Level 1)</name>
   </collection>
 	<collection>
-		<name>NPC Level 2</name>
+		<name>NPC (Level 2)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 3</name>
+		<name>NPC (Level 3)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 4</name>
+		<name>NPC (Level 4)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 5</name>
+		<name>NPC (Level 5)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 6</name>
+		<name>NPC (Level 6)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 7</name>
+		<name>NPC (Level 7)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 8</name>
+		<name>NPC (Level 8)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 9</name>
+		<name>NPC (Level 9)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 10</name>
+		<name>NPC (Level 10)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 11</name>
+		<name>NPC (Level 11)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 12</name>
+		<name>NPC (Level 12)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 13</name>
+		<name>NPC (Level 13)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 14</name>
+		<name>NPC (Level 14)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 15</name>
+		<name>NPC (Level 15)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 16</name>
+		<name>NPC (Level 16)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 17</name>
+		<name>NPC (Level 17)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 18</name>
+		<name>NPC (Level 18)</name>
 	</collection>
 	<collection>
-		<name>NPC Level 19</name>
+		<name>NPC (Level 19)</name>
 	</collection>
   <collection>
-    <name>NPC Level 20</name>
+    <name>NPC (Level 20)</name>
   </collection>
   <collection>
     <name>Cheetah</name>
@@ -2816,7 +2816,7 @@
     <name>Cloaker</name>
   </collection>
   <collection>
-    <name>Horned Devil Cornugon</name>
+    <name>Horned Devil (Cornugon)</name>
     <entry>Spiked chain@Weapon@Large@0@</entry>
   </collection>
   <collection>
@@ -2832,7 +2832,7 @@
     <name>Crocodile</name>
   </collection>
   <collection>
-    <name>Crocodile Giant</name>
+    <name>Giant Crocodile</name>
   </collection>
   <collection>
     <name>Darkmantle</name>
@@ -2852,10 +2852,10 @@
     <name>Derro Noncombatant</name>
   </collection>
   <collection>
-    <name>Derro Sorcerer 3rd</name>
+    <name>Derro Sorcerer (3rd level)</name>
   </collection>
   <collection>
-    <name>Derro Sorcerer 5th To 8th</name>
+    <name>Derro Sorcerer (5th to 8th level)</name>
   </collection>
   <collection>
     <name>Destrachan</name>
@@ -2876,16 +2876,16 @@
     <name>Djinni</name>
   </collection>
   <collection>
-    <name>Djinni Noble</name>
+    <name>Noble Djinni</name>
   </collection>
   <collection>
     <name>Dog</name>
   </collection>
   <collection>
-    <name>Dog Celestial</name>
+    <name>Celestial Dog</name>
   </collection>
   <collection>
-    <name>Dog Riding</name>
+    <name>Dog, Riding</name>
   </collection>
   <collection>
     <name>Donkey</name>
@@ -2894,364 +2894,364 @@
     <name>Doppelganger</name>
   </collection>
   <collection>
-    <name>Dragon Black Wyrmling</name>
+    <name>Black Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Black Very Young</name>
+    <name>Black Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Black Young</name>
+    <name>Black Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Black Juvenile</name>
+    <name>Black Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Black Young Adult</name>
+    <name>Black Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Black Adult</name>
+    <name>Black Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Black Mature Adult</name>
+    <name>Black Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Black Old</name>
+    <name>Black Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Black Very Old</name>
+    <name>Black Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Black Ancient</name>
+    <name>Black Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Black Wyrm</name>
+    <name>Black Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Black Great Wyrm</name>
+    <name>Black Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Blue Wyrmling</name>
+    <name>Blue Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Blue Very Young</name>
+    <name>Blue Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Blue Young</name>
+    <name>Blue Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Blue Juvenile</name>
+    <name>Blue Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Blue Young Adult</name>
+    <name>Blue Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Blue Adult</name>
+    <name>Blue Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Blue Mature Adult</name>
+    <name>Blue Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Blue Old</name>
+    <name>Blue Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Blue Very Old</name>
+    <name>Blue Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Blue Ancient</name>
+    <name>Blue Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Blue Wyrm</name>
+    <name>Blue Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Blue Great Wyrm</name>
+    <name>Blue Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Green Wyrmling</name>
+    <name>Green Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Green Very Young</name>
+    <name>Green Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Green Young</name>
+    <name>Green Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Green Juvenile</name>
+    <name>Green Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Green Young Adult</name>
+    <name>Green Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Green Adult</name>
+    <name>Green Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Green Mature Adult</name>
+    <name>Green Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Green Old</name>
+    <name>Green Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Green Very Old</name>
+    <name>Green Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Green Ancient</name>
+    <name>Green Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Green Wyrm</name>
+    <name>Green Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Green Great Wyrm</name>
+    <name>Green Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Red Wyrmling</name>
+    <name>Red Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Red Very Young</name>
+    <name>Red Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Red Young</name>
+    <name>Red Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Red Juvenile</name>
+    <name>Red Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Red Young Adult</name>
+    <name>Red Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Red Adult</name>
+    <name>Red Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Red Mature Adult</name>
+    <name>Red Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Red Old</name>
+    <name>Red Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Red Very Old</name>
+    <name>Red Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Red Ancient</name>
+    <name>Red Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Red Wyrm</name>
+    <name>Red Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Red Great Wyrm</name>
+    <name>Red Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon White Wyrmling</name>
+    <name>White Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon White Very Young</name>
+    <name>White Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon White Young</name>
+    <name>White Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon White Juvenile</name>
+    <name>White Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon White Young Adult</name>
+    <name>White Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon White Adult</name>
+    <name>White Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon White Mature Adult</name>
+    <name>White Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon White Old</name>
+    <name>White Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon White Very Old</name>
+    <name>White Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon White Ancient</name>
+    <name>White Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon White Wyrm</name>
+    <name>White Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon White Great Wyrm</name>
+    <name>White Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Wyrmling</name>
+    <name>Bronze Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Very Young</name>
+    <name>Bronze Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Young</name>
+    <name>Bronze Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Juvenile</name>
+    <name>Bronze Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Young Adult</name>
+    <name>Bronze Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Adult</name>
+    <name>Bronze Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Mature Adult</name>
+    <name>Bronze Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Old</name>
+    <name>Bronze Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Very Old</name>
+    <name>Bronze Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Ancient</name>
+    <name>Bronze Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Wyrm</name>
+    <name>Bronze Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Bronze Great Wyrm</name>
+    <name>Bronze Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Brass Wyrmling</name>
+    <name>Brass Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Brass Very Young</name>
+    <name>Brass Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Brass Young</name>
+    <name>Brass Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Brass Juvenile</name>
+    <name>Brass Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Brass Young Adult</name>
+    <name>Brass Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Brass Adult</name>
+    <name>Brass Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Brass Mature Adult</name>
+    <name>Brass Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Brass Old</name>
+    <name>Brass Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Brass Very Old</name>
+    <name>Brass Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Brass Ancient</name>
+    <name>Brass Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Brass Wyrm</name>
+    <name>Brass Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Brass Great Wyrm</name>
+    <name>Brass Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Copper Wyrmling</name>
+    <name>Copper Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Copper Very Young</name>
+    <name>Copper Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Copper Young</name>
+    <name>Copper Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Copper Juvenile</name>
+    <name>Copper Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Copper Young Adult</name>
+    <name>Copper Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Copper Adult</name>
+    <name>Copper Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Copper Mature Adult</name>
+    <name>Copper Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Copper Old</name>
+    <name>Copper Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Copper Very Old</name>
+    <name>Copper Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Copper Ancient</name>
+    <name>Copper Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Copper Wyrm</name>
+    <name>Copper Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Copper Great Wyrm</name>
+    <name>Copper Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Gold Wyrmling</name>
+    <name>Gold Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Gold Very Young</name>
+    <name>Gold Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Gold Young</name>
+    <name>Gold Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Gold Juvenile</name>
+    <name>Gold Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Gold Young Adult</name>
+    <name>Gold Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Gold Adult</name>
+    <name>Gold Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Gold Mature Adult</name>
+    <name>Gold Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Gold Old</name>
+    <name>Gold Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Gold Very Old</name>
+    <name>Gold Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Gold Ancient</name>
+    <name>Gold Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Gold Wyrm</name>
+    <name>Gold Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Gold Great Wyrm</name>
+    <name>Gold Dragon, Great Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Silver Wyrmling</name>
+    <name>Silver Dragon, Wyrmling</name>
   </collection>
   <collection>
-    <name>Dragon Silver Very Young</name>
+    <name>Silver Dragon, Very Young</name>
   </collection>
   <collection>
-    <name>Dragon Silver Young</name>
+    <name>Silver Dragon, Young</name>
   </collection>
   <collection>
-    <name>Dragon Silver Juvenile</name>
+    <name>Silver Dragon, Juvenile</name>
   </collection>
   <collection>
-    <name>Dragon Silver Young Adult</name>
+    <name>Silver Dragon, Young Adult</name>
   </collection>
   <collection>
-    <name>Dragon Silver Adult</name>
+    <name>Silver Dragon, Adult</name>
   </collection>
   <collection>
-    <name>Dragon Silver Mature Adult</name>
+    <name>Silver Dragon, Mature Adult</name>
   </collection>
   <collection>
-    <name>Dragon Silver Old</name>
+    <name>Silver Dragon, Old</name>
   </collection>
   <collection>
-    <name>Dragon Silver Very Old</name>
+    <name>Silver Dragon, Very Old</name>
   </collection>
   <collection>
-    <name>Dragon Silver Ancient</name>
+    <name>Silver Dragon, Ancient</name>
   </collection>
   <collection>
-    <name>Dragon Silver Wyrm</name>
+    <name>Silver Dragon, Wyrm</name>
   </collection>
   <collection>
-    <name>Dragon Silver Great Wyrm</name>
+    <name>Silver Dragon, Great Wyrm</name>
   </collection>
   <collection>
     <name>Dragon Turtle</name>
@@ -3310,64 +3310,64 @@
     <name>Duergar Lieutenant</name>
   </collection>
   <collection>
-    <name>Dwarf Deep Captain</name>
+    <name>Deep Dwarf Captain</name>
   </collection>
   <collection>
-    <name>Dwarf Deep Noncombatant</name>
+    <name>Deep Dwarf Noncombatant</name>
   </collection>
   <collection>
-    <name>Dwarf Deep Warrior</name>
+    <name>Deep Dwarf Warrior</name>
   </collection>
   <collection>
-    <name>Dwarf Deep Sergeant</name>
+    <name>Deep Dwarf Sergeant</name>
   </collection>
   <collection>
-    <name>Dwarf Deep Leader</name>
+    <name>Deep Dwarf Leader</name>
   </collection>
   <collection>
-    <name>Dwarf Deep Lieutenant</name>
+    <name>Deep Dwarf Lieutenant</name>
   </collection>
   <collection>
-    <name>Dwarf Hill Captain</name>
+    <name>Hill Dwarf Captain</name>
   </collection>
   <collection>
-    <name>Dwarf Hill Noncombatant</name>
+    <name>Hill Dwarf Noncombatant</name>
   </collection>
   <collection>
-    <name>Dwarf Hill Warrior</name>
+    <name>Hill Dwarf Warrior</name>
   </collection>
   <collection>
-    <name>Dwarf Hill Sergeant</name>
+    <name>Hill Dwarf Sergeant</name>
   </collection>
   <collection>
-    <name>Dwarf Hill Leader</name>
+    <name>Hill Dwarf Leader</name>
   </collection>
   <collection>
-    <name>Dwarf Hill Lieutenant</name>
+    <name>Hill Dwarf Lieutenant</name>
   </collection>
   <collection>
-    <name>Dwarf Mountain Captain</name>
+    <name>Mountain Dwarf Captain</name>
   </collection>
   <collection>
-    <name>Dwarf Mountain Noncombatant</name>
+    <name>Mountain Dwarf Noncombatant</name>
   </collection>
   <collection>
-    <name>Dwarf Mountain Warrior</name>
+    <name>Mountain Dwarf Warrior</name>
   </collection>
   <collection>
-    <name>Dwarf Mountain Sergeant</name>
+    <name>Mountain Dwarf Sergeant</name>
   </collection>
   <collection>
-    <name>Dwarf Mountain Leader</name>
+    <name>Mountain Dwarf Leader</name>
   </collection>
   <collection>
-    <name>Dwarf Mountain Lieutenant</name>
+    <name>Mountain Dwarf Lieutenant</name>
   </collection>
   <collection>
     <name>Eagle</name>
   </collection>
   <collection>
-    <name>Eagle Giant</name>
+    <name>Giant Eagle</name>
   </collection>
   <collection>
     <name>Efreeti</name>
@@ -3379,130 +3379,130 @@
     <name>Elephant</name>
   </collection>
   <collection>
-    <name>Elemental Air Elder</name>
+    <name>Air Elemental, Elder</name>
   </collection>
   <collection>
-    <name>Elemental Air Greater</name>
+    <name>Air Elemental, Greater</name>
   </collection>
   <collection>
-    <name>Elemental Air Huge</name>
+    <name>Air Elemental, Huge</name>
   </collection>
   <collection>
-    <name>Elemental Air Large</name>
+    <name>Air Elemental, Large</name>
   </collection>
   <collection>
-    <name>Elemental Air Medium</name>
+    <name>Air Elemental, Medium</name>
   </collection>
   <collection>
-    <name>Elemental Air Small</name>
+    <name>Air Elemental, Small</name>
   </collection>
   <collection>
-    <name>Elemental Earth Elder</name>
+    <name>Earth Elemental, Elder</name>
   </collection>
   <collection>
-    <name>Elemental Earth Greater</name>
+    <name>Earth Elemental, Greater</name>
   </collection>
   <collection>
-    <name>Elemental Earth Huge</name>
+    <name>Earth Elemental, Huge</name>
   </collection>
   <collection>
-    <name>Elemental Earth Large</name>
+    <name>Earth Elemental, Large</name>
   </collection>
   <collection>
-    <name>Elemental Earth Medium</name>
+    <name>Earth Elemental, Medium</name>
   </collection>
   <collection>
-    <name>Elemental Earth Small</name>
+    <name>Earth Elemental, Small</name>
   </collection>
   <collection>
-    <name>Elemental Fire Elder</name>
+    <name>Fire Elemental, Elder</name>
   </collection>
   <collection>
-    <name>Elemental Fire Greater</name>
+    <name>Fire Elemental, Greater</name>
   </collection>
   <collection>
-    <name>Elemental Fire Huge</name>
+    <name>Fire Elemental, Huge</name>
   </collection>
   <collection>
-    <name>Elemental Fire Large</name>
+    <name>Fire Elemental, Large</name>
   </collection>
   <collection>
-    <name>Elemental Fire Medium</name>
+    <name>Fire Elemental, Medium</name>
   </collection>
   <collection>
-    <name>Elemental Fire Small</name>
+    <name>Fire Elemental, Small</name>
   </collection>
   <collection>
-    <name>Elemental Water Elder</name>
+    <name>Water Elemental, Elder</name>
   </collection>
   <collection>
-    <name>Elemental Water Greater</name>
+    <name>Water Elemental, Greater</name>
   </collection>
   <collection>
-    <name>Elemental Water Huge</name>
+    <name>Water Elemental, Huge</name>
   </collection>
   <collection>
-    <name>Elemental Water Large</name>
+    <name>Water Elemental, Large</name>
   </collection>
   <collection>
-    <name>Elemental Water Medium</name>
+    <name>Water Elemental, Medium</name>
   </collection>
   <collection>
-    <name>Elemental Water Small</name>
+    <name>Water Elemental, Small</name>
   </collection>
   <collection>
-    <name>Elf Aquatic Captain</name>
+    <name>Aquatic Elf Captain</name>
   </collection>
   <collection>
-    <name>Elf Aquatic Noncombatant</name>
+    <name>Aquatic Elf Noncombatant</name>
   </collection>
   <collection>
-    <name>Elf Aquatic Warrior</name>
+    <name>Aquatic Elf Warrior</name>
   </collection>
   <collection>
-    <name>Elf Aquatic Sergeant</name>
+    <name>Aquatic Elf Sergeant</name>
   </collection>
   <collection>
-    <name>Elf Aquatic Leader</name>
+    <name>Aquatic Elf Leader</name>
   </collection>
   <collection>
-    <name>Elf Aquatic Lieutenant</name>
+    <name>Aquatic Elf Lieutenant</name>
   </collection>
   <collection>
-    <name>Elf Gray Captain</name>
+    <name>Gray Elf Captain</name>
   </collection>
   <collection>
-    <name>Elf Gray Noncombatant</name>
+    <name>Gray Elf Noncombatant</name>
   </collection>
   <collection>
-    <name>Elf Gray Warrior</name>
+    <name>Gray Elf Warrior</name>
   </collection>
   <collection>
-    <name>Elf Gray Sergeant</name>
+    <name>Gray Elf Sergeant</name>
   </collection>
   <collection>
-    <name>Elf Gray Leader</name>
+    <name>Gray Elf Leader</name>
   </collection>
   <collection>
-    <name>Elf Gray Lieutenant</name>
+    <name>Gray Elf Lieutenant</name>
   </collection>
   <collection>
-    <name>Elf Half Captain</name>
+    <name>Half-Elf Captain</name>
   </collection>
   <collection>
-    <name>Elf Half Noncombatant</name>
+    <name>Half-Elf Noncombatant</name>
   </collection>
   <collection>
-    <name>Elf Half Warrior</name>
+    <name>Half-Elf Warrior</name>
   </collection>
   <collection>
-    <name>Elf Half Sergeant</name>
+    <name>Half-Elf Sergeant</name>
   </collection>
   <collection>
-    <name>Elf Half Leader</name>
+    <name>Half-Elf Leader</name>
   </collection>
   <collection>
-    <name>Elf Half Lieutenant</name>
+    <name>Half-Elf Lieutenant</name>
   </collection>
 	<collection>
 		<name>Human Captain</name>
@@ -3523,58 +3523,58 @@
 		<name>Human Lieutenant</name>
 	</collection>
   <collection>
-    <name>Elf High Captain</name>
+    <name>High Elf Captain</name>
   </collection>
   <collection>
-    <name>Elf High Noncombatant</name>
+    <name>High Elf Noncombatant</name>
   </collection>
   <collection>
-    <name>Elf High Warrior</name>
+    <name>High Elf Warrior</name>
   </collection>
   <collection>
-    <name>Elf High Sergeant</name>
+    <name>High Elf Sergeant</name>
   </collection>
   <collection>
-    <name>Elf High Leader</name>
+    <name>High Elf Leader</name>
   </collection>
   <collection>
-    <name>Elf High Lieutenant</name>
+    <name>High Elf Lieutenant</name>
   </collection>
   <collection>
-    <name>Elf Wild Captain</name>
+    <name>Wild Elf Captain</name>
   </collection>
   <collection>
-    <name>Elf Wild Noncombatant</name>
+    <name>Wild Elf Noncombatant</name>
   </collection>
   <collection>
-    <name>Elf Wild Warrior</name>
+    <name>Wild Elf Warrior</name>
   </collection>
   <collection>
-    <name>Elf Wild Sergeant</name>
+    <name>Wild Elf Sergeant</name>
   </collection>
   <collection>
-    <name>Elf Wild Leader</name>
+    <name>Wild Elf Leader</name>
   </collection>
   <collection>
-    <name>Elf Wild Lieutenant</name>
+    <name>Wild Elf Lieutenant</name>
   </collection>
   <collection>
-    <name>Elf Wood Captain</name>
+    <name>Wood Elf Captain</name>
   </collection>
   <collection>
-    <name>Elf Wood Noncombatant</name>
+    <name>Wood Elf Noncombatant</name>
   </collection>
   <collection>
-    <name>Elf Wood Warrior</name>
+    <name>Wood Elf Warrior</name>
   </collection>
   <collection>
-    <name>Elf Wood Sergeant</name>
+    <name>Wood Elf Sergeant</name>
   </collection>
   <collection>
-    <name>Elf Wood Leader</name>
+    <name>Wood Elf Leader</name>
   </collection>
   <collection>
-    <name>Elf Wood Lieutenant</name>
+    <name>Wood Elf Lieutenant</name>
   </collection>
   <collection>
     <name>Erinyes</name>
@@ -3597,10 +3597,10 @@
     <entry>Morningstar@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Fire Beetle Giant</name>
+    <name>Giant Fire Beetle</name>
   </collection>
   <collection>
-    <name>Fire Beetle Giant Celestial</name>
+    <name>Celestial Giant Fire Beetle</name>
   </collection>
   <collection>
     <name>Formian Queen</name>
@@ -3622,14 +3622,14 @@
     <name>Frost Worm</name>
   </collection>
   <collection>
-    <name>Ice Devil Gelugon</name>
+    <name>Ice Devil (Gelugon)</name>
     <entry>Longspear@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Gargoyle</name>
   </collection>
   <collection>
-    <name>Gargoyle Kapoacinth</name>
+    <name>Kapoacinth</name>
   </collection>
   <collection>
     <name>Gelatinous Cube</name>
@@ -3639,167 +3639,167 @@
     <entry>Greatsword@Weapon@Medium@4@Holy#0</entry>
   </collection>
   <collection>
-    <name>Ghost Level 1</name>
+    <name>Ghost (Level 1)</name>
   </collection>
   <collection>
-    <name>Ghost Level 2</name>
+    <name>Ghost (Level 2)</name>
   </collection>
   <collection>
-    <name>Ghost Level 3</name>
+    <name>Ghost (Level 3)</name>
   </collection>
   <collection>
-    <name>Ghost Level 4</name>
+    <name>Ghost (Level 4)</name>
   </collection>
   <collection>
-    <name>Ghost Level 5</name>
+    <name>Ghost (Level 5)</name>
   </collection>
   <collection>
-    <name>Ghost Level 6</name>
+    <name>Ghost (Level 6)</name>
   </collection>
   <collection>
-    <name>Ghost Level 7</name>
+    <name>Ghost (Level 7)</name>
   </collection>
   <collection>
-    <name>Ghost Level 8</name>
+    <name>Ghost (Level 8)</name>
   </collection>
   <collection>
-    <name>Ghost Level 9</name>
+    <name>Ghost (Level 9)</name>
   </collection>
   <collection>
-    <name>Ghost Level 10</name>
+    <name>Ghost (Level 10)</name>
   </collection>
   <collection>
-    <name>Ghost Level 11</name>
+    <name>Ghost (Level 11)</name>
   </collection>
   <collection>
-    <name>Ghost Level 12</name>
+    <name>Ghost (Level 12)</name>
   </collection>
   <collection>
-    <name>Ghost Level 13</name>
+    <name>Ghost (Level 13)</name>
   </collection>
   <collection>
-    <name>Ghost Level 14</name>
+    <name>Ghost (Level 14)</name>
   </collection>
   <collection>
-    <name>Ghost Level 15</name>
+    <name>Ghost (Level 15)</name>
   </collection>
   <collection>
-    <name>Ghost Level 16</name>
+    <name>Ghost (Level 16)</name>
   </collection>
   <collection>
-    <name>Ghost Level 17</name>
+    <name>Ghost (Level 17)</name>
   </collection>
   <collection>
-    <name>Ghost Level 18</name>
+    <name>Ghost (Level 18)</name>
   </collection>
   <collection>
-    <name>Ghost Level 19</name>
+    <name>Ghost (Level 19)</name>
   </collection>
   <collection>
-    <name>Ghost Level 20</name>
+    <name>Ghost (Level 20)</name>
   </collection>
   <collection>
     <name>Ghoul</name>
   </collection>
   <collection>
-    <name>Ghoul Lacedon</name>
+    <name>Lacedon</name>
   </collection>
   <collection>
-    <name>Ghoul Ghast</name>
+    <name>Ghast</name>
   </collection>
   <collection>
-    <name>Giant Cloud</name>
+    <name>Cloud Giant</name>
     <entry>Morningstar@Weapon@Gargantuan@0@</entry>
   </collection>
   <collection>
-    <name>Giant Cloud Noncombatant</name>
+    <name>Cloud Giant Noncombatant</name>
   </collection>
   <collection>
-    <name>Giant Cloud Leader</name>
+    <name>Cloud Giant Leader</name>
   </collection>
   <collection>
-    <name>Giant Fire</name>
+    <name>Fire Giant</name>
     <entry>Greatsword@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Giant Fire Noncombatant</name>
+    <name>Fire Giant Noncombatant</name>
   </collection>
   <collection>
-    <name>Giant Fire Adept 1st To 2nd</name>
+    <name>Fire Giant Adept (1st to 2nd level)</name>
   </collection>
   <collection>
-    <name>Giant Fire Adept 3rd To 5th</name>
+    <name>Fire Giant Adept (3rd to 5th level)</name>
   </collection>
   <collection>
-    <name>Giant Fire Adept 6th To 7th</name>
+    <name>Fire Giant Adept (6th to 7th level)</name>
   </collection>
   <collection>
-    <name>Giant Fire Cleric 1st To 2nd</name>
+    <name>Fire Giant Cleric (1st to 2nd level)</name>
   </collection>
   <collection>
-    <name>Giant Fire Sorcerer 3rd To 5th</name>
+    <name>Fire Giant Sorcerer (3rd to 5th level)</name>
   </collection>
   <collection>
-    <name>Giant Fire Leader 6th To 7th</name>
+    <name>Fire Giant Leader (6th to 7th level)</name>
   </collection>
   <collection>
-    <name>Giant Frost</name>
+    <name>Frost Giant</name>
     <entry>Greataxe@Weapon@Large@0@</entry>
     <entry>Chain shirt@Armor@Large@0@</entry>
   </collection>
   <collection>
-    <name>Giant Frost Noncombatant</name>
+    <name>Frost Giant Noncombatant</name>
   </collection>
   <collection>
-    <name>Giant Frost Adept 1st To 2nd</name>
+    <name>Frost Giant Adept (1st to 2nd level)</name>
   </collection>
   <collection>
-    <name>Giant Frost Adept 3rd To 5th</name>
+    <name>Frost Giant Adept (3rd to 5th level)</name>
   </collection>
   <collection>
-    <name>Giant Frost Adept 6th To 7th</name>
+    <name>Frost Giant Adept (6th to 7th level)</name>
   </collection>
   <collection>
-    <name>Giant Frost Cleric 1st To 2nd</name>
+    <name>Frost Giant Cleric (1st to 2nd level)</name>
   </collection>
   <collection>
-    <name>Giant Frost Sorcerer 3rd To 5th</name>
+    <name>Frost Giant Sorcerer (3rd to 5th level)</name>
   </collection>
   <collection>
-    <name>Giant Frost Leader 6th To 7th</name>
+    <name>Frost Giant Leader (6th to 7th level)</name>
   </collection>
   <collection>
-    <name>Giant Frost Jarl</name>
+    <name>Frost Giant Jarl</name>
   </collection>
   <collection>
-    <name>Giant Hill</name>
+    <name>Hill Giant</name>
     <entry>Greatclub@Weapon@Large@0@</entry>
     <entry>Hide armor@Armor@Large@0@</entry>
   </collection>
   <collection>
-    <name>Giant Hill Noncombatant</name>
+    <name>Hill Giant Noncombatant</name>
   </collection>
   <collection>
-    <name>Giant Stone</name>
+    <name>Stone Giant</name>
     <entry>Greatclub@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Giant Stone Noncombatant</name>
+    <name>Stone Giant Noncombatant</name>
   </collection>
   <collection>
-    <name>Giant Stone Elder</name>
+    <name>Stone Giant Elder</name>
     <entry>Greatclub@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Giant Storm</name>
+    <name>Storm Giant</name>
     <entry>Greatsword@Weapon@Huge@0@</entry>
     <entry>Composite longbow@Weapon@Huge|+14 Strength bonus@0@</entry>
   </collection>
   <collection>
-    <name>Giant Storm Noncombatant</name>
+    <name>Storm Giant Noncombatant</name>
   </collection>
   <collection>
-    <name>Giant Storm Leader</name>
+    <name>Storm Giant Leader</name>
   </collection>
   <collection>
     <name>Gibbering Mouther</name>
@@ -3852,49 +3852,49 @@
     <name>Gnoll Sergeant</name>
   </collection>
   <collection>
-    <name>Gnoll Leader 4th To 6th</name>
+    <name>Gnoll Leader (4th to 6th level)</name>
   </collection>
   <collection>
-    <name>Gnoll Leader 6th To 8th</name>
+    <name>Gnoll Leader (6th to 8th level)</name>
   </collection>
   <collection>
     <name>Gnoll Lieutenant</name>
   </collection>
   <collection>
-    <name>Gnome Forest Captain</name>
+    <name>Forest Gnome Captain</name>
   </collection>
   <collection>
-    <name>Gnome Forest Warrior</name>
+    <name>Forest Gnome Warrior</name>
   </collection>
   <collection>
-    <name>Gnome Forest Sergeant</name>
+    <name>Forest Gnome Sergeant</name>
   </collection>
   <collection>
-    <name>Gnome Forest Leader</name>
+    <name>Forest Gnome Leader</name>
   </collection>
   <collection>
-    <name>Gnome Forest Lieutenant 5th</name>
+    <name>Forest Gnome Lieutenant (5th level)</name>
   </collection>
   <collection>
-    <name>Gnome Forest Lieutenant 3rd</name>
+    <name>Forest Gnome Lieutenant (3rd level)</name>
   </collection>
   <collection>
-    <name>Gnome Rock Captain</name>
+    <name>Rock Gnome Captain</name>
   </collection>
   <collection>
-    <name>Gnome Rock Warrior</name>
+    <name>Rock Gnome Warrior</name>
   </collection>
   <collection>
-    <name>Gnome Rock Sergeant</name>
+    <name>Rock Gnome Sergeant</name>
   </collection>
   <collection>
-    <name>Gnome Rock Leader</name>
+    <name>Rock Gnome Leader</name>
   </collection>
   <collection>
-    <name>Gnome Rock Lieutenant 5th</name>
+    <name>Rock Gnome Lieutenant (5th level)</name>
   </collection>
   <collection>
-    <name>Gnome Rock Lieutenant 3rd</name>
+    <name>Rock Gnome Lieutenant (3rd level)</name>
   </collection>
   <collection>
     <name>Goblin Noncombatant</name>
@@ -3903,10 +3903,10 @@
     <name>Goblin Warrior</name>
   </collection>
   <collection>
-    <name>Goblin Leader 6th To 8th</name>
+    <name>Goblin Leader (6th to 8th level)</name>
   </collection>
   <collection>
-    <name>Goblin Leader 4th To 6th</name>
+    <name>Goblin Leader (4th to 6th level)</name>
   </collection>
   <collection>
     <name>Goblin Lieutenant</name>
@@ -3915,19 +3915,19 @@
     <name>Goblin Sergeant</name>
   </collection>
   <collection>
-    <name>Golem Flesh</name>
+    <name>Flesh Golem</name>
   </collection>
   <collection>
-    <name>Golem Clay</name>
+    <name>Clay Golem</name>
   </collection>
   <collection>
-    <name>Golem Iron</name>
+    <name>Iron Golem</name>
   </collection>
   <collection>
-    <name>Golem Stone</name>
+    <name>Stone Golem</name>
   </collection>
   <collection>
-    <name>Golem Stone Greater</name>
+    <name>Greater Stone Golem</name>
   </collection>
   <collection>
     <name>Gorgon</name>
@@ -3960,61 +3960,61 @@
     <name>Gynosphinx</name>
   </collection>
   <collection>
-    <name>Barbed Devil Hamatula</name>
+    <name>Barbed Devil (Hamatula)</name>
   </collection>
   <collection>
-    <name>Halfling Deep Captain</name>
+    <name>Deep Halfling Captain</name>
   </collection>
   <collection>
-    <name>Halfling Deep Noncombatant</name>
+    <name>Deep Halfling Noncombatant</name>
   </collection>
   <collection>
-    <name>Halfling Deep Warrior</name>
+    <name>Deep Halfling Warrior</name>
   </collection>
   <collection>
-    <name>Halfling Deep Sergeant</name>
+    <name>Deep Halfling Sergeant</name>
   </collection>
   <collection>
-    <name>Halfling Deep Leader</name>
+    <name>Deep Halfling Leader</name>
   </collection>
   <collection>
-    <name>Halfling Deep Lieutenant</name>
+    <name>Deep Halfling Lieutenant</name>
   </collection>
   <collection>
-    <name>Halfling Lightfoot Captain</name>
+    <name>Lightfoot Halfling Captain</name>
   </collection>
   <collection>
-    <name>Halfling Lightfoot Noncombatant</name>
+    <name>Lightfoot Halfling Noncombatant</name>
   </collection>
   <collection>
-    <name>Halfling Lightfoot Warrior</name>
+    <name>Lightfoot Halfling Warrior</name>
   </collection>
   <collection>
-    <name>Halfling Lightfoot Sergeant</name>
+    <name>Lightfoot Halfling Sergeant</name>
   </collection>
   <collection>
-    <name>Halfling Lightfoot Leader</name>
+    <name>Lightfoot Halfling Leader</name>
   </collection>
   <collection>
-    <name>Halfling Lightfoot Lieutenant</name>
+    <name>Lightfoot Halfling Lieutenant</name>
   </collection>
   <collection>
-    <name>Halfling Tallfellow Captain</name>
+    <name>Tallfellow Halfling Captain</name>
   </collection>
   <collection>
-    <name>Halfling Tallfellow Noncombatant</name>
+    <name>Tallfellow Halfling Noncombatant</name>
   </collection>
   <collection>
-    <name>Halfling Tallfellow Warrior</name>
+    <name>Tallfellow Halfling Warrior</name>
   </collection>
   <collection>
-    <name>Halfling Tallfellow Sergeant</name>
+    <name>Tallfellow Halfling Sergeant</name>
   </collection>
   <collection>
-    <name>Halfling Tallfellow Leader</name>
+    <name>Tallfellow Halfling Leader</name>
   </collection>
   <collection>
-    <name>Halfling Tallfellow Lieutenant</name>
+    <name>Tallfellow Halfling Lieutenant</name>
   </collection>
   <collection>
     <name>Harpy</name>
@@ -4030,7 +4030,7 @@
     <name>Hell Hound</name>
   </collection>
   <collection>
-    <name>Hellcat Bezekira</name>
+    <name>Hellcat (Bezekira)</name>
   </collection>
   <collection>
     <name>Hellwasp Swarm</name>
@@ -4051,10 +4051,10 @@
     <name>Hobgoblin Warrior</name>
   </collection>
   <collection>
-    <name>Hobgoblin Leader 6th To 8th</name>
+    <name>Hobgoblin Leader (6th to 8th level)</name>
   </collection>
   <collection>
-    <name>Hobgoblin Leader 4th To 6th</name>
+    <name>Hobgoblin Leader (4th to 6th level)</name>
   </collection>
   <collection>
     <name>Hobgoblin Lieutenant</name>
@@ -4066,16 +4066,16 @@
     <name>Homunculus</name>
   </collection>
   <collection>
-    <name>Horse Light War</name>
+    <name>Light Warhorse</name>
   </collection>
   <collection>
-    <name>Horse Light</name>
+    <name>Light Horse</name>
   </collection>
   <collection>
-    <name>Horse Heavy War</name>
+    <name>Heavy Warhorse</name>
   </collection>
   <collection>
-    <name>Horse Heavy</name>
+    <name>Heavy Horse</name>
   </collection>
   <collection>
     <name>Hound Archon</name>
@@ -4088,76 +4088,76 @@
     <name>Howler</name>
   </collection>
   <collection>
-    <name>Hydra 5 Heads</name>
+    <name>Five-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 6 Heads</name>
+    <name>Six-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 7 Heads</name>
+    <name>Seven-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 8 Heads</name>
+    <name>Eight-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 9 Heads</name>
+    <name>Nine-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 10 Heads</name>
+    <name>Ten-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 11 Heads</name>
+    <name>Eleven-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Hydra 12 Heads</name>
+    <name>Twelve-Headed Hydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 5 Heads</name>
+    <name>Five-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 6 Heads</name>
+    <name>Six-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 7 Heads</name>
+    <name>Seven-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 8 Heads</name>
+    <name>Eight-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 9 Heads</name>
+    <name>Nine-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 10 Heads</name>
+    <name>Ten-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 11 Heads</name>
+    <name>Eleven-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Cryohydra 12 Heads</name>
+    <name>Twelve-Headed Cryohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 5 Heads</name>
+    <name>Five-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 6 Heads</name>
+    <name>Six-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 7 Heads</name>
+    <name>Seven-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 8 Heads</name>
+    <name>Eight-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 9 Heads</name>
+    <name>Nine-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 10 Heads</name>
+    <name>Ten-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 11 Heads</name>
+    <name>Eleven-Headed Pyrohydra</name>
   </collection>
   <collection>
-    <name>Pyrohydra 12 Heads</name>
+    <name>Twelve-Headed Pyrohydra</name>
   </collection>
   <collection>
     <name>Hyena</name>
@@ -4174,7 +4174,7 @@
     <entry>Longbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Chain Devil Kyton</name>
+    <name>Chain Devil (Kyton)</name>
     <entry>Spiked chain@Weapon@Medium@0@</entry>
   </collection>
   <collection>
@@ -4184,10 +4184,10 @@
     <name>Kobold Warrior</name>
   </collection>
   <collection>
-    <name>Kobold Leader 6th To 8th</name>
+    <name>Kobold Leader (6th to 8th level)</name>
   </collection>
   <collection>
-    <name>Kobold Leader 4th To 6th</name>
+    <name>Kobold Leader (4th to 6th level)</name>
   </collection>
   <collection>
     <name>Kobold Sergeant</name>
@@ -4206,26 +4206,26 @@
     <name>Krenshar</name>
   </collection>
   <collection>
-    <name>Kuo Toa</name>
+    <name>Kuo-toa</name>
     <entry>Shortspear@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Kuo Toa Noncombatant</name>
+    <name>Kuo-toa Noncombatant</name>
   </collection>
   <collection>
-    <name>Kuo Toa Fighter 8th</name>
+    <name>Kuo-toa Fighter (8th level)</name>
   </collection>
   <collection>
-    <name>Kuo Toa Fighter 10th</name>
+    <name>Kuo-toa Fighter (10th level)</name>
   </collection>
   <collection>
-    <name>Kuo Toa Monitor</name>
+    <name>Kuo-toa Monitor</name>
   </collection>
   <collection>
-    <name>Kuo Toa Whip 3rd</name>
+    <name>Kuo-toa Whip (3rd level)</name>
   </collection>
   <collection>
-    <name>Kuo Toa Whip 10th</name>
+    <name>Kuo-toa Whip (10th level)</name>
   </collection>
   <collection>
     <name>Lamia</name>
@@ -4235,7 +4235,7 @@
     <name>Lammasu</name>
   </collection>
   <collection>
-    <name>Lammasu Golden Protector</name>
+    <name>Golden Protector Lammasu</name>
   </collection>
   <collection>
     <name>Lantern Archon</name>
@@ -4250,34 +4250,34 @@
     <name>Leopard</name>
   </collection>
   <collection>
-    <name>Lich Level 11</name>
+    <name>Lich (Level 11)</name>
   </collection>
   <collection>
-    <name>Lich Level 12</name>
+    <name>Lich (Level 12)</name>
   </collection>
   <collection>
-    <name>Lich Level 13</name>
+    <name>Lich (Level 13)</name>
   </collection>
   <collection>
-    <name>Lich Level 14</name>
+    <name>Lich (Level 14)</name>
   </collection>
   <collection>
-    <name>Lich Level 15</name>
+    <name>Lich (Level 15)</name>
   </collection>
   <collection>
-    <name>Lich Level 16</name>
+    <name>Lich (Level 16)</name>
   </collection>
   <collection>
-    <name>Lich Level 17</name>
+    <name>Lich (Level 17)</name>
   </collection>
   <collection>
-    <name>Lich Level 18</name>
+    <name>Lich (Level 18)</name>
   </collection>
   <collection>
-    <name>Lich Level 19</name>
+    <name>Lich (Level 19)</name>
   </collection>
   <collection>
-    <name>Lich Level 20</name>
+    <name>Lich (Level 20)</name>
   </collection>
   <collection>
     <name>Lillend</name>
@@ -4287,7 +4287,7 @@
     <name>Lion</name>
   </collection>
   <collection>
-    <name>Lion Dire</name>
+    <name>Dire Lion</name>
   </collection>
   <collection>
     <name>Livestock Noncombatant</name>
@@ -4304,10 +4304,10 @@
     <name>Lizardfolk Noncombatant</name>
   </collection>
   <collection>
-    <name>Lizardfolk Leader 3rd To 6th</name>
+    <name>Lizardfolk Leader (3rd to 6th level)</name>
   </collection>
   <collection>
-    <name>Lizardfolk Leader 4th To 10th</name>
+    <name>Lizardfolk Leader (4th to 10th level)</name>
   </collection>
   <collection>
     <name>Lizardfolk Lieutenant</name>
@@ -4363,40 +4363,40 @@
     <name>Megaraptor</name>
   </collection>
   <collection>
-    <name>Mephit Air</name>
+    <name>Air Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Dust</name>
+    <name>Dust Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Earth</name>
+    <name>Earth Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Fire</name>
+    <name>Fire Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Ice</name>
+    <name>Ice Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Magma</name>
+    <name>Magma Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Ooze</name>
+    <name>Ooze Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Salt</name>
+    <name>Salt Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Steam</name>
+    <name>Steam Mephit</name>
   </collection>
   <collection>
-    <name>Mephit Water</name>
+    <name>Water Mephit</name>
   </collection>
   <collection>
     <name>Merfolk Captain</name>
   </collection>
   <collection>
-    <name>Merfolk Lieutenant 3rd</name>
+    <name>Merfolk Lieutenant (3rd level)</name>
   </collection>
   <collection>
     <name>Merfolk Warrior</name>
@@ -4408,23 +4408,23 @@
     <name>Merfolk Leader</name>
   </collection>
   <collection>
-    <name>Merfolk Lieutenant 5th</name>
+    <name>Merfolk Lieutenant (5th level)</name>
   </collection>
   <collection>
     <name>Mimic</name>
   </collection>
   <collection>
-    <name>Mind Flayer</name>
+    <name>Mind Flayer (Illithid)</name>
   </collection>
   <collection>
-    <name>Mind Flayer Sorcerer</name>
+    <name>Mind Flayer (Illithid) Sorcerer</name>
   </collection>
   <collection>
     <name>Minotaur</name>
     <entry>Greataxe@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Lizard Monitor</name>
+    <name>Monitor Lizard</name>
   </collection>
   <collection>
     <name>Mohrg</name>
@@ -4433,7 +4433,7 @@
     <name>Monkey</name>
   </collection>
   <collection>
-    <name>Monkey Celestial</name>
+    <name>Celestial Monkey</name>
   </collection>
   <collection>
     <name>Mule</name>
@@ -4445,16 +4445,16 @@
     <name>Mummy Lord</name>
   </collection>
   <collection>
-    <name>Naga Dark</name>
+    <name>Dark Naga</name>
   </collection>
   <collection>
-    <name>Naga Guardian</name>
+    <name>Guardian Naga</name>
   </collection>
   <collection>
-    <name>Naga Spirit</name>
+    <name>Spirit Naga</name>
   </collection>
   <collection>
-    <name>Naga Water</name>
+    <name>Water Naga</name>
   </collection>
   <collection>
     <name>Nalfeshnee</name>
@@ -4473,7 +4473,7 @@
     <name>Nightmare</name>
   </collection>
   <collection>
-    <name>Nightmare Cauchemar</name>
+    <name>Nightmare, Cauchemar</name>
   </collection>
   <collection>
     <name>Nightwalker</name>
@@ -4494,7 +4494,7 @@
     <name>Octopus</name>
   </collection>
   <collection>
-    <name>Octopus Giant</name>
+    <name>Giant Octopus</name>
   </collection>
   <collection>
     <name>Ogre</name>
@@ -4505,12 +4505,12 @@
     <name>Ogre Barbarian</name>
   </collection>
   <collection>
-    <name>Ogre Merrow</name>
+    <name>Merrow</name>
     <entry>Longspear@Weapon@Large@0@</entry>
     <entry>Javelin@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Ogre Merrow Barbarian</name>
+    <name>Merrow Barbarian</name>
   </collection>
   <collection>
     <name>Ogre Mage</name>
@@ -4518,10 +4518,10 @@
     <entry>Longbow@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Ooze Gray</name>
+    <name>Gray Ooze</name>
   </collection>
   <collection>
-    <name>Ooze Ochre Jelly</name>
+    <name>Ochre Jelly</name>
   </collection>
   <collection>
     <name>Orc Noncombatant</name>
@@ -4542,37 +4542,37 @@
     <name>Orc Sergeant</name>
   </collection>
   <collection>
-    <name>Orc Half Noncombatant</name>
+    <name>Half-Orc Noncombatant</name>
   </collection>
   <collection>
-    <name>Orc Half Warrior</name>
+    <name>Half-Orc Warrior</name>
   </collection>
   <collection>
-    <name>Orc Half Leader</name>
+    <name>Half-Orc Leader</name>
   </collection>
   <collection>
-    <name>Orc Half Captain</name>
+    <name>Half-Orc Captain</name>
   </collection>
   <collection>
-    <name>Orc Half Lieutenant</name>
+    <name>Half-Orc Lieutenant</name>
   </collection>
   <collection>
-    <name>Orc Half Sergeant</name>
+    <name>Half-Orc Sergeant</name>
   </collection>
   <collection>
     <name>Otyugh</name>
   </collection>
   <collection>
-    <name>Bone Devil Osyluth</name>
+    <name>Bone Devil (Osyluth)</name>
   </collection>
   <collection>
     <name>Owl</name>
   </collection>
   <collection>
-    <name>Owl Giant</name>
+    <name>Giant Owl</name>
   </collection>
   <collection>
-    <name>Owl Celestial</name>
+    <name>Celestial Owl</name>
   </collection>
   <collection>
     <name>Owlbear</name>
@@ -4598,7 +4598,7 @@
     <entry>Longbow@Weapon@Small@0@</entry>
   </collection>
   <collection>
-    <name>Pixie With Irresistable Dance</name>
+    <name>Pixie with Irresistible Dance</name>
     <entry>Short sword@Weapon@Small@0@</entry>
     <entry>Longbow@Weapon@Small@0@</entry>
   </collection>
@@ -4610,16 +4610,16 @@
     <name>Pony</name>
   </collection>
   <collection>
-    <name>Pony War</name>
+    <name>Warpony</name>
   </collection>
   <collection>
     <name>Porpoise</name>
   </collection>
   <collection>
-    <name>Porpoise Celestial</name>
+    <name>Celestial Porpoise</name>
   </collection>
   <collection>
-    <name>Praying Mantis Giant</name>
+    <name>Giant Praying Mantis</name>
   </collection>
   <collection>
     <name>Pseudodragon</name>
@@ -4640,10 +4640,10 @@
     <name>Rat</name>
   </collection>
   <collection>
-    <name>Rat Dire</name>
+    <name>Dire Rat</name>
   </collection>
   <collection>
-    <name>Rat Dire Fiendish</name>
+    <name>Fiendish Dire Rat</name>
   </collection>
   <collection>
     <name>Rat Swarm</name>
@@ -4652,7 +4652,7 @@
     <name>Raven</name>
   </collection>
   <collection>
-    <name>Raven Fiendish</name>
+    <name>Fiendish Raven</name>
   </collection>
   <collection>
     <name>Ravid</name>
@@ -4696,7 +4696,7 @@
     <name>Sahuagin Guard</name>
   </collection>
   <collection>
-    <name>Sahuagin Chieftan</name>
+    <name>Sahuagin Chieftain</name>
   </collection>
   <collection>
     <name>Sahuagin Priest</name>
@@ -4705,15 +4705,15 @@
     <name>Sahuagin Underpriest</name>
   </collection>
   <collection>
-    <name>Salamander Flamebrother</name>
+    <name>Flamebrother Salamander</name>
     <entry>Shortspear@Weapon@Small@0@</entry>
   </collection>
   <collection>
-    <name>Salamander Average</name>
+    <name>Average Salamander</name>
     <entry>Shortspear@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Salamander Noble</name>
+    <name>Noble Salamander</name>
     <entry>Longspear@Weapon@Large@3@</entry>
   </collection>
   <collection>
@@ -4722,41 +4722,41 @@
     <entry>Shortbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Satyr With Pipes</name>
+    <name>Satyr with pipes</name>
     <entry>Dagger@Weapon@Medium@0@</entry>
     <entry>Shortbow@Weapon@Medium@0@</entry>
     <entry>Pipes@Tool@@0@</entry>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Colossal</name>
+    <name>Monstrous Scorpion, Colossal</name>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Gargantuan</name>
+    <name>Monstrous Scorpion, Gargantuan</name>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Huge</name>
+    <name>Monstrous Scorpion, Huge</name>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Large</name>
+    <name>Monstrous Scorpion, Large</name>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Medium</name>
+    <name>Monstrous Scorpion, Medium</name>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Small</name>
+    <name>Monstrous Scorpion, Small</name>
   </collection>
   <collection>
-    <name>Scorpion Monstrous Tiny</name>
+    <name>Monstrous Scorpion, Tiny</name>
   </collection>
   <collection>
     <name>Scorpionfolk</name>
     <entry>Lance@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Scorpionfolk Ranger 3rd To 5th</name>
+    <name>Scorpionfolk Ranger (3rd to 5th level)</name>
   </collection>
   <collection>
-    <name>Scorpionfolk Ranger 6th To 8th</name>
+    <name>Scorpionfolk Ranger (6th to 8th level)</name>
   </collection>
   <collection>
     <name>Scorpionfolk Cleric</name>
@@ -4768,7 +4768,7 @@
     <name>Shadow</name>
   </collection>
   <collection>
-    <name>Shadow Greater</name>
+    <name>Greater Shadow</name>
   </collection>
   <collection>
     <name>Shadow Mastiff</name>
@@ -4777,16 +4777,16 @@
     <name>Shambling Mound</name>
   </collection>
   <collection>
-    <name>Shark Dire</name>
+    <name>Dire Shark</name>
   </collection>
   <collection>
-    <name>Shark Medium</name>
+    <name>Shark, Medium</name>
   </collection>
   <collection>
-    <name>Shark Large</name>
+    <name>Shark, Large</name>
   </collection>
   <collection>
-    <name>Shark Huge</name>
+    <name>Shark, Huge</name>
   </collection>
   <collection>
     <name>Shield Guardian</name>
@@ -4798,49 +4798,49 @@
     <name>Shrieker</name>
   </collection>
   <collection>
-    <name>Skeleton Human</name>
+    <name>Human Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Wolf</name>
+    <name>Wolf Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Owlbear</name>
+    <name>Owlbear Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Troll</name>
+    <name>Troll Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Chimera</name>
+    <name>Chimera Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Ettin</name>
+    <name>Ettin Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Megaraptor</name>
+    <name>Megaraptor Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Giant Cloud</name>
+    <name>Cloud Giant Skeleton</name>
   </collection>
   <collection>
-    <name>Skeleton Dragon Red Young Adult</name>
+    <name>Young Adult Red Dragon Skeleton</name>
   </collection>
   <collection>
     <name>Skum</name>
   </collection>
   <collection>
-    <name>Slaad Blue</name>
+    <name>Blue Slaad</name>
   </collection>
   <collection>
-    <name>Slaad Death</name>
+    <name>Death Slaad</name>
   </collection>
   <collection>
-    <name>Slaad Gray</name>
+    <name>Gray Slaad</name>
   </collection>
   <collection>
-    <name>Slaad Green</name>
+    <name>Green Slaad</name>
   </collection>
   <collection>
-    <name>Slaad Red</name>
+    <name>Red Slaad</name>
   </collection>
   <collection>
     <name>Solar</name>
@@ -4848,49 +4848,49 @@
     <entry>Composite longbow@Weapon@+5 Strength bonus|Large@2@Creates slaying arrows keyed to any creature type or subtype#5</entry>
   </collection>
   <collection>
-    <name>Snake Constrictor</name>
+    <name>Constrictor Snake</name>
   </collection>
   <collection>
-    <name>Snake Constrictor Giant</name>
+    <name>Giant Constrictor Snake</name>
   </collection>
   <collection>
-    <name>Snake Viper Huge</name>
+    <name>Viper Snake, Huge</name>
   </collection>
   <collection>
-    <name>Snake Viper Large</name>
+    <name>Viper Snake, Large</name>
   </collection>
   <collection>
-    <name>Snake Viper Medium</name>
+    <name>Viper Snake, Medium</name>
   </collection>
   <collection>
-    <name>Snake Viper Small</name>
+    <name>Viper Snake, Small</name>
   </collection>
   <collection>
-    <name>Snake Viper Tiny</name>
+    <name>Viper Snake, Tiny</name>
   </collection>
   <collection>
     <name>Spectre</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Colossal</name>
+    <name>Monstrous Spider, Colossal</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Gargantuan</name>
+    <name>Monstrous Spider, Gargantuan</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Huge</name>
+    <name>Monstrous Spider, Huge</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Large</name>
+    <name>Monstrous Spider, Large</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Medium</name>
+    <name>Monstrous Spider, Medium</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Small</name>
+    <name>Monstrous Spider, Small</name>
   </collection>
   <collection>
-    <name>Spider Monstrous Tiny</name>
+    <name>Monstrous Spider, Tiny</name>
   </collection>
   <collection>
     <name>Spider Swarm</name>
@@ -4902,10 +4902,10 @@
     <name>Squid</name>
   </collection>
   <collection>
-    <name>Squid Giant</name>
+    <name>Giant Squid</name>
   </collection>
   <collection>
-    <name>Stag Beetle Giant</name>
+    <name>Giant Stag Beetle</name>
   </collection>
   <collection>
     <name>Stirge</name>
@@ -4917,10 +4917,10 @@
     <name>Svirfneblin Captain</name>
   </collection>
   <collection>
-    <name>Svirfneblin Lieutenant 5th</name>
+    <name>Svirfneblin Lieutenant (5th level)</name>
   </collection>
   <collection>
-    <name>Svirfneblin Lieutenant 3rd</name>
+    <name>Svirfneblin Lieutenant (3rd level)</name>
   </collection>
   <collection>
     <name>Svirfneblin Leader</name>
@@ -4947,7 +4947,7 @@
     <name>Tiger</name>
   </collection>
   <collection>
-    <name>Tiger Dire</name>
+    <name>Dire Tiger</name>
   </collection>
   <collection>
     <name>Titan</name>
@@ -4958,13 +4958,13 @@
     <name>Toad</name>
   </collection>
   <collection>
-    <name>Tojanida Adult</name>
+    <name>Adult Tojanida</name>
   </collection>
   <collection>
-    <name>Tojanida Elder</name>
+    <name>Elder Tojanida</name>
   </collection>
   <collection>
-    <name>Tojanida Juvenile</name>
+    <name>Juvenile Tojanida</name>
   </collection>
   <collection>
     <name>Treant</name>
@@ -4992,10 +4992,10 @@
     <name>Troll Hunter</name>
   </collection>
   <collection>
-    <name>Troll Scrag</name>
+    <name>Scrag</name>
   </collection>
   <collection>
-    <name>Troll Scrag Hunter</name>
+    <name>Scrag Hunter</name>
   </collection>
   <collection>
     <name>Trumpet Archon</name>
@@ -5008,73 +5008,73 @@
     <name>Umber Hulk</name>
   </collection>
   <collection>
-    <name>Umber Hulk Truly Horrid</name>
+    <name>Truly Horrid Umber Hulk</name>
   </collection>
   <collection>
     <name>Unicorn</name>
   </collection>
   <collection>
-    <name>Unicorn Celestial Charger</name>
+    <name>Celestial Charger Unicorn</name>
   </collection>
   <collection>
-    <name>Vampire Level 1</name>
+    <name>Vampire (Level 1)</name>
   </collection>
   <collection>
-    <name>Vampire Level 2</name>
+    <name>Vampire (Level 2)</name>
   </collection>
   <collection>
-    <name>Vampire Level 3</name>
+    <name>Vampire (Level 3)</name>
   </collection>
   <collection>
-    <name>Vampire Level 4</name>
+    <name>Vampire (Level 4)</name>
   </collection>
   <collection>
-    <name>Vampire Level 5</name>
+    <name>Vampire (Level 5)</name>
   </collection>
   <collection>
-    <name>Vampire Level 6</name>
+    <name>Vampire (Level 6)</name>
   </collection>
   <collection>
-    <name>Vampire Level 7</name>
+    <name>Vampire (Level 7)</name>
   </collection>
   <collection>
-    <name>Vampire Level 8</name>
+    <name>Vampire (Level 8)</name>
   </collection>
   <collection>
-    <name>Vampire Level 9</name>
+    <name>Vampire (Level 9)</name>
   </collection>
   <collection>
-    <name>Vampire Level 10</name>
+    <name>Vampire (Level 10)</name>
   </collection>
   <collection>
-    <name>Vampire Level 11</name>
+    <name>Vampire (Level 11)</name>
   </collection>
   <collection>
-    <name>Vampire Level 12</name>
+    <name>Vampire (Level 12)</name>
   </collection>
   <collection>
-    <name>Vampire Level 13</name>
+    <name>Vampire (Level 13)</name>
   </collection>
   <collection>
-    <name>Vampire Level 14</name>
+    <name>Vampire (Level 14)</name>
   </collection>
   <collection>
-    <name>Vampire Level 15</name>
+    <name>Vampire (Level 15)</name>
   </collection>
   <collection>
-    <name>Vampire Level 16</name>
+    <name>Vampire (Level 16)</name>
   </collection>
   <collection>
-    <name>Vampire Level 17</name>
+    <name>Vampire (Level 17)</name>
   </collection>
   <collection>
-    <name>Vampire Level 18</name>
+    <name>Vampire (Level 18)</name>
   </collection>
   <collection>
-    <name>Vampire Level 19</name>
+    <name>Vampire (Level 19)</name>
   </collection>
   <collection>
-    <name>Vampire Level 20</name>
+    <name>Vampire (Level 20)</name>
   </collection>
   <collection>
     <name>Vampire Spawn</name>
@@ -5089,13 +5089,13 @@
     <name>Vrock</name>
   </collection>
   <collection>
-    <name>Wasp Giant</name>
+    <name>Giant Wasp</name>
   </collection>
   <collection>
     <name>Weasel</name>
   </collection>
   <collection>
-    <name>Weasel Dire</name>
+    <name>Dire Weasel</name>
   </collection>
   <collection>
     <name>Werebear</name>
@@ -5133,19 +5133,19 @@
     <name>Werewolf Lord</name>
   </collection>
   <collection>
-    <name>Whale Baleen</name>
+    <name>Baleen Whale</name>
   </collection>
   <collection>
-    <name>Whale Cachalot</name>
+    <name>Cachalot Whale</name>
   </collection>
   <collection>
-    <name>Whale Orca</name>
+    <name>Orca Whale</name>
   </collection>
   <collection>
     <name>Wight</name>
   </collection>
   <collection>
-    <name>Will O Wisp</name>
+    <name>Will-O'-Wisp</name>
   </collection>
   <collection>
     <name>Winter Wolf</name>
@@ -5154,13 +5154,13 @@
     <name>Wolf</name>
   </collection>
   <collection>
-    <name>Wolf Dire</name>
+    <name>Dire Wolf</name>
   </collection>
   <collection>
     <name>Wolverine</name>
   </collection>
   <collection>
-    <name>Wolverine Dire</name>
+    <name>Dire Wolverine</name>
   </collection>
   <collection>
     <name>Worg</name>
@@ -5169,7 +5169,7 @@
     <name>Wraith</name>
   </collection>
   <collection>
-    <name>Wraith Dread</name>
+    <name>Dread Wraith</name>
   </collection>
   <collection>
     <name>Wyvern</name>
@@ -5178,13 +5178,13 @@
     <name>Xill</name>
   </collection>
   <collection>
-    <name>Xorn Minor</name>
+    <name>Minor Xorn</name>
   </collection>
   <collection>
-    <name>Xorn Average</name>
+    <name>Average Xorn</name>
   </collection>
   <collection>
-    <name>Xorn Elder</name>
+    <name>Elder Xorn</name>
   </collection>
   <collection>
     <name>Yeth Hound</name>
@@ -5193,17 +5193,17 @@
     <name>Yrthak</name>
   </collection>
   <collection>
-    <name>Yuan Ti Pureblood</name>
+    <name>Yuan-ti Pureblood</name>
     <entry>Longbow@Weapon@Medium@0@</entry>
     <entry>Scimitar@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Yuan Ti Halfblood</name>
+    <name>Yuan-ti Halfblood</name>
     <entry>Composite longbow@Weapon@Medium|+2 Strength bonus@0@</entry>
     <entry>Scimitar@Weapon@Medium@0@</entry>
   </collection>
   <collection>
-    <name>Yuan Ti Abomination</name>
+    <name>Yuan-ti Abomination</name>
     <entry>Composite longbow@Weapon@Large|+4 Strength bonus@0@</entry>
     <entry>Scimitar@Weapon@Large@0@</entry>
   </collection>
@@ -5213,27 +5213,27 @@
     <entry>Spiked chain@Weapon@Large@0@</entry>
   </collection>
   <collection>
-    <name>Zombie Kobold</name>
+    <name>Kobold Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Human</name>
+    <name>Human Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Bugbear</name>
+    <name>Bugbear Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Gray Render</name>
+    <name>Gray Render Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Minotaur</name>
+    <name>Minotaur Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Ogre</name>
+    <name>Ogre Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Troglodyte</name>
+    <name>Troglodyte Zombie</name>
   </collection>
   <collection>
-    <name>Zombie Wyvern</name>
+    <name>Wyvern Zombie</name>
   </collection>
 </collections>
