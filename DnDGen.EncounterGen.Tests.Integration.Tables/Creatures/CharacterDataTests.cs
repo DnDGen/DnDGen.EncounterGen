@@ -8,8 +8,6 @@ using DnDGen.Infrastructure.Helpers;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
 using NUnit.Framework;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
 {
@@ -18,7 +16,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
     {
         protected override string tableName => TableNameConstants.CharacterData;
 
-        private ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
         private ICollectionDataSelector<CharacterDataSelection> characterDataSelector;
         private JustInTimeFactory justInTimeFactory;
         private Dice dice;
@@ -26,7 +23,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [SetUp]
         public void Setup()
         {
-            creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
             characterDataSelector = GetNewInstanceOf<ICollectionDataSelector<CharacterDataSelection>>();
             justInTimeFactory = GetNewInstanceOf<JustInTimeFactory>();
             dice = GetNewInstanceOf<Dice>();
@@ -35,16 +31,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [Test]
         public override void EntriesAreComplete()
         {
-            var creatureData = creatureDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CreatureData);
-            var characters = new List<string>();
-
-            foreach (var kvp in creatureData)
-            {
-                var data = kvp.Value.Single();
-                if (data.IsCharacter)
-                    characters.Add(kvp.Key);
-            }
-
+            var characters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.Character);
             AssertNamesAreComplete(characters);
         }
 
@@ -1132,6 +1119,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [TestCase(EncounterCreatureConstants.Wizard_FamousResearcher_Level20, "", "", "20", "Wizard")]
         public void CharacterData(string character, string baseRace, string metarace, string level, params string[] classes)
         {
+            Assert.That(dice.IsValid(level), Is.True, $"Invalid level roll for {character}: '{level}'");
+
             var selection = new CharacterDataSelection
             {
                 BaseRace = baseRace,
@@ -1141,19 +1130,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             };
 
             AssertCollection(character, DataHelper.Parse(selection));
-        }
-
-        [Test]
-        public void LevelRollsAreValid()
-        {
-            var characterData = characterDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CharacterData);
-            Assert.That(characterData, Is.Not.Empty);
-
-            foreach (var kvp in characterData)
-            {
-                var level = kvp.Value.Single().Level;
-                Assert.That(dice.IsValid(level), Is.True, $"{kvp.Key}: '{level}'");
-            }
         }
 
         [TestCase(EncounterCreatureConstants.Character_Student_Level1)]

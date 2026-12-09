@@ -14,7 +14,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
     public class TreasureGroupsTests : CollectionTests
     {
         internal IItemSelector itemSelector;
-        internal ICollectionDataSelector<CharacterDataSelection> characterDataSelector;
 
         protected override string tableName => TableNameConstants.TreasureGroups;
 
@@ -22,7 +21,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         public void Setup()
         {
             itemSelector = GetNewInstanceOf<IItemSelector>();
-            characterDataSelector = GetNewInstanceOf<ICollectionDataSelector<CharacterDataSelection>>();
         }
 
         [Test]
@@ -1006,8 +1004,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         public void CharactersDoNotHaveSetItems()
         {
             var entries = GetEntries();
-            var characterData = characterDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CharacterData);
-            var characters = entries.Intersect(characterData.Keys);
+            var allCharacters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.Character);
+            var characters = entries.Intersect(allCharacters);
             Assert.That(characters, Is.Not.Empty);
 
             foreach (var character in characters)

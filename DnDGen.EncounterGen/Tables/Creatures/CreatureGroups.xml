@@ -136,6 +136,177 @@
   </collection>
   <collection>
     <name>Character</name>
+	  <entry>Aasimar Warrior</entry>
+	  <entry>Adept Doctor Level 1</entry>
+	  <entry>Adept Doctor Level 10</entry>
+	  <entry>Adept Doctor Level 11</entry>
+	  <entry>Adept Doctor Level 12</entry>
+	  <entry>Adept Doctor Level 13</entry>
+	  <entry>Adept Doctor Level 14</entry>
+	  <entry>Adept Doctor Level 15</entry>
+	  <entry>Adept Doctor Level 16</entry>
+	  <entry>Adept Doctor Level 17</entry>
+	  <entry>Adept Doctor Level 18</entry>
+	  <entry>Adept Doctor Level 19</entry>
+	  <entry>Adept Doctor Level 20</entry>
+	  <entry>Adept Doctor Level 2</entry>
+	  <entry>Adept Doctor Level 3</entry>
+	  <entry>Adept Doctor Level 4</entry>
+	  <entry>Adept Doctor Level 5</entry>
+	  <entry>Adept Doctor Level 6</entry>
+	  <entry>Adept Doctor Level 7</entry>
+	  <entry>Adept Doctor Level 8</entry>
+	  <entry>Adept Doctor Level 9</entry>
+	  <entry>Adept Fortuneteller Level 1</entry>
+	  <entry>Adept Fortuneteller Level 10</entry>
+	  <entry>Adept Fortuneteller Level 11</entry>
+	  <entry>Adept Fortuneteller Level 12</entry>
+	  <entry>Adept Fortuneteller Level 13</entry>
+	  <entry>Adept Fortuneteller Level 14</entry>
+	  <entry>Adept Fortuneteller Level 15</entry>
+	  <entry>Adept Fortuneteller Level 16</entry>
+	  <entry>Adept Fortuneteller Level 17</entry>
+	  <entry>Adept Fortuneteller Level 18</entry>
+	  <entry>Adept Fortuneteller Level 19</entry>
+	  <entry>Adept Fortuneteller Level 20</entry>
+	  <entry>Adept Fortuneteller Level 2</entry>
+	  <entry>Adept Fortuneteller Level 3</entry>
+	  <entry>Adept Fortuneteller Level 4</entry>
+	  <entry>Adept Fortuneteller Level 5</entry>
+	  <entry>Adept Fortuneteller Level 6</entry>
+	  <entry>Adept Fortuneteller Level 7</entry>
+	  <entry>Adept Fortuneteller Level 8</entry>
+	  <entry>Adept Fortuneteller Level 9</entry>
+	  <entry>Adept Missionary Level 1</entry>
+	  <entry>Adept Missionary Level 10</entry>
+	  <entry>Adept Missionary Level 11</entry>
+	  <entry>Adept Missionary Level 12</entry>
+	  <entry>Adept Missionary Level 13</entry>
+	  <entry>Adept Missionary Level 14</entry>
+	  <entry>Adept Missionary Level 15</entry>
+	  <entry>Adept Missionary Level 16</entry>
+	  <entry>Adept Missionary Level 17</entry>
+	  <entry>Adept Missionary Level 18</entry>
+	  <entry>Adept Missionary Level 19</entry>
+	  <entry>Adept Missionary Level 20</entry>
+	  <entry>Adept Missionary Level 2</entry>
+	  <entry>Adept Missionary Level 3</entry>
+	  <entry>Adept Missionary Level 4</entry>
+	  <entry>Adept Missionary Level 5</entry>
+	  <entry>Adept Missionary Level 6</entry>
+	  <entry>Adept Missionary Level 7</entry>
+	  <entry>Adept Missionary Level 8</entry>
+	  <entry>Adept Missionary Level 9</entry>
+	  <entry>Adept Street Performer Level 1</entry>
+	  <entry>Adept Street Performer Level 10</entry>
+	  <entry>Adept Street Performer Level 11</entry>
+	  <entry>Adept Street Performer Level 12</entry>
+	  <entry>Adept Street Performer Level 13</entry>
+	  <entry>Adept Street Performer Level 14</entry>
+	  <entry>Adept Street Performer Level 15</entry>
+	  <entry>Adept Street Performer Level 16</entry>
+	  <entry>Adept Street Performer Level 17</entry>
+	  <entry>Adept Street Performer Level 18</entry>
+	  <entry>Adept Street Performer Level 19</entry>
+	  <entry>Adept Street Performer Level 20</entry>
+	  <entry>Adept Street Performer Level 2</entry>
+	  <entry>Adept Street Performer Level 3</entry>
+	  <entry>Adept Street Performer Level 4</entry>
+	  <entry>Adept Street Performer Level 5</entry>
+	  <entry>Adept Street Performer Level 6</entry>
+	  <entry>Adept Street Performer Level 7</entry>
+	  <entry>Adept Street Performer Level 8</entry>
+	  <entry>Adept Street Performer Level 9</entry>
+	  <entry>Aristocrat Business Person Level 1</entry>
+	  <entry>Aristocrat Business Person Level 10</entry>
+	  <entry>Aristocrat Business Person Level 11</entry>
+	  <entry>Aristocrat Business Person Level 12</entry>
+	  <entry>Aristocrat Business Person Level 13</entry>
+	  <entry>Aristocrat Business Person Level 14</entry>
+	  <entry>Aristocrat Business Person Level 15</entry>
+	  <entry>Aristocrat Business Person Level 16</entry>
+	  <entry>Aristocrat Business Person Level 17</entry>
+	  <entry>Aristocrat Business Person Level 18</entry>
+	  <entry>Aristocrat Business Person Level 19</entry>
+	  <entry>Aristocrat Business Person Level 20</entry>
+	  <entry>Aristocrat Business Person Level 2</entry>
+	  <entry>Aristocrat Business Person Level 3</entry>
+	  <entry>Aristocrat Business Person Level 4</entry>
+	  <entry>Aristocrat Business Person Level 5</entry>
+	  <entry>Aristocrat Business Person Level 6</entry>
+	  <entry>Aristocrat Business Person Level 7</entry>
+	  <entry>Aristocrat Business Person Level 8</entry>
+	  <entry>Aristocrat Business Person Level 9</entry>
+	  <entry>Aristocrat Gentry Level 1</entry>
+	  <entry>Aristocrat Gentry Level 10</entry>
+	  <entry>Aristocrat Gentry Level 11</entry>
+	  <entry>Aristocrat Gentry Level 12</entry>
+	  <entry>Aristocrat Gentry Level 13</entry>
+	  <entry>Aristocrat Gentry Level 14</entry>
+	  <entry>Aristocrat Gentry Level 15</entry>
+	  <entry>Aristocrat Gentry Level 16</entry>
+	  <entry>Aristocrat Gentry Level 17</entry>
+	  <entry>Aristocrat Gentry Level 18</entry>
+	  <entry>Aristocrat Gentry Level 19</entry>
+	  <entry>Aristocrat Gentry Level 20</entry>
+	  <entry>Aristocrat Gentry Level 2</entry>
+	  <entry>Aristocrat Gentry Level 3</entry>
+	  <entry>Aristocrat Gentry Level 4</entry>
+	  <entry>Aristocrat Gentry Level 5</entry>
+	  <entry>Aristocrat Gentry Level 6</entry>
+	  <entry>Aristocrat Gentry Level 7</entry>
+	  <entry>Aristocrat Gentry Level 8</entry>
+	  <entry>Aristocrat Gentry Level 9</entry>
+	  <entry>Aristocrat Politician Level 1</entry>
+	  <entry>Aristocrat Politician Level 10</entry>
+	  <entry>Aristocrat Politician Level 11</entry>
+	  <entry>Aristocrat Politician Level 12</entry>
+	  <entry>Aristocrat Politician Level 13</entry>
+	  <entry>Aristocrat Politician Level 14</entry>
+	  <entry>Aristocrat Politician Level 15</entry>
+	  <entry>Aristocrat Politician Level 16</entry>
+	  <entry>Aristocrat Politician Level 17</entry>
+	  <entry>Aristocrat Politician Level 18</entry>
+	  <entry>Aristocrat Politician Level 19</entry>
+	  <entry>Aristocrat Politician Level 20</entry>
+	  <entry>Aristocrat Politician Level 2</entry>
+	  <entry>Aristocrat Politician Level 3</entry>
+	  <entry>Aristocrat Politician Level 4</entry>
+	  <entry>Aristocrat Politician Level 5</entry>
+	  <entry>Aristocrat Politician Level 6</entry>
+	  <entry>Aristocrat Politician Level 7</entry>
+	  <entry>Aristocrat Politician Level 8</entry>
+	  <entry>Aristocrat Politician Level 9</entry>
+	  <entry>Azer Captain</entry>
+	  <entry>Azer Leader</entry>
+	  <entry>Azer Lieutenant</entry>
+	  <entry>Azer Sergeant</entry>
+	  <entry>Bard Leader Level 1</entry>
+	  <entry>Bard Leader Level 2</entry>
+	  <entry>Bard Leader Level 3</entry>
+	  <entry>Bard Leader Level 4</entry>
+	  <entry>Bard Leader Level 5</entry>
+	  <entry>Bard Leader Level 6</entry>
+	  <entry>Bard Leader Level 7</entry>
+	  <entry>Bard Leader Level 8</entry>
+	  <entry>Bard Leader Level 9</entry>
+	  <entry>Bard Leader Level 10</entry>
+	  <entry>Bard Leader Level 11</entry>
+	  <entry>Bard Leader Level 12</entry>
+	  <entry>Bard Leader Level 13</entry>
+	  <entry>Bard Leader Level 14</entry>
+	  <entry>Bard Leader Level 15</entry>
+	  <entry>Bard Leader Level 16</entry>
+	  <entry>Bard Leader Level 17</entry>
+	  <entry>Bard Leader Level 18</entry>
+	  <entry>Bard Leader Level 19</entry>
+	  <entry>Bard Leader Level 20</entry>
+	  <entry>Bugbear Leader</entry>
+	  <entry>Bugbear Sergeant</entry>
+	  <entry>Centaur Leader 2nd To 5th</entry>
+	  <entry>Centaur Leader 5th To 9th</entry>
+	  <entry>Centaur Lieutenant</entry>
+	  <entry>Centaur Sergeant</entry>
 	  <entry>Character Adventurer Level 1</entry>
 	  <entry>Character Adventurer Level 2</entry>
 	  <entry>Character Adventurer Level 3</entry>
@@ -156,26 +327,6 @@
 	  <entry>Character Adventurer Level 18</entry>
 	  <entry>Character Adventurer Level 19</entry>
 	  <entry>Character Adventurer Level 20</entry>
-	  <entry>Expert Adviser Level 1</entry>
-	  <entry>Expert Adviser Level 2</entry>
-	  <entry>Expert Adviser Level 3</entry>
-	  <entry>Expert Adviser Level 4</entry>
-	  <entry>Expert Adviser Level 5</entry>
-	  <entry>Expert Adviser Level 6</entry>
-	  <entry>Expert Adviser Level 7</entry>
-	  <entry>Expert Adviser Level 8</entry>
-	  <entry>Expert Adviser Level 9</entry>
-	  <entry>Expert Adviser Level 10</entry>
-	  <entry>Expert Adviser Level 11</entry>
-	  <entry>Expert Adviser Level 12</entry>
-	  <entry>Expert Adviser Level 13</entry>
-	  <entry>Expert Adviser Level 14</entry>
-	  <entry>Expert Adviser Level 15</entry>
-	  <entry>Expert Adviser Level 16</entry>
-	  <entry>Expert Adviser Level 17</entry>
-	  <entry>Expert Adviser Level 18</entry>
-	  <entry>Expert Adviser Level 19</entry>
-	  <entry>Expert Adviser Level 20</entry>
 	  <entry>Character Animal Trainer Level 1</entry>
 	  <entry>Character Animal Trainer Level 2</entry>
 	  <entry>Character Animal Trainer Level 3</entry>
@@ -196,186 +347,6 @@
 	  <entry>Character Animal Trainer Level 18</entry>
 	  <entry>Character Animal Trainer Level 19</entry>
 	  <entry>Character Animal Trainer Level 20</entry>
-	  <entry>Expert Architect Level 1</entry>
-	  <entry>Expert Architect Level 2</entry>
-	  <entry>Expert Architect Level 3</entry>
-	  <entry>Expert Architect Level 4</entry>
-	  <entry>Expert Architect Level 5</entry>
-	  <entry>Expert Architect Level 6</entry>
-	  <entry>Expert Architect Level 7</entry>
-	  <entry>Expert Architect Level 8</entry>
-	  <entry>Expert Architect Level 9</entry>
-	  <entry>Expert Architect Level 10</entry>
-	  <entry>Expert Architect Level 11</entry>
-	  <entry>Expert Architect Level 12</entry>
-	  <entry>Expert Architect Level 13</entry>
-	  <entry>Expert Architect Level 14</entry>
-	  <entry>Expert Architect Level 15</entry>
-	  <entry>Expert Architect Level 16</entry>
-	  <entry>Expert Architect Level 17</entry>
-	  <entry>Expert Architect Level 18</entry>
-	  <entry>Expert Architect Level 19</entry>
-	  <entry>Expert Architect Level 20</entry>
-	  <entry>Expert Artisan Level 1</entry>
-	  <entry>Expert Artisan Level 2</entry>
-	  <entry>Expert Artisan Level 3</entry>
-	  <entry>Expert Artisan Level 4</entry>
-	  <entry>Expert Artisan Level 5</entry>
-	  <entry>Expert Artisan Level 6</entry>
-	  <entry>Expert Artisan Level 7</entry>
-	  <entry>Expert Artisan Level 8</entry>
-	  <entry>Expert Artisan Level 9</entry>
-	  <entry>Expert Artisan Level 10</entry>
-	  <entry>Expert Artisan Level 11</entry>
-	  <entry>Expert Artisan Level 12</entry>
-	  <entry>Expert Artisan Level 13</entry>
-	  <entry>Expert Artisan Level 14</entry>
-	  <entry>Expert Artisan Level 15</entry>
-	  <entry>Expert Artisan Level 16</entry>
-	  <entry>Expert Artisan Level 17</entry>
-	  <entry>Expert Artisan Level 18</entry>
-	  <entry>Expert Artisan Level 19</entry>
-	  <entry>Expert Artisan Level 20</entry>
-	  <entry>Warrior Bandit Level 1</entry>
-	  <entry>Warrior Bandit Level 2</entry>
-	  <entry>Warrior Bandit Level 3</entry>
-	  <entry>Warrior Bandit Level 4</entry>
-	  <entry>Warrior Bandit Level 5</entry>
-	  <entry>Warrior Bandit Level 6</entry>
-	  <entry>Warrior Bandit Level 7</entry>
-	  <entry>Warrior Bandit Level 8</entry>
-	  <entry>Warrior Bandit Level 9</entry>
-	  <entry>Warrior Bandit Level 10</entry>
-	  <entry>Warrior Bandit Level 11</entry>
-	  <entry>Warrior Bandit Level 12</entry>
-	  <entry>Warrior Bandit Level 13</entry>
-	  <entry>Warrior Bandit Level 14</entry>
-	  <entry>Warrior Bandit Level 15</entry>
-	  <entry>Warrior Bandit Level 16</entry>
-	  <entry>Warrior Bandit Level 17</entry>
-	  <entry>Warrior Bandit Level 18</entry>
-	  <entry>Warrior Bandit Level 19</entry>
-	  <entry>Warrior Bandit Level 20</entry>
-	  <entry>Commoner Beggar Level 1</entry>
-	  <entry>Commoner Beggar Level 2</entry>
-	  <entry>Commoner Beggar Level 3</entry>
-	  <entry>Commoner Beggar Level 4</entry>
-	  <entry>Commoner Beggar Level 5</entry>
-	  <entry>Commoner Beggar Level 6</entry>
-	  <entry>Commoner Beggar Level 7</entry>
-	  <entry>Commoner Beggar Level 8</entry>
-	  <entry>Commoner Beggar Level 9</entry>
-	  <entry>Commoner Beggar Level 10</entry>
-	  <entry>Commoner Beggar Level 11</entry>
-	  <entry>Commoner Beggar Level 12</entry>
-	  <entry>Commoner Beggar Level 13</entry>
-	  <entry>Commoner Beggar Level 14</entry>
-	  <entry>Commoner Beggar Level 15</entry>
-	  <entry>Commoner Beggar Level 16</entry>
-	  <entry>Commoner Beggar Level 17</entry>
-	  <entry>Commoner Beggar Level 18</entry>
-	  <entry>Commoner Beggar Level 19</entry>
-	  <entry>Commoner Beggar Level 20</entry>
-	  <entry>Aristocrat Business Person Level 1</entry>
-	  <entry>Aristocrat Business Person Level 2</entry>
-	  <entry>Aristocrat Business Person Level 3</entry>
-	  <entry>Aristocrat Business Person Level 4</entry>
-	  <entry>Aristocrat Business Person Level 5</entry>
-	  <entry>Aristocrat Business Person Level 6</entry>
-	  <entry>Aristocrat Business Person Level 7</entry>
-	  <entry>Aristocrat Business Person Level 8</entry>
-	  <entry>Aristocrat Business Person Level 9</entry>
-	  <entry>Aristocrat Business Person Level 10</entry>
-	  <entry>Aristocrat Business Person Level 11</entry>
-	  <entry>Aristocrat Business Person Level 12</entry>
-	  <entry>Aristocrat Business Person Level 13</entry>
-	  <entry>Aristocrat Business Person Level 14</entry>
-	  <entry>Aristocrat Business Person Level 15</entry>
-	  <entry>Aristocrat Business Person Level 16</entry>
-	  <entry>Aristocrat Business Person Level 17</entry>
-	  <entry>Aristocrat Business Person Level 18</entry>
-	  <entry>Aristocrat Business Person Level 19</entry>
-	  <entry>Aristocrat Business Person Level 20</entry>
-	  <entry>Fighter Captain Level 11</entry>
-	  <entry>Fighter Captain Level 12</entry>
-	  <entry>Fighter Captain Level 13</entry>
-	  <entry>Fighter Captain Level 14</entry>
-	  <entry>Fighter Captain Level 15</entry>
-	  <entry>Fighter Captain Level 16</entry>
-	  <entry>Fighter Captain Level 17</entry>
-	  <entry>Fighter Captain Level 18</entry>
-	  <entry>Fighter Captain Level 19</entry>
-	  <entry>Fighter Captain Level 20</entry>
-	  <entry>Warrior Lieutenant Level 6</entry>
-	  <entry>Warrior Lieutenant Level 7</entry>
-	  <entry>Warrior Lieutenant Level 8</entry>
-	  <entry>Warrior Lieutenant Level 9</entry>
-	  <entry>Warrior Lieutenant Level 10</entry>
-	  <entry>Warrior Lieutenant Level 11</entry>
-	  <entry>Warrior Lieutenant Level 12</entry>
-	  <entry>Warrior Lieutenant Level 13</entry>
-	  <entry>Warrior Lieutenant Level 14</entry>
-	  <entry>Warrior Lieutenant Level 15</entry>
-	  <entry>Commoner Construction Worker Level 1</entry>
-	  <entry>Commoner Construction Worker Level 2</entry>
-	  <entry>Commoner Construction Worker Level 3</entry>
-	  <entry>Commoner Construction Worker Level 4</entry>
-	  <entry>Commoner Construction Worker Level 5</entry>
-	  <entry>Commoner Construction Worker Level 6</entry>
-	  <entry>Commoner Construction Worker Level 7</entry>
-	  <entry>Commoner Construction Worker Level 8</entry>
-	  <entry>Commoner Construction Worker Level 9</entry>
-	  <entry>Commoner Construction Worker Level 10</entry>
-	  <entry>Commoner Construction Worker Level 11</entry>
-	  <entry>Commoner Construction Worker Level 12</entry>
-	  <entry>Commoner Construction Worker Level 13</entry>
-	  <entry>Commoner Construction Worker Level 14</entry>
-	  <entry>Commoner Construction Worker Level 15</entry>
-	  <entry>Commoner Construction Worker Level 16</entry>
-	  <entry>Commoner Construction Worker Level 17</entry>
-	  <entry>Commoner Construction Worker Level 18</entry>
-	  <entry>Commoner Construction Worker Level 19</entry>
-	  <entry>Commoner Construction Worker Level 20</entry>
-	  <entry>Paladin Crusader Level 1</entry>
-	  <entry>Paladin Crusader Level 2</entry>
-	  <entry>Paladin Crusader Level 3</entry>
-	  <entry>Paladin Crusader Level 4</entry>
-	  <entry>Paladin Crusader Level 5</entry>
-	  <entry>Paladin Crusader Level 6</entry>
-	  <entry>Paladin Crusader Level 7</entry>
-	  <entry>Paladin Crusader Level 8</entry>
-	  <entry>Paladin Crusader Level 9</entry>
-	  <entry>Paladin Crusader Level 10</entry>
-	  <entry>Paladin Crusader Level 11</entry>
-	  <entry>Paladin Crusader Level 12</entry>
-	  <entry>Paladin Crusader Level 13</entry>
-	  <entry>Paladin Crusader Level 14</entry>
-	  <entry>Paladin Crusader Level 15</entry>
-	  <entry>Paladin Crusader Level 16</entry>
-	  <entry>Paladin Crusader Level 17</entry>
-	  <entry>Paladin Crusader Level 18</entry>
-	  <entry>Paladin Crusader Level 19</entry>
-	  <entry>Paladin Crusader Level 20</entry>
-	  <entry>Adept Doctor Level 1</entry>
-	  <entry>Adept Doctor Level 2</entry>
-	  <entry>Adept Doctor Level 3</entry>
-	  <entry>Adept Doctor Level 4</entry>
-	  <entry>Adept Doctor Level 5</entry>
-	  <entry>Adept Doctor Level 6</entry>
-	  <entry>Adept Doctor Level 7</entry>
-	  <entry>Adept Doctor Level 8</entry>
-	  <entry>Adept Doctor Level 9</entry>
-	  <entry>Adept Doctor Level 10</entry>
-	  <entry>Adept Doctor Level 11</entry>
-	  <entry>Adept Doctor Level 12</entry>
-	  <entry>Adept Doctor Level 13</entry>
-	  <entry>Adept Doctor Level 14</entry>
-	  <entry>Adept Doctor Level 15</entry>
-	  <entry>Adept Doctor Level 16</entry>
-	  <entry>Adept Doctor Level 17</entry>
-	  <entry>Adept Doctor Level 18</entry>
-	  <entry>Adept Doctor Level 19</entry>
-	  <entry>Adept Doctor Level 20</entry>
 	  <entry>Character Doctor Level 1</entry>
 	  <entry>Character Doctor Level 2</entry>
 	  <entry>Character Doctor Level 3</entry>
@@ -416,116 +387,6 @@
 	  <entry>Character Famous Priest Level 18</entry>
 	  <entry>Character Famous Priest Level 19</entry>
 	  <entry>Character Famous Priest Level 20</entry>
-	  <entry>Wizard Famous Researcher Level 11</entry>
-	  <entry>Wizard Famous Researcher Level 12</entry>
-	  <entry>Wizard Famous Researcher Level 13</entry>
-	  <entry>Wizard Famous Researcher Level 14</entry>
-	  <entry>Wizard Famous Researcher Level 15</entry>
-	  <entry>Wizard Famous Researcher Level 16</entry>
-	  <entry>Wizard Famous Researcher Level 17</entry>
-	  <entry>Wizard Famous Researcher Level 18</entry>
-	  <entry>Wizard Famous Researcher Level 19</entry>
-	  <entry>Wizard Famous Researcher Level 20</entry>
-	  <entry>Commoner Farmer Level 1</entry>
-	  <entry>Commoner Farmer Level 2</entry>
-	  <entry>Commoner Farmer Level 3</entry>
-	  <entry>Commoner Farmer Level 4</entry>
-	  <entry>Commoner Farmer Level 5</entry>
-	  <entry>Commoner Farmer Level 6</entry>
-	  <entry>Commoner Farmer Level 7</entry>
-	  <entry>Commoner Farmer Level 8</entry>
-	  <entry>Commoner Farmer Level 9</entry>
-	  <entry>Commoner Farmer Level 10</entry>
-	  <entry>Commoner Farmer Level 11</entry>
-	  <entry>Commoner Farmer Level 12</entry>
-	  <entry>Commoner Farmer Level 13</entry>
-	  <entry>Commoner Farmer Level 14</entry>
-	  <entry>Commoner Farmer Level 15</entry>
-	  <entry>Commoner Farmer Level 16</entry>
-	  <entry>Commoner Farmer Level 17</entry>
-	  <entry>Commoner Farmer Level 18</entry>
-	  <entry>Commoner Farmer Level 19</entry>
-	  <entry>Commoner Farmer Level 20</entry>
-	  <entry>Adept Fortuneteller Level 1</entry>
-	  <entry>Adept Fortuneteller Level 2</entry>
-	  <entry>Adept Fortuneteller Level 3</entry>
-	  <entry>Adept Fortuneteller Level 4</entry>
-	  <entry>Adept Fortuneteller Level 5</entry>
-	  <entry>Adept Fortuneteller Level 6</entry>
-	  <entry>Adept Fortuneteller Level 7</entry>
-	  <entry>Adept Fortuneteller Level 8</entry>
-	  <entry>Adept Fortuneteller Level 9</entry>
-	  <entry>Adept Fortuneteller Level 10</entry>
-	  <entry>Adept Fortuneteller Level 11</entry>
-	  <entry>Adept Fortuneteller Level 12</entry>
-	  <entry>Adept Fortuneteller Level 13</entry>
-	  <entry>Adept Fortuneteller Level 14</entry>
-	  <entry>Adept Fortuneteller Level 15</entry>
-	  <entry>Adept Fortuneteller Level 16</entry>
-	  <entry>Adept Fortuneteller Level 17</entry>
-	  <entry>Adept Fortuneteller Level 18</entry>
-	  <entry>Adept Fortuneteller Level 19</entry>
-	  <entry>Adept Fortuneteller Level 20</entry>
-	  <entry>Aristocrat Gentry Level 1</entry>
-	  <entry>Aristocrat Gentry Level 2</entry>
-	  <entry>Aristocrat Gentry Level 3</entry>
-	  <entry>Aristocrat Gentry Level 4</entry>
-	  <entry>Aristocrat Gentry Level 5</entry>
-	  <entry>Aristocrat Gentry Level 6</entry>
-	  <entry>Aristocrat Gentry Level 7</entry>
-	  <entry>Aristocrat Gentry Level 8</entry>
-	  <entry>Aristocrat Gentry Level 9</entry>
-	  <entry>Aristocrat Gentry Level 10</entry>
-	  <entry>Aristocrat Gentry Level 11</entry>
-	  <entry>Aristocrat Gentry Level 12</entry>
-	  <entry>Aristocrat Gentry Level 13</entry>
-	  <entry>Aristocrat Gentry Level 14</entry>
-	  <entry>Aristocrat Gentry Level 15</entry>
-	  <entry>Aristocrat Gentry Level 16</entry>
-	  <entry>Aristocrat Gentry Level 17</entry>
-	  <entry>Aristocrat Gentry Level 18</entry>
-	  <entry>Aristocrat Gentry Level 19</entry>
-	  <entry>Aristocrat Gentry Level 20</entry>
-	  <entry>Warrior Guard Level 1</entry>
-	  <entry>Warrior Guard Level 2</entry>
-	  <entry>Warrior Guard Level 3</entry>
-	  <entry>Warrior Guard Level 4</entry>
-	  <entry>Warrior Guard Level 5</entry>
-	  <entry>Warrior Guard Level 6</entry>
-	  <entry>Warrior Guard Level 7</entry>
-	  <entry>Warrior Guard Level 8</entry>
-	  <entry>Warrior Guard Level 9</entry>
-	  <entry>Warrior Guard Level 10</entry>
-	  <entry>Warrior Guard Level 11</entry>
-	  <entry>Warrior Guard Level 12</entry>
-	  <entry>Warrior Guard Level 13</entry>
-	  <entry>Warrior Guard Level 14</entry>
-	  <entry>Warrior Guard Level 15</entry>
-	  <entry>Warrior Guard Level 16</entry>
-	  <entry>Warrior Guard Level 17</entry>
-	  <entry>Warrior Guard Level 18</entry>
-	  <entry>Warrior Guard Level 19</entry>
-	  <entry>Warrior Guard Level 20</entry>
-	  <entry>Commoner Herder Level 1</entry>
-	  <entry>Commoner Herder Level 2</entry>
-	  <entry>Commoner Herder Level 3</entry>
-	  <entry>Commoner Herder Level 4</entry>
-	  <entry>Commoner Herder Level 5</entry>
-	  <entry>Commoner Herder Level 6</entry>
-	  <entry>Commoner Herder Level 7</entry>
-	  <entry>Commoner Herder Level 8</entry>
-	  <entry>Commoner Herder Level 9</entry>
-	  <entry>Commoner Herder Level 10</entry>
-	  <entry>Commoner Herder Level 11</entry>
-	  <entry>Commoner Herder Level 12</entry>
-	  <entry>Commoner Herder Level 13</entry>
-	  <entry>Commoner Herder Level 14</entry>
-	  <entry>Commoner Herder Level 15</entry>
-	  <entry>Commoner Herder Level 16</entry>
-	  <entry>Commoner Herder Level 17</entry>
-	  <entry>Commoner Herder Level 18</entry>
-	  <entry>Commoner Herder Level 19</entry>
-	  <entry>Commoner Herder Level 20</entry>
 	  <entry>Character Contract Killer Level 1</entry>
 	  <entry>Character Contract Killer Level 2</entry>
 	  <entry>Character Contract Killer Level 3</entry>
@@ -547,14 +408,6 @@
 	  <entry>Character Contract Killer Level 19</entry>
 	  <entry>Character Contract Killer Level 20</entry>
 	  <entry>Character Hunter Level 1</entry>
-	  <entry>Character Hunter Level 2</entry>
-	  <entry>Character Hunter Level 3</entry>
-	  <entry>Character Hunter Level 4</entry>
-	  <entry>Character Hunter Level 5</entry>
-	  <entry>Character Hunter Level 6</entry>
-	  <entry>Character Hunter Level 7</entry>
-	  <entry>Character Hunter Level 8</entry>
-	  <entry>Character Hunter Level 9</entry>
 	  <entry>Character Hunter Level 10</entry>
 	  <entry>Character Hunter Level 11</entry>
 	  <entry>Character Hunter Level 12</entry>
@@ -566,83 +419,15 @@
 	  <entry>Character Hunter Level 18</entry>
 	  <entry>Character Hunter Level 19</entry>
 	  <entry>Character Hunter Level 20</entry>
-	  <entry>Bard Leader Level 1</entry>
-	  <entry>Bard Leader Level 2</entry>
-	  <entry>Bard Leader Level 3</entry>
-	  <entry>Bard Leader Level 4</entry>
-	  <entry>Bard Leader Level 5</entry>
-	  <entry>Bard Leader Level 6</entry>
-	  <entry>Bard Leader Level 7</entry>
-	  <entry>Bard Leader Level 8</entry>
-	  <entry>Bard Leader Level 9</entry>
-	  <entry>Bard Leader Level 10</entry>
-	  <entry>Bard Leader Level 11</entry>
-	  <entry>Bard Leader Level 12</entry>
-	  <entry>Bard Leader Level 13</entry>
-	  <entry>Bard Leader Level 14</entry>
-	  <entry>Bard Leader Level 15</entry>
-	  <entry>Bard Leader Level 16</entry>
-	  <entry>Bard Leader Level 17</entry>
-	  <entry>Bard Leader Level 18</entry>
-	  <entry>Bard Leader Level 19</entry>
-	  <entry>Bard Leader Level 20</entry>
-	  <entry>Cleric Leader Level 11</entry>
-	  <entry>Cleric Leader Level 12</entry>
-	  <entry>Cleric Leader Level 13</entry>
-	  <entry>Cleric Leader Level 14</entry>
-	  <entry>Cleric Leader Level 15</entry>
-	  <entry>Cleric Leader Level 16</entry>
-	  <entry>Cleric Leader Level 17</entry>
-	  <entry>Cleric Leader Level 18</entry>
-	  <entry>Cleric Leader Level 19</entry>
-	  <entry>Cleric Leader Level 20</entry>
-	  <entry>Fighter Leader Level 2</entry>
-	  <entry>Fighter Leader Level 3</entry>
-	  <entry>Fighter Leader Level 4</entry>
-	  <entry>Fighter Leader Level 5</entry>
-	  <entry>Fighter Leader Level 6</entry>
-	  <entry>Fighter Leader Level 7</entry>
-	  <entry>Fighter Leader Level 8</entry>
-	  <entry>Fighter Leader Level 9</entry>
-	  <entry>Fighter Leader Level 10</entry>
-	  <entry>Fighter Leader Level 11</entry>
-	  <entry>Fighter Leader Level 12</entry>
-	  <entry>Fighter Leader Level 13</entry>
-	  <entry>Fighter Leader Level 14</entry>
-	  <entry>Fighter Leader Level 15</entry>
-	  <entry>Fighter Leader Level 16</entry>
-	  <entry>Fighter Leader Level 17</entry>
-	  <entry>Fighter Leader Level 18</entry>
-	  <entry>Fighter Leader Level 19</entry>
-	  <entry>Fighter Leader Level 20</entry>
-	  <entry>Warrior Leader Level 2</entry>
-	  <entry>Warrior Leader Level 3</entry>
-	  <entry>Warrior Leader Level 4</entry>
-	  <entry>Warrior Leader Level 5</entry>
-	  <entry>Warrior Leader Level 6</entry>
-	  <entry>Warrior Leader Level 7</entry>
-	  <entry>Warrior Leader Level 8</entry>
-	  <entry>Warrior Leader Level 9</entry>
-	  <entry>Warrior Leader Level 10</entry>
-	  <entry>Warrior Leader Level 11</entry>
-	  <entry>Warrior Leader Level 12</entry>
-	  <entry>Warrior Leader Level 13</entry>
-	  <entry>Warrior Leader Level 14</entry>
-	  <entry>Warrior Leader Level 15</entry>
-	  <entry>Warrior Leader Level 16</entry>
-	  <entry>Warrior Leader Level 17</entry>
-	  <entry>Warrior Leader Level 18</entry>
-	  <entry>Warrior Leader Level 19</entry>
-	  <entry>Warrior Leader Level 20</entry>
+	  <entry>Character Hunter Level 2</entry>
+	  <entry>Character Hunter Level 3</entry>
+	  <entry>Character Hunter Level 4</entry>
+	  <entry>Character Hunter Level 5</entry>
+	  <entry>Character Hunter Level 6</entry>
+	  <entry>Character Hunter Level 7</entry>
+	  <entry>Character Hunter Level 8</entry>
+	  <entry>Character Hunter Level 9</entry>
 	  <entry>Character Merchant Level 1</entry>
-	  <entry>Character Merchant Level 2</entry>
-	  <entry>Character Merchant Level 3</entry>
-	  <entry>Character Merchant Level 4</entry>
-	  <entry>Character Merchant Level 5</entry>
-	  <entry>Character Merchant Level 6</entry>
-	  <entry>Character Merchant Level 7</entry>
-	  <entry>Character Merchant Level 8</entry>
-	  <entry>Character Merchant Level 9</entry>
 	  <entry>Character Merchant Level 10</entry>
 	  <entry>Character Merchant Level 11</entry>
 	  <entry>Character Merchant Level 12</entry>
@@ -654,15 +439,15 @@
 	  <entry>Character Merchant Level 18</entry>
 	  <entry>Character Merchant Level 19</entry>
 	  <entry>Character Merchant Level 20</entry>
+	  <entry>Character Merchant Level 2</entry>
+	  <entry>Character Merchant Level 3</entry>
+	  <entry>Character Merchant Level 4</entry>
+	  <entry>Character Merchant Level 5</entry>
+	  <entry>Character Merchant Level 6</entry>
+	  <entry>Character Merchant Level 7</entry>
+	  <entry>Character Merchant Level 8</entry>
+	  <entry>Character Merchant Level 9</entry>
 	  <entry>Character Minstrel Level 1</entry>
-	  <entry>Character Minstrel Level 2</entry>
-	  <entry>Character Minstrel Level 3</entry>
-	  <entry>Character Minstrel Level 4</entry>
-	  <entry>Character Minstrel Level 5</entry>
-	  <entry>Character Minstrel Level 6</entry>
-	  <entry>Character Minstrel Level 7</entry>
-	  <entry>Character Minstrel Level 8</entry>
-	  <entry>Character Minstrel Level 9</entry>
 	  <entry>Character Minstrel Level 10</entry>
 	  <entry>Character Minstrel Level 11</entry>
 	  <entry>Character Minstrel Level 12</entry>
@@ -674,26 +459,14 @@
 	  <entry>Character Minstrel Level 18</entry>
 	  <entry>Character Minstrel Level 19</entry>
 	  <entry>Character Minstrel Level 20</entry>
-	  <entry>Adept Missionary Level 1</entry>
-	  <entry>Adept Missionary Level 2</entry>
-	  <entry>Adept Missionary Level 3</entry>
-	  <entry>Adept Missionary Level 4</entry>
-	  <entry>Adept Missionary Level 5</entry>
-	  <entry>Adept Missionary Level 6</entry>
-	  <entry>Adept Missionary Level 7</entry>
-	  <entry>Adept Missionary Level 8</entry>
-	  <entry>Adept Missionary Level 9</entry>
-	  <entry>Adept Missionary Level 10</entry>
-	  <entry>Adept Missionary Level 11</entry>
-	  <entry>Adept Missionary Level 12</entry>
-	  <entry>Adept Missionary Level 13</entry>
-	  <entry>Adept Missionary Level 14</entry>
-	  <entry>Adept Missionary Level 15</entry>
-	  <entry>Adept Missionary Level 16</entry>
-	  <entry>Adept Missionary Level 17</entry>
-	  <entry>Adept Missionary Level 18</entry>
-	  <entry>Adept Missionary Level 19</entry>
-	  <entry>Adept Missionary Level 20</entry>
+	  <entry>Character Minstrel Level 2</entry>
+	  <entry>Character Minstrel Level 3</entry>
+	  <entry>Character Minstrel Level 4</entry>
+	  <entry>Character Minstrel Level 5</entry>
+	  <entry>Character Minstrel Level 6</entry>
+	  <entry>Character Minstrel Level 7</entry>
+	  <entry>Character Minstrel Level 8</entry>
+	  <entry>Character Minstrel Level 9</entry>
 	  <entry>Character Missionary Level 1</entry>
 	  <entry>Character Missionary Level 2</entry>
 	  <entry>Character Missionary Level 3</entry>
@@ -714,76 +487,6 @@
 	  <entry>Character Missionary Level 18</entry>
 	  <entry>Character Missionary Level 19</entry>
 	  <entry>Character Missionary Level 20</entry>
-	  <entry>Rogue Pickpocket Level 1</entry>
-	  <entry>Rogue Pickpocket Level 2</entry>
-	  <entry>Rogue Pickpocket Level 3</entry>
-	  <entry>Rogue Pickpocket Level 4</entry>
-	  <entry>Rogue Pickpocket Level 5</entry>
-	  <entry>Rogue Pickpocket Level 6</entry>
-	  <entry>Rogue Pickpocket Level 7</entry>
-	  <entry>Rogue Pickpocket Level 8</entry>
-	  <entry>Rogue Pickpocket Level 9</entry>
-	  <entry>Rogue Pickpocket Level 10</entry>
-	  <entry>Rogue Pickpocket Level 11</entry>
-	  <entry>Rogue Pickpocket Level 12</entry>
-	  <entry>Rogue Pickpocket Level 13</entry>
-	  <entry>Rogue Pickpocket Level 14</entry>
-	  <entry>Rogue Pickpocket Level 15</entry>
-	  <entry>Rogue Pickpocket Level 16</entry>
-	  <entry>Rogue Pickpocket Level 17</entry>
-	  <entry>Rogue Pickpocket Level 18</entry>
-	  <entry>Rogue Pickpocket Level 19</entry>
-	  <entry>Rogue Pickpocket Level 20</entry>
-	  <entry>Commoner Pilgrim Level 1</entry>
-	  <entry>Commoner Pilgrim Level 2</entry>
-	  <entry>Commoner Pilgrim Level 3</entry>
-	  <entry>Commoner Pilgrim Level 4</entry>
-	  <entry>Commoner Pilgrim Level 5</entry>
-	  <entry>Commoner Pilgrim Level 6</entry>
-	  <entry>Commoner Pilgrim Level 7</entry>
-	  <entry>Commoner Pilgrim Level 8</entry>
-	  <entry>Commoner Pilgrim Level 9</entry>
-	  <entry>Commoner Pilgrim Level 10</entry>
-	  <entry>Aristocrat Politician Level 1</entry>
-	  <entry>Aristocrat Politician Level 2</entry>
-	  <entry>Aristocrat Politician Level 3</entry>
-	  <entry>Aristocrat Politician Level 4</entry>
-	  <entry>Aristocrat Politician Level 5</entry>
-	  <entry>Aristocrat Politician Level 6</entry>
-	  <entry>Aristocrat Politician Level 7</entry>
-	  <entry>Aristocrat Politician Level 8</entry>
-	  <entry>Aristocrat Politician Level 9</entry>
-	  <entry>Aristocrat Politician Level 10</entry>
-	  <entry>Aristocrat Politician Level 11</entry>
-	  <entry>Aristocrat Politician Level 12</entry>
-	  <entry>Aristocrat Politician Level 13</entry>
-	  <entry>Aristocrat Politician Level 14</entry>
-	  <entry>Aristocrat Politician Level 15</entry>
-	  <entry>Aristocrat Politician Level 16</entry>
-	  <entry>Aristocrat Politician Level 17</entry>
-	  <entry>Aristocrat Politician Level 18</entry>
-	  <entry>Aristocrat Politician Level 19</entry>
-	  <entry>Aristocrat Politician Level 20</entry>
-	  <entry>Commoner Protestor Level 1</entry>
-	  <entry>Commoner Protestor Level 2</entry>
-	  <entry>Commoner Protestor Level 3</entry>
-	  <entry>Commoner Protestor Level 4</entry>
-	  <entry>Commoner Protestor Level 5</entry>
-	  <entry>Commoner Protestor Level 6</entry>
-	  <entry>Commoner Protestor Level 7</entry>
-	  <entry>Commoner Protestor Level 8</entry>
-	  <entry>Commoner Protestor Level 9</entry>
-	  <entry>Commoner Protestor Level 10</entry>
-	  <entry>Commoner Protestor Level 11</entry>
-	  <entry>Commoner Protestor Level 12</entry>
-	  <entry>Commoner Protestor Level 13</entry>
-	  <entry>Commoner Protestor Level 14</entry>
-	  <entry>Commoner Protestor Level 15</entry>
-	  <entry>Commoner Protestor Level 16</entry>
-	  <entry>Commoner Protestor Level 17</entry>
-	  <entry>Commoner Protestor Level 18</entry>
-	  <entry>Commoner Protestor Level 19</entry>
-	  <entry>Commoner Protestor Level 20</entry>
 	  <entry>Character Retired Adventurer Level 11</entry>
 	  <entry>Character Retired Adventurer Level 12</entry>
 	  <entry>Character Retired Adventurer Level 13</entry>
@@ -814,21 +517,6 @@
 	  <entry>Character Scholar Level 18</entry>
 	  <entry>Character Scholar Level 19</entry>
 	  <entry>Character Scholar Level 20</entry>
-	  <entry>Commoner Servant Level 1</entry>
-	  <entry>Commoner Servant Level 2</entry>
-	  <entry>Commoner Servant Level 3</entry>
-	  <entry>Commoner Servant Level 4</entry>
-	  <entry>Commoner Servant Level 5</entry>
-	  <entry>Commoner Servant Level 6</entry>
-	  <entry>Commoner Servant Level 7</entry>
-	  <entry>Commoner Servant Level 8</entry>
-	  <entry>Commoner Servant Level 9</entry>
-	  <entry>Commoner Servant Level 10</entry>
-	  <entry>Commoner Servant Level 11</entry>
-	  <entry>Commoner Servant Level 12</entry>
-	  <entry>Commoner Servant Level 13</entry>
-	  <entry>Commoner Servant Level 14</entry>
-	  <entry>Commoner Servant Level 15</entry>
 	  <entry>Character Sellsword Level 1</entry>
 	  <entry>Character Sellsword Level 2</entry>
 	  <entry>Character Sellsword Level 3</entry>
@@ -859,26 +547,6 @@
 	  <entry>Character Star Student Level 13</entry>
 	  <entry>Character Star Student Level 14</entry>
 	  <entry>Character Star Student Level 15</entry>
-	  <entry>Adept Street Performer Level 1</entry>
-	  <entry>Adept Street Performer Level 2</entry>
-	  <entry>Adept Street Performer Level 3</entry>
-	  <entry>Adept Street Performer Level 4</entry>
-	  <entry>Adept Street Performer Level 5</entry>
-	  <entry>Adept Street Performer Level 6</entry>
-	  <entry>Adept Street Performer Level 7</entry>
-	  <entry>Adept Street Performer Level 8</entry>
-	  <entry>Adept Street Performer Level 9</entry>
-	  <entry>Adept Street Performer Level 10</entry>
-	  <entry>Adept Street Performer Level 11</entry>
-	  <entry>Adept Street Performer Level 12</entry>
-	  <entry>Adept Street Performer Level 13</entry>
-	  <entry>Adept Street Performer Level 14</entry>
-	  <entry>Adept Street Performer Level 15</entry>
-	  <entry>Adept Street Performer Level 16</entry>
-	  <entry>Adept Street Performer Level 17</entry>
-	  <entry>Adept Street Performer Level 18</entry>
-	  <entry>Adept Street Performer Level 19</entry>
-	  <entry>Adept Street Performer Level 20</entry>
 	  <entry>Character Street Performer Level 1</entry>
 	  <entry>Character Street Performer Level 2</entry>
 	  <entry>Character Street Performer Level 3</entry>
@@ -919,6 +587,427 @@
 	  <entry>Character Teacher Level 18</entry>
 	  <entry>Character Teacher Level 19</entry>
 	  <entry>Character Teacher Level 20</entry>
+	  <entry>Character War Hero Level 11</entry>
+	  <entry>Character War Hero Level 12</entry>
+	  <entry>Character War Hero Level 13</entry>
+	  <entry>Character War Hero Level 14</entry>
+	  <entry>Character War Hero Level 15</entry>
+	  <entry>Character War Hero Level 16</entry>
+	  <entry>Character War Hero Level 17</entry>
+	  <entry>Character War Hero Level 18</entry>
+	  <entry>Character War Hero Level 19</entry>
+	  <entry>Character War Hero Level 20</entry>
+	  <entry>Cleric Leader Level 11</entry>
+	  <entry>Cleric Leader Level 12</entry>
+	  <entry>Cleric Leader Level 13</entry>
+	  <entry>Cleric Leader Level 14</entry>
+	  <entry>Cleric Leader Level 15</entry>
+	  <entry>Cleric Leader Level 16</entry>
+	  <entry>Cleric Leader Level 17</entry>
+	  <entry>Cleric Leader Level 18</entry>
+	  <entry>Cleric Leader Level 19</entry>
+	  <entry>Cleric Leader Level 20</entry>
+	  <entry>Commoner Beggar Level 1</entry>
+	  <entry>Commoner Beggar Level 10</entry>
+	  <entry>Commoner Beggar Level 11</entry>
+	  <entry>Commoner Beggar Level 12</entry>
+	  <entry>Commoner Beggar Level 13</entry>
+	  <entry>Commoner Beggar Level 14</entry>
+	  <entry>Commoner Beggar Level 15</entry>
+	  <entry>Commoner Beggar Level 16</entry>
+	  <entry>Commoner Beggar Level 17</entry>
+	  <entry>Commoner Beggar Level 18</entry>
+	  <entry>Commoner Beggar Level 19</entry>
+	  <entry>Commoner Beggar Level 20</entry>
+	  <entry>Commoner Beggar Level 2</entry>
+	  <entry>Commoner Beggar Level 3</entry>
+	  <entry>Commoner Beggar Level 4</entry>
+	  <entry>Commoner Beggar Level 5</entry>
+	  <entry>Commoner Beggar Level 6</entry>
+	  <entry>Commoner Beggar Level 7</entry>
+	  <entry>Commoner Beggar Level 8</entry>
+	  <entry>Commoner Beggar Level 9</entry>
+	  <entry>Commoner Construction Worker Level 1</entry>
+	  <entry>Commoner Construction Worker Level 10</entry>
+	  <entry>Commoner Construction Worker Level 11</entry>
+	  <entry>Commoner Construction Worker Level 12</entry>
+	  <entry>Commoner Construction Worker Level 13</entry>
+	  <entry>Commoner Construction Worker Level 14</entry>
+	  <entry>Commoner Construction Worker Level 15</entry>
+	  <entry>Commoner Construction Worker Level 16</entry>
+	  <entry>Commoner Construction Worker Level 17</entry>
+	  <entry>Commoner Construction Worker Level 18</entry>
+	  <entry>Commoner Construction Worker Level 19</entry>
+	  <entry>Commoner Construction Worker Level 20</entry>
+	  <entry>Commoner Construction Worker Level 2</entry>
+	  <entry>Commoner Construction Worker Level 3</entry>
+	  <entry>Commoner Construction Worker Level 4</entry>
+	  <entry>Commoner Construction Worker Level 5</entry>
+	  <entry>Commoner Construction Worker Level 6</entry>
+	  <entry>Commoner Construction Worker Level 7</entry>
+	  <entry>Commoner Construction Worker Level 8</entry>
+	  <entry>Commoner Construction Worker Level 9</entry>
+	  <entry>Commoner Farmer Level 1</entry>
+	  <entry>Commoner Farmer Level 10</entry>
+	  <entry>Commoner Farmer Level 11</entry>
+	  <entry>Commoner Farmer Level 12</entry>
+	  <entry>Commoner Farmer Level 13</entry>
+	  <entry>Commoner Farmer Level 14</entry>
+	  <entry>Commoner Farmer Level 15</entry>
+	  <entry>Commoner Farmer Level 16</entry>
+	  <entry>Commoner Farmer Level 17</entry>
+	  <entry>Commoner Farmer Level 18</entry>
+	  <entry>Commoner Farmer Level 19</entry>
+	  <entry>Commoner Farmer Level 20</entry>
+	  <entry>Commoner Farmer Level 2</entry>
+	  <entry>Commoner Farmer Level 3</entry>
+	  <entry>Commoner Farmer Level 4</entry>
+	  <entry>Commoner Farmer Level 5</entry>
+	  <entry>Commoner Farmer Level 6</entry>
+	  <entry>Commoner Farmer Level 7</entry>
+	  <entry>Commoner Farmer Level 8</entry>
+	  <entry>Commoner Farmer Level 9</entry>
+	  <entry>Commoner Herder Level 1</entry>
+	  <entry>Commoner Herder Level 10</entry>
+	  <entry>Commoner Herder Level 11</entry>
+	  <entry>Commoner Herder Level 12</entry>
+	  <entry>Commoner Herder Level 13</entry>
+	  <entry>Commoner Herder Level 14</entry>
+	  <entry>Commoner Herder Level 15</entry>
+	  <entry>Commoner Herder Level 16</entry>
+	  <entry>Commoner Herder Level 17</entry>
+	  <entry>Commoner Herder Level 18</entry>
+	  <entry>Commoner Herder Level 19</entry>
+	  <entry>Commoner Herder Level 20</entry>
+	  <entry>Commoner Herder Level 2</entry>
+	  <entry>Commoner Herder Level 3</entry>
+	  <entry>Commoner Herder Level 4</entry>
+	  <entry>Commoner Herder Level 5</entry>
+	  <entry>Commoner Herder Level 6</entry>
+	  <entry>Commoner Herder Level 7</entry>
+	  <entry>Commoner Herder Level 8</entry>
+	  <entry>Commoner Herder Level 9</entry>
+	  <entry>Commoner Pilgrim Level 1</entry>
+	  <entry>Commoner Pilgrim Level 2</entry>
+	  <entry>Commoner Pilgrim Level 3</entry>
+	  <entry>Commoner Pilgrim Level 4</entry>
+	  <entry>Commoner Pilgrim Level 5</entry>
+	  <entry>Commoner Pilgrim Level 6</entry>
+	  <entry>Commoner Pilgrim Level 7</entry>
+	  <entry>Commoner Pilgrim Level 8</entry>
+	  <entry>Commoner Pilgrim Level 9</entry>
+	  <entry>Commoner Pilgrim Level 10</entry>
+	  <entry>Commoner Protestor Level 1</entry>
+	  <entry>Commoner Protestor Level 10</entry>
+	  <entry>Commoner Protestor Level 11</entry>
+	  <entry>Commoner Protestor Level 12</entry>
+	  <entry>Commoner Protestor Level 13</entry>
+	  <entry>Commoner Protestor Level 14</entry>
+	  <entry>Commoner Protestor Level 15</entry>
+	  <entry>Commoner Protestor Level 16</entry>
+	  <entry>Commoner Protestor Level 17</entry>
+	  <entry>Commoner Protestor Level 18</entry>
+	  <entry>Commoner Protestor Level 19</entry>
+	  <entry>Commoner Protestor Level 20</entry>
+	  <entry>Commoner Protestor Level 2</entry>
+	  <entry>Commoner Protestor Level 3</entry>
+	  <entry>Commoner Protestor Level 4</entry>
+	  <entry>Commoner Protestor Level 5</entry>
+	  <entry>Commoner Protestor Level 6</entry>
+	  <entry>Commoner Protestor Level 7</entry>
+	  <entry>Commoner Protestor Level 8</entry>
+	  <entry>Commoner Protestor Level 9</entry>
+	  <entry>Commoner Servant Level 1</entry>
+	  <entry>Commoner Servant Level 10</entry>
+	  <entry>Commoner Servant Level 11</entry>
+	  <entry>Commoner Servant Level 12</entry>
+	  <entry>Commoner Servant Level 13</entry>
+	  <entry>Commoner Servant Level 14</entry>
+	  <entry>Commoner Servant Level 15</entry>
+	  <entry>Commoner Servant Level 2</entry>
+	  <entry>Commoner Servant Level 3</entry>
+	  <entry>Commoner Servant Level 4</entry>
+	  <entry>Commoner Servant Level 5</entry>
+	  <entry>Commoner Servant Level 6</entry>
+	  <entry>Commoner Servant Level 7</entry>
+	  <entry>Commoner Servant Level 8</entry>
+	  <entry>Commoner Servant Level 9</entry>
+	  <entry>Derro Sorcerer 3rd</entry>
+	  <entry>Derro Sorcerer 5th To 8th</entry>
+	  <entry>Drow Warrior</entry>
+	  <entry>Drow Captain</entry>
+	  <entry>Drow Leader</entry>
+	  <entry>Drow Lieutenant</entry>
+	  <entry>Drow Sergeant</entry>
+	  <entry>Duergar Warrior</entry>
+	  <entry>Duergar Captain</entry>
+	  <entry>Duergar Leader</entry>
+	  <entry>Duergar Lieutenant</entry>
+	  <entry>Duergar Sergeant</entry>
+	  <entry>Dwarf Deep Captain</entry>
+	  <entry>Dwarf Deep Leader</entry>
+	  <entry>Dwarf Deep Lieutenant</entry>
+	  <entry>Dwarf Deep Sergeant</entry>
+	  <entry>Dwarf Deep Warrior</entry>
+	  <entry>Dwarf Hill Captain</entry>
+	  <entry>Dwarf Hill Leader</entry>
+	  <entry>Dwarf Hill Lieutenant</entry>
+	  <entry>Dwarf Hill Sergeant</entry>
+	  <entry>Dwarf Hill Warrior</entry>
+	  <entry>Dwarf Mountain Captain</entry>
+	  <entry>Dwarf Mountain Leader</entry>
+	  <entry>Dwarf Mountain Lieutenant</entry>
+	  <entry>Dwarf Mountain Sergeant</entry>
+	  <entry>Dwarf Mountain Warrior</entry>
+	  <entry>Elf Aquatic Warrior</entry>
+	  <entry>Elf Aquatic Captain</entry>
+	  <entry>Elf Aquatic Leader</entry>
+	  <entry>Elf Aquatic Lieutenant</entry>
+	  <entry>Elf Aquatic Sergeant</entry>
+	  <entry>Elf Gray Warrior</entry>
+	  <entry>Elf Gray Captain</entry>
+	  <entry>Elf Gray Leader</entry>
+	  <entry>Elf Gray Lieutenant</entry>
+	  <entry>Elf Gray Sergeant</entry>
+	  <entry>Elf Half Warrior</entry>
+	  <entry>Elf Half Captain</entry>
+	  <entry>Elf Half Leader</entry>
+	  <entry>Elf Half Lieutenant</entry>
+	  <entry>Elf Half Sergeant</entry>
+	  <entry>Elf High Warrior</entry>
+	  <entry>Elf High Captain</entry>
+	  <entry>Elf High Leader</entry>
+	  <entry>Elf High Lieutenant</entry>
+	  <entry>Elf High Sergeant</entry>
+	  <entry>Elf Wild Warrior</entry>
+	  <entry>Elf Wild Captain</entry>
+	  <entry>Elf Wild Leader</entry>
+	  <entry>Elf Wild Lieutenant</entry>
+	  <entry>Elf Wild Sergeant</entry>
+	  <entry>Elf Wood Warrior</entry>
+	  <entry>Elf Wood Captain</entry>
+	  <entry>Elf Wood Leader</entry>
+	  <entry>Elf Wood Lieutenant</entry>
+	  <entry>Elf Wood Sergeant</entry>
+	  <entry>Expert Adviser Level 1</entry>
+	  <entry>Expert Adviser Level 10</entry>
+	  <entry>Expert Adviser Level 11</entry>
+	  <entry>Expert Adviser Level 12</entry>
+	  <entry>Expert Adviser Level 13</entry>
+	  <entry>Expert Adviser Level 14</entry>
+	  <entry>Expert Adviser Level 15</entry>
+	  <entry>Expert Adviser Level 16</entry>
+	  <entry>Expert Adviser Level 17</entry>
+	  <entry>Expert Adviser Level 18</entry>
+	  <entry>Expert Adviser Level 19</entry>
+	  <entry>Expert Adviser Level 20</entry>
+	  <entry>Expert Adviser Level 2</entry>
+	  <entry>Expert Adviser Level 3</entry>
+	  <entry>Expert Adviser Level 4</entry>
+	  <entry>Expert Adviser Level 5</entry>
+	  <entry>Expert Adviser Level 6</entry>
+	  <entry>Expert Adviser Level 7</entry>
+	  <entry>Expert Adviser Level 8</entry>
+	  <entry>Expert Adviser Level 9</entry>
+	  <entry>Expert Architect Level 1</entry>
+	  <entry>Expert Architect Level 10</entry>
+	  <entry>Expert Architect Level 11</entry>
+	  <entry>Expert Architect Level 12</entry>
+	  <entry>Expert Architect Level 13</entry>
+	  <entry>Expert Architect Level 14</entry>
+	  <entry>Expert Architect Level 15</entry>
+	  <entry>Expert Architect Level 16</entry>
+	  <entry>Expert Architect Level 17</entry>
+	  <entry>Expert Architect Level 18</entry>
+	  <entry>Expert Architect Level 19</entry>
+	  <entry>Expert Architect Level 20</entry>
+	  <entry>Expert Architect Level 2</entry>
+	  <entry>Expert Architect Level 3</entry>
+	  <entry>Expert Architect Level 4</entry>
+	  <entry>Expert Architect Level 5</entry>
+	  <entry>Expert Architect Level 6</entry>
+	  <entry>Expert Architect Level 7</entry>
+	  <entry>Expert Architect Level 8</entry>
+	  <entry>Expert Architect Level 9</entry>
+	  <entry>Expert Artisan Level 1</entry>
+	  <entry>Expert Artisan Level 2</entry>
+	  <entry>Expert Artisan Level 3</entry>
+	  <entry>Expert Artisan Level 4</entry>
+	  <entry>Expert Artisan Level 5</entry>
+	  <entry>Expert Artisan Level 6</entry>
+	  <entry>Expert Artisan Level 7</entry>
+	  <entry>Expert Artisan Level 8</entry>
+	  <entry>Expert Artisan Level 9</entry>
+	  <entry>Expert Artisan Level 10</entry>
+	  <entry>Expert Artisan Level 11</entry>
+	  <entry>Expert Artisan Level 12</entry>
+	  <entry>Expert Artisan Level 13</entry>
+	  <entry>Expert Artisan Level 14</entry>
+	  <entry>Expert Artisan Level 15</entry>
+	  <entry>Expert Artisan Level 16</entry>
+	  <entry>Expert Artisan Level 17</entry>
+	  <entry>Expert Artisan Level 18</entry>
+	  <entry>Expert Artisan Level 19</entry>
+	  <entry>Expert Artisan Level 20</entry>
+	  <entry>Fighter Captain Level 11</entry>
+	  <entry>Fighter Captain Level 12</entry>
+	  <entry>Fighter Captain Level 13</entry>
+	  <entry>Fighter Captain Level 14</entry>
+	  <entry>Fighter Captain Level 15</entry>
+	  <entry>Fighter Captain Level 16</entry>
+	  <entry>Fighter Captain Level 17</entry>
+	  <entry>Fighter Captain Level 18</entry>
+	  <entry>Fighter Captain Level 19</entry>
+	  <entry>Fighter Captain Level 20</entry>
+	  <entry>Fighter Leader Level 2</entry>
+	  <entry>Fighter Leader Level 3</entry>
+	  <entry>Fighter Leader Level 4</entry>
+	  <entry>Fighter Leader Level 5</entry>
+	  <entry>Fighter Leader Level 6</entry>
+	  <entry>Fighter Leader Level 7</entry>
+	  <entry>Fighter Leader Level 8</entry>
+	  <entry>Fighter Leader Level 9</entry>
+	  <entry>Fighter Leader Level 10</entry>
+	  <entry>Fighter Leader Level 11</entry>
+	  <entry>Fighter Leader Level 12</entry>
+	  <entry>Fighter Leader Level 13</entry>
+	  <entry>Fighter Leader Level 14</entry>
+	  <entry>Fighter Leader Level 15</entry>
+	  <entry>Fighter Leader Level 16</entry>
+	  <entry>Fighter Leader Level 17</entry>
+	  <entry>Fighter Leader Level 18</entry>
+	  <entry>Fighter Leader Level 19</entry>
+	  <entry>Fighter Leader Level 20</entry>
+	  <entry>Ghost Level 1</entry>
+	  <entry>Ghost Level 2</entry>
+	  <entry>Ghost Level 3</entry>
+	  <entry>Ghost Level 4</entry>
+	  <entry>Ghost Level 5</entry>
+	  <entry>Ghost Level 6</entry>
+	  <entry>Ghost Level 7</entry>
+	  <entry>Ghost Level 8</entry>
+	  <entry>Ghost Level 9</entry>
+	  <entry>Ghost Level 10</entry>
+	  <entry>Ghost Level 11</entry>
+	  <entry>Ghost Level 12</entry>
+	  <entry>Ghost Level 13</entry>
+	  <entry>Ghost Level 14</entry>
+	  <entry>Ghost Level 15</entry>
+	  <entry>Ghost Level 16</entry>
+	  <entry>Ghost Level 17</entry>
+	  <entry>Ghost Level 18</entry>
+	  <entry>Ghost Level 19</entry>
+	  <entry>Ghost Level 20</entry>
+	  <entry>Giant Cloud Leader</entry>
+	  <entry>Giant Fire Adept 1st To 2nd</entry>
+	  <entry>Giant Fire Adept 3rd To 5th</entry>
+	  <entry>Giant Fire Adept 6th To 7th</entry>
+	  <entry>Giant Fire Cleric 1st To 2nd</entry>
+	  <entry>Giant Fire Leader 6th To 7th</entry>
+	  <entry>Giant Fire Sorcerer 3rd To 5th</entry>
+	  <entry>Giant Frost Adept 1st To 2nd</entry>
+	  <entry>Giant Frost Adept 3rd To 5th</entry>
+	  <entry>Giant Frost Adept 6th To 7th</entry>
+	  <entry>Giant Frost Cleric 1st To 2nd</entry>
+	  <entry>Giant Frost Leader 6th To 7th</entry>
+	  <entry>Giant Frost Sorcerer 3rd To 5th</entry>
+	  <entry>Giant Frost Jarl</entry>
+	  <entry>Giant Storm Leader</entry>
+	  <entry>Githyanki Captain</entry>
+	  <entry>Githyanki Fighter</entry>
+	  <entry>Githyanki Lieutenant</entry>
+	  <entry>Githyanki Sergeant</entry>
+	  <entry>Githyanki Supreme Leader</entry>
+	  <entry>Githzerai Master</entry>
+	  <entry>Githzerai Mentor</entry>
+	  <entry>Githzerai Sensei</entry>
+	  <entry>Githzerai Student</entry>
+	  <entry>Githzerai Teacher</entry>
+	  <entry>Gnoll Leader 4th To 6th</entry>
+	  <entry>Gnoll Leader 6th To 8th</entry>
+	  <entry>Gnoll Lieutenant</entry>
+	  <entry>Gnoll Sergeant</entry>
+	  <entry>Gnome Forest Warrior</entry>
+	  <entry>Gnome Forest Captain</entry>
+	  <entry>Gnome Forest Leader</entry>
+	  <entry>Gnome Forest Lieutenant 3rd</entry>
+	  <entry>Gnome Forest Lieutenant 5th</entry>
+	  <entry>Gnome Forest Sergeant</entry>
+	  <entry>Gnome Rock Warrior</entry>
+	  <entry>Gnome Rock Captain</entry>
+	  <entry>Gnome Rock Leader</entry>
+	  <entry>Gnome Rock Lieutenant 3rd</entry>
+	  <entry>Gnome Rock Lieutenant 5th</entry>
+	  <entry>Gnome Rock Sergeant</entry>
+	  <entry>Goblin Warrior</entry>
+	  <entry>Goblin Leader 4th To 6th</entry>
+	  <entry>Goblin Leader 6th To 8th</entry>
+	  <entry>Goblin Lieutenant</entry>
+	  <entry>Goblin Sergeant</entry>
+	  <entry>Grimlock Leader</entry>
+	  <entry>Halfling Deep Warrior</entry>
+	  <entry>Halfling Deep Captain</entry>
+	  <entry>Halfling Deep Leader</entry>
+	  <entry>Halfling Deep Lieutenant</entry>
+	  <entry>Halfling Deep Sergeant</entry>
+	  <entry>Halfling Lightfoot Warrior</entry>
+	  <entry>Halfling Lightfoot Captain</entry>
+	  <entry>Halfling Lightfoot Leader</entry>
+	  <entry>Halfling Lightfoot Lieutenant</entry>
+	  <entry>Halfling Lightfoot Sergeant</entry>
+	  <entry>Halfling Tallfellow Warrior</entry>
+	  <entry>Halfling Tallfellow Captain</entry>
+	  <entry>Halfling Tallfellow Leader</entry>
+	  <entry>Halfling Tallfellow Lieutenant</entry>
+	  <entry>Halfling Tallfellow Sergeant</entry>
+	  <entry>Harpy Archer</entry>
+	  <entry>Hobgoblin Warrior</entry>
+	  <entry>Hobgoblin Leader 4th To 6th</entry>
+	  <entry>Hobgoblin Leader 6th To 8th</entry>
+	  <entry>Hobgoblin Lieutenant</entry>
+	  <entry>Hobgoblin Sergeant</entry>
+	  <entry>Hound Archon Hero</entry>
+	  <entry>Human Warrior</entry>
+	  <entry>Human Captain</entry>
+	  <entry>Human Leader</entry>
+	  <entry>Human Lieutenant</entry>
+	  <entry>Human Sergeant</entry>
+	  <entry>Kobold Warrior</entry>
+	  <entry>Kobold Leader 4th To 6th</entry>
+	  <entry>Kobold Leader 6th To 8th</entry>
+	  <entry>Kobold Lieutenant</entry>
+	  <entry>Kobold Sergeant</entry>
+	  <entry>Kuo Toa Fighter 10th</entry>
+	  <entry>Kuo Toa Fighter 8th</entry>
+	  <entry>Kuo Toa Monitor</entry>
+	  <entry>Kuo Toa Whip 10th</entry>
+	  <entry>Kuo Toa Whip 3rd</entry>
+	  <entry>Lich Level 11</entry>
+	  <entry>Lich Level 12</entry>
+	  <entry>Lich Level 13</entry>
+	  <entry>Lich Level 14</entry>
+	  <entry>Lich Level 15</entry>
+	  <entry>Lich Level 16</entry>
+	  <entry>Lich Level 17</entry>
+	  <entry>Lich Level 18</entry>
+	  <entry>Lich Level 19</entry>
+	  <entry>Lich Level 20</entry>
+	  <entry>Lizardfolk Leader 3rd To 6th</entry>
+	  <entry>Lizardfolk Leader 4th To 10th</entry>
+	  <entry>Lizardfolk Lieutenant</entry>
+	  <entry>Locathah Captain</entry>
+	  <entry>Locathah Leader</entry>
+	  <entry>Locathah Lieutenant</entry>
+	  <entry>Locathah Sergeant</entry>
+	  <entry>Locathah Warrior</entry>
+	  <entry>Merfolk Captain</entry>
+	  <entry>Merfolk Leader</entry>
+	  <entry>Merfolk Lieutenant 3rd</entry>
+	  <entry>Merfolk Lieutenant 5th</entry>
+	  <entry>Merfolk Sergeant</entry>
+	  <entry>Merfolk Warrior</entry>
+	  <entry>Mind Flayer Sorcerer</entry>
+	  <entry>Mummy Lord</entry>
 	  <entry>NPC Traveler Level 1</entry>
 	  <entry>NPC Traveler Level 2</entry>
 	  <entry>NPC Traveler Level 3</entry>
@@ -939,16 +1028,6 @@
 	  <entry>NPC Traveler Level 18</entry>
 	  <entry>NPC Traveler Level 19</entry>
 	  <entry>NPC Traveler Level 20</entry>
-	  <entry>Character War Hero Level 11</entry>
-	  <entry>Character War Hero Level 12</entry>
-	  <entry>Character War Hero Level 13</entry>
-	  <entry>Character War Hero Level 14</entry>
-	  <entry>Character War Hero Level 15</entry>
-	  <entry>Character War Hero Level 16</entry>
-	  <entry>Character War Hero Level 17</entry>
-	  <entry>Character War Hero Level 18</entry>
-	  <entry>Character War Hero Level 19</entry>
-	  <entry>Character War Hero Level 20</entry>
 	  <entry>NPC Level 1</entry>
 	  <entry>NPC Level 2</entry>
 	  <entry>NPC Level 3</entry>
@@ -969,6 +1048,176 @@
 	  <entry>NPC Level 18</entry>
 	  <entry>NPC Level 19</entry>
 	  <entry>NPC Level 20</entry>
+	  <entry>Ogre Barbarian</entry>
+	  <entry>Ogre Merrow Barbarian</entry>
+	  <entry>Orc Warrior</entry>
+	  <entry>Orc Captain</entry>
+	  <entry>Orc Leader</entry>
+	  <entry>Orc Lieutenant</entry>
+	  <entry>Orc Sergeant</entry>
+	  <entry>Orc Half Warrior</entry>
+	  <entry>Orc Half Captain</entry>
+	  <entry>Orc Half Leader</entry>
+	  <entry>Orc Half Lieutenant</entry>
+	  <entry>Orc Half Sergeant</entry>
+	  <entry>Paladin Crusader Level 1</entry>
+	  <entry>Paladin Crusader Level 2</entry>
+	  <entry>Paladin Crusader Level 3</entry>
+	  <entry>Paladin Crusader Level 4</entry>
+	  <entry>Paladin Crusader Level 5</entry>
+	  <entry>Paladin Crusader Level 6</entry>
+	  <entry>Paladin Crusader Level 7</entry>
+	  <entry>Paladin Crusader Level 8</entry>
+	  <entry>Paladin Crusader Level 9</entry>
+	  <entry>Paladin Crusader Level 10</entry>
+	  <entry>Paladin Crusader Level 11</entry>
+	  <entry>Paladin Crusader Level 12</entry>
+	  <entry>Paladin Crusader Level 13</entry>
+	  <entry>Paladin Crusader Level 14</entry>
+	  <entry>Paladin Crusader Level 15</entry>
+	  <entry>Paladin Crusader Level 16</entry>
+	  <entry>Paladin Crusader Level 17</entry>
+	  <entry>Paladin Crusader Level 18</entry>
+	  <entry>Paladin Crusader Level 19</entry>
+	  <entry>Paladin Crusader Level 20</entry>
+	  <entry>Rogue Pickpocket Level 1</entry>
+	  <entry>Rogue Pickpocket Level 2</entry>
+	  <entry>Rogue Pickpocket Level 3</entry>
+	  <entry>Rogue Pickpocket Level 4</entry>
+	  <entry>Rogue Pickpocket Level 5</entry>
+	  <entry>Rogue Pickpocket Level 6</entry>
+	  <entry>Rogue Pickpocket Level 7</entry>
+	  <entry>Rogue Pickpocket Level 8</entry>
+	  <entry>Rogue Pickpocket Level 9</entry>
+	  <entry>Rogue Pickpocket Level 10</entry>
+	  <entry>Rogue Pickpocket Level 11</entry>
+	  <entry>Rogue Pickpocket Level 12</entry>
+	  <entry>Rogue Pickpocket Level 13</entry>
+	  <entry>Rogue Pickpocket Level 14</entry>
+	  <entry>Rogue Pickpocket Level 15</entry>
+	  <entry>Rogue Pickpocket Level 16</entry>
+	  <entry>Rogue Pickpocket Level 17</entry>
+	  <entry>Rogue Pickpocket Level 18</entry>
+	  <entry>Rogue Pickpocket Level 19</entry>
+	  <entry>Rogue Pickpocket Level 20</entry>
+	  <entry>Sahuagin Baron</entry>
+	  <entry>Sahuagin Chieftan</entry>
+	  <entry>Sahuagin Guard</entry>
+	  <entry>Sahuagin Lieutenant</entry>
+	  <entry>Sahuagin Priest</entry>
+	  <entry>Sahuagin Underpriest</entry>
+	  <entry>Scorpionfolk Cleric</entry>
+	  <entry>Scorpionfolk Ranger 3rd To 5th</entry>
+	  <entry>Scorpionfolk Ranger 6th To 8th</entry>
+	  <entry>Svirfneblin Warrior</entry>
+	  <entry>Svirfneblin Captain</entry>
+	  <entry>Svirfneblin Leader</entry>
+	  <entry>Svirfneblin Lieutenant 3rd</entry>
+	  <entry>Svirfneblin Lieutenant 5th</entry>
+	  <entry>Svirfneblin Sergeant</entry>
+	  <entry>Tiefling Warrior</entry>
+	  <entry>Troll Hunter</entry>
+	  <entry>Troll Scrag Hunter</entry>
+	  <entry>Vampire Level 1</entry>
+	  <entry>Vampire Level 2</entry>
+	  <entry>Vampire Level 3</entry>
+	  <entry>Vampire Level 4</entry>
+	  <entry>Vampire Level 5</entry>
+	  <entry>Vampire Level 6</entry>
+	  <entry>Vampire Level 7</entry>
+	  <entry>Vampire Level 8</entry>
+	  <entry>Vampire Level 9</entry>
+	  <entry>Vampire Level 10</entry>
+	  <entry>Vampire Level 11</entry>
+	  <entry>Vampire Level 12</entry>
+	  <entry>Vampire Level 13</entry>
+	  <entry>Vampire Level 14</entry>
+	  <entry>Vampire Level 15</entry>
+	  <entry>Vampire Level 16</entry>
+	  <entry>Vampire Level 17</entry>
+	  <entry>Vampire Level 18</entry>
+	  <entry>Vampire Level 19</entry>
+	  <entry>Vampire Level 20</entry>
+	  <entry>Warrior Bandit Level 1</entry>
+	  <entry>Warrior Bandit Level 10</entry>
+	  <entry>Warrior Bandit Level 11</entry>
+	  <entry>Warrior Bandit Level 12</entry>
+	  <entry>Warrior Bandit Level 13</entry>
+	  <entry>Warrior Bandit Level 14</entry>
+	  <entry>Warrior Bandit Level 15</entry>
+	  <entry>Warrior Bandit Level 16</entry>
+	  <entry>Warrior Bandit Level 17</entry>
+	  <entry>Warrior Bandit Level 18</entry>
+	  <entry>Warrior Bandit Level 19</entry>
+	  <entry>Warrior Bandit Level 20</entry>
+	  <entry>Warrior Bandit Level 2</entry>
+	  <entry>Warrior Bandit Level 3</entry>
+	  <entry>Warrior Bandit Level 4</entry>
+	  <entry>Warrior Bandit Level 5</entry>
+	  <entry>Warrior Bandit Level 6</entry>
+	  <entry>Warrior Bandit Level 7</entry>
+	  <entry>Warrior Bandit Level 8</entry>
+	  <entry>Warrior Bandit Level 9</entry>
+	  <entry>Warrior Lieutenant Level 6</entry>
+	  <entry>Warrior Lieutenant Level 7</entry>
+	  <entry>Warrior Lieutenant Level 8</entry>
+	  <entry>Warrior Lieutenant Level 9</entry>
+	  <entry>Warrior Lieutenant Level 10</entry>
+	  <entry>Warrior Lieutenant Level 11</entry>
+	  <entry>Warrior Lieutenant Level 12</entry>
+	  <entry>Warrior Lieutenant Level 13</entry>
+	  <entry>Warrior Lieutenant Level 14</entry>
+	  <entry>Warrior Lieutenant Level 15</entry>
+	  <entry>Warrior Guard Level 1</entry>
+	  <entry>Warrior Guard Level 10</entry>
+	  <entry>Warrior Guard Level 11</entry>
+	  <entry>Warrior Guard Level 12</entry>
+	  <entry>Warrior Guard Level 13</entry>
+	  <entry>Warrior Guard Level 14</entry>
+	  <entry>Warrior Guard Level 15</entry>
+	  <entry>Warrior Guard Level 16</entry>
+	  <entry>Warrior Guard Level 17</entry>
+	  <entry>Warrior Guard Level 18</entry>
+	  <entry>Warrior Guard Level 19</entry>
+	  <entry>Warrior Guard Level 20</entry>
+	  <entry>Warrior Guard Level 2</entry>
+	  <entry>Warrior Guard Level 3</entry>
+	  <entry>Warrior Guard Level 4</entry>
+	  <entry>Warrior Guard Level 5</entry>
+	  <entry>Warrior Guard Level 6</entry>
+	  <entry>Warrior Guard Level 7</entry>
+	  <entry>Warrior Guard Level 8</entry>
+	  <entry>Warrior Guard Level 9</entry>
+	  <entry>Warrior Leader Level 10</entry>
+	  <entry>Warrior Leader Level 11</entry>
+	  <entry>Warrior Leader Level 12</entry>
+	  <entry>Warrior Leader Level 13</entry>
+	  <entry>Warrior Leader Level 14</entry>
+	  <entry>Warrior Leader Level 15</entry>
+	  <entry>Warrior Leader Level 16</entry>
+	  <entry>Warrior Leader Level 17</entry>
+	  <entry>Warrior Leader Level 18</entry>
+	  <entry>Warrior Leader Level 19</entry>
+	  <entry>Warrior Leader Level 20</entry>
+	  <entry>Warrior Leader Level 2</entry>
+	  <entry>Warrior Leader Level 3</entry>
+	  <entry>Warrior Leader Level 4</entry>
+	  <entry>Warrior Leader Level 5</entry>
+	  <entry>Warrior Leader Level 6</entry>
+	  <entry>Warrior Leader Level 7</entry>
+	  <entry>Warrior Leader Level 8</entry>
+	  <entry>Warrior Leader Level 9</entry>
+	  <entry>Werewolf Lord</entry>
+	  <entry>Wizard Famous Researcher Level 11</entry>
+	  <entry>Wizard Famous Researcher Level 12</entry>
+	  <entry>Wizard Famous Researcher Level 13</entry>
+	  <entry>Wizard Famous Researcher Level 14</entry>
+	  <entry>Wizard Famous Researcher Level 15</entry>
+	  <entry>Wizard Famous Researcher Level 16</entry>
+	  <entry>Wizard Famous Researcher Level 17</entry>
+	  <entry>Wizard Famous Researcher Level 18</entry>
+	  <entry>Wizard Famous Researcher Level 19</entry>
+	  <entry>Wizard Famous Researcher Level 20</entry>
   </collection>
   <collection>
     <name>Construct</name>
