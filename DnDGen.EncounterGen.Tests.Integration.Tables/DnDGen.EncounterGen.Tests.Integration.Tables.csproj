@@ -5,7 +5,6 @@
     <OutputType>Library</OutputType>
     <RootNamespace>DnDGen.EncounterGen.Tests.Integration.Tables</RootNamespace>
     <AssemblyName>DnDGen.EncounterGen.Tests.Integration.Tables</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyTitle>DnDGen.EncounterGen.Tests.Integration.Tables</AssemblyTitle>
     <Product>DnDGen.EncounterGen.Tests.Integration.Tables</Product>
     <Copyright>Copyright ©  2015</Copyright>

@@ -5,7 +5,6 @@
     <OutputType>Library</OutputType>
     <RootNamespace>DnDGen.EncounterGen.Tests.Integration.IoC</RootNamespace>
     <AssemblyName>DnDGen.EncounterGen.Tests.Integration.IoC</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyTitle>DnDGen.EncounterGen.Tests.Integration.Bootstrap</AssemblyTitle>
     <Product>DnDGen.EncounterGen.Tests.Integration.Bootstrap</Product>
     <Copyright>Copyright ©  2015</Copyright>

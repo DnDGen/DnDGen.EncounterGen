@@ -22,7 +22,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             testedFilters = [];
             encounterGenerator = GetNewInstanceOf<IEncounterGenerator>();
             stopwatch = new Stopwatch();
-            encounterAsserter = new EncounterAsserter(dice);
+            encounterAsserter = GetNewInstanceOf<EncounterAsserter>();
         }
 
         [Test]

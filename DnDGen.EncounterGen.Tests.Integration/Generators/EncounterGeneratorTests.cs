@@ -1,6 +1,5 @@
 ﻿using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.RollGen;
 using NUnit.Framework;
 using System;
 using System.Diagnostics;
@@ -19,8 +18,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
         public void Setup()
         {
             encounterGenerator = GetNewInstanceOf<IEncounterGenerator>();
-            var dice = GetNewInstanceOf<Dice>();
-            encounterAsserter = new EncounterAsserter(dice);
+            encounterAsserter = GetNewInstanceOf<EncounterAsserter>();
             stopwatch = new Stopwatch();
         }
 

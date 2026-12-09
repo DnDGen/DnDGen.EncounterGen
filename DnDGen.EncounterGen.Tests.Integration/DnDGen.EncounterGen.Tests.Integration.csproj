@@ -5,7 +5,6 @@
     <OutputType>Library</OutputType>
     <RootNamespace>DnDGen.EncounterGen.Tests.Integration</RootNamespace>
     <AssemblyName>DnDGen.EncounterGen.Tests.Integration</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyTitle>DnDGen.EncounterGen.Tests.Integration.Common</AssemblyTitle>
     <Product>DnDGen.EncounterGen.Tests.Integration.Common</Product>
     <Copyright>Copyright ©  2015</Copyright>

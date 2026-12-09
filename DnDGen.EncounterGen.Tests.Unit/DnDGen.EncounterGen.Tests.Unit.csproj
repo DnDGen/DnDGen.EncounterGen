@@ -5,7 +5,6 @@
     <OutputType>Library</OutputType>
     <RootNamespace>DnDGen.EncounterGen.Tests.Unit</RootNamespace>
     <AssemblyName>DnDGen.EncounterGen.Tests.Unit</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyTitle>DnDGen.EncounterGen.Tests.Unit</AssemblyTitle>
     <Product>DnDGen.EncounterGen.Tests.Unit</Product>
     <Copyright>Copyright ©  2016</Copyright>

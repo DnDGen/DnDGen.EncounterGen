@@ -5,7 +5,6 @@
     <OutputType>Library</OutputType>
     <RootNamespace>DnDGen.EncounterGen.Tests.Integration.Stress</RootNamespace>
     <AssemblyName>DnDGen.EncounterGen.Tests.Integration.Stress</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyTitle>DnDGen.EncounterGen.Tests.Integration.Stress</AssemblyTitle>
     <Product>DnDGen.EncounterGen.Tests.Integration.Stress</Product>
     <Copyright>Copyright ©  2015</Copyright>

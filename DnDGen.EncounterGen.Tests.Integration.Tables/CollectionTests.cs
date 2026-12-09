@@ -16,24 +16,17 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
         internal CollectionMapper collectionMapper;
         internal ICollectionSelector collectionSelector;
         internal ICollectionDataSelector<TypeAndAmountDataSelection> encounterCreatureSelector;
+        private ICollectionDataSelector<CreatureDataSelection> groupCreatureDataSelector;
 
         protected Dictionary<string, IEnumerable<string>> table;
 
         //INFO: A group creature becomes its members, which carry the type, treasure, and character data
         protected IEnumerable<string> GetGroupCreatures()
         {
-            var creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
-            var creatureData = creatureDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CreatureData);
-            var groups = new List<string>();
-
-            foreach (var kvp in creatureData)
-            {
-                var data = kvp.Value.Single();
-                if (data.IsGroup)
-                    groups.Add(kvp.Key);
-            }
-
-            return groups;
+            var creatureData = groupCreatureDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CreatureData);
+            return creatureData
+                .Where(kvp => kvp.Value.Single().IsGroup)
+                .Select(kvp => kvp.Key);
         }
 
         [SetUp]
@@ -42,6 +35,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
             collectionMapper = GetNewInstanceOf<CollectionMapper>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
             encounterCreatureSelector = GetNewInstanceOf<ICollectionDataSelector<TypeAndAmountDataSelection>>();
+            groupCreatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
 
             table = collectionMapper.Map(Config.Name, tableName);
         }
