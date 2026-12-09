@@ -12,7 +12,11 @@ namespace DnDGen.EncounterGen.Selectors.Collections
     {
         public string SelectRandomEncounterFrom(EncounterSpecifications encounterSpecifications)
         {
-            var groups = new EncounterGroupReader(collectionSelector);
+            var groupNames = GetValidGroupNames(encounterSpecifications);
+            var weightingGroupNames = GetWeightingGroupNames(encounterSpecifications);
+            groupNames.AddRange(weightingGroupNames);
+
+            var groups = ReadGroups(groupNames);
             var validEncounters = GetValidEncounters(encounterSpecifications, groups);
 
             if (validEncounters.Count == 0)
@@ -24,22 +28,64 @@ namespace DnDGen.EncounterGen.Selectors.Collections
 
         public IEnumerable<string> SelectPossibleEncountersFrom(EncounterSpecifications encounterSpecifications)
         {
-            var groups = new EncounterGroupReader(collectionSelector);
+            var groupNames = GetValidGroupNames(encounterSpecifications);
+            var groups = ReadGroups(groupNames);
+
             return GetValidEncounters(encounterSpecifications, groups);
         }
 
-        private static HashSet<string> GetValidEncounters(EncounterSpecifications specifications, EncounterGroupReader groups)
+        //INFO: Each group is read once, then only combined from there
+        private Dictionary<string, HashSet<string>> ReadGroups(IEnumerable<string> groupNames)
+        {
+            var groups = new Dictionary<string, HashSet<string>>();
+
+            foreach (var groupName in groupNames.Distinct())
+            {
+                var encounters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterGroups, groupName);
+                groups[groupName] = [.. encounters];
+            }
+
+            return groups;
+        }
+
+        private static List<string> GetValidGroupNames(EncounterSpecifications specifications)
+        {
+            var groupNames = GetSourceGroups(specifications);
+            groupNames.AddRange(specifications.CreatureTypeFilters);
+
+            if (specifications.Environment == EnvironmentConstants.Civilized)
+                groupNames.Add(GroupConstants.Wilderness);
+
+            var timeOfDay = GetTimeOfDay(specifications);
+            groupNames.Add(timeOfDay);
+
+            return groupNames;
+        }
+
+        private static IEnumerable<string> GetWeightingGroupNames(EncounterSpecifications specifications) =>
+        [
+            GroupConstants.Extraplanar,
+            EnvironmentConstants.Aquatic,
+            specifications.Temperature + EnvironmentConstants.Aquatic,
+            EnvironmentConstants.Underground,
+            EnvironmentConstants.Underground + EnvironmentConstants.Aquatic,
+            EncounterCreatureConstants.Types.Undead,
+            GroupConstants.Character,
+            EnvironmentConstants.Any,
+            EnvironmentConstants.Land,
+        ];
+
+        private HashSet<string> GetValidEncounters(EncounterSpecifications specifications, Dictionary<string, HashSet<string>> groups)
         {
             var sources = GetSourceGroups(specifications);
             var encounters = new HashSet<string>();
 
             foreach (var source in sources)
             {
-                var sourceEncounters = groups.Read(source);
-                encounters.UnionWith(sourceEncounters);
+                encounters.UnionWith(groups[source]);
             }
 
-            var levelEncounters = groups.ReadLevel(specifications.Level);
+            var levelEncounters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageEncounterLevels, specifications.Level.ToString());
             encounters.IntersectWith(levelEncounters);
 
             if (specifications.CreatureTypeFilters.Any())
@@ -48,8 +94,7 @@ namespace DnDGen.EncounterGen.Selectors.Collections
 
                 foreach (var filter in specifications.CreatureTypeFilters)
                 {
-                    var encountersOfFilter = groups.Read(filter);
-                    filterEncounters.UnionWith(encountersOfFilter);
+                    filterEncounters.UnionWith(groups[filter]);
                 }
 
                 encounters.IntersectWith(filterEncounters);
@@ -57,19 +102,17 @@ namespace DnDGen.EncounterGen.Selectors.Collections
 
             if (specifications.Environment == EnvironmentConstants.Civilized)
             {
-                var wilderness = groups.Read(GroupConstants.Wilderness);
-                encounters.ExceptWith(wilderness);
+                encounters.ExceptWith(groups[GroupConstants.Wilderness]);
             }
 
             var timeOfDay = GetTimeOfDay(specifications);
-            var timeOfDayEncounters = groups.Read(timeOfDay);
-            encounters.IntersectWith(timeOfDayEncounters);
+            encounters.IntersectWith(groups[timeOfDay]);
 
             return encounters;
         }
 
         //INFO: The encounter groups an environment draws from
-        private static IEnumerable<string> GetSourceGroups(EncounterSpecifications specifications)
+        private static List<string> GetSourceGroups(EncounterSpecifications specifications)
         {
             var sources = new List<string>
             {
@@ -104,17 +147,17 @@ namespace DnDGen.EncounterGen.Selectors.Collections
         private static (HashSet<string> Common, HashSet<string> Uncommon, HashSet<string> Rare) WeighEncounters(
             HashSet<string> validEncounters,
             EncounterSpecifications specifications,
-            EncounterGroupReader groups)
+            Dictionary<string, HashSet<string>> groups)
         {
-            var extraplanar = groups.Read(GroupConstants.Extraplanar);
-            var aquatic = groups.Read(EnvironmentConstants.Aquatic);
-            var temperatureAquatic = groups.Read(specifications.Temperature + EnvironmentConstants.Aquatic);
-            var underground = groups.Read(EnvironmentConstants.Underground);
-            var undergroundAquatic = groups.Read(EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
-            var undead = groups.Read(EncounterCreatureConstants.Types.Undead);
-            var characters = groups.Read(GroupConstants.Character);
-            var anywhere = groups.Read(EnvironmentConstants.Any);
-            var land = groups.Read(EnvironmentConstants.Land);
+            var extraplanar = groups[GroupConstants.Extraplanar];
+            var aquatic = groups[EnvironmentConstants.Aquatic];
+            var temperatureAquatic = groups[specifications.Temperature + EnvironmentConstants.Aquatic];
+            var underground = groups[EnvironmentConstants.Underground];
+            var undergroundAquatic = groups[EnvironmentConstants.Underground + EnvironmentConstants.Aquatic];
+            var undead = groups[EncounterCreatureConstants.Types.Undead];
+            var characters = groups[GroupConstants.Character];
+            var anywhere = groups[EnvironmentConstants.Any];
+            var land = groups[EnvironmentConstants.Land];
             var isCivilized = specifications.Environment == EnvironmentConstants.Civilized;
 
             var onlyAquatic = new HashSet<string>(aquatic);
@@ -179,35 +222,5 @@ namespace DnDGen.EncounterGen.Selectors.Collections
         private static bool ShouldGetAquatic(EncounterSpecifications specifications) =>
             specifications.Environment == EnvironmentConstants.Aquatic || specifications.AllowAquatic;
 
-        //INFO: Reads each group once per selection
-        private class EncounterGroupReader(ICollectionSelector collectionSelector)
-        {
-            private readonly Dictionary<string, HashSet<string>> encounterGroups = [];
-            private readonly Dictionary<int, HashSet<string>> levelGroups = [];
-
-            public HashSet<string> Read(string encounterGroup)
-            {
-                if (!encounterGroups.TryGetValue(encounterGroup, out var encounters))
-                {
-                    var selected = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterGroups, encounterGroup);
-                    encounters = [.. selected];
-                    encounterGroups[encounterGroup] = encounters;
-                }
-
-                return encounters;
-            }
-
-            public HashSet<string> ReadLevel(int level)
-            {
-                if (!levelGroups.TryGetValue(level, out var encounters))
-                {
-                    var selected = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageEncounterLevels, level.ToString());
-                    encounters = [.. selected];
-                    levelGroups[level] = encounters;
-                }
-
-                return encounters;
-            }
-        }
     }
 }
