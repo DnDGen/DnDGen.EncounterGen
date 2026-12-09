@@ -4,19 +4,19 @@
   <collection>
     <name></name>
   </collection>
-	<collection>
-		<name>Mephit</name>
-		<entry>Mephit Air</entry>
-		<entry>Mephit Dust</entry>
-		<entry>Mephit Earth</entry>
-		<entry>Mephit Fire</entry>
-		<entry>Mephit Ice</entry>
-		<entry>Mephit Magma</entry>
-		<entry>Mephit Ooze</entry>
-		<entry>Mephit Salt</entry>
-		<entry>Mephit Steam</entry>
-		<entry>Mephit Water</entry>
-	</collection>
+  <collection>
+    <name>Mephit CR 3</name>
+    <entry>Mephit Air</entry>
+    <entry>Mephit Dust</entry>
+    <entry>Mephit Earth</entry>
+    <entry>Mephit Fire</entry>
+    <entry>Mephit Ice</entry>
+    <entry>Mephit Magma</entry>
+    <entry>Mephit Ooze</entry>
+    <entry>Mephit Salt</entry>
+    <entry>Mephit Steam</entry>
+    <entry>Mephit Water</entry>
+  </collection>
   <collection>
     <name>Aberration</name>
 	  <entry>Aboleth</entry>
@@ -1241,1560 +1241,1272 @@
     <entry>Shield Guardian</entry>
   </collection>
   <collection>
-    <name>Dominated creature</name>
-	  <entry>Badger Celestial</entry>
-	  <entry>Dog Celestial</entry>
-	  <entry>Fire Beetle Giant Celestial</entry>
-	  <entry>Monkey Celestial</entry>
-	  <entry>Owl Celestial</entry>
-	  <entry>Porpoise Celestial</entry>
-	  <entry>Centipede Monstrous Fiendish Medium</entry>
-	  <entry>Centipede Monstrous Fiendish Large</entry>
-	  <entry>Centipede Monstrous Fiendish Huge</entry>
-	  <entry>Centipede Monstrous Fiendish Gargantuan</entry>
-	  <entry>Centipede Monstrous Fiendish Colossal</entry>
-	  <entry>Elf Aquatic Captain</entry>
-	  <entry>Elf Aquatic Leader</entry>
-	  <entry>Elf Aquatic Lieutenant</entry>
-	  <entry>Elf Aquatic Sergeant</entry>
-	  <entry>Elf Aquatic Warrior</entry>
-	  <entry>Elf Aquatic Noncombatant</entry>
-	  <entry>Aasimar Warrior</entry>
-	  <entry>Aboleth</entry>
-	  <entry>Aboleth Mage</entry>
-	  <entry>Athach</entry>
-	  <entry>Beholder</entry>
-	  <entry>Carrion Crawler</entry>
-	  <entry>Choker</entry>
-	  <entry>Chuul</entry>
-	  <entry>Cloaker</entry>
-	  <entry>Delver</entry>
-	  <entry>Destrachan</entry>
-	  <entry>Drider</entry>
-	  <entry>Ethereal Filcher</entry>
-	  <entry>Ettercap</entry>
-	  <entry>Gibbering Mouther</entry>
-	  <entry>Grick</entry>
-	  <entry>Mimic</entry>
-	  <entry>Mind Flayer</entry>
-	  <entry>Mind Flayer Sorcerer</entry>
-	  <entry>Naga Dark</entry>
-	  <entry>Naga Guardian</entry>
-	  <entry>Naga Spirit</entry>
-	  <entry>Naga Water</entry>
-	  <entry>Otyugh</entry>
-	  <entry>Phasm</entry>
-	  <entry>Rust Monster</entry>
-	  <entry>Skum</entry>
-	  <entry>Umber Hulk</entry>
-	  <entry>Umber Hulk Truly Horrid</entry>
-	  <entry>Will O Wisp</entry>
-    <entry>Achaierai</entry>
-	  <entry>Astral Deva</entry>
-	  <entry>Planetar</entry>
-	  <entry>Solar</entry>
-	  <entry>Ape</entry>
-	  <entry>Ape Dire</entry>
-	  <entry>Baboon</entry>
-	  <entry>Badger</entry>
-	  <entry>Badger Dire</entry>
-	  <entry>Bat</entry>
-	  <entry>Bat Dire</entry>
-	  <entry>Bear Black</entry>
-	  <entry>Bear Brown</entry>
-	  <entry>Bear Dire</entry>
-	  <entry>Bear Polar</entry>
-	  <entry>Bison</entry>
-	  <entry>Boar</entry>
-	  <entry>Boar Dire</entry>
-	  <entry>Camel</entry>
-	  <entry>Cat</entry>
-	  <entry>Cheetah</entry>
-	  <entry>Snake Constrictor</entry>
-	  <entry>Snake Constrictor Giant</entry>
-	  <entry>Crocodile</entry>
-	  <entry>Crocodile Giant</entry>
-	  <entry>Deinonychus</entry>
-	  <entry>Elasmosaurus</entry>
-	  <entry>Megaraptor</entry>
-	  <entry>Triceratops</entry>
-	  <entry>Tyrannosaurus</entry>
-	  <entry>Dog</entry>
-	  <entry>Dog Riding</entry>
-	  <entry>Donkey</entry>
-	  <entry>Eagle</entry>
-	  <entry>Elephant</entry>
-	  <entry>Hawk</entry>
-	  <entry>Horse Heavy</entry>
-	  <entry>Horse Heavy War</entry>
-	  <entry>Horse Light</entry>
-	  <entry>Horse Light War</entry>
-	  <entry>Hyena</entry>
-	  <entry>Leopard</entry>
-	  <entry>Lion</entry>
-	  <entry>Lion Dire</entry>
-	  <entry>Livestock Noncombatant</entry>
-	  <entry>Lizard</entry>
-	  <entry>Manta Ray</entry>
-	  <entry>Lizard Monitor</entry>
-	  <entry>Monkey</entry>
-	  <entry>Mule</entry>
-	  <entry>Octopus</entry>
-	  <entry>Octopus Giant</entry>
-	  <entry>Owl</entry>
-	  <entry>Pony</entry>
-	  <entry>Pony War</entry>
-	  <entry>Porpoise</entry>
-	  <entry>Rat</entry>
-	  <entry>Rat Dire</entry>
-	  <entry>Raven</entry>
-	  <entry>Rhinoceras</entry>
-	  <entry>Roc</entry>
-	  <entry>Shark Dire</entry>
-	  <entry>Shark Medium</entry>
-	  <entry>Shark Large</entry>
-	  <entry>Shark Huge</entry>
-	  <entry>Squid</entry>
-	  <entry>Squid Giant</entry>
-	  <entry>Tiger</entry>
-	  <entry>Tiger Dire</entry>
-	  <entry>Toad</entry>
-	  <entry>Snake Viper Huge</entry>
-	  <entry>Snake Viper Large</entry>
-	  <entry>Snake Viper Medium</entry>
-	  <entry>Snake Viper Small</entry>
-	  <entry>Snake Viper Tiny</entry>
-	  <entry>Weasel</entry>
-	  <entry>Weasel Dire</entry>
-	  <entry>Whale Baleen</entry>
-	  <entry>Whale Cachalot</entry>
-	  <entry>Whale Orca</entry>
-	  <entry>Wolf</entry>
-	  <entry>Wolf Dire</entry>
-	  <entry>Wolverine</entry>
-	  <entry>Wolverine Dire</entry>
-	  <entry>Hound Archon</entry>
-	  <entry>Hound Archon Hero</entry>
-	  <entry>Lantern Archon</entry>
-	  <entry>Trumpet Archon</entry>
-	  <entry>Arrowhawk Juvenile</entry>
-	  <entry>Arrowhawk Adult</entry>
-	  <entry>Arrowhawk Elder</entry>
-    <entry>Avoral</entry>
-	  <entry>Azer</entry>
-	  <entry>Azer Captain</entry>
-	  <entry>Azer Leader</entry>
-	  <entry>Azer Lieutenant</entry>
-	  <entry>Azer Sergeant</entry>
-	  <entry>Azer Noncombatant</entry>
-    <entry>Babau</entry>
-    <entry>Balor</entry>
-	  <entry>Barghest</entry>
-	  <entry>Barghest Greater</entry>
-    <entry>Basilisk Abyssal Greater</entry>
-    <entry>Bebilith</entry>
-    <entry>Bralani</entry>
-    <entry>Chaos Beast</entry>
-    <entry>Couatl</entry>
-	  <entry>Barbed Devil Hamatula</entry>
-	  <entry>Bearded Devil Barbazu</entry>
-	  <entry>Bone Devil Osyluth</entry>
-	  <entry>Chain Devil Kyton</entry>
-	  <entry>Erinyes</entry>
-	  <entry>Hellcat Bezekira</entry>
-	  <entry>Horned Devil Cornugon</entry>
-	  <entry>Ice Devil Gelugon</entry>
-	  <entry>Imp</entry>
-	  <entry>Lemure</entry>
-	  <entry>Pit Fiend</entry>
-	  <entry>Dragon Black Wyrmling</entry>
-	  <entry>Dragon Black Very Young</entry>
-	  <entry>Dragon Black Young</entry>
-	  <entry>Dragon Black Juvenile</entry>
-	  <entry>Dragon Black Young Adult</entry>
-	  <entry>Dragon Black Adult</entry>
-	  <entry>Dragon Black Mature Adult</entry>
-	  <entry>Dragon Black Old</entry>
-	  <entry>Dragon Black Very Old</entry>
-	  <entry>Dragon Black Ancient</entry>
-	  <entry>Dragon Black Wyrm</entry>
-	  <entry>Dragon Black Great Wyrm</entry>
-	  <entry>Dragon Blue Wyrmling</entry>
-	  <entry>Dragon Blue Very Young</entry>
-	  <entry>Dragon Blue Young</entry>
-	  <entry>Dragon Blue Juvenile</entry>
-	  <entry>Dragon Blue Young Adult</entry>
-	  <entry>Dragon Blue Adult</entry>
-	  <entry>Dragon Blue Mature Adult</entry>
-	  <entry>Dragon Blue Old</entry>
-	  <entry>Dragon Blue Very Old</entry>
-	  <entry>Dragon Blue Ancient</entry>
-	  <entry>Dragon Blue Wyrm</entry>
-	  <entry>Dragon Blue Great Wyrm</entry>
-	  <entry>Dragon Brass Wyrmling</entry>
-	  <entry>Dragon Brass Very Young</entry>
-	  <entry>Dragon Brass Young</entry>
-	  <entry>Dragon Brass Juvenile</entry>
-	  <entry>Dragon Brass Young Adult</entry>
-	  <entry>Dragon Brass Adult</entry>
-	  <entry>Dragon Brass Mature Adult</entry>
-	  <entry>Dragon Brass Old</entry>
-	  <entry>Dragon Brass Very Old</entry>
-	  <entry>Dragon Brass Ancient</entry>
-	  <entry>Dragon Brass Wyrm</entry>
-	  <entry>Dragon Brass Great Wyrm</entry>
-	  <entry>Dragon Bronze Wyrmling</entry>
-	  <entry>Dragon Bronze Very Young</entry>
-	  <entry>Dragon Bronze Young</entry>
-	  <entry>Dragon Bronze Juvenile</entry>
-	  <entry>Dragon Bronze Young Adult</entry>
-	  <entry>Dragon Bronze Adult</entry>
-	  <entry>Dragon Bronze Mature Adult</entry>
-	  <entry>Dragon Bronze Old</entry>
-	  <entry>Dragon Bronze Very Old</entry>
-	  <entry>Dragon Bronze Ancient</entry>
-	  <entry>Dragon Bronze Wyrm</entry>
-	  <entry>Dragon Bronze Great Wyrm</entry>
-	  <entry>Dragon Copper Wyrmling</entry>
-	  <entry>Dragon Copper Very Young</entry>
-	  <entry>Dragon Copper Young</entry>
-	  <entry>Dragon Copper Juvenile</entry>
-	  <entry>Dragon Copper Young Adult</entry>
-	  <entry>Dragon Copper Adult</entry>
-	  <entry>Dragon Copper Mature Adult</entry>
-	  <entry>Dragon Copper Old</entry>
-	  <entry>Dragon Copper Very Old</entry>
-	  <entry>Dragon Copper Ancient</entry>
-	  <entry>Dragon Copper Wyrm</entry>
-	  <entry>Dragon Copper Great Wyrm</entry>
-	  <entry>Dragon Turtle</entry>
-	  <entry>Dragon Gold Wyrmling</entry>
-	  <entry>Dragon Gold Very Young</entry>
-	  <entry>Dragon Gold Young</entry>
-	  <entry>Dragon Gold Juvenile</entry>
-	  <entry>Dragon Gold Young Adult</entry>
-	  <entry>Dragon Gold Adult</entry>
-	  <entry>Dragon Gold Mature Adult</entry>
-	  <entry>Dragon Gold Old</entry>
-	  <entry>Dragon Gold Very Old</entry>
-	  <entry>Dragon Gold Ancient</entry>
-	  <entry>Dragon Gold Wyrm</entry>
-	  <entry>Dragon Gold Great Wyrm</entry>
-	  <entry>Dragon Green Wyrmling</entry>
-	  <entry>Dragon Green Very Young</entry>
-	  <entry>Dragon Green Young</entry>
-	  <entry>Dragon Green Juvenile</entry>
-	  <entry>Dragon Green Young Adult</entry>
-	  <entry>Dragon Green Adult</entry>
-	  <entry>Dragon Green Mature Adult</entry>
-	  <entry>Dragon Green Old</entry>
-	  <entry>Dragon Green Very Old</entry>
-	  <entry>Dragon Green Ancient</entry>
-	  <entry>Dragon Green Wyrm</entry>
-	  <entry>Dragon Green Great Wyrm</entry>
-	  <entry>Dragon Red Wyrmling</entry>
-	  <entry>Dragon Red Very Young</entry>
-	  <entry>Dragon Red Young</entry>
-	  <entry>Dragon Red Juvenile</entry>
-	  <entry>Dragon Red Young Adult</entry>
-	  <entry>Dragon Red Adult</entry>
-	  <entry>Dragon Red Mature Adult</entry>
-	  <entry>Dragon Red Old</entry>
-	  <entry>Dragon Red Very Old</entry>
-	  <entry>Dragon Red Ancient</entry>
-	  <entry>Dragon Red Wyrm</entry>
-	  <entry>Dragon Red Great Wyrm</entry>
-	  <entry>Dragon Silver Wyrmling</entry>
-	  <entry>Dragon Silver Very Young</entry>
-	  <entry>Dragon Silver Young</entry>
-	  <entry>Dragon Silver Juvenile</entry>
-	  <entry>Dragon Silver Young Adult</entry>
-	  <entry>Dragon Silver Adult</entry>
-	  <entry>Dragon Silver Mature Adult</entry>
-	  <entry>Dragon Silver Old</entry>
-	  <entry>Dragon Silver Very Old</entry>
-	  <entry>Dragon Silver Ancient</entry>
-	  <entry>Dragon Silver Wyrm</entry>
-	  <entry>Dragon Silver Great Wyrm</entry>
-	  <entry>Pseudodragon</entry>
-	  <entry>Dragon White Wyrmling</entry>
-	  <entry>Dragon White Very Young</entry>
-	  <entry>Dragon White Young</entry>
-	  <entry>Dragon White Juvenile</entry>
-	  <entry>Dragon White Young Adult</entry>
-	  <entry>Dragon White Adult</entry>
-	  <entry>Dragon White Mature Adult</entry>
-	  <entry>Dragon White Old</entry>
-	  <entry>Dragon White Very Old</entry>
-	  <entry>Dragon White Ancient</entry>
-	  <entry>Dragon White Wyrm</entry>
-	  <entry>Dragon White Great Wyrm</entry>
-	  <entry>Wyvern</entry>
-	  <entry>Lammasu Golden Protector</entry>
+    <name>Dominated Creature CR 1</name>
+    <entry>Adept Doctor Level 2</entry>
+    <entry>Adept Fortuneteller Level 2</entry>
+    <entry>Adept Missionary Level 2</entry>
+    <entry>Adept Street Performer Level 2</entry>
+    <entry>Aristocrat Business Person Level 2</entry>
+    <entry>Aristocrat Gentry Level 2</entry>
+    <entry>Aristocrat Politician Level 2</entry>
+    <entry>Bard Leader Level 1</entry>
+    <entry>Camel</entry>
+    <entry>Centipede Monstrous Fiendish Large</entry>
+    <entry>Character Adventurer Level 1</entry>
+    <entry>Character Animal Trainer Level 1</entry>
+    <entry>Character Doctor Level 1</entry>
+    <entry>Character Contract Killer Level 1</entry>
+    <entry>Character Hunter Level 2</entry>
+    <entry>Character Merchant Level 2</entry>
+    <entry>Character Minstrel Level 2</entry>
+    <entry>Character Missionary Level 1</entry>
+    <entry>Character Scholar Level 1</entry>
+    <entry>Character Sellsword Level 1</entry>
+    <entry>Character Street Performer Level 1</entry>
+    <entry>Character Student Level 2</entry>
+    <entry>Commoner Beggar Level 2</entry>
+    <entry>Commoner Construction Worker Level 2</entry>
+    <entry>Commoner Farmer Level 2</entry>
+    <entry>Commoner Herder Level 2</entry>
+    <entry>Commoner Pilgrim Level 2</entry>
+    <entry>Commoner Protestor Level 2</entry>
+    <entry>Commoner Servant Level 2</entry>
+    <entry>Darkmantle</entry>
+    <entry>Dog Riding</entry>
+    <entry>Drow Warrior</entry>
+    <entry>Duergar Warrior</entry>
+    <entry>Elemental Air Small</entry>
+    <entry>Elemental Earth Small</entry>
+    <entry>Elemental Fire Small</entry>
+    <entry>Elemental Water Small</entry>
+    <entry>Expert Adviser Level 2</entry>
+    <entry>Expert Architect Level 2</entry>
+    <entry>Expert Artisan Level 2</entry>
+    <entry>Gnoll</entry>
+    <entry>Goblin Sergeant</entry>
+    <entry>Grig</entry>
+    <entry>Grimlock</entry>
+    <entry>Horse Heavy</entry>
+    <entry>Horse Light</entry>
+    <entry>Horse Light War</entry>
+    <entry>Hyena</entry>
+    <entry>Kobold Lieutenant</entry>
+    <entry>Krenshar</entry>
+    <entry>Lemure</entry>
+    <entry>Lizardfolk</entry>
+    <entry>Manta Ray</entry>
+    <entry>Mule</entry>
+    <entry>Nixie</entry>
+    <entry>NPC Traveler Level 2</entry>
+    <entry>NPC Level 2</entry>
+    <entry>Octopus</entry>
+    <entry>Paladin Crusader Level 1</entry>
+    <entry>Pseudodragon</entry>
+    <entry>Rogue Pickpocket Level 1</entry>
+    <entry>Shark Medium</entry>
+    <entry>Snake Viper Medium</entry>
+    <entry>Squid</entry>
+    <entry>Svirfneblin Warrior</entry>
+    <entry>Troglodyte</entry>
+    <entry>Warrior Bandit Level 2</entry>
+    <entry>Warrior Guard Level 2</entry>
+    <entry>Warrior Leader Level 2</entry>
+    <entry>Wolf</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 2</name>
+    <entry>Adept Doctor Level 3</entry>
+    <entry>Adept Fortuneteller Level 3</entry>
+    <entry>Adept Missionary Level 3</entry>
+    <entry>Adept Street Performer Level 3</entry>
+    <entry>Ape</entry>
+    <entry>Aristocrat Business Person Level 3</entry>
+    <entry>Aristocrat Gentry Level 3</entry>
+    <entry>Aristocrat Politician Level 3</entry>
+    <entry>Azer</entry>
+    <entry>Badger Dire</entry>
+    <entry>Bard Leader Level 2</entry>
+    <entry>Bat Dire</entry>
+    <entry>Bear Black</entry>
+    <entry>Bison</entry>
+    <entry>Blink Dog</entry>
+    <entry>Boar</entry>
+    <entry>Bugbear</entry>
+    <entry>Character Adventurer Level 2</entry>
+    <entry>Character Animal Trainer Level 2</entry>
+    <entry>Character Doctor Level 2</entry>
+    <entry>Character Contract Killer Level 2</entry>
+    <entry>Character Hunter Level 3</entry>
+    <entry>Character Merchant Level 3</entry>
+    <entry>Character Minstrel Level 3</entry>
+    <entry>Character Missionary Level 2</entry>
+    <entry>Character Scholar Level 2</entry>
+    <entry>Character Sellsword Level 2</entry>
+    <entry>Character Street Performer Level 2</entry>
+    <entry>Character Student Level 3</entry>
+    <entry>Cheetah</entry>
+    <entry>Choker</entry>
+    <entry>Commoner Beggar Level 3</entry>
+    <entry>Commoner Construction Worker Level 3</entry>
+    <entry>Commoner Farmer Level 3</entry>
+    <entry>Commoner Herder Level 3</entry>
+    <entry>Commoner Pilgrim Level 3</entry>
+    <entry>Commoner Protestor Level 3</entry>
+    <entry>Commoner Servant Level 3</entry>
+    <entry>Crocodile</entry>
+    <entry>Dragon White Wyrmling</entry>
     <entry>Dretch</entry>
-	  <entry>Belker</entry>
-	  <entry>Elemental Air Elder</entry>
-	  <entry>Elemental Air Greater</entry>
-	  <entry>Elemental Air Huge</entry>
-	  <entry>Elemental Air Large</entry>
-	  <entry>Elemental Air Medium</entry>
-	  <entry>Elemental Air Small</entry>
-	  <entry>Elemental Earth Elder</entry>
-	  <entry>Elemental Earth Greater</entry>
-	  <entry>Elemental Earth Huge</entry>
-	  <entry>Elemental Earth Large</entry>
-	  <entry>Elemental Earth Medium</entry>
-	  <entry>Elemental Earth Small</entry>
-	  <entry>Elemental Fire Elder</entry>
-	  <entry>Elemental Fire Greater</entry>
-	  <entry>Elemental Fire Huge</entry>
-	  <entry>Elemental Fire Large</entry>
-	  <entry>Elemental Fire Medium</entry>
-	  <entry>Elemental Fire Small</entry>
-	  <entry>Elemental Water Elder</entry>
-	  <entry>Elemental Water Greater</entry>
-	  <entry>Elemental Water Huge</entry>
-	  <entry>Elemental Water Large</entry>
-	  <entry>Elemental Water Medium</entry>
-	  <entry>Elemental Water Small</entry>
-	  <entry>Invisible Stalker</entry>
-	  <entry>Magmin</entry>
-	  <entry>Thoqqua</entry>
-	  <entry>Dryad</entry>
-	  <entry>Nymph</entry>
-	  <entry>Satyr</entry>
-	  <entry>Satyr With Pipes</entry>
-	  <entry>Grig</entry>
-	  <entry>Nixie</entry>
-	  <entry>Pixie</entry>
-	  <entry>Pixie With Irresistable Dance</entry>
-	  <entry>Rat Dire Fiendish</entry>
-	  <entry>Raven Fiendish</entry>
-	  <entry>Formian Myrmarch</entry>
-	  <entry>Formian Queen</entry>
-	  <entry>Formian Taskmaster</entry>
-	  <entry>Formian Warrior</entry>
-	  <entry>Formian Worker</entry>
-	  <entry>Djinni</entry>
-	  <entry>Djinni Noble</entry>
-	  <entry>Efreeti</entry>
-	  <entry>Janni</entry>
-    <entry>Ghaele</entry>
-	  <entry>Ettin</entry>
-	  <entry>Giant Cloud</entry>
-	  <entry>Giant Cloud Noncombatant</entry>
-	  <entry>Giant Cloud Leader</entry>
-	  <entry>Giant Fire</entry>
-	  <entry>Giant Fire Noncombatant</entry>
-	  <entry>Giant Fire Adept 1st To 2nd</entry>
-	  <entry>Giant Fire Adept 3rd To 5th</entry>
-	  <entry>Giant Fire Adept 6th To 7th</entry>
-	  <entry>Giant Fire Cleric 1st To 2nd</entry>
-	  <entry>Giant Fire Sorcerer 3rd To 5th</entry>
-	  <entry>Giant Fire Leader 6th To 7th</entry>
-	  <entry>Giant Frost</entry>
-	  <entry>Giant Frost Noncombatant</entry>
-	  <entry>Giant Frost Adept 1st To 2nd</entry>
-	  <entry>Giant Frost Adept 3rd To 5th</entry>
-	  <entry>Giant Frost Adept 6th To 7th</entry>
-	  <entry>Giant Frost Cleric 1st To 2nd</entry>
-	  <entry>Giant Frost Sorcerer 3rd To 5th</entry>
-	  <entry>Giant Frost Leader 6th To 7th</entry>
-	  <entry>Giant Frost Jarl</entry>
-	  <entry>Giant Hill</entry>
-	  <entry>Giant Hill Noncombatant</entry>
-	  <entry>Wereboar Hill Giant Dire</entry>
-	  <entry>Giant Stone</entry>
-	  <entry>Giant Stone Noncombatant</entry>
-	  <entry>Giant Stone Elder</entry>
-	  <entry>Giant Storm</entry>
-	  <entry>Giant Storm Leader</entry>
-	  <entry>Giant Storm Noncombatant</entry>
-	  <entry>Ogre</entry>
-	  <entry>Ogre Barbarian</entry>
-	  <entry>Ogre Merrow</entry>
-	  <entry>Ogre Merrow Barbarian</entry>
-	  <entry>Ogre Mage</entry>
-	  <entry>Troll</entry>
-	  <entry>Troll Hunter</entry>
-	  <entry>Troll Scrag</entry>
-	  <entry>Troll Scrag Hunter</entry>
-	  <entry>Githyanki Fighter</entry>
-	  <entry>Githyanki Sergeant</entry>
-	  <entry>Githyanki Captain</entry>
-	  <entry>Githyanki Lieutenant</entry>
-	  <entry>Githyanki Supreme Leader</entry>
-	  <entry>Githzerai Student</entry>
-	  <entry>Githzerai Teacher</entry>
-	  <entry>Githzerai Mentor</entry>
-	  <entry>Githzerai Master</entry>
-	  <entry>Githzerai Sensei</entry>
-    <entry>Glabrezu</entry>
-    <entry>Hell Hound</entry>
-	  <entry>Hellwasp Swarm</entry>
-    <entry>Hezrou</entry>
-    <entry>Howler</entry>
-	  <entry>Bugbear</entry>
-	  <entry>Bugbear Noncombatant</entry>
-	  <entry>Bugbear Leader</entry>
-	  <entry>Bugbear Sergeant</entry>
-	  <entry>Character Adventurer Level 1</entry>
-	  <entry>Character Adventurer Level 2</entry>
-	  <entry>Character Adventurer Level 3</entry>
-	  <entry>Character Adventurer Level 4</entry>
-	  <entry>Character Adventurer Level 5</entry>
-	  <entry>Character Adventurer Level 6</entry>
-	  <entry>Character Adventurer Level 7</entry>
-	  <entry>Character Adventurer Level 8</entry>
-	  <entry>Character Adventurer Level 9</entry>
-	  <entry>Character Adventurer Level 10</entry>
-	  <entry>Character Adventurer Level 11</entry>
-	  <entry>Character Adventurer Level 12</entry>
-	  <entry>Character Adventurer Level 13</entry>
-	  <entry>Character Adventurer Level 14</entry>
-	  <entry>Character Adventurer Level 15</entry>
-	  <entry>Character Adventurer Level 16</entry>
-	  <entry>Character Adventurer Level 17</entry>
-	  <entry>Character Adventurer Level 18</entry>
-	  <entry>Character Adventurer Level 19</entry>
-	  <entry>Character Adventurer Level 20</entry>
-	  <entry>Expert Adviser Level 1</entry>
-	  <entry>Expert Adviser Level 2</entry>
-	  <entry>Expert Adviser Level 3</entry>
-	  <entry>Expert Adviser Level 4</entry>
-	  <entry>Expert Adviser Level 5</entry>
-	  <entry>Expert Adviser Level 6</entry>
-	  <entry>Expert Adviser Level 7</entry>
-	  <entry>Expert Adviser Level 8</entry>
-	  <entry>Expert Adviser Level 9</entry>
-	  <entry>Expert Adviser Level 10</entry>
-	  <entry>Expert Adviser Level 11</entry>
-	  <entry>Expert Adviser Level 12</entry>
-	  <entry>Expert Adviser Level 13</entry>
-	  <entry>Expert Adviser Level 14</entry>
-	  <entry>Expert Adviser Level 15</entry>
-	  <entry>Expert Adviser Level 16</entry>
-	  <entry>Expert Adviser Level 17</entry>
-	  <entry>Expert Adviser Level 18</entry>
-	  <entry>Expert Adviser Level 19</entry>
-	  <entry>Expert Adviser Level 20</entry>
-	  <entry>Character Animal Trainer Level 1</entry>
-	  <entry>Character Animal Trainer Level 2</entry>
-	  <entry>Character Animal Trainer Level 3</entry>
-	  <entry>Character Animal Trainer Level 4</entry>
-	  <entry>Character Animal Trainer Level 5</entry>
-	  <entry>Character Animal Trainer Level 6</entry>
-	  <entry>Character Animal Trainer Level 7</entry>
-	  <entry>Character Animal Trainer Level 8</entry>
-	  <entry>Character Animal Trainer Level 9</entry>
-	  <entry>Character Animal Trainer Level 10</entry>
-	  <entry>Character Animal Trainer Level 11</entry>
-	  <entry>Character Animal Trainer Level 12</entry>
-	  <entry>Character Animal Trainer Level 13</entry>
-	  <entry>Character Animal Trainer Level 14</entry>
-	  <entry>Character Animal Trainer Level 15</entry>
-	  <entry>Character Animal Trainer Level 16</entry>
-	  <entry>Character Animal Trainer Level 17</entry>
-	  <entry>Character Animal Trainer Level 18</entry>
-	  <entry>Character Animal Trainer Level 19</entry>
-	  <entry>Character Animal Trainer Level 20</entry>
-	  <entry>Expert Architect Level 1</entry>
-	  <entry>Expert Architect Level 2</entry>
-	  <entry>Expert Architect Level 3</entry>
-	  <entry>Expert Architect Level 4</entry>
-	  <entry>Expert Architect Level 5</entry>
-	  <entry>Expert Architect Level 6</entry>
-	  <entry>Expert Architect Level 7</entry>
-	  <entry>Expert Architect Level 8</entry>
-	  <entry>Expert Architect Level 9</entry>
-	  <entry>Expert Architect Level 10</entry>
-	  <entry>Expert Architect Level 11</entry>
-	  <entry>Expert Architect Level 12</entry>
-	  <entry>Expert Architect Level 13</entry>
-	  <entry>Expert Architect Level 14</entry>
-	  <entry>Expert Architect Level 15</entry>
-	  <entry>Expert Architect Level 16</entry>
-	  <entry>Expert Architect Level 17</entry>
-	  <entry>Expert Architect Level 18</entry>
-	  <entry>Expert Architect Level 19</entry>
-	  <entry>Expert Architect Level 20</entry>
-	  <entry>Expert Artisan Level 1</entry>
-	  <entry>Expert Artisan Level 2</entry>
-	  <entry>Expert Artisan Level 3</entry>
-	  <entry>Expert Artisan Level 4</entry>
-	  <entry>Expert Artisan Level 5</entry>
-	  <entry>Expert Artisan Level 6</entry>
-	  <entry>Expert Artisan Level 7</entry>
-	  <entry>Expert Artisan Level 8</entry>
-	  <entry>Expert Artisan Level 9</entry>
-	  <entry>Expert Artisan Level 10</entry>
-	  <entry>Expert Artisan Level 11</entry>
-	  <entry>Expert Artisan Level 12</entry>
-	  <entry>Expert Artisan Level 13</entry>
-	  <entry>Expert Artisan Level 14</entry>
-	  <entry>Expert Artisan Level 15</entry>
-	  <entry>Expert Artisan Level 16</entry>
-	  <entry>Expert Artisan Level 17</entry>
-	  <entry>Expert Artisan Level 18</entry>
-	  <entry>Expert Artisan Level 19</entry>
-	  <entry>Expert Artisan Level 20</entry>
-	  <entry>Warrior Bandit Level 1</entry>
-	  <entry>Warrior Bandit Level 2</entry>
-	  <entry>Warrior Bandit Level 3</entry>
-	  <entry>Warrior Bandit Level 4</entry>
-	  <entry>Warrior Bandit Level 5</entry>
-	  <entry>Warrior Bandit Level 6</entry>
-	  <entry>Warrior Bandit Level 7</entry>
-	  <entry>Warrior Bandit Level 8</entry>
-	  <entry>Warrior Bandit Level 9</entry>
-	  <entry>Warrior Bandit Level 10</entry>
-	  <entry>Warrior Bandit Level 11</entry>
-	  <entry>Warrior Bandit Level 12</entry>
-	  <entry>Warrior Bandit Level 13</entry>
-	  <entry>Warrior Bandit Level 14</entry>
-	  <entry>Warrior Bandit Level 15</entry>
-	  <entry>Warrior Bandit Level 16</entry>
-	  <entry>Warrior Bandit Level 17</entry>
-	  <entry>Warrior Bandit Level 18</entry>
-	  <entry>Warrior Bandit Level 19</entry>
-	  <entry>Warrior Bandit Level 20</entry>
-	  <entry>Commoner Beggar Level 1</entry>
-	  <entry>Commoner Beggar Level 2</entry>
-	  <entry>Commoner Beggar Level 3</entry>
-	  <entry>Commoner Beggar Level 4</entry>
-	  <entry>Commoner Beggar Level 5</entry>
-	  <entry>Commoner Beggar Level 6</entry>
-	  <entry>Commoner Beggar Level 7</entry>
-	  <entry>Commoner Beggar Level 8</entry>
-	  <entry>Commoner Beggar Level 9</entry>
-	  <entry>Commoner Beggar Level 10</entry>
-	  <entry>Commoner Beggar Level 11</entry>
-	  <entry>Commoner Beggar Level 12</entry>
-	  <entry>Commoner Beggar Level 13</entry>
-	  <entry>Commoner Beggar Level 14</entry>
-	  <entry>Commoner Beggar Level 15</entry>
-	  <entry>Commoner Beggar Level 16</entry>
-	  <entry>Commoner Beggar Level 17</entry>
-	  <entry>Commoner Beggar Level 18</entry>
-	  <entry>Commoner Beggar Level 19</entry>
-	  <entry>Commoner Beggar Level 20</entry>
-	  <entry>Aristocrat Business Person Level 1</entry>
-	  <entry>Aristocrat Business Person Level 2</entry>
-	  <entry>Aristocrat Business Person Level 3</entry>
-	  <entry>Aristocrat Business Person Level 4</entry>
-	  <entry>Aristocrat Business Person Level 5</entry>
-	  <entry>Aristocrat Business Person Level 6</entry>
-	  <entry>Aristocrat Business Person Level 7</entry>
-	  <entry>Aristocrat Business Person Level 8</entry>
-	  <entry>Aristocrat Business Person Level 9</entry>
-	  <entry>Aristocrat Business Person Level 10</entry>
-	  <entry>Aristocrat Business Person Level 11</entry>
-	  <entry>Aristocrat Business Person Level 12</entry>
-	  <entry>Aristocrat Business Person Level 13</entry>
-	  <entry>Aristocrat Business Person Level 14</entry>
-	  <entry>Aristocrat Business Person Level 15</entry>
-	  <entry>Aristocrat Business Person Level 16</entry>
-	  <entry>Aristocrat Business Person Level 17</entry>
-	  <entry>Aristocrat Business Person Level 18</entry>
-	  <entry>Aristocrat Business Person Level 19</entry>
-	  <entry>Aristocrat Business Person Level 20</entry>
-	  <entry>Fighter Captain Level 11</entry>
-	  <entry>Fighter Captain Level 12</entry>
-	  <entry>Fighter Captain Level 13</entry>
-	  <entry>Fighter Captain Level 14</entry>
-	  <entry>Fighter Captain Level 15</entry>
-	  <entry>Fighter Captain Level 16</entry>
-	  <entry>Fighter Captain Level 17</entry>
-	  <entry>Fighter Captain Level 18</entry>
-	  <entry>Fighter Captain Level 19</entry>
-	  <entry>Fighter Captain Level 20</entry>
-	  <entry>Warrior Lieutenant Level 6</entry>
-	  <entry>Warrior Lieutenant Level 7</entry>
-	  <entry>Warrior Lieutenant Level 8</entry>
-	  <entry>Warrior Lieutenant Level 9</entry>
-	  <entry>Warrior Lieutenant Level 10</entry>
-	  <entry>Warrior Lieutenant Level 11</entry>
-	  <entry>Warrior Lieutenant Level 12</entry>
-	  <entry>Warrior Lieutenant Level 13</entry>
-	  <entry>Warrior Lieutenant Level 14</entry>
-	  <entry>Warrior Lieutenant Level 15</entry>
-	  <entry>Commoner Construction Worker Level 1</entry>
-	  <entry>Commoner Construction Worker Level 2</entry>
-	  <entry>Commoner Construction Worker Level 3</entry>
-	  <entry>Commoner Construction Worker Level 4</entry>
-	  <entry>Commoner Construction Worker Level 5</entry>
-	  <entry>Commoner Construction Worker Level 6</entry>
-	  <entry>Commoner Construction Worker Level 7</entry>
-	  <entry>Commoner Construction Worker Level 8</entry>
-	  <entry>Commoner Construction Worker Level 9</entry>
-	  <entry>Commoner Construction Worker Level 10</entry>
-	  <entry>Commoner Construction Worker Level 11</entry>
-	  <entry>Commoner Construction Worker Level 12</entry>
-	  <entry>Commoner Construction Worker Level 13</entry>
-	  <entry>Commoner Construction Worker Level 14</entry>
-	  <entry>Commoner Construction Worker Level 15</entry>
-	  <entry>Commoner Construction Worker Level 16</entry>
-	  <entry>Commoner Construction Worker Level 17</entry>
-	  <entry>Commoner Construction Worker Level 18</entry>
-	  <entry>Commoner Construction Worker Level 19</entry>
-	  <entry>Commoner Construction Worker Level 20</entry>
-	  <entry>Paladin Crusader Level 1</entry>
-	  <entry>Paladin Crusader Level 2</entry>
-	  <entry>Paladin Crusader Level 3</entry>
-	  <entry>Paladin Crusader Level 4</entry>
-	  <entry>Paladin Crusader Level 5</entry>
-	  <entry>Paladin Crusader Level 6</entry>
-	  <entry>Paladin Crusader Level 7</entry>
-	  <entry>Paladin Crusader Level 8</entry>
-	  <entry>Paladin Crusader Level 9</entry>
-	  <entry>Paladin Crusader Level 10</entry>
-	  <entry>Paladin Crusader Level 11</entry>
-	  <entry>Paladin Crusader Level 12</entry>
-	  <entry>Paladin Crusader Level 13</entry>
-	  <entry>Paladin Crusader Level 14</entry>
-	  <entry>Paladin Crusader Level 15</entry>
-	  <entry>Paladin Crusader Level 16</entry>
-	  <entry>Paladin Crusader Level 17</entry>
-	  <entry>Paladin Crusader Level 18</entry>
-	  <entry>Paladin Crusader Level 19</entry>
-	  <entry>Paladin Crusader Level 20</entry>
-	  <entry>Adept Doctor Level 1</entry>
-	  <entry>Adept Doctor Level 2</entry>
-	  <entry>Adept Doctor Level 3</entry>
-	  <entry>Adept Doctor Level 4</entry>
-	  <entry>Adept Doctor Level 5</entry>
-	  <entry>Adept Doctor Level 6</entry>
-	  <entry>Adept Doctor Level 7</entry>
-	  <entry>Adept Doctor Level 8</entry>
-	  <entry>Adept Doctor Level 9</entry>
-	  <entry>Adept Doctor Level 10</entry>
-	  <entry>Adept Doctor Level 11</entry>
-	  <entry>Adept Doctor Level 12</entry>
-	  <entry>Adept Doctor Level 13</entry>
-	  <entry>Adept Doctor Level 14</entry>
-	  <entry>Adept Doctor Level 15</entry>
-	  <entry>Adept Doctor Level 16</entry>
-	  <entry>Adept Doctor Level 17</entry>
-	  <entry>Adept Doctor Level 18</entry>
-	  <entry>Adept Doctor Level 19</entry>
-	  <entry>Adept Doctor Level 20</entry>
-	  <entry>Character Doctor Level 1</entry>
-	  <entry>Character Doctor Level 2</entry>
-	  <entry>Character Doctor Level 3</entry>
-	  <entry>Character Doctor Level 4</entry>
-	  <entry>Character Doctor Level 5</entry>
-	  <entry>Character Doctor Level 6</entry>
-	  <entry>Character Doctor Level 7</entry>
-	  <entry>Character Doctor Level 8</entry>
-	  <entry>Character Doctor Level 9</entry>
-	  <entry>Character Doctor Level 10</entry>
-	  <entry>Character Doctor Level 11</entry>
-	  <entry>Character Doctor Level 12</entry>
-	  <entry>Character Doctor Level 13</entry>
-	  <entry>Character Doctor Level 14</entry>
-	  <entry>Character Doctor Level 15</entry>
-	  <entry>Character Doctor Level 16</entry>
-	  <entry>Character Doctor Level 17</entry>
-	  <entry>Character Doctor Level 18</entry>
-	  <entry>Character Doctor Level 19</entry>
-	  <entry>Character Doctor Level 20</entry>
-	  <entry>Character Famous Entertainer Level 11</entry>
-	  <entry>Character Famous Entertainer Level 12</entry>
-	  <entry>Character Famous Entertainer Level 13</entry>
-	  <entry>Character Famous Entertainer Level 14</entry>
-	  <entry>Character Famous Entertainer Level 15</entry>
-	  <entry>Character Famous Entertainer Level 16</entry>
-	  <entry>Character Famous Entertainer Level 17</entry>
-	  <entry>Character Famous Entertainer Level 18</entry>
-	  <entry>Character Famous Entertainer Level 19</entry>
-	  <entry>Character Famous Entertainer Level 20</entry>
-	  <entry>Character Famous Priest Level 11</entry>
-	  <entry>Character Famous Priest Level 12</entry>
-	  <entry>Character Famous Priest Level 13</entry>
-	  <entry>Character Famous Priest Level 14</entry>
-	  <entry>Character Famous Priest Level 15</entry>
-	  <entry>Character Famous Priest Level 16</entry>
-	  <entry>Character Famous Priest Level 17</entry>
-	  <entry>Character Famous Priest Level 18</entry>
-	  <entry>Character Famous Priest Level 19</entry>
-	  <entry>Character Famous Priest Level 20</entry>
-	  <entry>Wizard Famous Researcher Level 11</entry>
-	  <entry>Wizard Famous Researcher Level 12</entry>
-	  <entry>Wizard Famous Researcher Level 13</entry>
-	  <entry>Wizard Famous Researcher Level 14</entry>
-	  <entry>Wizard Famous Researcher Level 15</entry>
-	  <entry>Wizard Famous Researcher Level 16</entry>
-	  <entry>Wizard Famous Researcher Level 17</entry>
-	  <entry>Wizard Famous Researcher Level 18</entry>
-	  <entry>Wizard Famous Researcher Level 19</entry>
-	  <entry>Wizard Famous Researcher Level 20</entry>
-	  <entry>Commoner Farmer Level 1</entry>
-	  <entry>Commoner Farmer Level 2</entry>
-	  <entry>Commoner Farmer Level 3</entry>
-	  <entry>Commoner Farmer Level 4</entry>
-	  <entry>Commoner Farmer Level 5</entry>
-	  <entry>Commoner Farmer Level 6</entry>
-	  <entry>Commoner Farmer Level 7</entry>
-	  <entry>Commoner Farmer Level 8</entry>
-	  <entry>Commoner Farmer Level 9</entry>
-	  <entry>Commoner Farmer Level 10</entry>
-	  <entry>Commoner Farmer Level 11</entry>
-	  <entry>Commoner Farmer Level 12</entry>
-	  <entry>Commoner Farmer Level 13</entry>
-	  <entry>Commoner Farmer Level 14</entry>
-	  <entry>Commoner Farmer Level 15</entry>
-	  <entry>Commoner Farmer Level 16</entry>
-	  <entry>Commoner Farmer Level 17</entry>
-	  <entry>Commoner Farmer Level 18</entry>
-	  <entry>Commoner Farmer Level 19</entry>
-	  <entry>Commoner Farmer Level 20</entry>
-	  <entry>Adept Fortuneteller Level 1</entry>
-	  <entry>Adept Fortuneteller Level 2</entry>
-	  <entry>Adept Fortuneteller Level 3</entry>
-	  <entry>Adept Fortuneteller Level 4</entry>
-	  <entry>Adept Fortuneteller Level 5</entry>
-	  <entry>Adept Fortuneteller Level 6</entry>
-	  <entry>Adept Fortuneteller Level 7</entry>
-	  <entry>Adept Fortuneteller Level 8</entry>
-	  <entry>Adept Fortuneteller Level 9</entry>
-	  <entry>Adept Fortuneteller Level 10</entry>
-	  <entry>Adept Fortuneteller Level 11</entry>
-	  <entry>Adept Fortuneteller Level 12</entry>
-	  <entry>Adept Fortuneteller Level 13</entry>
-	  <entry>Adept Fortuneteller Level 14</entry>
-	  <entry>Adept Fortuneteller Level 15</entry>
-	  <entry>Adept Fortuneteller Level 16</entry>
-	  <entry>Adept Fortuneteller Level 17</entry>
-	  <entry>Adept Fortuneteller Level 18</entry>
-	  <entry>Adept Fortuneteller Level 19</entry>
-	  <entry>Adept Fortuneteller Level 20</entry>
-	  <entry>Aristocrat Gentry Level 1</entry>
-	  <entry>Aristocrat Gentry Level 2</entry>
-	  <entry>Aristocrat Gentry Level 3</entry>
-	  <entry>Aristocrat Gentry Level 4</entry>
-	  <entry>Aristocrat Gentry Level 5</entry>
-	  <entry>Aristocrat Gentry Level 6</entry>
-	  <entry>Aristocrat Gentry Level 7</entry>
-	  <entry>Aristocrat Gentry Level 8</entry>
-	  <entry>Aristocrat Gentry Level 9</entry>
-	  <entry>Aristocrat Gentry Level 10</entry>
-	  <entry>Aristocrat Gentry Level 11</entry>
-	  <entry>Aristocrat Gentry Level 12</entry>
-	  <entry>Aristocrat Gentry Level 13</entry>
-	  <entry>Aristocrat Gentry Level 14</entry>
-	  <entry>Aristocrat Gentry Level 15</entry>
-	  <entry>Aristocrat Gentry Level 16</entry>
-	  <entry>Aristocrat Gentry Level 17</entry>
-	  <entry>Aristocrat Gentry Level 18</entry>
-	  <entry>Aristocrat Gentry Level 19</entry>
-	  <entry>Aristocrat Gentry Level 20</entry>
-	  <entry>Warrior Guard Level 1</entry>
-	  <entry>Warrior Guard Level 2</entry>
-	  <entry>Warrior Guard Level 3</entry>
-	  <entry>Warrior Guard Level 4</entry>
-	  <entry>Warrior Guard Level 5</entry>
-	  <entry>Warrior Guard Level 6</entry>
-	  <entry>Warrior Guard Level 7</entry>
-	  <entry>Warrior Guard Level 8</entry>
-	  <entry>Warrior Guard Level 9</entry>
-	  <entry>Warrior Guard Level 10</entry>
-	  <entry>Warrior Guard Level 11</entry>
-	  <entry>Warrior Guard Level 12</entry>
-	  <entry>Warrior Guard Level 13</entry>
-	  <entry>Warrior Guard Level 14</entry>
-	  <entry>Warrior Guard Level 15</entry>
-	  <entry>Warrior Guard Level 16</entry>
-	  <entry>Warrior Guard Level 17</entry>
-	  <entry>Warrior Guard Level 18</entry>
-	  <entry>Warrior Guard Level 19</entry>
-	  <entry>Warrior Guard Level 20</entry>
-	  <entry>Commoner Herder Level 1</entry>
-	  <entry>Commoner Herder Level 2</entry>
-	  <entry>Commoner Herder Level 3</entry>
-	  <entry>Commoner Herder Level 4</entry>
-	  <entry>Commoner Herder Level 5</entry>
-	  <entry>Commoner Herder Level 6</entry>
-	  <entry>Commoner Herder Level 7</entry>
-	  <entry>Commoner Herder Level 8</entry>
-	  <entry>Commoner Herder Level 9</entry>
-	  <entry>Commoner Herder Level 10</entry>
-	  <entry>Commoner Herder Level 11</entry>
-	  <entry>Commoner Herder Level 12</entry>
-	  <entry>Commoner Herder Level 13</entry>
-	  <entry>Commoner Herder Level 14</entry>
-	  <entry>Commoner Herder Level 15</entry>
-	  <entry>Commoner Herder Level 16</entry>
-	  <entry>Commoner Herder Level 17</entry>
-	  <entry>Commoner Herder Level 18</entry>
-	  <entry>Commoner Herder Level 19</entry>
-	  <entry>Commoner Herder Level 20</entry>
-	  <entry>Character Contract Killer Level 1</entry>
-	  <entry>Character Contract Killer Level 2</entry>
-	  <entry>Character Contract Killer Level 3</entry>
-	  <entry>Character Contract Killer Level 4</entry>
-	  <entry>Character Contract Killer Level 5</entry>
-	  <entry>Character Contract Killer Level 6</entry>
-	  <entry>Character Contract Killer Level 7</entry>
-	  <entry>Character Contract Killer Level 8</entry>
-	  <entry>Character Contract Killer Level 9</entry>
-	  <entry>Character Contract Killer Level 10</entry>
-	  <entry>Character Contract Killer Level 11</entry>
-	  <entry>Character Contract Killer Level 12</entry>
-	  <entry>Character Contract Killer Level 13</entry>
-	  <entry>Character Contract Killer Level 14</entry>
-	  <entry>Character Contract Killer Level 15</entry>
-	  <entry>Character Contract Killer Level 16</entry>
-	  <entry>Character Contract Killer Level 17</entry>
-	  <entry>Character Contract Killer Level 18</entry>
-	  <entry>Character Contract Killer Level 19</entry>
-	  <entry>Character Contract Killer Level 20</entry>
-	  <entry>Character Hunter Level 1</entry>
-	  <entry>Character Hunter Level 2</entry>
-	  <entry>Character Hunter Level 3</entry>
-	  <entry>Character Hunter Level 4</entry>
-	  <entry>Character Hunter Level 5</entry>
-	  <entry>Character Hunter Level 6</entry>
-	  <entry>Character Hunter Level 7</entry>
-	  <entry>Character Hunter Level 8</entry>
-	  <entry>Character Hunter Level 9</entry>
-	  <entry>Character Hunter Level 10</entry>
-	  <entry>Character Hunter Level 11</entry>
-	  <entry>Character Hunter Level 12</entry>
-	  <entry>Character Hunter Level 13</entry>
-	  <entry>Character Hunter Level 14</entry>
-	  <entry>Character Hunter Level 15</entry>
-	  <entry>Character Hunter Level 16</entry>
-	  <entry>Character Hunter Level 17</entry>
-	  <entry>Character Hunter Level 18</entry>
-	  <entry>Character Hunter Level 19</entry>
-	  <entry>Character Hunter Level 20</entry>
-	  <entry>Bard Leader Level 1</entry>
-	  <entry>Bard Leader Level 2</entry>
-	  <entry>Bard Leader Level 3</entry>
-	  <entry>Bard Leader Level 4</entry>
-	  <entry>Bard Leader Level 5</entry>
-	  <entry>Bard Leader Level 6</entry>
-	  <entry>Bard Leader Level 7</entry>
-	  <entry>Bard Leader Level 8</entry>
-	  <entry>Bard Leader Level 9</entry>
-	  <entry>Bard Leader Level 10</entry>
-	  <entry>Bard Leader Level 11</entry>
-	  <entry>Bard Leader Level 12</entry>
-	  <entry>Bard Leader Level 13</entry>
-	  <entry>Bard Leader Level 14</entry>
-	  <entry>Bard Leader Level 15</entry>
-	  <entry>Bard Leader Level 16</entry>
-	  <entry>Bard Leader Level 17</entry>
-	  <entry>Bard Leader Level 18</entry>
-	  <entry>Bard Leader Level 19</entry>
-	  <entry>Bard Leader Level 20</entry>
-	  <entry>Cleric Leader Level 11</entry>
-	  <entry>Cleric Leader Level 12</entry>
-	  <entry>Cleric Leader Level 13</entry>
-	  <entry>Cleric Leader Level 14</entry>
-	  <entry>Cleric Leader Level 15</entry>
-	  <entry>Cleric Leader Level 16</entry>
-	  <entry>Cleric Leader Level 17</entry>
-	  <entry>Cleric Leader Level 18</entry>
-	  <entry>Cleric Leader Level 19</entry>
-	  <entry>Cleric Leader Level 20</entry>
-	  <entry>Fighter Leader Level 2</entry>
-	  <entry>Fighter Leader Level 3</entry>
-	  <entry>Fighter Leader Level 4</entry>
-	  <entry>Fighter Leader Level 5</entry>
-	  <entry>Fighter Leader Level 6</entry>
-	  <entry>Fighter Leader Level 7</entry>
-	  <entry>Fighter Leader Level 8</entry>
-	  <entry>Fighter Leader Level 9</entry>
-	  <entry>Fighter Leader Level 10</entry>
-	  <entry>Fighter Leader Level 11</entry>
-	  <entry>Fighter Leader Level 12</entry>
-	  <entry>Fighter Leader Level 13</entry>
-	  <entry>Fighter Leader Level 14</entry>
-	  <entry>Fighter Leader Level 15</entry>
-	  <entry>Fighter Leader Level 16</entry>
-	  <entry>Fighter Leader Level 17</entry>
-	  <entry>Fighter Leader Level 18</entry>
-	  <entry>Fighter Leader Level 19</entry>
-	  <entry>Fighter Leader Level 20</entry>
-	  <entry>Warrior Leader Level 2</entry>
-	  <entry>Warrior Leader Level 3</entry>
-	  <entry>Warrior Leader Level 4</entry>
-	  <entry>Warrior Leader Level 5</entry>
-	  <entry>Warrior Leader Level 6</entry>
-	  <entry>Warrior Leader Level 7</entry>
-	  <entry>Warrior Leader Level 8</entry>
-	  <entry>Warrior Leader Level 9</entry>
-	  <entry>Warrior Leader Level 10</entry>
-	  <entry>Warrior Leader Level 11</entry>
-	  <entry>Warrior Leader Level 12</entry>
-	  <entry>Warrior Leader Level 13</entry>
-	  <entry>Warrior Leader Level 14</entry>
-	  <entry>Warrior Leader Level 15</entry>
-	  <entry>Warrior Leader Level 16</entry>
-	  <entry>Warrior Leader Level 17</entry>
-	  <entry>Warrior Leader Level 18</entry>
-	  <entry>Warrior Leader Level 19</entry>
-	  <entry>Warrior Leader Level 20</entry>
-	  <entry>Character Merchant Level 1</entry>
-	  <entry>Character Merchant Level 2</entry>
-	  <entry>Character Merchant Level 3</entry>
-	  <entry>Character Merchant Level 4</entry>
-	  <entry>Character Merchant Level 5</entry>
-	  <entry>Character Merchant Level 6</entry>
-	  <entry>Character Merchant Level 7</entry>
-	  <entry>Character Merchant Level 8</entry>
-	  <entry>Character Merchant Level 9</entry>
-	  <entry>Character Merchant Level 10</entry>
-	  <entry>Character Merchant Level 11</entry>
-	  <entry>Character Merchant Level 12</entry>
-	  <entry>Character Merchant Level 13</entry>
-	  <entry>Character Merchant Level 14</entry>
-	  <entry>Character Merchant Level 15</entry>
-	  <entry>Character Merchant Level 16</entry>
-	  <entry>Character Merchant Level 17</entry>
-	  <entry>Character Merchant Level 18</entry>
-	  <entry>Character Merchant Level 19</entry>
-	  <entry>Character Merchant Level 20</entry>
-	  <entry>Character Minstrel Level 1</entry>
-	  <entry>Character Minstrel Level 2</entry>
-	  <entry>Character Minstrel Level 3</entry>
-	  <entry>Character Minstrel Level 4</entry>
-	  <entry>Character Minstrel Level 5</entry>
-	  <entry>Character Minstrel Level 6</entry>
-	  <entry>Character Minstrel Level 7</entry>
-	  <entry>Character Minstrel Level 8</entry>
-	  <entry>Character Minstrel Level 9</entry>
-	  <entry>Character Minstrel Level 10</entry>
-	  <entry>Character Minstrel Level 11</entry>
-	  <entry>Character Minstrel Level 12</entry>
-	  <entry>Character Minstrel Level 13</entry>
-	  <entry>Character Minstrel Level 14</entry>
-	  <entry>Character Minstrel Level 15</entry>
-	  <entry>Character Minstrel Level 16</entry>
-	  <entry>Character Minstrel Level 17</entry>
-	  <entry>Character Minstrel Level 18</entry>
-	  <entry>Character Minstrel Level 19</entry>
-	  <entry>Character Minstrel Level 20</entry>
-	  <entry>Adept Missionary Level 1</entry>
-	  <entry>Adept Missionary Level 2</entry>
-	  <entry>Adept Missionary Level 3</entry>
-	  <entry>Adept Missionary Level 4</entry>
-	  <entry>Adept Missionary Level 5</entry>
-	  <entry>Adept Missionary Level 6</entry>
-	  <entry>Adept Missionary Level 7</entry>
-	  <entry>Adept Missionary Level 8</entry>
-	  <entry>Adept Missionary Level 9</entry>
-	  <entry>Adept Missionary Level 10</entry>
-	  <entry>Adept Missionary Level 11</entry>
-	  <entry>Adept Missionary Level 12</entry>
-	  <entry>Adept Missionary Level 13</entry>
-	  <entry>Adept Missionary Level 14</entry>
-	  <entry>Adept Missionary Level 15</entry>
-	  <entry>Adept Missionary Level 16</entry>
-	  <entry>Adept Missionary Level 17</entry>
-	  <entry>Adept Missionary Level 18</entry>
-	  <entry>Adept Missionary Level 19</entry>
-	  <entry>Adept Missionary Level 20</entry>
-	  <entry>Character Missionary Level 1</entry>
-	  <entry>Character Missionary Level 2</entry>
-	  <entry>Character Missionary Level 3</entry>
-	  <entry>Character Missionary Level 4</entry>
-	  <entry>Character Missionary Level 5</entry>
-	  <entry>Character Missionary Level 6</entry>
-	  <entry>Character Missionary Level 7</entry>
-	  <entry>Character Missionary Level 8</entry>
-	  <entry>Character Missionary Level 9</entry>
-	  <entry>Character Missionary Level 10</entry>
-	  <entry>Character Missionary Level 11</entry>
-	  <entry>Character Missionary Level 12</entry>
-	  <entry>Character Missionary Level 13</entry>
-	  <entry>Character Missionary Level 14</entry>
-	  <entry>Character Missionary Level 15</entry>
-	  <entry>Character Missionary Level 16</entry>
-	  <entry>Character Missionary Level 17</entry>
-	  <entry>Character Missionary Level 18</entry>
-	  <entry>Character Missionary Level 19</entry>
-	  <entry>Character Missionary Level 20</entry>
-	  <entry>Rogue Pickpocket Level 1</entry>
-	  <entry>Rogue Pickpocket Level 2</entry>
-	  <entry>Rogue Pickpocket Level 3</entry>
-	  <entry>Rogue Pickpocket Level 4</entry>
-	  <entry>Rogue Pickpocket Level 5</entry>
-	  <entry>Rogue Pickpocket Level 6</entry>
-	  <entry>Rogue Pickpocket Level 7</entry>
-	  <entry>Rogue Pickpocket Level 8</entry>
-	  <entry>Rogue Pickpocket Level 9</entry>
-	  <entry>Rogue Pickpocket Level 10</entry>
-	  <entry>Rogue Pickpocket Level 11</entry>
-	  <entry>Rogue Pickpocket Level 12</entry>
-	  <entry>Rogue Pickpocket Level 13</entry>
-	  <entry>Rogue Pickpocket Level 14</entry>
-	  <entry>Rogue Pickpocket Level 15</entry>
-	  <entry>Rogue Pickpocket Level 16</entry>
-	  <entry>Rogue Pickpocket Level 17</entry>
-	  <entry>Rogue Pickpocket Level 18</entry>
-	  <entry>Rogue Pickpocket Level 19</entry>
-	  <entry>Rogue Pickpocket Level 20</entry>
-	  <entry>Commoner Pilgrim Level 1</entry>
-	  <entry>Commoner Pilgrim Level 2</entry>
-	  <entry>Commoner Pilgrim Level 3</entry>
-	  <entry>Commoner Pilgrim Level 4</entry>
-	  <entry>Commoner Pilgrim Level 5</entry>
-	  <entry>Commoner Pilgrim Level 6</entry>
-	  <entry>Commoner Pilgrim Level 7</entry>
-	  <entry>Commoner Pilgrim Level 8</entry>
-	  <entry>Commoner Pilgrim Level 9</entry>
-	  <entry>Commoner Pilgrim Level 10</entry>
-	  <entry>Aristocrat Politician Level 1</entry>
-	  <entry>Aristocrat Politician Level 2</entry>
-	  <entry>Aristocrat Politician Level 3</entry>
-	  <entry>Aristocrat Politician Level 4</entry>
-	  <entry>Aristocrat Politician Level 5</entry>
-	  <entry>Aristocrat Politician Level 6</entry>
-	  <entry>Aristocrat Politician Level 7</entry>
-	  <entry>Aristocrat Politician Level 8</entry>
-	  <entry>Aristocrat Politician Level 9</entry>
-	  <entry>Aristocrat Politician Level 10</entry>
-	  <entry>Aristocrat Politician Level 11</entry>
-	  <entry>Aristocrat Politician Level 12</entry>
-	  <entry>Aristocrat Politician Level 13</entry>
-	  <entry>Aristocrat Politician Level 14</entry>
-	  <entry>Aristocrat Politician Level 15</entry>
-	  <entry>Aristocrat Politician Level 16</entry>
-	  <entry>Aristocrat Politician Level 17</entry>
-	  <entry>Aristocrat Politician Level 18</entry>
-	  <entry>Aristocrat Politician Level 19</entry>
-	  <entry>Aristocrat Politician Level 20</entry>
-	  <entry>Commoner Protestor Level 1</entry>
-	  <entry>Commoner Protestor Level 2</entry>
-	  <entry>Commoner Protestor Level 3</entry>
-	  <entry>Commoner Protestor Level 4</entry>
-	  <entry>Commoner Protestor Level 5</entry>
-	  <entry>Commoner Protestor Level 6</entry>
-	  <entry>Commoner Protestor Level 7</entry>
-	  <entry>Commoner Protestor Level 8</entry>
-	  <entry>Commoner Protestor Level 9</entry>
-	  <entry>Commoner Protestor Level 10</entry>
-	  <entry>Commoner Protestor Level 11</entry>
-	  <entry>Commoner Protestor Level 12</entry>
-	  <entry>Commoner Protestor Level 13</entry>
-	  <entry>Commoner Protestor Level 14</entry>
-	  <entry>Commoner Protestor Level 15</entry>
-	  <entry>Commoner Protestor Level 16</entry>
-	  <entry>Commoner Protestor Level 17</entry>
-	  <entry>Commoner Protestor Level 18</entry>
-	  <entry>Commoner Protestor Level 19</entry>
-	  <entry>Commoner Protestor Level 20</entry>
-	  <entry>Character Retired Adventurer Level 11</entry>
-	  <entry>Character Retired Adventurer Level 12</entry>
-	  <entry>Character Retired Adventurer Level 13</entry>
-	  <entry>Character Retired Adventurer Level 14</entry>
-	  <entry>Character Retired Adventurer Level 15</entry>
-	  <entry>Character Retired Adventurer Level 16</entry>
-	  <entry>Character Retired Adventurer Level 17</entry>
-	  <entry>Character Retired Adventurer Level 18</entry>
-	  <entry>Character Retired Adventurer Level 19</entry>
-	  <entry>Character Retired Adventurer Level 20</entry>
-	  <entry>Character Scholar Level 1</entry>
-	  <entry>Character Scholar Level 2</entry>
-	  <entry>Character Scholar Level 3</entry>
-	  <entry>Character Scholar Level 4</entry>
-	  <entry>Character Scholar Level 5</entry>
-	  <entry>Character Scholar Level 6</entry>
-	  <entry>Character Scholar Level 7</entry>
-	  <entry>Character Scholar Level 8</entry>
-	  <entry>Character Scholar Level 9</entry>
-	  <entry>Character Scholar Level 10</entry>
-	  <entry>Character Scholar Level 11</entry>
-	  <entry>Character Scholar Level 12</entry>
-	  <entry>Character Scholar Level 13</entry>
-	  <entry>Character Scholar Level 14</entry>
-	  <entry>Character Scholar Level 15</entry>
-	  <entry>Character Scholar Level 16</entry>
-	  <entry>Character Scholar Level 17</entry>
-	  <entry>Character Scholar Level 18</entry>
-	  <entry>Character Scholar Level 19</entry>
-	  <entry>Character Scholar Level 20</entry>
-	  <entry>Commoner Servant Level 1</entry>
-	  <entry>Commoner Servant Level 2</entry>
-	  <entry>Commoner Servant Level 3</entry>
-	  <entry>Commoner Servant Level 4</entry>
-	  <entry>Commoner Servant Level 5</entry>
-	  <entry>Commoner Servant Level 6</entry>
-	  <entry>Commoner Servant Level 7</entry>
-	  <entry>Commoner Servant Level 8</entry>
-	  <entry>Commoner Servant Level 9</entry>
-	  <entry>Commoner Servant Level 10</entry>
-	  <entry>Commoner Servant Level 11</entry>
-	  <entry>Commoner Servant Level 12</entry>
-	  <entry>Commoner Servant Level 13</entry>
-	  <entry>Commoner Servant Level 14</entry>
-	  <entry>Commoner Servant Level 15</entry>
-	  <entry>Character Sellsword Level 1</entry>
-	  <entry>Character Sellsword Level 2</entry>
-	  <entry>Character Sellsword Level 3</entry>
-	  <entry>Character Sellsword Level 4</entry>
-	  <entry>Character Sellsword Level 5</entry>
-	  <entry>Character Sellsword Level 6</entry>
-	  <entry>Character Sellsword Level 7</entry>
-	  <entry>Character Sellsword Level 8</entry>
-	  <entry>Character Sellsword Level 9</entry>
-	  <entry>Character Sellsword Level 10</entry>
-	  <entry>Character Sellsword Level 11</entry>
-	  <entry>Character Sellsword Level 12</entry>
-	  <entry>Character Sellsword Level 13</entry>
-	  <entry>Character Sellsword Level 14</entry>
-	  <entry>Character Sellsword Level 15</entry>
-	  <entry>Character Sellsword Level 16</entry>
-	  <entry>Character Sellsword Level 17</entry>
-	  <entry>Character Sellsword Level 18</entry>
-	  <entry>Character Sellsword Level 19</entry>
-	  <entry>Character Sellsword Level 20</entry>
-	  <entry>Character Star Student Level 6</entry>
-	  <entry>Character Star Student Level 7</entry>
-	  <entry>Character Star Student Level 8</entry>
-	  <entry>Character Star Student Level 9</entry>
-	  <entry>Character Star Student Level 10</entry>
-	  <entry>Character Star Student Level 11</entry>
-	  <entry>Character Star Student Level 12</entry>
-	  <entry>Character Star Student Level 13</entry>
-	  <entry>Character Star Student Level 14</entry>
-	  <entry>Character Star Student Level 15</entry>
-	  <entry>Adept Street Performer Level 1</entry>
-	  <entry>Adept Street Performer Level 2</entry>
-	  <entry>Adept Street Performer Level 3</entry>
-	  <entry>Adept Street Performer Level 4</entry>
-	  <entry>Adept Street Performer Level 5</entry>
-	  <entry>Adept Street Performer Level 6</entry>
-	  <entry>Adept Street Performer Level 7</entry>
-	  <entry>Adept Street Performer Level 8</entry>
-	  <entry>Adept Street Performer Level 9</entry>
-	  <entry>Adept Street Performer Level 10</entry>
-	  <entry>Adept Street Performer Level 11</entry>
-	  <entry>Adept Street Performer Level 12</entry>
-	  <entry>Adept Street Performer Level 13</entry>
-	  <entry>Adept Street Performer Level 14</entry>
-	  <entry>Adept Street Performer Level 15</entry>
-	  <entry>Adept Street Performer Level 16</entry>
-	  <entry>Adept Street Performer Level 17</entry>
-	  <entry>Adept Street Performer Level 18</entry>
-	  <entry>Adept Street Performer Level 19</entry>
-	  <entry>Adept Street Performer Level 20</entry>
-	  <entry>Character Street Performer Level 1</entry>
-	  <entry>Character Street Performer Level 2</entry>
-	  <entry>Character Street Performer Level 3</entry>
-	  <entry>Character Street Performer Level 4</entry>
-	  <entry>Character Street Performer Level 5</entry>
-	  <entry>Character Street Performer Level 6</entry>
-	  <entry>Character Street Performer Level 7</entry>
-	  <entry>Character Street Performer Level 8</entry>
-	  <entry>Character Street Performer Level 9</entry>
-	  <entry>Character Street Performer Level 10</entry>
-	  <entry>Character Street Performer Level 11</entry>
-	  <entry>Character Street Performer Level 12</entry>
-	  <entry>Character Street Performer Level 13</entry>
-	  <entry>Character Street Performer Level 14</entry>
-	  <entry>Character Street Performer Level 15</entry>
-	  <entry>Character Street Performer Level 16</entry>
-	  <entry>Character Street Performer Level 17</entry>
-	  <entry>Character Street Performer Level 18</entry>
-	  <entry>Character Street Performer Level 19</entry>
-	  <entry>Character Street Performer Level 20</entry>
-	  <entry>Character Student Level 1</entry>
-	  <entry>Character Student Level 2</entry>
-	  <entry>Character Student Level 3</entry>
-	  <entry>Character Student Level 4</entry>
-	  <entry>Character Student Level 5</entry>
-	  <entry>Character Student Level 6</entry>
-	  <entry>Character Student Level 7</entry>
-	  <entry>Character Student Level 8</entry>
-	  <entry>Character Student Level 9</entry>
-	  <entry>Character Student Level 10</entry>
-	  <entry>Character Teacher Level 11</entry>
-	  <entry>Character Teacher Level 12</entry>
-	  <entry>Character Teacher Level 13</entry>
-	  <entry>Character Teacher Level 14</entry>
-	  <entry>Character Teacher Level 15</entry>
-	  <entry>Character Teacher Level 16</entry>
-	  <entry>Character Teacher Level 17</entry>
-	  <entry>Character Teacher Level 18</entry>
-	  <entry>Character Teacher Level 19</entry>
-	  <entry>Character Teacher Level 20</entry>
-	  <entry>NPC Traveler Level 1</entry>
-	  <entry>NPC Traveler Level 2</entry>
-	  <entry>NPC Traveler Level 3</entry>
-	  <entry>NPC Traveler Level 4</entry>
-	  <entry>NPC Traveler Level 5</entry>
-	  <entry>NPC Traveler Level 6</entry>
-	  <entry>NPC Traveler Level 7</entry>
-	  <entry>NPC Traveler Level 8</entry>
-	  <entry>NPC Traveler Level 9</entry>
-	  <entry>NPC Traveler Level 10</entry>
-	  <entry>NPC Traveler Level 11</entry>
-	  <entry>NPC Traveler Level 12</entry>
-	  <entry>NPC Traveler Level 13</entry>
-	  <entry>NPC Traveler Level 14</entry>
-	  <entry>NPC Traveler Level 15</entry>
-	  <entry>NPC Traveler Level 16</entry>
-	  <entry>NPC Traveler Level 17</entry>
-	  <entry>NPC Traveler Level 18</entry>
-	  <entry>NPC Traveler Level 19</entry>
-	  <entry>NPC Traveler Level 20</entry>
-	  <entry>Character War Hero Level 11</entry>
-	  <entry>Character War Hero Level 12</entry>
-	  <entry>Character War Hero Level 13</entry>
-	  <entry>Character War Hero Level 14</entry>
-	  <entry>Character War Hero Level 15</entry>
-	  <entry>Character War Hero Level 16</entry>
-	  <entry>Character War Hero Level 17</entry>
-	  <entry>Character War Hero Level 18</entry>
-	  <entry>Character War Hero Level 19</entry>
-	  <entry>Character War Hero Level 20</entry>
-	  <entry>NPC Level 1</entry>
-	  <entry>NPC Level 2</entry>
-	  <entry>NPC Level 3</entry>
-	  <entry>NPC Level 4</entry>
-	  <entry>NPC Level 5</entry>
-	  <entry>NPC Level 6</entry>
-	  <entry>NPC Level 7</entry>
-	  <entry>NPC Level 8</entry>
-	  <entry>NPC Level 9</entry>
-	  <entry>NPC Level 10</entry>
-	  <entry>NPC Level 11</entry>
-	  <entry>NPC Level 12</entry>
-	  <entry>NPC Level 13</entry>
-	  <entry>NPC Level 14</entry>
-	  <entry>NPC Level 15</entry>
-	  <entry>NPC Level 16</entry>
-	  <entry>NPC Level 17</entry>
-	  <entry>NPC Level 18</entry>
-	  <entry>NPC Level 19</entry>
-	  <entry>NPC Level 20</entry>
-	  <entry>Drow Captain</entry>
-	  <entry>Drow Leader</entry>
-	  <entry>Drow Lieutenant</entry>
-	  <entry>Drow Sergeant</entry>
-	  <entry>Drow Warrior</entry>
-	  <entry>Drow Noncombatant</entry>
-	  <entry>Duergar Captain</entry>
-	  <entry>Duergar Leader</entry>
-	  <entry>Duergar Lieutenant</entry>
-	  <entry>Duergar Sergeant</entry>
-	  <entry>Duergar Warrior</entry>
-	  <entry>Duergar Noncombatant</entry>
-	  <entry>Dwarf Deep Captain</entry>
-	  <entry>Dwarf Deep Leader</entry>
-	  <entry>Dwarf Deep Lieutenant</entry>
-	  <entry>Dwarf Deep Sergeant</entry>
-	  <entry>Dwarf Deep Warrior</entry>
-	  <entry>Dwarf Deep Noncombatant</entry>
-	  <entry>Dwarf Hill Captain</entry>
-	  <entry>Dwarf Hill Leader</entry>
-	  <entry>Dwarf Hill Lieutenant</entry>
-	  <entry>Dwarf Hill Sergeant</entry>
-	  <entry>Dwarf Hill Warrior</entry>
-	  <entry>Dwarf Hill Noncombatant</entry>
-	  <entry>Dwarf Mountain Captain</entry>
-	  <entry>Dwarf Mountain Leader</entry>
-	  <entry>Dwarf Mountain Lieutenant</entry>
-	  <entry>Dwarf Mountain Sergeant</entry>
-	  <entry>Dwarf Mountain Warrior</entry>
-	  <entry>Dwarf Mountain Noncombatant</entry>
-	  <entry>Elf Gray Captain</entry>
-	  <entry>Elf Gray Leader</entry>
-	  <entry>Elf Gray Lieutenant</entry>
-	  <entry>Elf Gray Sergeant</entry>
-	  <entry>Elf Gray Warrior</entry>
-	  <entry>Elf Gray Noncombatant</entry>
-	  <entry>Elf Half Captain</entry>
-	  <entry>Elf Half Leader</entry>
-	  <entry>Elf Half Lieutenant</entry>
-	  <entry>Elf Half Sergeant</entry>
-	  <entry>Elf Half Warrior</entry>
-	  <entry>Elf Half Noncombatant</entry>
-	  <entry>Elf High Captain</entry>
-	  <entry>Elf High Leader</entry>
-	  <entry>Elf High Lieutenant</entry>
-	  <entry>Elf High Sergeant</entry>
-	  <entry>Elf High Warrior</entry>
-	  <entry>Elf High Noncombatant</entry>
-	  <entry>Elf Wild Captain</entry>
-	  <entry>Elf Wild Leader</entry>
-	  <entry>Elf Wild Lieutenant</entry>
-	  <entry>Elf Wild Sergeant</entry>
-	  <entry>Elf Wild Warrior</entry>
-	  <entry>Elf Wild Noncombatant</entry>
-	  <entry>Elf Wood Captain</entry>
-	  <entry>Elf Wood Leader</entry>
-	  <entry>Elf Wood Lieutenant</entry>
-	  <entry>Elf Wood Sergeant</entry>
-	  <entry>Elf Wood Warrior</entry>
-	  <entry>Elf Wood Noncombatant</entry>
-	  <entry>Gnoll</entry>
-	  <entry>Gnoll Noncombatant</entry>
-	  <entry>Gnoll Sergeant</entry>
-	  <entry>Gnoll Leader 4th To 6th</entry>
-	  <entry>Gnoll Lieutenant</entry>
-	  <entry>Gnoll Leader 6th To 8th</entry>
-	  <entry>Gnome Forest Captain</entry>
-	  <entry>Gnome Forest Leader</entry>
-	  <entry>Gnome Forest Lieutenant 5th</entry>
-	  <entry>Gnome Forest Lieutenant 3rd</entry>
-	  <entry>Gnome Forest Sergeant</entry>
-	  <entry>Gnome Forest Warrior</entry>
-	  <entry>Gnome Rock Captain</entry>
-	  <entry>Gnome Rock Leader</entry>
-	  <entry>Gnome Rock Lieutenant 5th</entry>
-	  <entry>Gnome Rock Lieutenant 3rd</entry>
-	  <entry>Gnome Rock Sergeant</entry>
-	  <entry>Gnome Rock Warrior</entry>
-	  <entry>Goblin Leader 6th To 8th</entry>
-	  <entry>Goblin Leader 4th To 6th</entry>
-	  <entry>Goblin Lieutenant</entry>
-	  <entry>Goblin Sergeant</entry>
-	  <entry>Goblin Warrior</entry>
-	  <entry>Goblin Noncombatant</entry>
-	  <entry>Orc Half Captain</entry>
-	  <entry>Orc Half Leader</entry>
-	  <entry>Orc Half Lieutenant</entry>
-	  <entry>Orc Half Sergeant</entry>
-	  <entry>Orc Half Warrior</entry>
-	  <entry>Orc Half Noncombatant</entry>
-	  <entry>Halfling Deep Captain</entry>
-	  <entry>Halfling Deep Leader</entry>
-	  <entry>Halfling Deep Lieutenant</entry>
-	  <entry>Halfling Deep Sergeant</entry>
-	  <entry>Halfling Deep Warrior</entry>
-	  <entry>Halfling Deep Noncombatant</entry>
-	  <entry>Halfling Lightfoot Captain</entry>
-	  <entry>Halfling Lightfoot Leader</entry>
-	  <entry>Halfling Lightfoot Lieutenant</entry>
-	  <entry>Halfling Lightfoot Sergeant</entry>
-	  <entry>Halfling Lightfoot Warrior</entry>
-	  <entry>Halfling Lightfoot Noncombatant</entry>
-	  <entry>Halfling Tallfellow Captain</entry>
-	  <entry>Halfling Tallfellow Leader</entry>
-	  <entry>Halfling Tallfellow Lieutenant</entry>
-	  <entry>Halfling Tallfellow Sergeant</entry>
-	  <entry>Halfling Tallfellow Warrior</entry>
-	  <entry>Halfling Tallfellow Noncombatant</entry>
-	  <entry>Hobgoblin Leader 6th To 8th</entry>
-	  <entry>Hobgoblin Leader 4th To 6th</entry>
-	  <entry>Hobgoblin Lieutenant</entry>
-	  <entry>Hobgoblin Sergeant</entry>
-	  <entry>Hobgoblin Warrior</entry>
-	  <entry>Hobgoblin Noncombatant</entry>
-	  <entry>Human Captain</entry>
-	  <entry>Human Leader</entry>
-	  <entry>Human Lieutenant</entry>
-	  <entry>Human Sergeant</entry>
-	  <entry>Human Warrior</entry>
-	  <entry>Human Noncombatant</entry>
-	  <entry>Kobold Leader 6th To 8th</entry>
-	  <entry>Kobold Leader 4th To 6th</entry>
-	  <entry>Kobold Lieutenant</entry>
-	  <entry>Kobold Sergeant</entry>
-	  <entry>Kobold Warrior</entry>
-	  <entry>Kobold Noncombatant</entry>
-	  <entry>Kuo Toa</entry>
-	  <entry>Kuo Toa Noncombatant</entry>
-	  <entry>Kuo Toa Whip 3rd</entry>
-	  <entry>Kuo Toa Monitor</entry>
-	  <entry>Kuo Toa Fighter 8th</entry>
-	  <entry>Kuo Toa Fighter 10th</entry>
-	  <entry>Kuo Toa Whip 10th</entry>
-	  <entry>Lizardfolk</entry>
-	  <entry>Lizardfolk Noncombatant</entry>
-	  <entry>Lizardfolk Leader 3rd To 6th</entry>
-	  <entry>Lizardfolk Leader 4th To 10th</entry>
-	  <entry>Lizardfolk Lieutenant</entry>
-	  <entry>Locathah Warrior</entry>
-	  <entry>Locathah Sergeant</entry>
-	  <entry>Locathah Leader</entry>
-	  <entry>Locathah Lieutenant</entry>
-	  <entry>Locathah Captain</entry>
-	  <entry>Locathah Noncombatant</entry>
-	  <entry>Merfolk Warrior</entry>
-	  <entry>Merfolk Lieutenant 3rd</entry>
-	  <entry>Merfolk Leader</entry>
-	  <entry>Merfolk Sergeant</entry>
-	  <entry>Merfolk Lieutenant 5th</entry>
-	  <entry>Merfolk Captain</entry>
-	  <entry>Orc Captain</entry>
-	  <entry>Orc Leader</entry>
-	  <entry>Orc Lieutenant</entry>
-	  <entry>Orc Sergeant</entry>
-	  <entry>Orc Warrior</entry>
-	  <entry>Orc Noncombatant</entry>
-	  <entry>Svirfneblin Captain</entry>
-	  <entry>Svirfneblin Leader</entry>
-	  <entry>Svirfneblin Lieutenant 5th</entry>
-	  <entry>Svirfneblin Lieutenant 3rd</entry>
-	  <entry>Svirfneblin Sergeant</entry>
-	  <entry>Svirfneblin Warrior</entry>
-	  <entry>Tiefling Warrior</entry>
-	  <entry>Troglodyte</entry>
-	  <entry>Troglodyte Noncombatant</entry>
-    <entry>Leonal</entry>
-    <entry>Lillend</entry>
-	  <entry>Androsphinx</entry>
-	  <entry>Ankheg</entry>
-	  <entry>Aranea</entry>
-	  <entry>Basilisk</entry>
-	  <entry>Behir</entry>
-	  <entry>Blink Dog</entry>
-	  <entry>Bulette</entry>
-	  <entry>Chimera</entry>
-	  <entry>Cockatrice</entry>
-	  <entry>Criosphinx</entry>
-	  <entry>Displacer Beast</entry>
-	  <entry>Displacer Beast Pack Lord</entry>
-	  <entry>Darkmantle</entry>
-	  <entry>Digester</entry>
-	  <entry>Dragonne</entry>
-	  <entry>Ethereal Marauder</entry>
-	  <entry>Frost Worm</entry>
-	  <entry>Eagle Giant</entry>
-	  <entry>Owl Giant</entry>
-	  <entry>Girallon</entry>
-	  <entry>Gorgon</entry>
-	  <entry>Gray Render</entry>
-	  <entry>Griffon</entry>
-	  <entry>Gynosphinx</entry>
-	  <entry>Hieracosphinx</entry>
-	  <entry>Hippogriff</entry>
-	  <entry>Cryohydra 5 Heads</entry>
-	  <entry>Cryohydra 6 Heads</entry>
-	  <entry>Cryohydra 7 Heads</entry>
-	  <entry>Cryohydra 8 Heads</entry>
-	  <entry>Cryohydra 9 Heads</entry>
-	  <entry>Cryohydra 10 Heads</entry>
-	  <entry>Cryohydra 11 Heads</entry>
-	  <entry>Cryohydra 12 Heads</entry>
-	  <entry>Hydra 5 Heads</entry>
-	  <entry>Hydra 6 Heads</entry>
-	  <entry>Hydra 7 Heads</entry>
-	  <entry>Hydra 8 Heads</entry>
-	  <entry>Hydra 9 Heads</entry>
-	  <entry>Hydra 10 Heads</entry>
-	  <entry>Hydra 11 Heads</entry>
-	  <entry>Hydra 12 Heads</entry>
-	  <entry>Pyrohydra 5 Heads</entry>
-	  <entry>Pyrohydra 6 Heads</entry>
-	  <entry>Pyrohydra 7 Heads</entry>
-	  <entry>Pyrohydra 8 Heads</entry>
-	  <entry>Pyrohydra 9 Heads</entry>
-	  <entry>Pyrohydra 10 Heads</entry>
-	  <entry>Pyrohydra 11 Heads</entry>
-	  <entry>Pyrohydra 12 Heads</entry>
-	  <entry>Kraken</entry>
-	  <entry>Krenshar</entry>
-	  <entry>Lamia</entry>
-	  <entry>Lammasu</entry>
-	  <entry>Manticore</entry>
-	  <entry>Owlbear</entry>
-	  <entry>Pegasus</entry>
-	  <entry>Phase Spider</entry>
-	  <entry>Purple Worm</entry>
-	  <entry>Razor Boar</entry>
-	  <entry>Remorhaz</entry>
-	  <entry>Roper</entry>
-	  <entry>Sea Cat</entry>
-	  <entry>Shocker Lizard</entry>
-	  <entry>Spider Eater</entry>
-	  <entry>Stirge</entry>
-	  <entry>Tarrasque</entry>
-	  <entry>Unicorn</entry>
-	  <entry>Unicorn Celestial Charger</entry>
-	  <entry>Winter Wolf</entry>
-	  <entry>Worg</entry>
-	  <entry>Yrthak</entry>
-    <entry>Marilith</entry>
-	  <entry>Mephit Air</entry>
-	  <entry>Mephit Dust</entry>
-	  <entry>Mephit Earth</entry>
-	  <entry>Mephit Fire</entry>
-	  <entry>Mephit Ice</entry>
-	  <entry>Mephit Magma</entry>
-	  <entry>Mephit Ooze</entry>
-	  <entry>Mephit Salt</entry>
-	  <entry>Mephit Steam</entry>
-	  <entry>Mephit Water</entry>
-	  <entry>Centaur</entry>
-	  <entry>Centaur Noncombatant</entry>
-	  <entry>Centaur Leader 2nd To 5th</entry>
-	  <entry>Centaur Leader 5th To 9th</entry>
-	  <entry>Centaur Lieutenant</entry>
-	  <entry>Centaur Sergeant</entry>
-	  <entry>Derro</entry>
-	  <entry>Derro Noncombatant</entry>
-	  <entry>Derro Sorcerer 3rd</entry>
-	  <entry>Derro Sorcerer 5th To 8th</entry>
-	  <entry>Doppelganger</entry>
-	  <entry>Gargoyle</entry>
-	  <entry>Gargoyle Kapoacinth</entry>
-	  <entry>Grimlock</entry>
-	  <entry>Grimlock Leader</entry>
-	  <entry>Annis</entry>
-	  <entry>Green Hag</entry>
-	  <entry>Sea Hag</entry>
-	  <entry>Harpy</entry>
-	  <entry>Harpy Archer</entry>
-	  <entry>Werebear</entry>
-	  <entry>Wereboar</entry>
-	  <entry>Wererat</entry>
-	  <entry>Weretiger</entry>
-	  <entry>Werewolf</entry>
-	  <entry>Werewolf Lord</entry>
-	  <entry>Medusa</entry>
-	  <entry>Minotaur</entry>
-	  <entry>Sahuagin</entry>
-	  <entry>Sahuagin Baron</entry>
-	  <entry>Sahuagin Chieftan</entry>
-	  <entry>Sahuagin Guard</entry>
-	  <entry>Sahuagin Lieutenant</entry>
-	  <entry>Sahuagin Noncombatant</entry>
-	  <entry>Sahuagin Priest</entry>
-	  <entry>Sahuagin Underpriest</entry>
-	  <entry>Scorpionfolk</entry>
-	  <entry>Scorpionfolk Ranger 3rd To 5th</entry>
-	  <entry>Scorpionfolk Cleric</entry>
-	  <entry>Scorpionfolk Ranger 6th To 8th</entry>
-	  <entry>Yuan Ti Abomination</entry>
-	  <entry>Yuan Ti Halfblood</entry>
-	  <entry>Yuan Ti Pureblood</entry>
-    <entry>Nalfeshnee</entry>
-    <entry>Nessian Warhound</entry>
-    <entry>Night Hag</entry>
-    <entry>Nightmare</entry>
-	  <entry>Nightmare Cauchemar</entry>
+    <entry>Drow Sergeant</entry>
+    <entry>Dwarf Deep Sergeant</entry>
+    <entry>Dwarf Hill Sergeant</entry>
+    <entry>Dwarf Mountain Sergeant</entry>
+    <entry>Elf Aquatic Sergeant</entry>
+    <entry>Elf Gray Sergeant</entry>
+    <entry>Elf Half Sergeant</entry>
+    <entry>Elf High Sergeant</entry>
+    <entry>Elf Wild Sergeant</entry>
+    <entry>Elf Wood Sergeant</entry>
+    <entry>Expert Adviser Level 3</entry>
+    <entry>Expert Architect Level 3</entry>
+    <entry>Expert Artisan Level 3</entry>
+    <entry>Fighter Leader Level 2</entry>
+    <entry>Gnome Forest Lieutenant 3rd</entry>
+    <entry>Gnome Forest Sergeant</entry>
+    <entry>Gnome Rock Lieutenant 3rd</entry>
+    <entry>Gnome Rock Sergeant</entry>
+    <entry>Goblin Lieutenant</entry>
+    <entry>Halfling Deep Sergeant</entry>
+    <entry>Halfling Lightfoot Sergeant</entry>
+    <entry>Halfling Tallfellow Sergeant</entry>
+    <entry>Hippogriff</entry>
+    <entry>Hobgoblin Sergeant</entry>
+    <entry>Horse Heavy War</entry>
+    <entry>Human Sergeant</entry>
+    <entry>Imp</entry>
+    <entry>Kobold Leader 4th To 6th</entry>
+    <entry>Kuo Toa</entry>
+    <entry>Lantern Archon</entry>
+    <entry>Leopard</entry>
+    <entry>Lizard Monitor</entry>
+    <entry>Locathah Sergeant</entry>
+    <entry>Merfolk Lieutenant 3rd</entry>
+    <entry>Merfolk Sergeant</entry>
+    <entry>NPC Traveler Level 3</entry>
+    <entry>NPC Level 3</entry>
+    <entry>Orc Sergeant</entry>
+    <entry>Orc Half Sergeant</entry>
+    <entry>Paladin Crusader Level 2</entry>
     <entry>Quasit</entry>
-    <entry>Rakshasa</entry>
-    <entry>Rast</entry>
-    <entry>Ravid</entry>
-	  <entry>Salamander Flamebrother</entry>
-	  <entry>Salamander Average</entry>
-	  <entry>Salamander Noble</entry>
-    <entry>Shadow Mastiff</entry>
-	  <entry>Slaad Blue</entry>
-	  <entry>Slaad Red</entry>
-	  <entry>Slaad Green</entry>
-	  <entry>Slaad Gray</entry>
-	  <entry>Slaad Death</entry>
-    <entry>Succubus</entry>
-    <entry>Titan</entry>
-	  <entry>Tojanida Juvenile</entry>
-	  <entry>Tojanida Adult</entry>
-	  <entry>Tojanida Elder</entry>
+    <entry>Rogue Pickpocket Level 2</entry>
+    <entry>Sahuagin</entry>
+    <entry>Satyr</entry>
+    <entry>Shark Large</entry>
+    <entry>Shocker Lizard</entry>
+    <entry>Skum</entry>
+    <entry>Snake Constrictor</entry>
+    <entry>Snake Viper Large</entry>
+    <entry>Thoqqua</entry>
     <entry>Triton</entry>
     <entry>Vargouille</entry>
-    <entry>Vrock</entry>
-    <entry>Xill</entry>
-	  <entry>Xorn Average</entry>
-	  <entry>Xorn Minor</entry>
-	  <entry>Xorn Elder</entry>
+    <entry>Warrior Bandit Level 3</entry>
+    <entry>Warrior Guard Level 3</entry>
+    <entry>Warrior Leader Level 3</entry>
+    <entry>Weasel Dire</entry>
+    <entry>Wererat</entry>
+    <entry>Wolverine</entry>
+    <entry>Worg</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 3</name>
+    <entry>Adept Doctor Level 4</entry>
+    <entry>Adept Fortuneteller Level 4</entry>
+    <entry>Adept Missionary Level 4</entry>
+    <entry>Adept Street Performer Level 4</entry>
+    <entry>Ankheg</entry>
+    <entry>Ape Dire</entry>
+    <entry>Aristocrat Business Person Level 4</entry>
+    <entry>Aristocrat Gentry Level 4</entry>
+    <entry>Aristocrat Politician Level 4</entry>
+    <entry>Arrowhawk Juvenile</entry>
+    <entry>Bard Leader Level 3</entry>
+    <entry>Centaur</entry>
+    <entry>Centipede Monstrous Fiendish Huge</entry>
+    <entry>Character Adventurer Level 3</entry>
+    <entry>Character Animal Trainer Level 3</entry>
+    <entry>Character Doctor Level 3</entry>
+    <entry>Character Contract Killer Level 3</entry>
+    <entry>Character Hunter Level 4</entry>
+    <entry>Character Merchant Level 4</entry>
+    <entry>Character Minstrel Level 4</entry>
+    <entry>Character Missionary Level 3</entry>
+    <entry>Character Scholar Level 3</entry>
+    <entry>Character Sellsword Level 3</entry>
+    <entry>Character Street Performer Level 3</entry>
+    <entry>Character Student Level 4</entry>
+    <entry>Cockatrice</entry>
+    <entry>Commoner Beggar Level 4</entry>
+    <entry>Commoner Construction Worker Level 4</entry>
+    <entry>Commoner Farmer Level 4</entry>
+    <entry>Commoner Herder Level 4</entry>
+    <entry>Commoner Pilgrim Level 4</entry>
+    <entry>Commoner Protestor Level 4</entry>
+    <entry>Commoner Servant Level 4</entry>
+    <entry>Deinonychus</entry>
+    <entry>Derro</entry>
+    <entry>Doppelganger</entry>
+    <entry>Dragon Black Wyrmling</entry>
+    <entry>Dragon Blue Wyrmling</entry>
+    <entry>Dragon Green Wyrmling</entry>
+    <entry>Dragon White Very Young</entry>
+    <entry>Dragon Brass Wyrmling</entry>
+    <entry>Dragon Bronze Wyrmling</entry>
+    <entry>Dragon Copper Wyrmling</entry>
+    <entry>Dryad</entry>
+    <entry>Duergar Sergeant</entry>
+    <entry>Dwarf Deep Leader</entry>
+    <entry>Dwarf Hill Leader</entry>
+    <entry>Dwarf Mountain Leader</entry>
+    <entry>Eagle Giant</entry>
+    <entry>Elemental Air Medium</entry>
+    <entry>Elemental Earth Medium</entry>
+    <entry>Elemental Fire Medium</entry>
+    <entry>Elemental Water Medium</entry>
+    <entry>Elf Aquatic Leader</entry>
+    <entry>Elf Gray Leader</entry>
+    <entry>Elf Half Leader</entry>
+    <entry>Elf High Leader</entry>
+    <entry>Elf Wild Leader</entry>
+    <entry>Elf Wood Leader</entry>
+    <entry>Ethereal Filcher</entry>
+    <entry>Ethereal Marauder</entry>
+    <entry>Ettercap</entry>
+    <entry>Expert Adviser Level 4</entry>
+    <entry>Expert Architect Level 4</entry>
+    <entry>Expert Artisan Level 4</entry>
+    <entry>Fighter Leader Level 3</entry>
+    <entry>Formian Warrior</entry>
+    <entry>Gnome Forest Leader</entry>
+    <entry>Gnome Rock Leader</entry>
+    <entry>Goblin Leader 4th To 6th</entry>
+    <entry>Grick</entry>
+    <entry>Halfling Deep Leader</entry>
+    <entry>Halfling Lightfoot Leader</entry>
+    <entry>Halfling Tallfellow Leader</entry>
+    <entry>Hell Hound</entry>
+    <entry>Hobgoblin Lieutenant</entry>
+    <entry>Howler</entry>
+    <entry>Human Leader</entry>
+    <entry>Lion</entry>
+    <entry>Locathah Leader</entry>
+    <entry>Magmin</entry>
+    <entry>Mephit Air</entry>
+    <entry>Mephit Dust</entry>
+    <entry>Mephit Earth</entry>
+    <entry>Mephit Fire</entry>
+    <entry>Mephit Ice</entry>
+    <entry>Mephit Magma</entry>
+    <entry>Mephit Ooze</entry>
+    <entry>Mephit Salt</entry>
+    <entry>Mephit Steam</entry>
+    <entry>Mephit Water</entry>
+    <entry>Merfolk Leader</entry>
+    <entry>NPC Traveler Level 4</entry>
+    <entry>NPC Level 4</entry>
+    <entry>Ogre</entry>
+    <entry>Ogre Merrow</entry>
+    <entry>Orc Leader</entry>
+    <entry>Orc Half Leader</entry>
+    <entry>Owl Giant</entry>
+    <entry>Paladin Crusader Level 3</entry>
+    <entry>Pegasus</entry>
+    <entry>Rogue Pickpocket Level 3</entry>
+    <entry>Rust Monster</entry>
+    <entry>Salamander Flamebrother</entry>
+    <entry>Snake Viper Huge</entry>
+    <entry>Svirfneblin Lieutenant 3rd</entry>
+    <entry>Svirfneblin Sergeant</entry>
+    <entry>Tojanida Juvenile</entry>
+    <entry>Unicorn</entry>
+    <entry>Warrior Bandit Level 4</entry>
+    <entry>Warrior Guard Level 4</entry>
+    <entry>Warrior Leader Level 4</entry>
+    <entry>Werewolf</entry>
+    <entry>Wolf Dire</entry>
+    <entry>Xorn Minor</entry>
     <entry>Yeth Hound</entry>
+    <entry>Yuan Ti Pureblood</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 4</name>
+    <entry>Adept Doctor Level 5</entry>
+    <entry>Adept Fortuneteller Level 5</entry>
+    <entry>Adept Missionary Level 5</entry>
+    <entry>Adept Street Performer Level 5</entry>
+    <entry>Aranea</entry>
+    <entry>Aristocrat Business Person Level 5</entry>
+    <entry>Aristocrat Gentry Level 5</entry>
+    <entry>Aristocrat Politician Level 5</entry>
+    <entry>Bard Leader Level 4</entry>
+    <entry>Barghest</entry>
+    <entry>Bear Brown</entry>
+    <entry>Bear Polar</entry>
+    <entry>Boar Dire</entry>
+    <entry>Bugbear Sergeant</entry>
+    <entry>Carrion Crawler</entry>
+    <entry>Character Adventurer Level 4</entry>
+    <entry>Character Animal Trainer Level 4</entry>
+    <entry>Character Doctor Level 4</entry>
+    <entry>Character Contract Killer Level 4</entry>
+    <entry>Character Hunter Level 5</entry>
+    <entry>Character Merchant Level 5</entry>
+    <entry>Character Minstrel Level 5</entry>
+    <entry>Character Missionary Level 4</entry>
+    <entry>Character Scholar Level 4</entry>
+    <entry>Character Sellsword Level 4</entry>
+    <entry>Character Street Performer Level 4</entry>
+    <entry>Character Student Level 5</entry>
+    <entry>Commoner Beggar Level 5</entry>
+    <entry>Commoner Construction Worker Level 5</entry>
+    <entry>Commoner Farmer Level 5</entry>
+    <entry>Commoner Herder Level 5</entry>
+    <entry>Commoner Pilgrim Level 5</entry>
+    <entry>Commoner Protestor Level 5</entry>
+    <entry>Commoner Servant Level 5</entry>
+    <entry>Crocodile Giant</entry>
+    <entry>Displacer Beast</entry>
+    <entry>Dragon Black Very Young</entry>
+    <entry>Dragon Blue Very Young</entry>
+    <entry>Dragon Green Very Young</entry>
+    <entry>Dragon Red Wyrmling</entry>
+    <entry>Dragon White Young</entry>
+    <entry>Dragon Brass Very Young</entry>
+    <entry>Dragon Silver Wyrmling</entry>
+    <entry>Drow Leader</entry>
+    <entry>Dwarf Deep Lieutenant</entry>
+    <entry>Dwarf Hill Lieutenant</entry>
+    <entry>Dwarf Mountain Lieutenant</entry>
+    <entry>Elf Aquatic Lieutenant</entry>
+    <entry>Elf Gray Lieutenant</entry>
+    <entry>Elf Half Lieutenant</entry>
+    <entry>Elf High Lieutenant</entry>
+    <entry>Elf Wild Lieutenant</entry>
+    <entry>Elf Wood Lieutenant</entry>
+    <entry>Expert Adviser Level 5</entry>
+    <entry>Expert Architect Level 5</entry>
+    <entry>Expert Artisan Level 5</entry>
+    <entry>Fighter Leader Level 4</entry>
+    <entry>Gargoyle</entry>
+    <entry>Gargoyle Kapoacinth</entry>
+    <entry>Githyanki Fighter</entry>
+    <entry>Githzerai Student</entry>
+    <entry>Gnoll Sergeant</entry>
+    <entry>Gnome Forest Lieutenant 5th</entry>
+    <entry>Gnome Rock Lieutenant 5th</entry>
+    <entry>Griffon</entry>
+    <entry>Halfling Deep Lieutenant</entry>
+    <entry>Halfling Lightfoot Lieutenant</entry>
+    <entry>Halfling Tallfellow Lieutenant</entry>
+    <entry>Harpy</entry>
+    <entry>Hobgoblin Leader 4th To 6th</entry>
+    <entry>Hound Archon</entry>
+    <entry>Human Lieutenant</entry>
+    <entry>Hydra 5 Heads</entry>
+    <entry>Janni</entry>
+    <entry>Kobold Leader 6th To 8th</entry>
+    <entry>Locathah Lieutenant</entry>
+    <entry>Merfolk Lieutenant 5th</entry>
+    <entry>Mimic</entry>
+    <entry>Minotaur</entry>
+    <entry>NPC Traveler Level 5</entry>
+    <entry>NPC Level 5</entry>
+    <entry>Orc Lieutenant</entry>
+    <entry>Orc Half Lieutenant</entry>
+    <entry>Otyugh</entry>
+    <entry>Owlbear</entry>
+    <entry>Paladin Crusader Level 4</entry>
+    <entry>Pixie</entry>
+    <entry>Rhinoceras</entry>
+    <entry>Rogue Pickpocket Level 4</entry>
+    <entry>Satyr With Pipes</entry>
+    <entry>Sea Cat</entry>
+    <entry>Sea Hag</entry>
+    <entry>Shark Huge</entry>
+    <entry>Svirfneblin Leader</entry>
+    <entry>Tiger</entry>
+    <entry>Warrior Bandit Level 5</entry>
+    <entry>Warrior Guard Level 5</entry>
+    <entry>Warrior Leader Level 5</entry>
+    <entry>Wereboar</entry>
+    <entry>Wolverine Dire</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 5</name>
+    <entry>Achaierai</entry>
+    <entry>Adept Doctor Level 6</entry>
+    <entry>Adept Fortuneteller Level 6</entry>
+    <entry>Adept Missionary Level 6</entry>
+    <entry>Adept Street Performer Level 6</entry>
+    <entry>Aristocrat Business Person Level 6</entry>
+    <entry>Aristocrat Gentry Level 6</entry>
+    <entry>Aristocrat Politician Level 6</entry>
+    <entry>Arrowhawk Adult</entry>
+    <entry>Azer Sergeant</entry>
+    <entry>Bard Leader Level 5</entry>
+    <entry>Barghest Greater</entry>
+    <entry>Basilisk</entry>
+    <entry>Bearded Devil Barbazu</entry>
+    <entry>Bugbear Leader</entry>
+    <entry>Character Adventurer Level 5</entry>
+    <entry>Character Animal Trainer Level 5</entry>
+    <entry>Character Doctor Level 5</entry>
+    <entry>Character Contract Killer Level 5</entry>
+    <entry>Character Hunter Level 6</entry>
+    <entry>Character Merchant Level 6</entry>
+    <entry>Character Minstrel Level 6</entry>
+    <entry>Character Missionary Level 5</entry>
+    <entry>Character Scholar Level 5</entry>
+    <entry>Character Sellsword Level 5</entry>
+    <entry>Character Street Performer Level 5</entry>
+    <entry>Character Student Level 6</entry>
+    <entry>Cloaker</entry>
+    <entry>Commoner Beggar Level 6</entry>
+    <entry>Commoner Construction Worker Level 6</entry>
+    <entry>Commoner Farmer Level 6</entry>
+    <entry>Commoner Herder Level 6</entry>
+    <entry>Commoner Pilgrim Level 6</entry>
+    <entry>Commoner Protestor Level 6</entry>
+    <entry>Commoner Servant Level 6</entry>
+    <entry>Djinni</entry>
+    <entry>Dragon Black Young</entry>
+    <entry>Dragon Green Young</entry>
+    <entry>Dragon Red Very Young</entry>
+    <entry>Dragon Bronze Very Young</entry>
+    <entry>Dragon Copper Very Young</entry>
+    <entry>Dragon Gold Wyrmling</entry>
+    <entry>Dragon Silver Very Young</entry>
+    <entry>Duergar Leader</entry>
+    <entry>Elemental Air Large</entry>
+    <entry>Elemental Earth Large</entry>
+    <entry>Elemental Fire Large</entry>
+    <entry>Elemental Water Large</entry>
+    <entry>Expert Adviser Level 6</entry>
+    <entry>Expert Architect Level 6</entry>
+    <entry>Expert Artisan Level 6</entry>
+    <entry>Fighter Leader Level 5</entry>
+    <entry>Gibbering Mouther</entry>
+    <entry>Gnoll Lieutenant</entry>
+    <entry>Goblin Leader 6th To 8th</entry>
+    <entry>Green Hag</entry>
+    <entry>Grimlock Leader</entry>
+    <entry>Hieracosphinx</entry>
+    <entry>Hydra 6 Heads</entry>
+    <entry>Kuo Toa Whip 3rd</entry>
+    <entry>Lion Dire</entry>
+    <entry>Lizardfolk Leader 3rd To 6th</entry>
+    <entry>Lizardfolk Lieutenant</entry>
+    <entry>Manticore</entry>
+    <entry>Nightmare</entry>
+    <entry>NPC Traveler Level 6</entry>
+    <entry>NPC Level 6</entry>
+    <entry>Paladin Crusader Level 5</entry>
+    <entry>Phase Spider</entry>
+    <entry>Pixie With Irresistable Dance</entry>
+    <entry>Rast</entry>
+    <entry>Ravid</entry>
+    <entry>Rogue Pickpocket Level 5</entry>
+    <entry>Sahuagin Lieutenant</entry>
+    <entry>Shadow Mastiff</entry>
+    <entry>Snake Constrictor Giant</entry>
+    <entry>Spider Eater</entry>
+    <entry>Svirfneblin Lieutenant 5th</entry>
+    <entry>Tojanida Adult</entry>
+    <entry>Troll</entry>
+    <entry>Troll Scrag</entry>
+    <entry>Warrior Bandit Level 6</entry>
+    <entry>Warrior Lieutenant Level 6</entry>
+    <entry>Warrior Guard Level 6</entry>
+    <entry>Warrior Leader Level 6</entry>
+    <entry>Werebear</entry>
+    <entry>Weretiger</entry>
+    <entry>Whale Orca</entry>
+    <entry>Winter Wolf</entry>
+    <entry>Yuan Ti Halfblood</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 6</name>
+    <entry>Adept Doctor Level 7</entry>
+    <entry>Adept Fortuneteller Level 7</entry>
+    <entry>Adept Missionary Level 7</entry>
+    <entry>Adept Street Performer Level 7</entry>
+    <entry>Annis</entry>
+    <entry>Aristocrat Business Person Level 7</entry>
+    <entry>Aristocrat Gentry Level 7</entry>
+    <entry>Aristocrat Politician Level 7</entry>
+    <entry>Azer Leader</entry>
+    <entry>Babau</entry>
+    <entry>Bard Leader Level 6</entry>
+    <entry>Belker</entry>
+    <entry>Bralani</entry>
+    <entry>Centaur Leader 2nd To 5th</entry>
+    <entry>Centaur Sergeant</entry>
+    <entry>Chain Devil Kyton</entry>
+    <entry>Character Adventurer Level 6</entry>
+    <entry>Character Animal Trainer Level 6</entry>
+    <entry>Character Doctor Level 6</entry>
+    <entry>Character Contract Killer Level 6</entry>
+    <entry>Character Hunter Level 7</entry>
+    <entry>Character Merchant Level 7</entry>
+    <entry>Character Minstrel Level 7</entry>
+    <entry>Character Missionary Level 6</entry>
+    <entry>Character Scholar Level 6</entry>
+    <entry>Character Sellsword Level 6</entry>
+    <entry>Character Star Student Level 6</entry>
+    <entry>Character Street Performer Level 6</entry>
+    <entry>Character Student Level 7</entry>
+    <entry>Commoner Beggar Level 7</entry>
+    <entry>Commoner Construction Worker Level 7</entry>
+    <entry>Commoner Farmer Level 7</entry>
+    <entry>Commoner Herder Level 7</entry>
+    <entry>Commoner Pilgrim Level 7</entry>
+    <entry>Commoner Protestor Level 7</entry>
+    <entry>Commoner Servant Level 7</entry>
+    <entry>Cryohydra 5 Heads</entry>
+    <entry>Derro Sorcerer 3rd</entry>
+    <entry>Digester</entry>
+    <entry>Dragon Blue Young</entry>
+    <entry>Dragon White Juvenile</entry>
+    <entry>Dragon Brass Young</entry>
+    <entry>Drow Lieutenant</entry>
+    <entry>Duergar Lieutenant</entry>
+    <entry>Dwarf Deep Captain</entry>
+    <entry>Dwarf Hill Captain</entry>
+    <entry>Dwarf Mountain Captain</entry>
+    <entry>Elf Aquatic Captain</entry>
+    <entry>Elf Gray Captain</entry>
+    <entry>Elf Half Captain</entry>
+    <entry>Elf High Captain</entry>
+    <entry>Elf Wild Captain</entry>
+    <entry>Elf Wood Captain</entry>
+    <entry>Ettin</entry>
+    <entry>Expert Adviser Level 7</entry>
+    <entry>Expert Architect Level 7</entry>
+    <entry>Expert Artisan Level 7</entry>
+    <entry>Fighter Leader Level 6</entry>
+    <entry>Girallon</entry>
+    <entry>Gnoll Leader 4th To 6th</entry>
+    <entry>Gnome Forest Captain</entry>
+    <entry>Gnome Rock Captain</entry>
+    <entry>Halfling Deep Captain</entry>
+    <entry>Halfling Lightfoot Captain</entry>
+    <entry>Halfling Tallfellow Captain</entry>
+    <entry>Hobgoblin Leader 6th To 8th</entry>
+    <entry>Human Captain</entry>
+    <entry>Hydra 7 Heads</entry>
+    <entry>Kuo Toa Monitor</entry>
+    <entry>Lamia</entry>
+    <entry>Locathah Captain</entry>
+    <entry>Megaraptor</entry>
+    <entry>Merfolk Captain</entry>
+    <entry>NPC Traveler Level 7</entry>
+    <entry>NPC Level 7</entry>
+    <entry>Orc Captain</entry>
+    <entry>Orc Half Captain</entry>
+    <entry>Paladin Crusader Level 6</entry>
+    <entry>Pyrohydra 5 Heads</entry>
+    <entry>Rogue Pickpocket Level 6</entry>
+    <entry>Sahuagin Chieftan</entry>
+    <entry>Sahuagin Guard</entry>
+    <entry>Sahuagin Underpriest</entry>
+    <entry>Salamander Average</entry>
+    <entry>Warrior Bandit Level 7</entry>
+    <entry>Warrior Lieutenant Level 7</entry>
+    <entry>Warrior Guard Level 7</entry>
+    <entry>Warrior Leader Level 7</entry>
+    <entry>Whale Baleen</entry>
+    <entry>Will O Wisp</entry>
+    <entry>Wyvern</entry>
+    <entry>Xill</entry>
+    <entry>Xorn Average</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 7</name>
+    <entry>Aboleth</entry>
+    <entry>Adept Doctor Level 8</entry>
+    <entry>Adept Fortuneteller Level 8</entry>
+    <entry>Adept Missionary Level 8</entry>
+    <entry>Adept Street Performer Level 8</entry>
+    <entry>Aristocrat Business Person Level 8</entry>
+    <entry>Aristocrat Gentry Level 8</entry>
+    <entry>Aristocrat Politician Level 8</entry>
+    <entry>Azer Lieutenant</entry>
+    <entry>Bard Leader Level 7</entry>
+    <entry>Bear Dire</entry>
+    <entry>Bulette</entry>
+    <entry>Chaos Beast</entry>
+    <entry>Character Adventurer Level 7</entry>
+    <entry>Character Animal Trainer Level 7</entry>
+    <entry>Character Doctor Level 7</entry>
+    <entry>Character Contract Killer Level 7</entry>
+    <entry>Character Hunter Level 8</entry>
+    <entry>Character Merchant Level 8</entry>
+    <entry>Character Minstrel Level 8</entry>
+    <entry>Character Missionary Level 7</entry>
+    <entry>Character Scholar Level 7</entry>
+    <entry>Character Sellsword Level 7</entry>
+    <entry>Character Star Student Level 7</entry>
+    <entry>Character Street Performer Level 7</entry>
+    <entry>Character Student Level 8</entry>
+    <entry>Chimera</entry>
+    <entry>Chuul</entry>
+    <entry>Commoner Beggar Level 8</entry>
+    <entry>Commoner Construction Worker Level 8</entry>
+    <entry>Commoner Farmer Level 8</entry>
+    <entry>Commoner Herder Level 8</entry>
+    <entry>Commoner Pilgrim Level 8</entry>
+    <entry>Commoner Protestor Level 8</entry>
+    <entry>Commoner Servant Level 8</entry>
+    <entry>Criosphinx</entry>
+    <entry>Cryohydra 6 Heads</entry>
+    <entry>Dragon Black Juvenile</entry>
+    <entry>Dragon Red Young</entry>
+    <entry>Dragon Bronze Young</entry>
+    <entry>Dragon Copper Young</entry>
+    <entry>Dragon Gold Very Young</entry>
+    <entry>Dragon Silver Young</entry>
+    <entry>Dragonne</entry>
+    <entry>Drider</entry>
+    <entry>Elasmosaurus</entry>
+    <entry>Elemental Air Huge</entry>
+    <entry>Elemental Earth Huge</entry>
+    <entry>Elemental Fire Huge</entry>
+    <entry>Elemental Water Huge</entry>
+    <entry>Elephant</entry>
+    <entry>Expert Adviser Level 8</entry>
+    <entry>Expert Architect Level 8</entry>
+    <entry>Expert Artisan Level 8</entry>
+    <entry>Fighter Leader Level 7</entry>
+    <entry>Formian Taskmaster</entry>
+    <entry>Giant Hill</entry>
+    <entry>Hellcat Bezekira</entry>
+    <entry>Hydra 8 Heads</entry>
+    <entry>Invisible Stalker</entry>
+    <entry>Lillend</entry>
+    <entry>Medusa</entry>
+    <entry>Naga Water</entry>
+    <entry>NPC Traveler Level 8</entry>
+    <entry>NPC Level 8</entry>
+    <entry>Nymph</entry>
+    <entry>Ogre Barbarian</entry>
+    <entry>Ogre Merrow Barbarian</entry>
+    <entry>Paladin Crusader Level 7</entry>
+    <entry>Phasm</entry>
+    <entry>Pyrohydra 6 Heads</entry>
+    <entry>Remorhaz</entry>
+    <entry>Rogue Pickpocket Level 7</entry>
+    <entry>Scorpionfolk</entry>
+    <entry>Slaad Red</entry>
+    <entry>Succubus</entry>
+    <entry>Svirfneblin Captain</entry>
+    <entry>Umber Hulk</entry>
+    <entry>Warrior Bandit Level 8</entry>
+    <entry>Warrior Lieutenant Level 8</entry>
+    <entry>Warrior Guard Level 8</entry>
+    <entry>Warrior Leader Level 8</entry>
+    <entry>Whale Cachalot</entry>
+    <entry>Yuan Ti Abomination</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 8</name>
+    <entry>Adept Doctor Level 9</entry>
+    <entry>Adept Fortuneteller Level 9</entry>
+    <entry>Adept Missionary Level 9</entry>
+    <entry>Adept Street Performer Level 9</entry>
+    <entry>Aristocrat Business Person Level 9</entry>
+    <entry>Aristocrat Gentry Level 9</entry>
+    <entry>Aristocrat Politician Level 9</entry>
+    <entry>Arrowhawk Elder</entry>
+    <entry>Athach</entry>
+    <entry>Bard Leader Level 8</entry>
+    <entry>Behir</entry>
+    <entry>Centaur Lieutenant</entry>
+    <entry>Centipede Monstrous Fiendish Gargantuan</entry>
+    <entry>Character Adventurer Level 8</entry>
+    <entry>Character Animal Trainer Level 8</entry>
+    <entry>Character Doctor Level 8</entry>
+    <entry>Character Contract Killer Level 8</entry>
+    <entry>Character Hunter Level 9</entry>
+    <entry>Character Merchant Level 9</entry>
+    <entry>Character Minstrel Level 9</entry>
+    <entry>Character Missionary Level 8</entry>
+    <entry>Character Scholar Level 8</entry>
+    <entry>Character Sellsword Level 8</entry>
+    <entry>Character Star Student Level 8</entry>
+    <entry>Character Street Performer Level 8</entry>
+    <entry>Character Student Level 9</entry>
+    <entry>Commoner Beggar Level 9</entry>
+    <entry>Commoner Construction Worker Level 9</entry>
+    <entry>Commoner Farmer Level 9</entry>
+    <entry>Commoner Herder Level 9</entry>
+    <entry>Commoner Pilgrim Level 9</entry>
+    <entry>Commoner Protestor Level 9</entry>
+    <entry>Commoner Servant Level 9</entry>
+    <entry>Cryohydra 7 Heads</entry>
+    <entry>Destrachan</entry>
+    <entry>Djinni Noble</entry>
+    <entry>Dragon Blue Juvenile</entry>
+    <entry>Dragon Green Juvenile</entry>
+    <entry>Dragon White Young Adult</entry>
+    <entry>Dragon Brass Juvenile</entry>
+    <entry>Efreeti</entry>
+    <entry>Erinyes</entry>
+    <entry>Expert Adviser Level 9</entry>
+    <entry>Expert Architect Level 9</entry>
+    <entry>Expert Artisan Level 9</entry>
+    <entry>Fighter Leader Level 8</entry>
+    <entry>Giant Stone</entry>
+    <entry>Githyanki Lieutenant</entry>
+    <entry>Githyanki Sergeant</entry>
+    <entry>Githzerai Teacher</entry>
+    <entry>Gnoll Leader 6th To 8th</entry>
+    <entry>Gorgon</entry>
+    <entry>Gray Render</entry>
+    <entry>Gynosphinx</entry>
+    <entry>Hellwasp Swarm</entry>
+    <entry>Hydra 9 Heads</entry>
+    <entry>Lammasu</entry>
+    <entry>Lizardfolk Leader 4th To 10th</entry>
+    <entry>Mind Flayer</entry>
+    <entry>Naga Dark</entry>
+    <entry>NPC Traveler Level 9</entry>
+    <entry>NPC Level 9</entry>
+    <entry>Octopus Giant</entry>
+    <entry>Ogre Mage</entry>
+    <entry>Paladin Crusader Level 8</entry>
+    <entry>Pyrohydra 7 Heads</entry>
+    <entry>Rogue Pickpocket Level 8</entry>
+    <entry>Slaad Blue</entry>
+    <entry>Tiger Dire</entry>
+    <entry>Tyrannosaurus</entry>
+    <entry>Warrior Bandit Level 9</entry>
+    <entry>Warrior Lieutenant Level 9</entry>
+    <entry>Warrior Guard Level 9</entry>
+    <entry>Warrior Leader Level 9</entry>
+    <entry>Xorn Elder</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 9</name>
+    <entry>Adept Doctor Level 10</entry>
+    <entry>Adept Fortuneteller Level 10</entry>
+    <entry>Adept Missionary Level 10</entry>
+    <entry>Adept Street Performer Level 10</entry>
+    <entry>Androsphinx</entry>
+    <entry>Aristocrat Business Person Level 10</entry>
+    <entry>Aristocrat Gentry Level 10</entry>
+    <entry>Aristocrat Politician Level 10</entry>
+    <entry>Avoral</entry>
+    <entry>Azer Captain</entry>
+    <entry>Bard Leader Level 9</entry>
+    <entry>Bone Devil Osyluth</entry>
+    <entry>Character Adventurer Level 9</entry>
+    <entry>Character Animal Trainer Level 9</entry>
+    <entry>Character Doctor Level 9</entry>
+    <entry>Character Contract Killer Level 9</entry>
+    <entry>Character Hunter Level 10</entry>
+    <entry>Character Merchant Level 10</entry>
+    <entry>Character Minstrel Level 10</entry>
+    <entry>Character Missionary Level 9</entry>
+    <entry>Character Scholar Level 9</entry>
+    <entry>Character Sellsword Level 9</entry>
+    <entry>Character Star Student Level 9</entry>
+    <entry>Character Street Performer Level 9</entry>
+    <entry>Character Student Level 10</entry>
+    <entry>Commoner Beggar Level 10</entry>
+    <entry>Commoner Construction Worker Level 10</entry>
+    <entry>Commoner Farmer Level 10</entry>
+    <entry>Commoner Herder Level 10</entry>
+    <entry>Commoner Pilgrim Level 10</entry>
+    <entry>Commoner Protestor Level 10</entry>
+    <entry>Commoner Servant Level 10</entry>
+    <entry>Cryohydra 8 Heads</entry>
+    <entry>Delver</entry>
+    <entry>Derro Sorcerer 5th To 8th</entry>
+    <entry>Dragon Black Young Adult</entry>
+    <entry>Dragon Bronze Juvenile</entry>
+    <entry>Dragon Copper Juvenile</entry>
+    <entry>Dragon Gold Young</entry>
+    <entry>Dragon Turtle</entry>
+    <entry>Drow Captain</entry>
+    <entry>Duergar Captain</entry>
+    <entry>Elemental Air Greater</entry>
+    <entry>Elemental Earth Greater</entry>
+    <entry>Elemental Fire Greater</entry>
+    <entry>Elemental Water Greater</entry>
+    <entry>Expert Adviser Level 10</entry>
+    <entry>Expert Architect Level 10</entry>
+    <entry>Expert Artisan Level 10</entry>
+    <entry>Fighter Leader Level 9</entry>
+    <entry>Giant Frost</entry>
+    <entry>Giant Frost Adept 1st To 2nd</entry>
+    <entry>Giant Stone Elder</entry>
+    <entry>Hydra 10 Heads</entry>
+    <entry>Naga Spirit</entry>
+    <entry>Nessian Warhound</entry>
+    <entry>Night Hag</entry>
+    <entry>NPC Traveler Level 10</entry>
+    <entry>NPC Level 10</entry>
+    <entry>Paladin Crusader Level 9</entry>
+    <entry>Pyrohydra 8 Heads</entry>
+    <entry>Roc</entry>
+    <entry>Rogue Pickpocket Level 9</entry>
+    <entry>Sahuagin Baron</entry>
+    <entry>Sahuagin Priest</entry>
+    <entry>Shark Dire</entry>
+    <entry>Slaad Green</entry>
+    <entry>Squid Giant</entry>
+    <entry>Tojanida Elder</entry>
+    <entry>Triceratops</entry>
+    <entry>Vrock</entry>
+    <entry>Warrior Bandit Level 10</entry>
+    <entry>Warrior Lieutenant Level 10</entry>
+    <entry>Warrior Guard Level 10</entry>
+    <entry>Warrior Leader Level 10</entry>
+    <entry>Yrthak</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 10</name>
+    <entry>Adept Doctor Level 11</entry>
+    <entry>Adept Fortuneteller Level 11</entry>
+    <entry>Adept Missionary Level 11</entry>
+    <entry>Adept Street Performer Level 11</entry>
+    <entry>Aristocrat Business Person Level 11</entry>
+    <entry>Aristocrat Gentry Level 11</entry>
+    <entry>Aristocrat Politician Level 11</entry>
+    <entry>Bard Leader Level 10</entry>
+    <entry>Bebilith</entry>
+    <entry>Centaur Leader 5th To 9th</entry>
+    <entry>Character Adventurer Level 10</entry>
+    <entry>Character Animal Trainer Level 10</entry>
+    <entry>Character Doctor Level 10</entry>
+    <entry>Character Contract Killer Level 10</entry>
+    <entry>Character Hunter Level 11</entry>
+    <entry>Character Merchant Level 11</entry>
+    <entry>Character Minstrel Level 11</entry>
+    <entry>Character Missionary Level 10</entry>
+    <entry>Character Scholar Level 10</entry>
+    <entry>Character Sellsword Level 10</entry>
+    <entry>Character Star Student Level 10</entry>
+    <entry>Character Street Performer Level 10</entry>
+    <entry>Commoner Beggar Level 11</entry>
+    <entry>Commoner Construction Worker Level 11</entry>
+    <entry>Commoner Farmer Level 11</entry>
+    <entry>Commoner Herder Level 11</entry>
+    <entry>Commoner Protestor Level 11</entry>
+    <entry>Commoner Servant Level 11</entry>
+    <entry>Couatl</entry>
+    <entry>Cryohydra 9 Heads</entry>
+    <entry>Dragon Red Juvenile</entry>
+    <entry>Dragon White Adult</entry>
+    <entry>Dragon Brass Young Adult</entry>
+    <entry>Dragon Silver Juvenile</entry>
+    <entry>Expert Adviser Level 11</entry>
+    <entry>Expert Architect Level 11</entry>
+    <entry>Expert Artisan Level 11</entry>
+    <entry>Fighter Leader Level 10</entry>
+    <entry>Formian Myrmarch</entry>
+    <entry>Giant Fire</entry>
+    <entry>Giant Fire Adept 1st To 2nd</entry>
+    <entry>Giant Frost Cleric 1st To 2nd</entry>
+    <entry>Githyanki Captain</entry>
+    <entry>Githzerai Mentor</entry>
+    <entry>Hydra 11 Heads</entry>
+    <entry>Kuo Toa Fighter 8th</entry>
+    <entry>Naga Guardian</entry>
+    <entry>NPC Traveler Level 11</entry>
+    <entry>NPC Level 11</entry>
+    <entry>Paladin Crusader Level 10</entry>
+    <entry>Pyrohydra 9 Heads</entry>
+    <entry>Rakshasa</entry>
+    <entry>Razor Boar</entry>
+    <entry>Rogue Pickpocket Level 10</entry>
+    <entry>Salamander Noble</entry>
+    <entry>Slaad Gray</entry>
+    <entry>Warrior Bandit Level 11</entry>
+    <entry>Warrior Lieutenant Level 11</entry>
+    <entry>Warrior Guard Level 11</entry>
+    <entry>Warrior Leader Level 11</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 11</name>
+    <entry>Adept Doctor Level 12</entry>
+    <entry>Adept Fortuneteller Level 12</entry>
+    <entry>Adept Missionary Level 12</entry>
+    <entry>Adept Street Performer Level 12</entry>
+    <entry>Aristocrat Business Person Level 12</entry>
+    <entry>Aristocrat Gentry Level 12</entry>
+    <entry>Aristocrat Politician Level 12</entry>
+    <entry>Barbed Devil Hamatula</entry>
+    <entry>Bard Leader Level 11</entry>
+    <entry>Centipede Monstrous Fiendish Colossal</entry>
+    <entry>Character Adventurer Level 11</entry>
+    <entry>Character Animal Trainer Level 11</entry>
+    <entry>Character Doctor Level 11</entry>
+    <entry>Character Famous Entertainer Level 11</entry>
+    <entry>Character Famous Priest Level 11</entry>
+    <entry>Character Contract Killer Level 11</entry>
+    <entry>Character Hunter Level 12</entry>
+    <entry>Character Merchant Level 12</entry>
+    <entry>Character Minstrel Level 12</entry>
+    <entry>Character Missionary Level 11</entry>
+    <entry>Character Retired Adventurer Level 11</entry>
+    <entry>Character Scholar Level 11</entry>
+    <entry>Character Sellsword Level 11</entry>
+    <entry>Character Star Student Level 11</entry>
+    <entry>Character Street Performer Level 11</entry>
+    <entry>Character Teacher Level 11</entry>
+    <entry>Character War Hero Level 11</entry>
+    <entry>Cleric Leader Level 11</entry>
+    <entry>Commoner Beggar Level 12</entry>
+    <entry>Commoner Construction Worker Level 12</entry>
+    <entry>Commoner Farmer Level 12</entry>
+    <entry>Commoner Herder Level 12</entry>
+    <entry>Commoner Protestor Level 12</entry>
+    <entry>Commoner Servant Level 12</entry>
+    <entry>Cryohydra 10 Heads</entry>
+    <entry>Dragon Black Adult</entry>
+    <entry>Dragon Blue Young Adult</entry>
+    <entry>Dragon Green Young Adult</entry>
+    <entry>Dragon Copper Young Adult</entry>
+    <entry>Dragon Gold Juvenile</entry>
+    <entry>Elemental Air Elder</entry>
+    <entry>Elemental Earth Elder</entry>
+    <entry>Elemental Fire Elder</entry>
+    <entry>Elemental Water Elder</entry>
+    <entry>Expert Adviser Level 12</entry>
+    <entry>Expert Architect Level 12</entry>
+    <entry>Expert Artisan Level 12</entry>
+    <entry>Fighter Captain Level 11</entry>
+    <entry>Fighter Leader Level 11</entry>
+    <entry>Giant Cloud</entry>
+    <entry>Giant Fire Cleric 1st To 2nd</entry>
+    <entry>Harpy Archer</entry>
+    <entry>Hezrou</entry>
+    <entry>Hydra 12 Heads</entry>
+    <entry>Nightmare Cauchemar</entry>
+    <entry>NPC Traveler Level 12</entry>
+    <entry>NPC Level 12</entry>
+    <entry>Paladin Crusader Level 11</entry>
+    <entry>Pyrohydra 10 Heads</entry>
+    <entry>Rogue Pickpocket Level 11</entry>
+    <entry>Scorpionfolk Ranger 3rd To 5th</entry>
+    <entry>Troll Hunter</entry>
+    <entry>Troll Scrag Hunter</entry>
+    <entry>Warrior Bandit Level 12</entry>
+    <entry>Warrior Lieutenant Level 12</entry>
+    <entry>Warrior Guard Level 12</entry>
+    <entry>Warrior Leader Level 12</entry>
+    <entry>Wereboar Hill Giant Dire</entry>
+    <entry>Wizard Famous Researcher Level 11</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 12</name>
+    <entry>Adept Doctor Level 13</entry>
+    <entry>Adept Fortuneteller Level 13</entry>
+    <entry>Adept Missionary Level 13</entry>
+    <entry>Adept Street Performer Level 13</entry>
+    <entry>Aristocrat Business Person Level 13</entry>
+    <entry>Aristocrat Gentry Level 13</entry>
+    <entry>Aristocrat Politician Level 13</entry>
+    <entry>Bard Leader Level 12</entry>
+    <entry>Basilisk Abyssal Greater</entry>
+    <entry>Character Adventurer Level 12</entry>
+    <entry>Character Animal Trainer Level 12</entry>
+    <entry>Character Doctor Level 12</entry>
+    <entry>Character Famous Entertainer Level 12</entry>
+    <entry>Character Famous Priest Level 12</entry>
+    <entry>Character Contract Killer Level 12</entry>
+    <entry>Character Hunter Level 13</entry>
+    <entry>Character Merchant Level 13</entry>
+    <entry>Character Minstrel Level 13</entry>
+    <entry>Character Missionary Level 12</entry>
+    <entry>Character Retired Adventurer Level 12</entry>
+    <entry>Character Scholar Level 12</entry>
+    <entry>Character Sellsword Level 12</entry>
+    <entry>Character Star Student Level 12</entry>
+    <entry>Character Street Performer Level 12</entry>
+    <entry>Character Teacher Level 12</entry>
+    <entry>Character War Hero Level 12</entry>
+    <entry>Cleric Leader Level 12</entry>
+    <entry>Commoner Beggar Level 13</entry>
+    <entry>Commoner Construction Worker Level 13</entry>
+    <entry>Commoner Farmer Level 13</entry>
+    <entry>Commoner Herder Level 13</entry>
+    <entry>Commoner Protestor Level 13</entry>
+    <entry>Commoner Servant Level 13</entry>
+    <entry>Cryohydra 11 Heads</entry>
+    <entry>Displacer Beast Pack Lord</entry>
+    <entry>Dragon White Mature Adult</entry>
+    <entry>Dragon Brass Adult</entry>
+    <entry>Dragon Bronze Young Adult</entry>
+    <entry>Expert Adviser Level 13</entry>
+    <entry>Expert Architect Level 13</entry>
+    <entry>Expert Artisan Level 13</entry>
+    <entry>Fighter Captain Level 12</entry>
+    <entry>Fighter Leader Level 12</entry>
+    <entry>Frost Worm</entry>
+    <entry>Giant Frost Adept 3rd To 5th</entry>
+    <entry>Kraken</entry>
+    <entry>Kuo Toa Fighter 10th</entry>
+    <entry>Kuo Toa Whip 10th</entry>
+    <entry>Leonal</entry>
+    <entry>NPC Traveler Level 13</entry>
+    <entry>NPC Level 13</entry>
+    <entry>Paladin Crusader Level 12</entry>
+    <entry>Purple Worm</entry>
+    <entry>Pyrohydra 11 Heads</entry>
+    <entry>Rogue Pickpocket Level 12</entry>
+    <entry>Roper</entry>
+    <entry>Warrior Bandit Level 13</entry>
+    <entry>Warrior Lieutenant Level 13</entry>
+    <entry>Warrior Guard Level 13</entry>
+    <entry>Warrior Leader Level 13</entry>
+    <entry>Wizard Famous Researcher Level 12</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 13</name>
+    <entry>Adept Doctor Level 14</entry>
+    <entry>Adept Fortuneteller Level 14</entry>
+    <entry>Adept Missionary Level 14</entry>
+    <entry>Adept Street Performer Level 14</entry>
+    <entry>Aristocrat Business Person Level 14</entry>
+    <entry>Aristocrat Gentry Level 14</entry>
+    <entry>Aristocrat Politician Level 14</entry>
+    <entry>Bard Leader Level 13</entry>
+    <entry>Beholder</entry>
+    <entry>Character Adventurer Level 13</entry>
+    <entry>Character Animal Trainer Level 13</entry>
+    <entry>Character Doctor Level 13</entry>
+    <entry>Character Famous Entertainer Level 13</entry>
+    <entry>Character Famous Priest Level 13</entry>
+    <entry>Character Contract Killer Level 13</entry>
+    <entry>Character Hunter Level 14</entry>
+    <entry>Character Merchant Level 14</entry>
+    <entry>Character Minstrel Level 14</entry>
+    <entry>Character Missionary Level 13</entry>
+    <entry>Character Retired Adventurer Level 13</entry>
+    <entry>Character Scholar Level 13</entry>
+    <entry>Character Sellsword Level 13</entry>
+    <entry>Character Star Student Level 13</entry>
+    <entry>Character Street Performer Level 13</entry>
+    <entry>Character Teacher Level 13</entry>
+    <entry>Character War Hero Level 13</entry>
+    <entry>Cleric Leader Level 13</entry>
+    <entry>Commoner Beggar Level 14</entry>
+    <entry>Commoner Construction Worker Level 14</entry>
+    <entry>Commoner Farmer Level 14</entry>
+    <entry>Commoner Herder Level 14</entry>
+    <entry>Commoner Protestor Level 14</entry>
+    <entry>Commoner Servant Level 14</entry>
+    <entry>Cryohydra 12 Heads</entry>
+    <entry>Dragon Green Adult</entry>
+    <entry>Dragon Red Young Adult</entry>
+    <entry>Dragon Silver Young Adult</entry>
+    <entry>Expert Adviser Level 14</entry>
+    <entry>Expert Architect Level 14</entry>
+    <entry>Expert Artisan Level 14</entry>
+    <entry>Fighter Captain Level 13</entry>
+    <entry>Fighter Leader Level 13</entry>
+    <entry>Ghaele</entry>
+    <entry>Giant Fire Adept 3rd To 5th</entry>
+    <entry>Giant Frost Sorcerer 3rd To 5th</entry>
+    <entry>Giant Storm</entry>
+    <entry>Glabrezu</entry>
+    <entry>Ice Devil Gelugon</entry>
+    <entry>Lammasu Golden Protector</entry>
+    <entry>NPC Traveler Level 14</entry>
+    <entry>NPC Level 14</entry>
+    <entry>Paladin Crusader Level 13</entry>
+    <entry>Pyrohydra 12 Heads</entry>
+    <entry>Rogue Pickpocket Level 13</entry>
+    <entry>Slaad Death</entry>
+    <entry>Unicorn Celestial Charger</entry>
+    <entry>Warrior Bandit Level 14</entry>
+    <entry>Warrior Lieutenant Level 14</entry>
+    <entry>Warrior Guard Level 14</entry>
+    <entry>Warrior Leader Level 14</entry>
+    <entry>Wizard Famous Researcher Level 13</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 14</name>
+    <entry>Adept Doctor Level 15</entry>
+    <entry>Adept Fortuneteller Level 15</entry>
+    <entry>Adept Missionary Level 15</entry>
+    <entry>Adept Street Performer Level 15</entry>
+    <entry>Aristocrat Business Person Level 15</entry>
+    <entry>Aristocrat Gentry Level 15</entry>
+    <entry>Aristocrat Politician Level 15</entry>
+    <entry>Astral Deva</entry>
+    <entry>Bard Leader Level 14</entry>
+    <entry>Character Adventurer Level 14</entry>
+    <entry>Character Animal Trainer Level 14</entry>
+    <entry>Character Doctor Level 14</entry>
+    <entry>Character Famous Entertainer Level 14</entry>
+    <entry>Character Famous Priest Level 14</entry>
+    <entry>Character Contract Killer Level 14</entry>
+    <entry>Character Hunter Level 15</entry>
+    <entry>Character Merchant Level 15</entry>
+    <entry>Character Minstrel Level 15</entry>
+    <entry>Character Missionary Level 14</entry>
+    <entry>Character Retired Adventurer Level 14</entry>
+    <entry>Character Scholar Level 14</entry>
+    <entry>Character Sellsword Level 14</entry>
+    <entry>Character Star Student Level 14</entry>
+    <entry>Character Street Performer Level 14</entry>
+    <entry>Character Teacher Level 14</entry>
+    <entry>Character War Hero Level 14</entry>
+    <entry>Cleric Leader Level 14</entry>
+    <entry>Commoner Beggar Level 15</entry>
+    <entry>Commoner Construction Worker Level 15</entry>
+    <entry>Commoner Farmer Level 15</entry>
+    <entry>Commoner Herder Level 15</entry>
+    <entry>Commoner Protestor Level 15</entry>
+    <entry>Commoner Servant Level 15</entry>
+    <entry>Dragon Black Mature Adult</entry>
+    <entry>Dragon Blue Adult</entry>
+    <entry>Dragon Copper Adult</entry>
+    <entry>Dragon Gold Young Adult</entry>
+    <entry>Expert Adviser Level 15</entry>
+    <entry>Expert Architect Level 15</entry>
+    <entry>Expert Artisan Level 15</entry>
+    <entry>Fighter Captain Level 14</entry>
+    <entry>Fighter Leader Level 14</entry>
+    <entry>Giant Fire Sorcerer 3rd To 5th</entry>
+    <entry>Giant Frost Adept 6th To 7th</entry>
+    <entry>Githzerai Master</entry>
+    <entry>Nalfeshnee</entry>
+    <entry>NPC Traveler Level 15</entry>
+    <entry>NPC Level 15</entry>
+    <entry>Paladin Crusader Level 14</entry>
+    <entry>Rogue Pickpocket Level 14</entry>
+    <entry>Scorpionfolk Cleric</entry>
+    <entry>Scorpionfolk Ranger 6th To 8th</entry>
+    <entry>Trumpet Archon</entry>
+    <entry>Umber Hulk Truly Horrid</entry>
+    <entry>Warrior Bandit Level 15</entry>
+    <entry>Warrior Lieutenant Level 15</entry>
+    <entry>Warrior Guard Level 15</entry>
+    <entry>Warrior Leader Level 15</entry>
+    <entry>Werewolf Lord</entry>
+    <entry>Wizard Famous Researcher Level 14</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 15</name>
+    <entry>Adept Doctor Level 16</entry>
+    <entry>Adept Fortuneteller Level 16</entry>
+    <entry>Adept Missionary Level 16</entry>
+    <entry>Adept Street Performer Level 16</entry>
+    <entry>Aristocrat Business Person Level 16</entry>
+    <entry>Aristocrat Gentry Level 16</entry>
+    <entry>Aristocrat Politician Level 16</entry>
+    <entry>Bard Leader Level 15</entry>
+    <entry>Character Adventurer Level 15</entry>
+    <entry>Character Animal Trainer Level 15</entry>
+    <entry>Character Doctor Level 15</entry>
+    <entry>Character Famous Entertainer Level 15</entry>
+    <entry>Character Famous Priest Level 15</entry>
+    <entry>Character Contract Killer Level 15</entry>
+    <entry>Character Hunter Level 16</entry>
+    <entry>Character Merchant Level 16</entry>
+    <entry>Character Minstrel Level 16</entry>
+    <entry>Character Missionary Level 15</entry>
+    <entry>Character Retired Adventurer Level 15</entry>
+    <entry>Character Scholar Level 15</entry>
+    <entry>Character Sellsword Level 15</entry>
+    <entry>Character Star Student Level 15</entry>
+    <entry>Character Street Performer Level 15</entry>
+    <entry>Character Teacher Level 15</entry>
+    <entry>Character War Hero Level 15</entry>
+    <entry>Cleric Leader Level 15</entry>
+    <entry>Commoner Beggar Level 16</entry>
+    <entry>Commoner Construction Worker Level 16</entry>
+    <entry>Commoner Farmer Level 16</entry>
+    <entry>Commoner Herder Level 16</entry>
+    <entry>Commoner Protestor Level 16</entry>
+    <entry>Dragon Red Adult</entry>
+    <entry>Dragon White Old</entry>
+    <entry>Dragon Brass Mature Adult</entry>
+    <entry>Dragon Bronze Adult</entry>
+    <entry>Dragon Silver Adult</entry>
+    <entry>Expert Adviser Level 16</entry>
+    <entry>Expert Architect Level 16</entry>
+    <entry>Expert Artisan Level 16</entry>
+    <entry>Fighter Captain Level 15</entry>
+    <entry>Fighter Leader Level 15</entry>
+    <entry>Giant Fire Adept 6th To 7th</entry>
+    <entry>Giant Frost Leader 6th To 7th</entry>
+    <entry>NPC Traveler Level 16</entry>
+    <entry>NPC Level 16</entry>
+    <entry>Paladin Crusader Level 15</entry>
+    <entry>Rogue Pickpocket Level 15</entry>
+    <entry>Warrior Bandit Level 16</entry>
+    <entry>Warrior Guard Level 16</entry>
+    <entry>Warrior Leader Level 16</entry>
+    <entry>Wizard Famous Researcher Level 15</entry>
+  </collection>
+  <collection>
+    <name>Dominated Creature CR 16</name>
+    <entry>Adept Doctor Level 17</entry>
+    <entry>Adept Fortuneteller Level 17</entry>
+    <entry>Adept Missionary Level 17</entry>
+    <entry>Adept Street Performer Level 17</entry>
+    <entry>Aristocrat Business Person Level 17</entry>
+    <entry>Aristocrat Gentry Level 17</entry>
+    <entry>Aristocrat Politician Level 17</entry>
+    <entry>Bard Leader Level 16</entry>
+    <entry>Character Adventurer Level 16</entry>
+    <entry>Character Animal Trainer Level 16</entry>
+    <entry>Character Doctor Level 16</entry>
+    <entry>Character Famous Entertainer Level 16</entry>
+    <entry>Character Famous Priest Level 16</entry>
+    <entry>Character Contract Killer Level 16</entry>
+    <entry>Character Hunter Level 17</entry>
+    <entry>Character Merchant Level 17</entry>
+    <entry>Character Minstrel Level 17</entry>
+    <entry>Character Missionary Level 16</entry>
+    <entry>Character Retired Adventurer Level 16</entry>
+    <entry>Character Scholar Level 16</entry>
+    <entry>Character Sellsword Level 16</entry>
+    <entry>Character Street Performer Level 16</entry>
+    <entry>Character Teacher Level 16</entry>
+    <entry>Character War Hero Level 16</entry>
+    <entry>Cleric Leader Level 16</entry>
+    <entry>Commoner Beggar Level 17</entry>
+    <entry>Commoner Construction Worker Level 17</entry>
+    <entry>Commoner Farmer Level 17</entry>
+    <entry>Commoner Herder Level 17</entry>
+    <entry>Commoner Protestor Level 17</entry>
+    <entry>Dragon Black Old</entry>
+    <entry>Dragon Blue Mature Adult</entry>
+    <entry>Dragon Green Mature Adult</entry>
+    <entry>Dragon Copper Mature Adult</entry>
+    <entry>Dragon Gold Adult</entry>
+    <entry>Expert Adviser Level 17</entry>
+    <entry>Expert Architect Level 17</entry>
+    <entry>Expert Artisan Level 17</entry>
+    <entry>Fighter Captain Level 16</entry>
+    <entry>Fighter Leader Level 16</entry>
+    <entry>Giant Cloud Leader</entry>
+    <entry>Giant Fire Leader 6th To 7th</entry>
+    <entry>Horned Devil Cornugon</entry>
+    <entry>Hound Archon Hero</entry>
+    <entry>NPC Traveler Level 17</entry>
+    <entry>NPC Level 17</entry>
+    <entry>Paladin Crusader Level 16</entry>
+    <entry>Planetar</entry>
+    <entry>Rogue Pickpocket Level 16</entry>
+    <entry>Warrior Bandit Level 17</entry>
+    <entry>Warrior Guard Level 17</entry>
+    <entry>Warrior Leader Level 17</entry>
+    <entry>Wizard Famous Researcher Level 16</entry>
   </collection>
   <collection>
     <name>Dragon</name>
@@ -4244,7 +3956,6 @@
 	  <entry>Mephit Salt</entry>
 	  <entry>Mephit Steam</entry>
 	  <entry>Mephit Water</entry>
-    <entry>Mephit CR 3</entry>
     <entry>Nessian Warhound</entry>
     <entry>Night Hag</entry>
     <entry>Nightmare</entry>
@@ -4282,26 +3993,6 @@
     <entry>Shambling Mound</entry>
     <entry>Tendriculos</entry>
     <entry>Treant</entry>
-  </collection>
-  <collection>
-    <name>Requires Sub-creature</name>
-    <entry>Mephit CR 3</entry>
-    <entry>Dominated Creature CR 1</entry>
-    <entry>Dominated Creature CR 2</entry>
-    <entry>Dominated Creature CR 3</entry>
-    <entry>Dominated Creature CR 4</entry>
-    <entry>Dominated Creature CR 5</entry>
-    <entry>Dominated Creature CR 6</entry>
-    <entry>Dominated Creature CR 7</entry>
-    <entry>Dominated Creature CR 8</entry>
-    <entry>Dominated Creature CR 9</entry>
-    <entry>Dominated Creature CR 10</entry>
-    <entry>Dominated Creature CR 11</entry>
-    <entry>Dominated Creature CR 12</entry>
-    <entry>Dominated Creature CR 13</entry>
-    <entry>Dominated Creature CR 14</entry>
-    <entry>Dominated Creature CR 15</entry>
-    <entry>Dominated Creature CR 16</entry>
   </collection>
   <collection>
     <name>Undead</name>
@@ -4391,25 +4082,6 @@
 	  <entry>Zombie Minotaur</entry>
 	  <entry>Zombie Wyvern</entry>
 	  <entry>Zombie Gray Render</entry>
-  </collection>
-  <collection>
-    <name>Use Sub-creature for Treasure</name>
-    <entry>Dominated Creature CR 1</entry>
-    <entry>Dominated Creature CR 2</entry>
-    <entry>Dominated Creature CR 3</entry>
-    <entry>Dominated Creature CR 4</entry>
-    <entry>Dominated Creature CR 5</entry>
-    <entry>Dominated Creature CR 6</entry>
-    <entry>Dominated Creature CR 7</entry>
-    <entry>Dominated Creature CR 8</entry>
-    <entry>Dominated Creature CR 9</entry>
-    <entry>Dominated Creature CR 10</entry>
-    <entry>Dominated Creature CR 11</entry>
-    <entry>Dominated Creature CR 12</entry>
-    <entry>Dominated Creature CR 13</entry>
-    <entry>Dominated Creature CR 14</entry>
-    <entry>Dominated Creature CR 15</entry>
-    <entry>Dominated Creature CR 16</entry>
   </collection>
   <collection>
     <name>Vermin</name>

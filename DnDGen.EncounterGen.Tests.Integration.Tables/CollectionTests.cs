@@ -18,8 +18,27 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
 
         protected Dictionary<string, IEnumerable<string>> table;
 
-        //INFO: The dominated creatures' members are listed under the group's CreatureData name until Phase 5 replaces the list
-        protected const string DominatedCreatureGroup = "Dominated creature";
+        //INFO: A group creature becomes its members, which carry the type, treasure, and character data
+        protected static readonly string[] GroupCreatures =
+        [
+            EncounterCreatureConstants.Mephit_CR3,
+            EncounterCreatureConstants.DominatedCreature_CR1,
+            EncounterCreatureConstants.DominatedCreature_CR2,
+            EncounterCreatureConstants.DominatedCreature_CR3,
+            EncounterCreatureConstants.DominatedCreature_CR4,
+            EncounterCreatureConstants.DominatedCreature_CR5,
+            EncounterCreatureConstants.DominatedCreature_CR6,
+            EncounterCreatureConstants.DominatedCreature_CR7,
+            EncounterCreatureConstants.DominatedCreature_CR8,
+            EncounterCreatureConstants.DominatedCreature_CR9,
+            EncounterCreatureConstants.DominatedCreature_CR10,
+            EncounterCreatureConstants.DominatedCreature_CR11,
+            EncounterCreatureConstants.DominatedCreature_CR12,
+            EncounterCreatureConstants.DominatedCreature_CR13,
+            EncounterCreatureConstants.DominatedCreature_CR14,
+            EncounterCreatureConstants.DominatedCreature_CR15,
+            EncounterCreatureConstants.DominatedCreature_CR16,
+        ];
 
         [SetUp]
         public void CollectionSetup()

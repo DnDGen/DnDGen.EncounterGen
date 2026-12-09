@@ -2,7 +2,6 @@
 {
     internal static class TableNameConstants
     {
-        public const string AverageChallengeRatings = "AverageChallengeRatings";
         public const string AverageEncounterLevels = "AverageEncounterLevels";
         public const string CharacterData = "CharacterData";
         public const string CreatureData = "CreatureData";

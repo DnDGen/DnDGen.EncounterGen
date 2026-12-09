@@ -29,13 +29,11 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionSelector;
         private int level;
-        private List<RolledCreature> creatures;
-        private RolledCreature rolledCreature;
-        private CreatureDataSelection creatureData;
+        private List<EncounterCreaturePrototype> creatures;
+        private EncounterCreaturePrototype creature;
         private List<Good> goods;
         private List<Item> items;
         private Coin coin;
-        private List<string> usesSubtypeForTreasure;
         private Mock<IItemSelector> mockItemSelector;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
 
@@ -59,33 +57,25 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 mockGoodsGenerator.Object,
                 mockItemsGenerator.Object);
 
-            rolledCreature = new RolledCreature();
-            usesSubtypeForTreasure = [];
+            creature = new EncounterCreaturePrototype();
             creatures = [];
-            creatureData = new CreatureDataSelection();
             goods = [new Good(), new Good()];
             items = [new Item(), new Item()];
             coin = new Coin { Currency = "currency", Quantity = 600 };
 
             level = 9266;
-            creatureData.Key = "creature";
-            rolledCreature.Creature = creatureData;
-            rolledCreature.SubCreature = new CreatureDataSelection { Key = "subtype" };
-            rolledCreature.Quantity = 1;
-            creatures.Add(rolledCreature);
-            creatureData.CoinRate = 1;
-            creatureData.GoodsRate = 1;
-            creatureData.ItemsRate = 1;
+            creature.Key = "creature";
+            creature.Quantity = 1;
+            creatures.Add(creature);
+            creature.CoinRate = 1;
+            creature.GoodsRate = 1;
+            creature.ItemsRate = 1;
 
             mockPercentileSelector.Setup(s => s.SelectFrom(It.IsAny<double>())).Returns((double d) => d < 1);
 
             mockCoinGenerator.Setup(g => g.GenerateAtLevel(level)).Returns(coin);
             mockGoodsGenerator.Setup(g => g.GenerateAtLevel(level)).Returns(goods);
             mockItemsGenerator.Setup(g => g.GenerateRandomAtLevel(level)).Returns(items);
-
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.UseSubcreatureForTreasure))
-                .Returns(usesSubtypeForTreasure);
         }
 
         [Test]
@@ -107,20 +97,16 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetTreasuresForMultipleCreatures()
         {
-            var otherCreature = new RolledCreature();
-            otherCreature.Creature.Key = "other creature";
-            otherCreature.Quantity = 90210;
-            creatures.Add(otherCreature);
-
-            var otherCreatureData = new CreatureDataSelection
+            var otherCreature = new EncounterCreaturePrototype
             {
+                Key = "other creature",
+                Quantity = 90210,
                 CoinRate = 1,
                 GoodsRate = 1,
-                ItemsRate = 1
+                ItemsRate = 1,
             };
 
-            otherCreatureData.Key = otherCreature.Creature.Key;
-            otherCreature.Creature = otherCreatureData;
+            creatures.Add(otherCreature);
 
             var otherGoods = new List<Good>() { new(), new() };
             var otherItems = new List<Item>() { new(), new() };
@@ -155,18 +141,16 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void DoNotGetEmptyTreasures()
         {
-            var otherCreature = new RolledCreature();
-            otherCreature.Creature.Key = "other creature";
-            otherCreature.Quantity = 90210;
-            creatures.Add(otherCreature);
-
-            otherCreature.Creature = new CreatureDataSelection
+            var otherCreature = new EncounterCreaturePrototype
             {
                 Key = "other creature",
+                Quantity = 90210,
                 CoinRate = 1,
                 GoodsRate = 1,
-                ItemsRate = 1
+                ItemsRate = 1,
             };
+
+            creatures.Add(otherCreature);
 
             var otherGoods = new List<Good>();
             var otherItems = new List<Item>();
@@ -192,9 +176,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetDifferentQuantitiesOfTreasure()
         {
-            creatureData.CoinRate = 0;
-            creatureData.GoodsRate = 2;
-            creatureData.ItemsRate = 1;
+            creature.CoinRate = 0;
+            creature.GoodsRate = 2;
+            creature.ItemsRate = 1;
 
             var secondGoods = new[] { new Good(), new Good() };
             mockGoodsGenerator.SetupSequence(g => g.GenerateAtLevel(level)).Returns(goods).Returns(secondGoods);
@@ -219,9 +203,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetMoreTreasure()
         {
-            creatureData.CoinRate = 2;
-            creatureData.GoodsRate = 2;
-            creatureData.ItemsRate = 2;
+            creature.CoinRate = 2;
+            creature.GoodsRate = 2;
+            creature.ItemsRate = 2;
 
             mockCoinGenerator.SetupSequence(g => g.GenerateAtLevel(level)).Returns(coin)
                 .Returns(new Coin { Currency = "wrong currency", Quantity = 666 });
@@ -250,9 +234,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetNoTreasureByChance()
         {
-            creatureData.CoinRate = 2;
-            creatureData.GoodsRate = 2;
-            creatureData.ItemsRate = 2;
+            creature.CoinRate = 2;
+            creature.GoodsRate = 2;
+            creature.ItemsRate = 2;
 
             mockCoinGenerator.SetupSequence(g => g.GenerateAtLevel(level))
                 .Returns(coin)
@@ -270,9 +254,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetNoTreasureIntentionally()
         {
-            creatureData.CoinRate = 0;
-            creatureData.GoodsRate = 0;
-            creatureData.ItemsRate = 0;
+            creature.CoinRate = 0;
+            creature.GoodsRate = 0;
+            creature.ItemsRate = 0;
 
             var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
             Assert.That(treasures, Is.Not.Null);
@@ -282,9 +266,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetPartialTreasureWithGoodsAndItems()
         {
-            creatureData.CoinRate = .5;
-            creatureData.GoodsRate = .5;
-            creatureData.ItemsRate = .5;
+            creature.CoinRate = .5;
+            creature.GoodsRate = .5;
+            creature.ItemsRate = .5;
 
             var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
             Assert.That(treasures, Is.Not.Null);
@@ -302,9 +286,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetDifferentPartialTreasureWithGoodsAndItems()
         {
-            creatureData.CoinRate = .1;
-            creatureData.GoodsRate = .2;
-            creatureData.ItemsRate = .3;
+            creature.CoinRate = .1;
+            creature.GoodsRate = .2;
+            creature.ItemsRate = .3;
 
             var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
             Assert.That(treasures, Is.Not.Null);
@@ -322,9 +306,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetPartialTreasureWithGoods()
         {
-            creatureData.CoinRate = .1;
-            creatureData.GoodsRate = .2;
-            creatureData.ItemsRate = .3;
+            creature.CoinRate = .1;
+            creature.GoodsRate = .2;
+            creature.ItemsRate = .3;
 
             mockPercentileSelector.Setup(s => s.SelectFrom(.7)).Returns(false);
 
@@ -343,9 +327,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetPartialTreasureWithItems()
         {
-            creatureData.CoinRate = .1;
-            creatureData.GoodsRate = .2;
-            creatureData.ItemsRate = .3;
+            creature.CoinRate = .1;
+            creature.GoodsRate = .2;
+            creature.ItemsRate = .3;
 
             mockPercentileSelector.Setup(s => s.SelectFrom(.8)).Returns(false);
 
@@ -364,9 +348,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetPartialTreasureWithNoGoodsOrItems()
         {
-            creatureData.CoinRate = .1;
-            creatureData.GoodsRate = .2;
-            creatureData.ItemsRate = .3;
+            creature.CoinRate = .1;
+            creature.GoodsRate = .2;
+            creature.ItemsRate = .3;
 
             mockPercentileSelector.Setup(s => s.SelectFrom(.8)).Returns(false);
             mockPercentileSelector.Setup(s => s.SelectFrom(.7)).Returns(false);
@@ -385,9 +369,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetMoreAndPartialTreasure()
         {
-            creatureData.CoinRate = 2.1;
-            creatureData.GoodsRate = 2.2;
-            creatureData.ItemsRate = 2.3;
+            creature.CoinRate = 2.1;
+            creature.GoodsRate = 2.2;
+            creature.ItemsRate = 2.3;
 
             var secondGoods = new[] { new Good(), new Good() };
             var thirdGoods = new[] { new Good(), new Good() };
@@ -417,9 +401,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetMoreAndNoPartialTreasure()
         {
-            creatureData.CoinRate = 2.1;
-            creatureData.GoodsRate = 2.2;
-            creatureData.ItemsRate = 2.3;
+            creature.CoinRate = 2.1;
+            creature.GoodsRate = 2.2;
+            creature.ItemsRate = 2.3;
 
             mockPercentileSelector.Setup(s => s.SelectFrom(It.Is<double>(p => p > 0))).Returns(false);
 
@@ -445,46 +429,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void UseSubtypeForTreasure()
-        {
-            usesSubtypeForTreasure.Add(rolledCreature.Creature.Key);
-
-            var subtypeCreatureData = new CreatureDataSelection
-            {
-                CoinRate = 2,
-                GoodsRate = 2,
-                ItemsRate = 2
-            };
-
-            subtypeCreatureData.Key = rolledCreature.SubCreature.Key;
-            rolledCreature.SubCreature = subtypeCreatureData;
-
-            var secondGoods = new[] { new Good(), new Good() };
-            mockGoodsGenerator.SetupSequence(g => g.GenerateAtLevel(level)).Returns(goods).Returns(secondGoods);
-
-            var secondItems = new[] { new Item(), new Item() };
-            mockItemsGenerator.SetupSequence(g => g.GenerateRandomAtLevel(level)).Returns(items).Returns(secondItems);
-
-            var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
-            Assert.That(treasures, Is.Not.Null);
-            Assert.That(treasures, Is.Not.Empty);
-
-            var treasure = treasures.Single();
-            Assert.That(treasure.Coin.Currency, Is.EqualTo("currency"));
-            Assert.That(treasure.Coin.Quantity, Is.EqualTo(1200));
-            Assert.That(treasure.Goods, Is.SupersetOf(goods));
-            Assert.That(treasure.Goods, Is.SupersetOf(secondGoods));
-            Assert.That(treasure.Goods.Count, Is.EqualTo(4));
-            Assert.That(treasure.Items, Is.SupersetOf(items));
-            Assert.That(treasure.Items, Is.SupersetOf(secondItems));
-            Assert.That(treasure.Items.Count, Is.EqualTo(4));
-        }
-
-        [Test]
         public void GetSetTreasure()
         {
             var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, rolledCreature.Creature.Key)).Returns(setTreasureItems);
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setTreasureItems);
 
             var template1 = new Item();
             var template2 = new Item();
@@ -524,7 +472,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void GetSetMagicalTreasure()
         {
             var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, rolledCreature.Creature.Key)).Returns(setTreasureItems);
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setTreasureItems);
 
             var template1 = new Item();
             var template2 = new Item();
@@ -566,7 +514,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void GetSetTreasurePerCreature()
         {
             var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, rolledCreature.Creature.Key)).Returns(setTreasureItems);
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setTreasureItems);
 
             var template1 = new Item();
             var template2 = new Item();
@@ -585,7 +533,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockMundaneItemGenerator.Setup(g => g.Generate(template1, true)).Returns((Item t, bool a) => t.Clone());
             mockOtherMundaneItemGenerator.Setup(g => g.Generate(template2, true)).Returns((Item t, bool a) => t.Clone());
 
-            rolledCreature.Quantity = 42;
+            creature.Quantity = 42;
 
             var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
             Assert.That(treasures, Is.Not.Null);
@@ -602,64 +550,5 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(treasure.Items.Count, Is.EqualTo(86));
         }
 
-        [Test]
-        public void UseSubtypeForSetTreasure()
-        {
-            usesSubtypeForTreasure.Add(rolledCreature.Creature.Key);
-
-            var subtypeCreatureData = new CreatureDataSelection
-            {
-                CoinRate = 2,
-                GoodsRate = 2,
-                ItemsRate = 2
-            };
-
-            subtypeCreatureData.Key = rolledCreature.SubCreature.Key;
-            rolledCreature.SubCreature = subtypeCreatureData;
-
-            var secondGoods = new[] { new Good(), new Good() };
-            mockGoodsGenerator.SetupSequence(g => g.GenerateAtLevel(level)).Returns(goods).Returns(secondGoods);
-
-            var secondItems = new[] { new Item(), new Item() };
-            mockItemsGenerator.SetupSequence(g => g.GenerateRandomAtLevel(level)).Returns(items).Returns(secondItems);
-
-            var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, rolledCreature.SubCreature.Key)).Returns(setTreasureItems);
-
-            var template1 = new Item();
-            var template2 = new Item();
-
-            template1.ItemType = "item type";
-            template2.ItemType = "other item type";
-
-            mockItemSelector.Setup(s => s.SelectFrom("item 1")).Returns(template1);
-            mockItemSelector.Setup(s => s.SelectFrom("item 2")).Returns(template2);
-
-            var mockMundaneItemGenerator = new Mock<MundaneItemGenerator>();
-            var mockOtherMundaneItemGenerator = new Mock<MundaneItemGenerator>();
-            mockJustInTimeFactory.Setup(f => f.Build<MundaneItemGenerator>("item type")).Returns(mockMundaneItemGenerator.Object);
-            mockJustInTimeFactory.Setup(f => f.Build<MundaneItemGenerator>("other item type")).Returns(mockOtherMundaneItemGenerator.Object);
-
-            var setItem = new Item();
-            var otherSetItem = new Item();
-            mockMundaneItemGenerator.Setup(g => g.Generate(template1, true)).Returns(setItem);
-            mockOtherMundaneItemGenerator.Setup(g => g.Generate(template2, true)).Returns(otherSetItem);
-
-            var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
-            Assert.That(treasures, Is.Not.Null);
-            Assert.That(treasures, Is.Not.Empty);
-
-            var treasure = treasures.Single();
-            Assert.That(treasure.Coin.Currency, Is.EqualTo("currency"));
-            Assert.That(treasure.Coin.Quantity, Is.EqualTo(1200));
-            Assert.That(treasure.Goods, Is.SupersetOf(goods));
-            Assert.That(treasure.Goods, Is.SupersetOf(secondGoods));
-            Assert.That(treasure.Goods.Count, Is.EqualTo(4));
-            Assert.That(treasure.Items, Is.SupersetOf(items));
-            Assert.That(treasure.Items, Is.SupersetOf(secondItems));
-            Assert.That(treasure.Items, Contains.Item(setItem));
-            Assert.That(treasure.Items, Contains.Item(otherSetItem));
-            Assert.That(treasure.Items.Count, Is.EqualTo(6));
-        }
     }
 }

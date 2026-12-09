@@ -16,7 +16,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
     {
         private IEncounterLevelSelector encounterLevelSelector;
         private Mock<IChallengeRatingSelector> mockChallengeRatingSelector;
-        private IEnumerable<RolledCreature> creatures;
+        private IEnumerable<EncounterCreaturePrototype> creatures;
         private IEnumerable<Character> characters;
 
         [SetUp]
@@ -59,7 +59,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 }
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = "42", Quantity = 90210 }
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1030,7 +1030,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = challengeRating }, Quantity = quantity }
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = challengeRating, Quantity = quantity }
             };
 
             var computedEncounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1070,8 +1070,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             var numericChallengeRating = Convert.ToInt32(challengeRating);
             var difference = numericChallengeRating - 2;
 
-            var creature = new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = challengeRating }, Quantity = 0 };
-            var cr2Creature = new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.Two }, Quantity = 0 };
+            var creature = new EncounterCreaturePrototype { Key = "creature", ChallengeRating = challengeRating, Quantity = 0 };
+            var cr2Creature = new EncounterCreaturePrototype { Key = "creature", ChallengeRating = ChallengeRatingConstants.Two, Quantity = 0 };
             creatures = new[] { creature };
 
             var cr2Creatures = new[] { cr2Creature };
@@ -1093,8 +1093,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "600" }, Quantity = 1337 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = "42", Quantity = 90210 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = "600", Quantity = 1337 },
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1106,15 +1106,15 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "42" }, Quantity = 1337 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = "42", Quantity = 90210 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = "42", Quantity = 1337 },
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
 
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 + 1337 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = "42", Quantity = 90210 + 1337 },
             };
 
             var doubledEncounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1128,8 +1128,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 1 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = ChallengeRatingConstants.Zero }, Quantity = 100 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = ChallengeRatingConstants.One, Quantity = 1 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = ChallengeRatingConstants.Zero, Quantity = 100 },
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1141,8 +1141,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 1 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "42" }, Quantity = 0 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = ChallengeRatingConstants.One, Quantity = 1 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = "42", Quantity = 0 },
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1154,8 +1154,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 1 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "42" }, Quantity = -1 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = ChallengeRatingConstants.One, Quantity = 1 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = "42", Quantity = -1 },
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1167,8 +1167,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 2 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = -1 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = ChallengeRatingConstants.One, Quantity = 2 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = ChallengeRatingConstants.One, Quantity = -1 },
             };
 
             var encounterLevel = encounterLevelSelector.Select(creatures, characters);
@@ -1180,8 +1180,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "42", IsCharacter = true }, Quantity = 90210 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "600", IsCharacter = true }, Quantity = 1337 },
+                new EncounterCreaturePrototype { Key = "character", ChallengeRating = "42", IsCharacter = true, Quantity = 90210 },
+                new EncounterCreaturePrototype { Key = "character", ChallengeRating = "600", IsCharacter = true, Quantity = 1337 },
             };
 
             characters = new[]
@@ -1204,8 +1204,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42", IsCharacter = true }, Quantity = 90210 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "600", IsCharacter = true }, Quantity = 1337 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = "42", IsCharacter = true, Quantity = 90210 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = "600", IsCharacter = true, Quantity = 1337 },
             };
 
             characters = new[]
@@ -1228,10 +1228,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         {
             creatures = new[]
             {
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "21" }, Quantity = 90 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "37" }, Quantity = 13 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "34", IsCharacter = true }, Quantity = 12 },
-                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "45", IsCharacter = true }, Quantity = 23 },
+                new EncounterCreaturePrototype { Key = "creature", ChallengeRating = "21", Quantity = 90 },
+                new EncounterCreaturePrototype { Key = "other creature", ChallengeRating = "37", Quantity = 13 },
+                new EncounterCreaturePrototype { Key = "character", ChallengeRating = "34", IsCharacter = true, Quantity = 12 },
+                new EncounterCreaturePrototype { Key = "character", ChallengeRating = "45", IsCharacter = true, Quantity = 23 },
             };
 
             characters = new[]
@@ -1249,38 +1249,5 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             Assert.That(encounterLevel, Is.EqualTo(116));
         }
 
-        [Test]
-        public void GetEncounterLevelForCharacterSubtypes()
-        {
-            creatures = new[]
-            {
-                new RolledCreature
-                {
-                    Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" },
-                    SubCreature = new CreatureDataSelection { Key = "character", IsCharacter = true },
-                    Quantity = 90210,
-                },
-                new RolledCreature
-                {
-                    Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "600" },
-                    SubCreature = new CreatureDataSelection { Key = "character", IsCharacter = true },
-                    Quantity = 1337,
-                },
-            };
-
-            characters = new[]
-            {
-                new Character(),
-                new Character(),
-            };
-
-            characters.First().Class.Level = 92;
-            characters.First().Class.IsNPC = true;
-            characters.Last().Class.Level = 66;
-            characters.Last().Race.ChallengeRating = 123;
-
-            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
-            Assert.That(encounterLevel, Is.EqualTo(189));
-        }
     }
 }

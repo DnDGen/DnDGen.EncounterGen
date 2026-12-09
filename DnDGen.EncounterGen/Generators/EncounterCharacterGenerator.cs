@@ -6,6 +6,7 @@ using DnDGen.CharacterGen.Characters;
 using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
+using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
@@ -24,37 +25,25 @@ namespace DnDGen.EncounterGen.Generators
         JustInTimeFactory justInTimeFactory,
         ICharacterGenerator characterGenerator) : IEncounterCharacterGenerator
     {
-        public IEnumerable<Character> GenerateFrom(IEnumerable<RolledCreature> creatures)
+        public IEnumerable<Character> GenerateFrom(IEnumerable<EncounterCreaturePrototype> creatures)
         {
             var characters = new List<Character>();
 
             foreach (var creature in creatures)
             {
-                var characterKey = GetCharacterKey(creature);
-                if (string.IsNullOrEmpty(characterKey))
+                if (!creature.IsCharacter)
                     continue;
 
                 var characterQuantity = creature.Quantity;
 
                 while (characterQuantity-- > 0)
                 {
-                    var character = GenerateCharacter(characterKey);
+                    var character = GenerateCharacter(creature.Key);
                     characters.Add(character);
                 }
             }
 
             return characters;
-        }
-
-        private static string GetCharacterKey(RolledCreature creature)
-        {
-            if (creature.Creature.IsCharacter)
-                return creature.Creature.Key;
-
-            if (creature.SubCreature?.IsCharacter == true)
-                return creature.SubCreature.Key;
-
-            return string.Empty;
         }
 
         private Character GenerateCharacter(string characterKey)

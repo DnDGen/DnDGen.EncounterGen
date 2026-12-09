@@ -2,7 +2,6 @@
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
-using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using System;
@@ -74,19 +73,19 @@ namespace DnDGen.EncounterGen.Generators
 
         //INFO: An encounter may have a chance of a creature that matches a filter (such as a % chance of a dragon),
         //and its rolled amounts may put it out of the valid levels, so the generated encounter is checked too
-        private bool MeetsSpecifications(IEnumerable<RolledCreature> creatures, IEnumerable<string> creatureTypes)
+        private bool MeetsSpecifications(IEnumerable<EncounterCreaturePrototype> creatures, IEnumerable<string> creatureTypes)
         {
             var level = amountSelector.Select(creatures, []);
             if (!EncounterSpecifications.LevelIsValid(level))
                 return false;
 
-            var creatureKeys = creatures.Select(c => c.Creature.Key);
+            var creatureKeys = creatures.Select(c => c.Key);
             var matchingCreatures = creatureTypeFilter.Filter(creatureKeys, creatureTypes);
 
             return matchingCreatures.Any();
         }
 
-        private (string Description, IEnumerable<RolledCreature> Creatures, int AverageLevel) GenerateEncounter(EncounterSpecifications encounterSpecifications)
+        private (string Description, IEnumerable<EncounterCreaturePrototype> Creatures, int AverageLevel) GenerateEncounter(EncounterSpecifications encounterSpecifications)
         {
             var modifiedSpecifications = ModifySpecificationsWithEncounterLevel(encounterSpecifications);
             var description = encounterCollectionSelector.SelectRandomEncounterFrom(modifiedSpecifications);
@@ -95,7 +94,7 @@ namespace DnDGen.EncounterGen.Generators
             return (description, creatures, modifiedSpecifications.Level);
         }
 
-        private static IEnumerable<EncounterCreature> MapToEncounterCreatures(IEnumerable<RolledCreature> creatures)
+        private static IEnumerable<EncounterCreature> MapToEncounterCreatures(IEnumerable<EncounterCreaturePrototype> creatures)
         {
             var encounterCreatures = new List<EncounterCreature>();
 
@@ -108,27 +107,14 @@ namespace DnDGen.EncounterGen.Generators
             return encounterCreatures;
         }
 
-        private static EncounterCreature MapToEncounterCreature(RolledCreature rolledCreature)
+        private static EncounterCreature MapToEncounterCreature(EncounterCreaturePrototype prototype)
         {
-            var creature = MapToCreature(rolledCreature.Creature);
-
-            if (rolledCreature.SubCreature != null)
-                creature.SubCreature = MapToCreature(rolledCreature.SubCreature);
-
             return new EncounterCreature
             {
-                Creature = creature,
-                Quantity = rolledCreature.Quantity,
-                ChallengeRating = rolledCreature.Creature.ChallengeRating,
-            };
-        }
-
-        private static Creature MapToCreature(CreatureDataSelection creatureData)
-        {
-            return new Creature
-            {
-                Name = creatureData.Name,
-                Description = creatureData.Description,
+                Name = prototype.Name,
+                Description = prototype.Description,
+                Quantity = prototype.Quantity,
+                ChallengeRating = prototype.ChallengeRating,
             };
         }
 

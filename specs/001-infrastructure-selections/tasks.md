@@ -350,7 +350,7 @@ research R5; [contracts/public-api.md](contracts/public-api.md)).
 **Independent test**: Group tables tests prove the member lists and treasure; unit tests prove
 expansion; integration tests see members with the group in their description.
 
-- [ ] T045 [P] [US3] Add tables cases to `CreatureDataTests`: each group row has `IsGroup` `True`,
+- [X] T045 [P] [US3] Add tables cases to `CreatureDataTests`: each group row has `IsGroup` `True`,
   a `Description` of `Dominated` for the dominated creatures and empty for `Mephit CR 3`, and a CR
   equal to its name's; each group has a `CreatureGroups` collection named by its key whose members
   are exactly the old `CreatureGroups` group ∩ the old `AverageChallengeRatings` collection for its
@@ -358,47 +358,56 @@ expansion; integration tests see members with the group in their description.
   - The maintainer wants the members computed in the test, not compared with a stored list: the
     dominatable creatures (the strict 3.5 rule, research R12, as `NoMissingCreaturesFromDominatedCreatureGroup`
     computes it) filtered by `CreatureData`'s CR
-- [ ] T046 [P] [US1] Add a tables case that each `Mephit CR 3` member has the same coin, goods, and
+- [X] T046 [P] [US1] Add a tables case that each `Mephit CR 3` member has the same coin, goods, and
   items rates as the old `Mephit[3]` row (`1`/`1`/`1`) and no set items in `TreasureGroups`
   (research R5). If one differs, stop and ask the maintainer: the mephits' treasure would change
-- [ ] T047 [P] [US1] Add a tables case that, for every encounter containing a group, each
+- [X] T047 [P] [US1] Add a tables case that, for every encounter containing a group, each
   creature-type encounter group holding it also holds another creature of that type, or every
   member is of that type (research R5: filtering by members changes no result)
-- [ ] T048 [US3] Change the model tests for `EncounterCreature` without `Creature` or `SubCreature`
+  - Done in `CreatureTypeEncounterGroupsTests`: a group counts for a type only when every member is
+    of it, and the stored type encounter groups still match. `Mephit CR 3` has no set items, so
+    its `TreasureGroups` entry went too; `GroupCreatures` in `CollectionTests` lists the 17 groups
+- [X] T048 [US3] Change the model tests for `EncounterCreature` without `Creature` or `SubCreature`
   (T050a: `Name` and `Description` sit on `EncounterCreature`; `CreatureTests` goes with
   `Creature`), and the generator, verifier, level selector, and treasure generator unit tests for
   group expansion: a group of quantity 0, 1,
   and many; repeats merged into one `EncounterCreature`; a member that is a character; a member
   that is itself a group; the member's description joined with the group's; see them fail
-- [ ] T049 [US3] Set the group `Description` and `0` rates on the 17 group rows (`IsGroup` is `True` since Phase 3a)
+- [X] T049 [US3] Set the group `Description` and `0` rates on the 17 group rows (`IsGroup` is `True` since Phase 3a)
   of `CreatureData.xml`; add the member collections to `CreatureGroups.xml`; delete the `Mephit`,
   `Dominated creature`, `Requires Sub-creature`, and `Use Sub-creature for Treasure` collections
   and the group keys from the creature-type groups (`Mephit CR 3` from `Outsider`). Delete what is
   left of `AverageChallengeRatings.xml` (the 37 challenge-rating collections), its
   `<EmbeddedResource>`, its table name, and `AverageChallengeRatingsTests`, after T045 asserts each
   group's members
-- [ ] T050 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: expand groups by picking a
+- [X] T050 [US3] `DnDGen.EncounterGen/Generators/CreatureGenerator.cs`: expand groups by picking a
   random member from the group's `CreatureGroups` collection per creature generated, recursively;
   remove the sub-creature and set-CR code. Remove `SubCreature` from
   `DnDGen.EncounterGen/Models/Creature.cs`, and the `SubCreature` walks in
   `EncounterCharacterGenerator`, `EncounterLevelSelector`, and `EncounterTreasureGenerator`
-- [ ] T050a [US3] Fold `Creature` into `EncounterCreature` (maintainer, Phase 3b review): `Name` and
+- [X] T050a [US3] Fold `Creature` into `EncounterCreature` (maintainer, Phase 3b review): `Name` and
   `Description` move onto `EncounterCreature`, and `Creature` is deleted, so nothing clashes with
   CreatureGen's `Creature`. Public API change: DnDGen.Web reads `creature.creature.name`,
   `.description`, and `.subCreature` in `encounter.component.html`, so it changes once, here, with
   the `SubCreature` removal
-- [ ] T050b [US3] Delete the temporary `RolledCreature` (maintainer, Phase 3b review). Once each
+- [X] T050b [US3] Delete the temporary `RolledCreature` (maintainer, Phase 3b review). Once each
   generated creature has one key, `CreatureGenerator` returns the keys and quantities, the
   `EncounterGenerator` keeps them in a local variable, and the character generator, level selector,
   and treasure generator each take keys and read the rows they need; `EncounterGenerator` builds
   the `EncounterCreature`s from the rows last
-- [ ] T051 [US3] Remove `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure` from
+  - Done differently (maintainer, Phase 5): a group member's description joins the group's, so a
+    key and quantity can't rebuild it, and a dominated goblin and a plain goblin share a key. An
+    internal `EncounterCreaturePrototype` (as CharacterGen and CreatureGen use prototypes) carries
+    the key, name, joined description, challenge rating, character flag, treasure rates, and
+    quantity. `CreatureGenerator` builds them; the character, level, and treasure code read them;
+    `EncounterGenerator` maps them to `EncounterCreature`s last
+- [X] T051 [US3] Remove `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure` from
   `DnDGen.EncounterGen/Tables/GroupConstants.cs` and their cases in `GroupConstantsTests`. (The
   formatter members this task once listed went in Phase 4, with the formatter.)
-- [ ] T052 [US1] Update the integration and stress tests in `DnDGen.EncounterGen.Tests.Integration`
+- [X] T052 [US1] Update the integration and stress tests in `DnDGen.EncounterGen.Tests.Integration`
   and `DnDGen.EncounterGen.Tests.Integration.Stress` only where they read `SubCreature`; run them
-- [ ] T053 [US4] Verify, and record the coverage row
-- [ ] T054 [US3] Commit and stop: "Group creatures replace sub-creatures". Wait for the
+- [X] T053 [US4] Verify, and record the coverage row
+- [X] T054 [US3] Commit and stop: "Group creatures replace sub-creatures". Wait for the
   maintainer's review
 
 ## Phase 6: Polish: cleanup (commit 6)
@@ -503,6 +512,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Filter built on Matches; stress picks valid filters (Phase 3a review) | 98.79% (655/663) | 99.11% (222/224) merged; 97.67% (252/258) union | Same gaps; `Filter` no longer builds its own set |
 | Character data and plain-name keys (Phase 3b) | 99.69% (645/647) | 100.00% (240/240) merged; 98.79% (245/248) union | The formatter's parsing gaps and the character generator's template fallback are gone; 5 lines and 3 branches remain uncovered in a single tier, all from before |
 | Encounter creatures as type and amount (Phase 4) | 99.69% (634/636) | 100.00% (202/202) merged; 98.74% (235/238) union | Same 5 uncovered lines and 3 branches as Phase 3b; the formatter is gone, so the totals drop |
+| Group creatures replace sub-creatures (Phase 5) | 99.67% (608/610) | 100.00% (218/218) merged; 98.66% (221/224) union | Same uncovered lines and branches as Phase 4, at new line numbers |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines

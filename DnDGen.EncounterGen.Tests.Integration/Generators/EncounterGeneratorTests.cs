@@ -407,9 +407,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
 
             foreach (var creature in encounter.Creatures)
             {
-                AssertCreature(creature.Creature);
-                Assert.That(creature.Quantity, Is.Positive, creature.Creature.Name);
-                Assert.That(creature.ChallengeRating, Is.Not.Empty, creature.Creature.Name);
+                AssertCreature(creature);
             }
 
             Assert.That(encounter.Treasures, Is.Not.Null, encounter.Description);
@@ -428,16 +426,15 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             Assert.That(encounter.ActualDifficulty, Is.Not.Empty, encounter.Description);
         }
 
-        private void AssertCreature(Creature creature)
+        private void AssertCreature(EncounterCreature creature)
         {
             Assert.That(creature.Name, Is.Not.Empty);
             Assert.That(creature.Description, Is.Not.Null, creature.Name);
+            Assert.That(creature.Quantity, Is.Positive, creature.Name);
+            Assert.That(creature.ChallengeRating, Is.Not.Empty, creature.Name);
 
             Assert.That(dice.ContainsRoll(creature.Name), Is.False, creature.Name);
             Assert.That(dice.ContainsRoll(creature.Description), Is.False, creature.Name);
-
-            if (creature.SubCreature != null)
-                AssertCreature(creature.SubCreature);
         }
     }
 }

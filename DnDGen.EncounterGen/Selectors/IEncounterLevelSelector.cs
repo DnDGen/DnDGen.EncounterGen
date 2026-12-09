@@ -1,11 +1,11 @@
 ﻿using DnDGen.CharacterGen.Characters;
-using DnDGen.EncounterGen.Generators;
+using DnDGen.EncounterGen.Models;
 using System.Collections.Generic;
 
 namespace DnDGen.EncounterGen.Selectors
 {
     internal interface IEncounterLevelSelector
     {
-        int Select(IEnumerable<RolledCreature> creatures, IEnumerable<Character> characters);
+        int Select(IEnumerable<EncounterCreaturePrototype> creatures, IEnumerable<Character> characters);
     }
 }

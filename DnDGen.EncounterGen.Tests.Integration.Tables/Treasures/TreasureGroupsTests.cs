@@ -27,8 +27,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         public override void EntriesAreComplete()
         {
             var allCreatures = GetAllCreaturesFromEncounters();
-            var useSubcreatureForTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.UseSubcreatureForTreasure);
-            allCreatures = allCreatures.Except(useSubcreatureForTreasure);
+            allCreatures = allCreatures.Except(GroupCreatures);
 
             AssertNamesAreComplete(allCreatures);
         }
@@ -364,7 +363,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [TestCase(EncounterCreatureConstants.Manticore)]
         [TestCase(EncounterCreatureConstants.Marut)]
         [TestCase(EncounterCreatureConstants.Megaraptor)]
-        [TestCase(EncounterCreatureConstants.Mephit_CR3)]
         [TestCase(EncounterCreatureConstants.Mephit_Air)]
         [TestCase(EncounterCreatureConstants.Mephit_Dust)]
         [TestCase(EncounterCreatureConstants.Mephit_Earth)]

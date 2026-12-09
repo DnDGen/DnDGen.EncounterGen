@@ -118,8 +118,10 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
                 EncounterCreatureConstants.Types.Vermin,
             };
 
+            //INFO: A group has no type of its own: its members do
             var excludedCreatures = new[]
             {
+                EncounterCreatureConstants.Mephit_CR3,
                 EncounterCreatureConstants.DominatedCreature_CR1,
                 EncounterCreatureConstants.DominatedCreature_CR2,
                 EncounterCreatureConstants.DominatedCreature_CR3,
@@ -151,70 +153,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var nightCreatures = GetAllCreaturesFromEncounterGroup(EnvironmentConstants.TimesOfDay.Night);
 
             return dayCreatures.Union(nightCreatures);
-        }
-
-        [Test]
-        public void NoMissingCreaturesFromDominatedCreatureGroup()
-        {
-            var allCreatures = GetAllCreatures();
-            var creatureTemplates = new[]
-            {
-                EncounterCreatureConstants.DominatedCreature_CR1,
-                EncounterCreatureConstants.DominatedCreature_CR2,
-                EncounterCreatureConstants.DominatedCreature_CR3,
-                EncounterCreatureConstants.DominatedCreature_CR4,
-                EncounterCreatureConstants.DominatedCreature_CR5,
-                EncounterCreatureConstants.DominatedCreature_CR6,
-                EncounterCreatureConstants.DominatedCreature_CR7,
-                EncounterCreatureConstants.DominatedCreature_CR8,
-                EncounterCreatureConstants.DominatedCreature_CR9,
-                EncounterCreatureConstants.DominatedCreature_CR10,
-                EncounterCreatureConstants.DominatedCreature_CR11,
-                EncounterCreatureConstants.DominatedCreature_CR12,
-                EncounterCreatureConstants.DominatedCreature_CR13,
-                EncounterCreatureConstants.DominatedCreature_CR14,
-                EncounterCreatureConstants.DominatedCreature_CR15,
-                EncounterCreatureConstants.DominatedCreature_CR16,
-                EncounterCreatureConstants.Mephit_CR3,
-            };
-
-            //SRD 3.5 (Types and Subtypes): constructs, plants, and undead are immune to mind-affecting effects,
-            //and oozes and vermin are mindless, so are too, whatever their Intelligence.
-            //A swarm is immune to single-target spells, unless it has an Intelligence score and a hive mind.
-            //Once EncounterGen reads creatures from CreatureGen, this should ask whether the creature is immune to mind-affecting effects.
-            var constructs = GetCollection(EncounterCreatureConstants.Types.Construct);
-            var oozes = GetCollection(EncounterCreatureConstants.Types.Ooze);
-            var plants = GetCollection(EncounterCreatureConstants.Types.Plant);
-            var undead = GetCollection(EncounterCreatureConstants.Types.Undead);
-            var vermin = GetCollection(EncounterCreatureConstants.Types.Vermin);
-
-            var swarms = allCreatures.Where(c => c.Contains("swarm", StringComparison.OrdinalIgnoreCase));
-            var swarmsWithHiveMinds = new[] { EncounterCreatureConstants.Hellwasp_Swarm };
-            Assert.That(swarms, Is.SupersetOf(swarmsWithHiveMinds));
-            var swarmsWithoutHiveMinds = swarms.Except(swarmsWithHiveMinds);
-
-            var dominatableCreatures = allCreatures
-                .Except(creatureTemplates)
-                .Except(constructs)
-                .Except(oozes)
-                .Except(plants)
-                .Except(undead)
-                .Except(vermin)
-                .Except(swarmsWithoutHiveMinds)
-                .Distinct();
-
-            AssertDistinctCollection(DominatedCreatureGroup, [.. dominatableCreatures]);
-        }
-
-        [TestCase(EncounterCreatureConstants.Types.Construct)]
-        [TestCase(EncounterCreatureConstants.Types.Ooze)]
-        [TestCase(EncounterCreatureConstants.Types.Plant)]
-        [TestCase(EncounterCreatureConstants.Types.Undead)]
-        public void CreatureTypeCannotBeDominated(string creatureType)
-        {
-            var creatures = GetCollection(creatureType);
-            var dominatedCreatues = GetCollection(DominatedCreatureGroup);
-            Assert.That(creatures.Intersect(dominatedCreatues), Is.Empty);
         }
 
         [Test]

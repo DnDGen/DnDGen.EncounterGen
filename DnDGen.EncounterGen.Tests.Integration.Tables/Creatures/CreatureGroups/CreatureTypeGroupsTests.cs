@@ -1850,7 +1850,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
                 EncounterCreatureConstants.Mephit_Salt,
                 EncounterCreatureConstants.Mephit_Steam,
                 EncounterCreatureConstants.Mephit_Water,
-                EncounterCreatureConstants.Mephit_CR3,
                 EncounterCreatureConstants.NessianWarhound,
                 EncounterCreatureConstants.NightHag,
                 //EncounterCreatureConstants.Nightmare,

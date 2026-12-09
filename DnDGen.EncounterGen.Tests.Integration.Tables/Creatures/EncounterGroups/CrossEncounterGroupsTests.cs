@@ -123,6 +123,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
 
             var excludedCreatures = new[] {
                 EncounterCreatureConstants.DominatedCreature,
+                EncounterCreatureConstants.Mephit_CR3,
                 EncounterCreatureConstants.DominatedCreature_CR1,
                 EncounterCreatureConstants.DominatedCreature_CR10,
                 EncounterCreatureConstants.DominatedCreature_CR11,

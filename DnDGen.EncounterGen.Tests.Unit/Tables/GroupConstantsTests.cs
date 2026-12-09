@@ -9,8 +9,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Tables
         [TestCase(GroupConstants.All, "All")]
         [TestCase(GroupConstants.Character, "Character")]
         [TestCase(GroupConstants.Extraplanar, "Extraplanar")]
-        [TestCase(GroupConstants.RequiresSubcreature, "Requires Sub-creature")]
-        [TestCase(GroupConstants.UseSubcreatureForTreasure, "Use Sub-creature for Treasure")]
         [TestCase(GroupConstants.Wilderness, "Wilderness")]
         public void Constant(string constant, string value)
         {

@@ -1,5 +1,7 @@
 ﻿using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +11,14 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
     [TestFixture]
     public class CreatureTypeEncounterGroupsTests : EncounterGroupsTableTests
     {
+        private ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
+
+        [SetUp]
+        public void Setup()
+        {
+            creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
+        }
+
         [Test]
         public override void EntriesAreComplete()
         {
@@ -49,9 +59,27 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
         {
             var creaturesOfType = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, creatureType);
             var encounterCreatures = encounterCreatureSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
-            var creatures = encounterCreatures.Select(c => c.Type);
+            var matches = new List<string>();
 
-            return creatures.Intersect(creaturesOfType);
+            foreach (var encounterCreature in encounterCreatures)
+            {
+                var creature = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, encounterCreature.Type);
+                if (!creature.IsGroup)
+                {
+                    if (creaturesOfType.Contains(encounterCreature.Type))
+                        matches.Add(encounterCreature.Type);
+
+                    continue;
+                }
+
+                //INFO: A group becomes random members, so a type filter is only sure to be met when every member is of that type
+                var members = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, encounterCreature.Type);
+                var membersOfOtherTypes = members.Except(creaturesOfType);
+                if (!membersOfOtherTypes.Any())
+                    matches.Add(encounterCreature.Type);
+            }
+
+            return matches;
         }
     }
 }

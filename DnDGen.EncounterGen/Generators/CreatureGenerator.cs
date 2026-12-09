@@ -1,8 +1,8 @@
-﻿using DnDGen.EncounterGen.Selectors.Selections;
+﻿using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
@@ -11,86 +11,90 @@ namespace DnDGen.EncounterGen.Generators
         ICollectionTypeAndAmountSelector typeAndAmountSelector,
         ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : ICreatureGenerator
     {
-        public IEnumerable<RolledCreature> GenerateFor(string encounter)
+        public IEnumerable<EncounterCreaturePrototype> GenerateFor(string encounter)
         {
             var creaturesAndAmounts = typeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
-            var creatures = new List<RolledCreature>();
+            var creatures = new List<EncounterCreaturePrototype>();
 
             foreach (var creatureAndAmount in creaturesAndAmounts)
             {
-                var rolledCreatures = GetCreatures(creatureAndAmount.Type, creatureAndAmount.Amount);
-                creatures.AddRange(rolledCreatures);
+                var generatedCreatures = GenerateCreatures(creatureAndAmount.Type, creatureAndAmount.Amount);
+                creatures.AddRange(generatedCreatures);
             }
 
             return creatures;
         }
 
-        private IEnumerable<RolledCreature> GetCreatures(string creature, int quantity)
+        private IEnumerable<EncounterCreaturePrototype> GenerateCreatures(string creature, int quantity)
         {
             if (quantity <= 0)
                 return [];
 
             var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature);
-            var creaturesRequiringSubcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.RequiresSubcreature);
+            if (creatureData.IsGroup)
+                return GenerateMembers(creatureData, quantity);
 
-            if (creaturesRequiringSubcreatures.Contains(creature))
-                return GetCreaturesWithRandomSubcreature(creatureData, quantity);
-
-            var rolledCreature = new RolledCreature
+            var prototype = new EncounterCreaturePrototype
             {
-                Creature = creatureData,
+                Key = creatureData.Key,
+                Name = creatureData.Name,
+                Description = creatureData.Description,
+                ChallengeRating = creatureData.ChallengeRating,
+                IsCharacter = creatureData.IsCharacter,
+                CoinRate = creatureData.CoinRate,
+                GoodsRate = creatureData.GoodsRate,
+                ItemsRate = creatureData.ItemsRate,
                 Quantity = quantity,
             };
 
-            return [rolledCreature];
+            return [prototype];
         }
 
-        private IEnumerable<RolledCreature> GetCreaturesWithRandomSubcreature(CreatureDataSelection groupData, int quantity)
+        //INFO: Each creature in a group's quantity is a random member, which may itself be a group.
+        //The member keeps its own data, with the group in its description, and repeats merge.
+        private List<EncounterCreaturePrototype> GenerateMembers(CreatureDataSelection group, int quantity)
         {
-            var creatures = new List<RolledCreature>();
+            var members = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, group.Key);
+            var creatures = new List<EncounterCreaturePrototype>();
 
             while (quantity-- > 0)
             {
-                var subcreature = GetRandomSubcreature(groupData);
-                var creature = FindCreatureWithSubcreature(creatures, subcreature);
+                var member = collectionSelector.SelectRandomFrom(members);
+                var memberCreatures = GenerateCreatures(member, 1);
 
-                if (creature == null)
+                foreach (var memberCreature in memberCreatures)
                 {
-                    creature = new RolledCreature
-                    {
-                        Creature = groupData,
-                        SubCreature = subcreature,
-                    };
-
-                    creatures.Add(creature);
+                    memberCreature.Description = JoinDescriptions(memberCreature.Description, group.Description);
+                    AddOrMerge(creatures, memberCreature);
                 }
-
-                creature.Quantity++;
             }
 
             return creatures;
         }
 
-        private static RolledCreature FindCreatureWithSubcreature(IEnumerable<RolledCreature> creatures, CreatureDataSelection subcreature)
+        private static string JoinDescriptions(string memberDescription, string groupDescription)
         {
-            foreach (var creature in creatures)
-            {
-                if (creature.SubCreature.Key == subcreature.Key)
-                    return creature;
-            }
+            if (string.IsNullOrEmpty(memberDescription))
+                return groupDescription;
 
-            return null;
+            if (string.IsNullOrEmpty(groupDescription))
+                return memberDescription;
+
+            return $"{memberDescription}, {groupDescription}";
         }
 
-        //INFO: A group's name is the creature group of its members, and its challenge rating is theirs
-        private CreatureDataSelection GetRandomSubcreature(CreatureDataSelection groupData)
+        private static void AddOrMerge(List<EncounterCreaturePrototype> creatures, EncounterCreaturePrototype creature)
         {
-            var subcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, groupData.Name);
-            var challengeRatingCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, groupData.ChallengeRating);
-            var validSubcreatures = subcreatures.Intersect(challengeRatingCreatures);
+            foreach (var existing in creatures)
+            {
+                if (existing.Key == creature.Key && existing.Description == creature.Description)
+                {
+                    existing.Quantity += creature.Quantity;
+                    return;
+                }
+            }
 
-            var subcreature = collectionSelector.SelectRandomFrom(validSubcreatures);
-            return creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, subcreature);
+            creatures.Add(creature);
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using DnDGen.CharacterGen.Characters;
-using DnDGen.EncounterGen.Generators;
+using DnDGen.EncounterGen.Models;
 using System;
 using System.Collections.Generic;
 
@@ -17,16 +17,16 @@ namespace DnDGen.EncounterGen.Selectors
         }
 
         //INFO: Characters count by their generated challenge ratings, not their creatures'
-        public int Select(IEnumerable<RolledCreature> creatures, IEnumerable<Character> characters)
+        public int Select(IEnumerable<EncounterCreaturePrototype> creatures, IEnumerable<Character> characters)
         {
             var challengeRatingsAndAmounts = new Dictionary<string, double>();
 
             foreach (var creature in creatures)
             {
-                if (IsCharacter(creature))
+                if (creature.IsCharacter)
                     continue;
 
-                var challengeRating = creature.Creature.ChallengeRating;
+                var challengeRating = creature.ChallengeRating;
 
                 if (!challengeRatingsAndAmounts.ContainsKey(challengeRating))
                     challengeRatingsAndAmounts[challengeRating] = 0;
@@ -87,14 +87,6 @@ namespace DnDGen.EncounterGen.Selectors
                 encounterLevel = EncounterLevelCoefficient * Math.Log(amountInOnes);
 
             return Convert.ToInt32(encounterLevel);
-        }
-
-        private static bool IsCharacter(RolledCreature creature)
-        {
-            if (creature.Creature.IsCharacter)
-                return true;
-
-            return creature.SubCreature?.IsCharacter == true;
         }
     }
 }

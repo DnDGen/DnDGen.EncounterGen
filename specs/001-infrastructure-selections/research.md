@@ -206,7 +206,7 @@ collection has to be known.
 - **Where they differ**: today's list includes the 33 vermin (all untemplated; fiendish and
   celestial vermin are magical beasts with Intelligence 3, and stay) and the bat and rat swarms
   (no hive mind). The hellwasp swarm has a hive mind and stays. The stricter rule leaves 1,553
-  creatures; every CR from 1 to 16 keeps at least 53 members (CR 1: 76 → 70; CR 2: 107 → 100).
+  creatures; every CR from 1 to 16 keeps at least 51 members (CR 15; the Phase 5 table has the exact counts) (CR 1: 76 → 70; CR 2: 107 → 100).
 - **Data for the stricter rule**: the types are in `CreatureGroups`; the swarm exception is not
   modelled anywhere, so it would be two named exclusions in the test or a new collection.
 - **Decision** (maintainer, 2026-12-08): the strict 3.5 rule. `NoMissingCreaturesFromDominatedCreatureGroup`

@@ -2,13 +2,15 @@
 {
     public class EncounterCreature
     {
-        public Creature Creature { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
         public int Quantity { get; set; }
         public string ChallengeRating { get; set; }
 
         public EncounterCreature()
         {
-            Creature = new Creature();
+            Name = string.Empty;
+            Description = string.Empty;
             ChallengeRating = string.Empty;
         }
     }

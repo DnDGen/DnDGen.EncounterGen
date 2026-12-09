@@ -1,6 +1,6 @@
-﻿using DnDGen.EncounterGen.Selectors;
+﻿using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
-using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -38,7 +38,7 @@ namespace DnDGen.EncounterGen.Generators
             this.itemsGenerator = itemsGenerator;
         }
 
-        public IEnumerable<Treasure> GenerateFor(IEnumerable<RolledCreature> creatures, int level)
+        public IEnumerable<Treasure> GenerateFor(IEnumerable<EncounterCreaturePrototype> creatures, int level)
         {
             var treasures = new List<Treasure>();
 
@@ -53,14 +53,12 @@ namespace DnDGen.EncounterGen.Generators
             return treasures;
         }
 
-        private Treasure GenerateFor(RolledCreature creature, int level)
+        private Treasure GenerateFor(EncounterCreaturePrototype creature, int level)
         {
-            var creatureData = GetCreatureForTreasure(creature);
-
             var treasure = new Treasure();
-            treasure.Coin = GetCoin(creatureData.CoinRate, level);
-            treasure.Goods = GetGoods(creatureData.GoodsRate, level);
-            treasure.Items = GetItems(creatureData.ItemsRate, level, creatureData.Key, creature.Quantity);
+            treasure.Coin = GetCoin(creature.CoinRate, level);
+            treasure.Goods = GetGoods(creature.GoodsRate, level);
+            treasure.Items = GetItems(creature.ItemsRate, level, creature.Key, creature.Quantity);
 
             return treasure;
         }
@@ -165,16 +163,6 @@ namespace DnDGen.EncounterGen.Generators
             }
 
             return templates;
-        }
-
-        private CreatureDataSelection GetCreatureForTreasure(RolledCreature creature)
-        {
-            var useSubcreatureForTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.UseSubcreatureForTreasure);
-
-            if (useSubcreatureForTreasure.Contains(creature.Creature.Key))
-                return creature.SubCreature;
-
-            return creature.Creature;
         }
     }
 }

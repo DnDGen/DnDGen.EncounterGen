@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using DnDGen.EncounterGen.Models;
+using System.Collections.Generic;
 
 namespace DnDGen.EncounterGen.Generators
 {
     internal interface ICreatureGenerator
     {
-        IEnumerable<RolledCreature> GenerateFor(string encounter);
+        IEnumerable<EncounterCreaturePrototype> GenerateFor(string encounter);
     }
 }

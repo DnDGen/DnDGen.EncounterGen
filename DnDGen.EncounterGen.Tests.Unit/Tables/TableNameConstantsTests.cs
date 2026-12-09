@@ -6,7 +6,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Tables
     [TestFixture]
     public class TableNameConstantsTests
     {
-        [TestCase(TableNameConstants.AverageChallengeRatings, "AverageChallengeRatings")]
         [TestCase(TableNameConstants.AverageEncounterLevels, "AverageEncounterLevels")]
         [TestCase(TableNameConstants.CharacterData, "CharacterData")]
         [TestCase(TableNameConstants.CreatureData, "CreatureData")]

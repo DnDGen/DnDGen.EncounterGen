@@ -18,7 +18,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Models
         public void CreatureInitialized()
         {
             Assert.That(encounterCreature.Quantity, Is.EqualTo(0));
-            Assert.That(encounterCreature.Creature, Is.Not.Null);
+            Assert.That(encounterCreature.Name, Is.Empty);
+            Assert.That(encounterCreature.Description, Is.Empty);
             Assert.That(encounterCreature.ChallengeRating, Is.Empty);
         }
     }
