@@ -45,7 +45,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
             EncounterCreatureConstants.Shadow_Greater,
             EncounterCreatureConstants.ShadowMastiff,
             EncounterCreatureConstants.Spectre,
-            //EncounterCreatureConstants.Vampire,
             EncounterCreatureConstants.Vampire_Level1,
             EncounterCreatureConstants.Vampire_Level2,
             EncounterCreatureConstants.Vampire_Level3,

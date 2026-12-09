@@ -26,7 +26,6 @@
         public const string Aboleth = "Aboleth";
         public const string Aboleth_Mage = "Aboleth Mage";
         public const string Achaierai = "Achaierai";
-        public const string Adept_Doctor = "Adept Doctor";
         public const string Adept_Doctor_Level1 = "Adept Doctor Level 1";
         public const string Adept_Doctor_Level2 = "Adept Doctor Level 2";
         public const string Adept_Doctor_Level3 = "Adept Doctor Level 3";
@@ -47,7 +46,6 @@
         public const string Adept_Doctor_Level18 = "Adept Doctor Level 18";
         public const string Adept_Doctor_Level19 = "Adept Doctor Level 19";
         public const string Adept_Doctor_Level20 = "Adept Doctor Level 20";
-        public const string Adept_Fortuneteller = "Adept Fortuneteller";
         public const string Adept_Fortuneteller_Level1 = "Adept Fortuneteller Level 1";
         public const string Adept_Fortuneteller_Level2 = "Adept Fortuneteller Level 2";
         public const string Adept_Fortuneteller_Level3 = "Adept Fortuneteller Level 3";
@@ -68,7 +66,6 @@
         public const string Adept_Fortuneteller_Level18 = "Adept Fortuneteller Level 18";
         public const string Adept_Fortuneteller_Level19 = "Adept Fortuneteller Level 19";
         public const string Adept_Fortuneteller_Level20 = "Adept Fortuneteller Level 20";
-        public const string Adept_Missionary = "Adept Missionary";
         public const string Adept_Missionary_Level1 = "Adept Missionary Level 1";
         public const string Adept_Missionary_Level2 = "Adept Missionary Level 2";
         public const string Adept_Missionary_Level3 = "Adept Missionary Level 3";
@@ -89,7 +86,6 @@
         public const string Adept_Missionary_Level18 = "Adept Missionary Level 18";
         public const string Adept_Missionary_Level19 = "Adept Missionary Level 19";
         public const string Adept_Missionary_Level20 = "Adept Missionary Level 20";
-        public const string Adept_StreetPerformer = "Adept Street Performer";
         public const string Adept_StreetPerformer_Level1 = "Adept Street Performer Level 1";
         public const string Adept_StreetPerformer_Level2 = "Adept Street Performer Level 2";
         public const string Adept_StreetPerformer_Level3 = "Adept Street Performer Level 3";
@@ -112,7 +108,6 @@
         public const string Adept_StreetPerformer_Level20 = "Adept Street Performer Level 20";
         public const string Allip = "Allip";
         public const string Androsphinx = "Androsphinx";
-        public const string AnimatedObject = "Animated Object";
         public const string AnimatedObject_Colossal = "Animated Object Colossal";
         public const string AnimatedObject_Gargantuan = "Animated Object Gargantuan";
         public const string AnimatedObject_Huge = "Animated Object Huge";
@@ -122,16 +117,12 @@
         public const string AnimatedObject_Tiny = "Animated Object Tiny";
         public const string Ankheg = "Ankheg";
         public const string Annis = "Annis";
-        public const string Ant_Giant = "Ant Giant";
         public const string Ant_Giant_Queen = "Ant Giant Queen";
         public const string Ant_Giant_Soldier = "Ant Giant Soldier";
         public const string Ant_Giant_Worker = "Ant Giant Worker";
-        public const string Angel = "Angel";
         public const string Ape = "Ape";
         public const string Ape_Dire = "Ape Dire";
         public const string Aranea = "Aranea";
-        public const string Archon = "Archon";
-        public const string Aristocrat_BusinessPerson = "Aristocrat Business Person";
         public const string Aristocrat_BusinessPerson_Level1 = "Aristocrat Business Person Level 1";
         public const string Aristocrat_BusinessPerson_Level2 = "Aristocrat Business Person Level 2";
         public const string Aristocrat_BusinessPerson_Level3 = "Aristocrat Business Person Level 3";
@@ -152,7 +143,6 @@
         public const string Aristocrat_BusinessPerson_Level18 = "Aristocrat Business Person Level 18";
         public const string Aristocrat_BusinessPerson_Level19 = "Aristocrat Business Person Level 19";
         public const string Aristocrat_BusinessPerson_Level20 = "Aristocrat Business Person Level 20";
-        public const string Aristocrat_Gentry = "Aristocrat Gentry";
         public const string Aristocrat_Gentry_Level1 = "Aristocrat Gentry Level 1";
         public const string Aristocrat_Gentry_Level2 = "Aristocrat Gentry Level 2";
         public const string Aristocrat_Gentry_Level3 = "Aristocrat Gentry Level 3";
@@ -173,7 +163,6 @@
         public const string Aristocrat_Gentry_Level18 = "Aristocrat Gentry Level 18";
         public const string Aristocrat_Gentry_Level19 = "Aristocrat Gentry Level 19";
         public const string Aristocrat_Gentry_Level20 = "Aristocrat Gentry Level 20";
-        public const string Aristocrat_Politician = "Aristocrat Politician";
         public const string Aristocrat_Politician_Level1 = "Aristocrat Politician Level 1";
         public const string Aristocrat_Politician_Level2 = "Aristocrat Politician Level 2";
         public const string Aristocrat_Politician_Level3 = "Aristocrat Politician Level 3";
@@ -194,7 +183,6 @@
         public const string Aristocrat_Politician_Level18 = "Aristocrat Politician Level 18";
         public const string Aristocrat_Politician_Level19 = "Aristocrat Politician Level 19";
         public const string Aristocrat_Politician_Level20 = "Aristocrat Politician Level 20";
-        public const string Arrowhawk = "Arrowhawk";
         public const string Arrowhawk_Adult = "Arrowhawk Adult";
         public const string Arrowhawk_Elder = "Arrowhawk Elder";
         public const string Arrowhawk_Juvenile = "Arrowhawk Juvenile";
@@ -214,9 +202,7 @@
         public const string Badger_Celestial = "Badger Celestial";
         public const string Badger_Dire = "Badger Dire";
         public const string Balor = "Balor";
-        public const string BarbedDevil = "Barbed Devil";
         public const string BarbedDevil_Hamatula = "Barbed Devil Hamatula";
-        public const string Bard_Leader = "Bard Leader";
         public const string Bard_Leader_Level1 = "Bard Leader Level 1";
         public const string Bard_Leader_Level2 = "Bard Leader Level 2";
         public const string Bard_Leader_Level3 = "Bard Leader Level 3";
@@ -244,12 +230,10 @@
         public const string Bat = "Bat";
         public const string Bat_Dire = "Bat Dire";
         public const string Bat_Swarm = "Bat Swarm";
-        public const string Bear = "Bear";
         public const string Bear_Black = "Bear Black";
         public const string Bear_Brown = "Bear Brown";
         public const string Bear_Dire = "Bear Dire";
         public const string Bear_Polar = "Bear Polar";
-        public const string BeardedDevil = "Bearded Devil";
         public const string BeardedDevil_Barbazu = "Bearded Devil Barbazu";
         public const string Bebilith = "Bebilith";
         public const string Bee_Giant = "Bee Giant";
@@ -264,7 +248,6 @@
         public const string Boar_Dire = "Boar Dire";
         public const string Bodak = "Bodak";
         public const string BombardierBeetle_Giant = "Bombardier Beetle Giant";
-        public const string BoneDevil = "Bone Devil";
         public const string BoneDevil_Osyluth = "Bone Devil Osyluth";
         public const string Bralani = "Bralani";
         public const string Bugbear = "Bugbear";
@@ -275,14 +258,12 @@
         public const string Camel = "Camel";
         public const string CarrionCrawler = "Carrion Crawler";
         public const string Cat = "Cat";
-        public const string CelestialCreature = "Celestial Creature";
         public const string Centaur = "Centaur";
         public const string Centaur_Leader_2ndTo5th = "Centaur Leader 2nd To 5th";
         public const string Centaur_Leader_5thTo9th = "Centaur Leader 5th To 9th";
         public const string Centaur_Lieutenant = "Centaur Lieutenant";
         public const string Centaur_Noncombatant = "Centaur Noncombatant";
         public const string Centaur_Sergeant = "Centaur Sergeant";
-        public const string Centipede_Monstrous = "Centipede Monstrous";
         public const string Centipede_Monstrous_Colossal = "Centipede Monstrous Colossal";
         public const string Centipede_Monstrous_Gargantuan = "Centipede Monstrous Gargantuan";
         public const string Centipede_Monstrous_Huge = "Centipede Monstrous Huge";
@@ -296,11 +277,9 @@
         public const string Centipede_Monstrous_Fiendish_Large = "Centipede Monstrous Fiendish Large";
         public const string Centipede_Monstrous_Fiendish_Medium = "Centipede Monstrous Fiendish Medium";
         public const string Centipede_Swarm = "Centipede Swarm";
-        public const string ChainDevil = "Chain Devil";
         public const string ChainDevil_Kyton = "Chain Devil Kyton";
         public const string ChaosBeast = "Chaos Beast";
         public const string Character = "Character";
-        public const string Character_Adventurer = "Character Adventurer";
         public const string Character_Adventurer_Level1 = "Character Adventurer Level 1";
         public const string Character_Adventurer_Level2 = "Character Adventurer Level 2";
         public const string Character_Adventurer_Level3 = "Character Adventurer Level 3";
@@ -321,7 +300,6 @@
         public const string Character_Adventurer_Level18 = "Character Adventurer Level 18";
         public const string Character_Adventurer_Level19 = "Character Adventurer Level 19";
         public const string Character_Adventurer_Level20 = "Character Adventurer Level 20";
-        public const string Character_AnimalTrainer = "Character Animal Trainer";
         public const string Character_AnimalTrainer_Level1 = "Character Animal Trainer Level 1";
         public const string Character_AnimalTrainer_Level2 = "Character Animal Trainer Level 2";
         public const string Character_AnimalTrainer_Level3 = "Character Animal Trainer Level 3";
@@ -342,7 +320,6 @@
         public const string Character_AnimalTrainer_Level18 = "Character Animal Trainer Level 18";
         public const string Character_AnimalTrainer_Level19 = "Character Animal Trainer Level 19";
         public const string Character_AnimalTrainer_Level20 = "Character Animal Trainer Level 20";
-        public const string Character_Doctor = "Character Doctor";
         public const string Character_Doctor_Level1 = "Character Doctor Level 1";
         public const string Character_Doctor_Level2 = "Character Doctor Level 2";
         public const string Character_Doctor_Level3 = "Character Doctor Level 3";
@@ -363,7 +340,6 @@
         public const string Character_Doctor_Level18 = "Character Doctor Level 18";
         public const string Character_Doctor_Level19 = "Character Doctor Level 19";
         public const string Character_Doctor_Level20 = "Character Doctor Level 20";
-        public const string Character_FamousEntertainer = "Character Famous Entertainer";
         public const string Character_FamousEntertainer_Level11 = "Character Famous Entertainer Level 11";
         public const string Character_FamousEntertainer_Level12 = "Character Famous Entertainer Level 12";
         public const string Character_FamousEntertainer_Level13 = "Character Famous Entertainer Level 13";
@@ -374,7 +350,6 @@
         public const string Character_FamousEntertainer_Level18 = "Character Famous Entertainer Level 18";
         public const string Character_FamousEntertainer_Level19 = "Character Famous Entertainer Level 19";
         public const string Character_FamousEntertainer_Level20 = "Character Famous Entertainer Level 20";
-        public const string Character_FamousPriest = "Character Famous Priest";
         public const string Character_FamousPriest_Level11 = "Character Famous Priest Level 11";
         public const string Character_FamousPriest_Level12 = "Character Famous Priest Level 12";
         public const string Character_FamousPriest_Level13 = "Character Famous Priest Level 13";
@@ -385,7 +360,6 @@
         public const string Character_FamousPriest_Level18 = "Character Famous Priest Level 18";
         public const string Character_FamousPriest_Level19 = "Character Famous Priest Level 19";
         public const string Character_FamousPriest_Level20 = "Character Famous Priest Level 20";
-        public const string Character_ContractKiller = "Character Contract Killer";
         public const string Character_ContractKiller_Level1 = "Character Contract Killer Level 1";
         public const string Character_ContractKiller_Level2 = "Character Contract Killer Level 2";
         public const string Character_ContractKiller_Level3 = "Character Contract Killer Level 3";
@@ -406,7 +380,6 @@
         public const string Character_ContractKiller_Level18 = "Character Contract Killer Level 18";
         public const string Character_ContractKiller_Level19 = "Character Contract Killer Level 19";
         public const string Character_ContractKiller_Level20 = "Character Contract Killer Level 20";
-        public const string Character_Hunter = "Character Hunter";
         public const string Character_Hunter_Level1 = "Character Hunter Level 1";
         public const string Character_Hunter_Level2 = "Character Hunter Level 2";
         public const string Character_Hunter_Level3 = "Character Hunter Level 3";
@@ -427,7 +400,6 @@
         public const string Character_Hunter_Level18 = "Character Hunter Level 18";
         public const string Character_Hunter_Level19 = "Character Hunter Level 19";
         public const string Character_Hunter_Level20 = "Character Hunter Level 20";
-        public const string Character_Merchant = "Character Merchant";
         public const string Character_Merchant_Level1 = "Character Merchant Level 1";
         public const string Character_Merchant_Level2 = "Character Merchant Level 2";
         public const string Character_Merchant_Level3 = "Character Merchant Level 3";
@@ -448,7 +420,6 @@
         public const string Character_Merchant_Level18 = "Character Merchant Level 18";
         public const string Character_Merchant_Level19 = "Character Merchant Level 19";
         public const string Character_Merchant_Level20 = "Character Merchant Level 20";
-        public const string Character_Minstrel = "Character Minstrel";
         public const string Character_Minstrel_Level1 = "Character Minstrel Level 1";
         public const string Character_Minstrel_Level2 = "Character Minstrel Level 2";
         public const string Character_Minstrel_Level3 = "Character Minstrel Level 3";
@@ -469,7 +440,6 @@
         public const string Character_Minstrel_Level18 = "Character Minstrel Level 18";
         public const string Character_Minstrel_Level19 = "Character Minstrel Level 19";
         public const string Character_Minstrel_Level20 = "Character Minstrel Level 20";
-        public const string Character_Missionary = "Character Missionary";
         public const string Character_Missionary_Level1 = "Character Missionary Level 1";
         public const string Character_Missionary_Level2 = "Character Missionary Level 2";
         public const string Character_Missionary_Level3 = "Character Missionary Level 3";
@@ -490,7 +460,6 @@
         public const string Character_Missionary_Level18 = "Character Missionary Level 18";
         public const string Character_Missionary_Level19 = "Character Missionary Level 19";
         public const string Character_Missionary_Level20 = "Character Missionary Level 20";
-        public const string Character_RetiredAdventurer = "Character Retired Adventurer";
         public const string Character_RetiredAdventurer_Level11 = "Character Retired Adventurer Level 11";
         public const string Character_RetiredAdventurer_Level12 = "Character Retired Adventurer Level 12";
         public const string Character_RetiredAdventurer_Level13 = "Character Retired Adventurer Level 13";
@@ -501,7 +470,6 @@
         public const string Character_RetiredAdventurer_Level18 = "Character Retired Adventurer Level 18";
         public const string Character_RetiredAdventurer_Level19 = "Character Retired Adventurer Level 19";
         public const string Character_RetiredAdventurer_Level20 = "Character Retired Adventurer Level 20";
-        public const string Character_Scholar = "Character Scholar";
         public const string Character_Scholar_Level1 = "Character Scholar Level 1";
         public const string Character_Scholar_Level2 = "Character Scholar Level 2";
         public const string Character_Scholar_Level3 = "Character Scholar Level 3";
@@ -522,7 +490,6 @@
         public const string Character_Scholar_Level18 = "Character Scholar Level 18";
         public const string Character_Scholar_Level19 = "Character Scholar Level 19";
         public const string Character_Scholar_Level20 = "Character Scholar Level 20";
-        public const string Character_Sellsword = "Character Sellsword";
         public const string Character_Sellsword_Level1 = "Character Sellsword Level 1";
         public const string Character_Sellsword_Level2 = "Character Sellsword Level 2";
         public const string Character_Sellsword_Level3 = "Character Sellsword Level 3";
@@ -543,7 +510,6 @@
         public const string Character_Sellsword_Level18 = "Character Sellsword Level 18";
         public const string Character_Sellsword_Level19 = "Character Sellsword Level 19";
         public const string Character_Sellsword_Level20 = "Character Sellsword Level 20";
-        public const string Character_StarStudent = "Character Star Student";
         public const string Character_StarStudent_Level6 = "Character Star Student Level 6";
         public const string Character_StarStudent_Level7 = "Character Star Student Level 7";
         public const string Character_StarStudent_Level8 = "Character Star Student Level 8";
@@ -554,7 +520,6 @@
         public const string Character_StarStudent_Level13 = "Character Star Student Level 13";
         public const string Character_StarStudent_Level14 = "Character Star Student Level 14";
         public const string Character_StarStudent_Level15 = "Character Star Student Level 15";
-        public const string Character_StreetPerformer = "Character Street Performer";
         public const string Character_StreetPerformer_Level1 = "Character Street Performer Level 1";
         public const string Character_StreetPerformer_Level2 = "Character Street Performer Level 2";
         public const string Character_StreetPerformer_Level3 = "Character Street Performer Level 3";
@@ -575,7 +540,6 @@
         public const string Character_StreetPerformer_Level18 = "Character Street Performer Level 18";
         public const string Character_StreetPerformer_Level19 = "Character Street Performer Level 19";
         public const string Character_StreetPerformer_Level20 = "Character Street Performer Level 20";
-        public const string Character_Student = "Character Student";
         public const string Character_Student_Level1 = "Character Student Level 1";
         public const string Character_Student_Level2 = "Character Student Level 2";
         public const string Character_Student_Level3 = "Character Student Level 3";
@@ -586,7 +550,6 @@
         public const string Character_Student_Level8 = "Character Student Level 8";
         public const string Character_Student_Level9 = "Character Student Level 9";
         public const string Character_Student_Level10 = "Character Student Level 10";
-        public const string Character_Teacher = "Character Teacher";
         public const string Character_Teacher_Level11 = "Character Teacher Level 11";
         public const string Character_Teacher_Level12 = "Character Teacher Level 12";
         public const string Character_Teacher_Level13 = "Character Teacher Level 13";
@@ -597,7 +560,6 @@
         public const string Character_Teacher_Level18 = "Character Teacher Level 18";
         public const string Character_Teacher_Level19 = "Character Teacher Level 19";
         public const string Character_Teacher_Level20 = "Character Teacher Level 20";
-        public const string Character_WarHero = "Character War Hero";
         public const string Character_WarHero_Level11 = "Character War Hero Level 11";
         public const string Character_WarHero_Level12 = "Character War Hero Level 12";
         public const string Character_WarHero_Level13 = "Character War Hero Level 13";
@@ -612,7 +574,6 @@
         public const string Chimera = "Chimera";
         public const string Choker = "Choker";
         public const string Chuul = "Chuul";
-        public const string Cleric_Leader = "Cleric Leader";
         public const string Cleric_Leader_Level11 = "Cleric Leader Level 11";
         public const string Cleric_Leader_Level12 = "Cleric Leader Level 12";
         public const string Cleric_Leader_Level13 = "Cleric Leader Level 13";
@@ -625,7 +586,6 @@
         public const string Cleric_Leader_Level20 = "Cleric Leader Level 20";
         public const string Cloaker = "Cloaker";
         public const string Cockatrice = "Cockatrice";
-        public const string Commoner_Beggar = "Commoner Beggar";
         public const string Commoner_Beggar_Level1 = "Commoner Beggar Level 1";
         public const string Commoner_Beggar_Level2 = "Commoner Beggar Level 2";
         public const string Commoner_Beggar_Level3 = "Commoner Beggar Level 3";
@@ -646,7 +606,6 @@
         public const string Commoner_Beggar_Level18 = "Commoner Beggar Level 18";
         public const string Commoner_Beggar_Level19 = "Commoner Beggar Level 19";
         public const string Commoner_Beggar_Level20 = "Commoner Beggar Level 20";
-        public const string Commoner_ConstructionWorker = "Commoner Construction Worker";
         public const string Commoner_ConstructionWorker_Level1 = "Commoner Construction Worker Level 1";
         public const string Commoner_ConstructionWorker_Level2 = "Commoner Construction Worker Level 2";
         public const string Commoner_ConstructionWorker_Level3 = "Commoner Construction Worker Level 3";
@@ -667,7 +626,6 @@
         public const string Commoner_ConstructionWorker_Level18 = "Commoner Construction Worker Level 18";
         public const string Commoner_ConstructionWorker_Level19 = "Commoner Construction Worker Level 19";
         public const string Commoner_ConstructionWorker_Level20 = "Commoner Construction Worker Level 20";
-        public const string Commoner_Farmer = "Commoner Farmer";
         public const string Commoner_Farmer_Level1 = "Commoner Farmer Level 1";
         public const string Commoner_Farmer_Level2 = "Commoner Farmer Level 2";
         public const string Commoner_Farmer_Level3 = "Commoner Farmer Level 3";
@@ -688,7 +646,6 @@
         public const string Commoner_Farmer_Level18 = "Commoner Farmer Level 18";
         public const string Commoner_Farmer_Level19 = "Commoner Farmer Level 19";
         public const string Commoner_Farmer_Level20 = "Commoner Farmer Level 20";
-        public const string Commoner_Herder = "Commoner Herder";
         public const string Commoner_Herder_Level1 = "Commoner Herder Level 1";
         public const string Commoner_Herder_Level2 = "Commoner Herder Level 2";
         public const string Commoner_Herder_Level3 = "Commoner Herder Level 3";
@@ -709,7 +666,6 @@
         public const string Commoner_Herder_Level18 = "Commoner Herder Level 18";
         public const string Commoner_Herder_Level19 = "Commoner Herder Level 19";
         public const string Commoner_Herder_Level20 = "Commoner Herder Level 20";
-        public const string Commoner_Pilgrim = "Commoner Pilgrim";
         public const string Commoner_Pilgrim_Level1 = "Commoner Pilgrim Level 1";
         public const string Commoner_Pilgrim_Level2 = "Commoner Pilgrim Level 2";
         public const string Commoner_Pilgrim_Level3 = "Commoner Pilgrim Level 3";
@@ -720,7 +676,6 @@
         public const string Commoner_Pilgrim_Level8 = "Commoner Pilgrim Level 8";
         public const string Commoner_Pilgrim_Level9 = "Commoner Pilgrim Level 9";
         public const string Commoner_Pilgrim_Level10 = "Commoner Pilgrim Level 10";
-        public const string Commoner_Protestor = "Commoner Protestor";
         public const string Commoner_Protestor_Level1 = "Commoner Protestor Level 1";
         public const string Commoner_Protestor_Level2 = "Commoner Protestor Level 2";
         public const string Commoner_Protestor_Level3 = "Commoner Protestor Level 3";
@@ -741,7 +696,6 @@
         public const string Commoner_Protestor_Level18 = "Commoner Protestor Level 18";
         public const string Commoner_Protestor_Level19 = "Commoner Protestor Level 19";
         public const string Commoner_Protestor_Level20 = "Commoner Protestor Level 20";
-        public const string Commoner_Servant = "Commoner Servant";
         public const string Commoner_Servant_Level1 = "Commoner Servant Level 1";
         public const string Commoner_Servant_Level2 = "Commoner Servant Level 2";
         public const string Commoner_Servant_Level3 = "Commoner Servant Level 3";
@@ -761,7 +715,6 @@
         public const string Criosphinx = "Criosphinx";
         public const string Crocodile = "Crocodile";
         public const string Crocodile_Giant = "Crocodile Giant";
-        public const string Cryohydra = "Cryohydra";
         public const string Cryohydra_5Heads = "Cryohydra 5 Heads";
         public const string Cryohydra_6Heads = "Cryohydra 6 Heads";
         public const string Cryohydra_7Heads = "Cryohydra 7 Heads";
@@ -778,11 +731,8 @@
         public const string Derro_Sorcerer_3rd = "Derro Sorcerer 3rd";
         public const string Derro_Sorcerer_5thTo8th = "Derro Sorcerer 5th To 8th";
         public const string Destrachan = "Destrachan";
-        public const string Demon = "Demon";
-        public const string Devil = "Devil";
         public const string Devourer = "Devourer";
         public const string Digester = "Digester";
-        public const string Dinosaur = "Dinosaur";
         public const string DisplacerBeast = "Displacer Beast";
         public const string DisplacerBeast_PackLord = "Displacer Beast Pack Lord";
         public const string Djinni = "Djinni";
@@ -791,7 +741,6 @@
         public const string Dog_Celestial = "Dog Celestial";
         public const string Dog_Riding = "Dog Riding";
         public const string Hyena = "Hyena";
-        public const string DominatedCreature = "Dominated Creature";
         public const string DominatedCreature_CR1 = "Dominated Creature CR 1";
         public const string DominatedCreature_CR2 = "Dominated Creature CR 2";
         public const string DominatedCreature_CR3 = "Dominated Creature CR 3";
@@ -810,7 +759,6 @@
         public const string DominatedCreature_CR16 = "Dominated Creature CR 16";
         public const string Donkey = "Donkey";
         public const string Doppelganger = "Doppelganger";
-        public const string Dragon_Black = "Dragon Black";
         public const string Dragon_Black_Wyrmling = "Dragon Black Wyrmling";
         public const string Dragon_Black_VeryYoung = "Dragon Black Very Young";
         public const string Dragon_Black_Young = "Dragon Black Young";
@@ -823,7 +771,6 @@
         public const string Dragon_Black_Ancient = "Dragon Black Ancient";
         public const string Dragon_Black_Wyrm = "Dragon Black Wyrm";
         public const string Dragon_Black_GreatWyrm = "Dragon Black Great Wyrm";
-        public const string Dragon_Blue = "Dragon Blue";
         public const string Dragon_Blue_Wyrmling = "Dragon Blue Wyrmling";
         public const string Dragon_Blue_VeryYoung = "Dragon Blue Very Young";
         public const string Dragon_Blue_Young = "Dragon Blue Young";
@@ -836,7 +783,6 @@
         public const string Dragon_Blue_Ancient = "Dragon Blue Ancient";
         public const string Dragon_Blue_Wyrm = "Dragon Blue Wyrm";
         public const string Dragon_Blue_GreatWyrm = "Dragon Blue Great Wyrm";
-        public const string Dragon_Brass = "Dragon Brass";
         public const string Dragon_Brass_Wyrmling = "Dragon Brass Wyrmling";
         public const string Dragon_Brass_VeryYoung = "Dragon Brass Very Young";
         public const string Dragon_Brass_Young = "Dragon Brass Young";
@@ -849,7 +795,6 @@
         public const string Dragon_Brass_Ancient = "Dragon Brass Ancient";
         public const string Dragon_Brass_Wyrm = "Dragon Brass Wyrm";
         public const string Dragon_Brass_GreatWyrm = "Dragon Brass Great Wyrm";
-        public const string Dragon_Bronze = "Dragon Bronze";
         public const string Dragon_Bronze_Wyrmling = "Dragon Bronze Wyrmling";
         public const string Dragon_Bronze_VeryYoung = "Dragon Bronze Very Young";
         public const string Dragon_Bronze_Young = "Dragon Bronze Young";
@@ -862,7 +807,6 @@
         public const string Dragon_Bronze_Ancient = "Dragon Bronze Ancient";
         public const string Dragon_Bronze_Wyrm = "Dragon Bronze Wyrm";
         public const string Dragon_Bronze_GreatWyrm = "Dragon Bronze Great Wyrm";
-        public const string Dragon_Copper = "Dragon Copper";
         public const string Dragon_Copper_Wyrmling = "Dragon Copper Wyrmling";
         public const string Dragon_Copper_VeryYoung = "Dragon Copper Very Young";
         public const string Dragon_Copper_Young = "Dragon Copper Young";
@@ -875,7 +819,6 @@
         public const string Dragon_Copper_Ancient = "Dragon Copper Ancient";
         public const string Dragon_Copper_Wyrm = "Dragon Copper Wyrm";
         public const string Dragon_Copper_GreatWyrm = "Dragon Copper Great Wyrm";
-        public const string Dragon_Gold = "Dragon Gold";
         public const string Dragon_Gold_Wyrmling = "Dragon Gold Wyrmling";
         public const string Dragon_Gold_VeryYoung = "Dragon Gold Very Young";
         public const string Dragon_Gold_Young = "Dragon Gold Young";
@@ -888,7 +831,6 @@
         public const string Dragon_Gold_Ancient = "Dragon Gold Ancient";
         public const string Dragon_Gold_Wyrm = "Dragon Gold Wyrm";
         public const string Dragon_Gold_GreatWyrm = "Dragon Gold Great Wyrm";
-        public const string Dragon_Green = "Dragon Green";
         public const string Dragon_Green_Wyrmling = "Dragon Green Wyrmling";
         public const string Dragon_Green_VeryYoung = "Dragon Green Very Young";
         public const string Dragon_Green_Young = "Dragon Green Young";
@@ -901,7 +843,6 @@
         public const string Dragon_Green_Ancient = "Dragon Green Ancient";
         public const string Dragon_Green_Wyrm = "Dragon Green Wyrm";
         public const string Dragon_Green_GreatWyrm = "Dragon Green Great Wyrm";
-        public const string Dragon_Red = "Dragon Red";
         public const string Dragon_Red_Wyrmling = "Dragon Red Wyrmling";
         public const string Dragon_Red_VeryYoung = "Dragon Red Very Young";
         public const string Dragon_Red_Young = "Dragon Red Young";
@@ -914,7 +855,6 @@
         public const string Dragon_Red_Ancient = "Dragon Red Ancient";
         public const string Dragon_Red_Wyrm = "Dragon Red Wyrm";
         public const string Dragon_Red_GreatWyrm = "Dragon Red Great Wyrm";
-        public const string Dragon_Silver = "Dragon Silver";
         public const string Dragon_Silver_Wyrmling = "Dragon Silver Wyrmling";
         public const string Dragon_Silver_VeryYoung = "Dragon Silver Very Young";
         public const string Dragon_Silver_Young = "Dragon Silver Young";
@@ -927,7 +867,6 @@
         public const string Dragon_Silver_Ancient = "Dragon Silver Ancient";
         public const string Dragon_Silver_Wyrm = "Dragon Silver Wyrm";
         public const string Dragon_Silver_GreatWyrm = "Dragon Silver Great Wyrm";
-        public const string Dragon_White = "Dragon White";
         public const string Dragon_White_Wyrmling = "Dragon White Wyrmling";
         public const string Dragon_White_VeryYoung = "Dragon White Very Young";
         public const string Dragon_White_Young = "Dragon White Young";
@@ -952,17 +891,12 @@
         public const string Drow_Noncombatant = "Drow Noncombatant";
         public const string Drow_Sergeant = "Drow Sergeant";
         public const string Dryad = "Dryad";
-        public const string Duergar = "Duergar";
         public const string Duergar_Warrior = "Duergar Warrior";
         public const string Duergar_Captain = "Duergar Captain";
         public const string Duergar_Leader = "Duergar Leader";
         public const string Duergar_Lieutenant = "Duergar Lieutenant";
         public const string Duergar_Noncombatant = "Duergar Noncombatant";
         public const string Duergar_Sergeant = "Duergar Sergeant";
-        public const string Dwarf = "Dwarf";
-        public const string Dwarf_Deep = "Dwarf Deep";
-        public const string Dwarf_Hill = "Dwarf Hill";
-        public const string Dwarf_Mountain = "Dwarf Mountain";
         public const string Dwarf_Deep_Captain = "Dwarf Deep Captain";
         public const string Dwarf_Deep_Leader = "Dwarf Deep Leader";
         public const string Dwarf_Deep_Lieutenant = "Dwarf Deep Lieutenant";
@@ -986,28 +920,24 @@
         public const string Efreeti = "Efreeti";
         public const string Elasmosaurus = "Elasmosaurus";
         public const string Elemental = "Elemental";
-        public const string Elemental_Air = "Elemental Air";
         public const string Elemental_Air_Elder = "Elemental Air Elder";
         public const string Elemental_Air_Greater = "Elemental Air Greater";
         public const string Elemental_Air_Huge = "Elemental Air Huge";
         public const string Elemental_Air_Large = "Elemental Air Large";
         public const string Elemental_Air_Medium = "Elemental Air Medium";
         public const string Elemental_Air_Small = "Elemental Air Small";
-        public const string Elemental_Earth = "Elemental Earth";
         public const string Elemental_Earth_Elder = "Elemental Earth Elder";
         public const string Elemental_Earth_Greater = "Elemental Earth Greater";
         public const string Elemental_Earth_Huge = "Elemental Earth Huge";
         public const string Elemental_Earth_Large = "Elemental Earth Large";
         public const string Elemental_Earth_Medium = "Elemental Earth Medium";
         public const string Elemental_Earth_Small = "Elemental Earth Small";
-        public const string Elemental_Fire = "Elemental Fire";
         public const string Elemental_Fire_Elder = "Elemental Fire Elder";
         public const string Elemental_Fire_Greater = "Elemental Fire Greater";
         public const string Elemental_Fire_Huge = "Elemental Fire Huge";
         public const string Elemental_Fire_Large = "Elemental Fire Large";
         public const string Elemental_Fire_Medium = "Elemental Fire Medium";
         public const string Elemental_Fire_Small = "Elemental Fire Small";
-        public const string Elemental_Water = "Elemental Water";
         public const string Elemental_Water_Elder = "Elemental Water Elder";
         public const string Elemental_Water_Greater = "Elemental Water Greater";
         public const string Elemental_Water_Huge = "Elemental Water Huge";
@@ -1015,43 +945,36 @@
         public const string Elemental_Water_Medium = "Elemental Water Medium";
         public const string Elemental_Water_Small = "Elemental Water Small";
         public const string Elephant = "Elephant";
-        public const string Elf = "Elf";
-        public const string Elf_Aquatic = "Elf Aquatic";
         public const string Elf_Aquatic_Captain = "Elf Aquatic Captain";
         public const string Elf_Aquatic_Leader = "Elf Aquatic Leader";
         public const string Elf_Aquatic_Lieutenant = "Elf Aquatic Lieutenant";
         public const string Elf_Aquatic_Noncombatant = "Elf Aquatic Noncombatant";
         public const string Elf_Aquatic_Sergeant = "Elf Aquatic Sergeant";
         public const string Elf_Aquatic_Warrior = "Elf Aquatic Warrior";
-        public const string Elf_Gray = "Elf Gray";
         public const string Elf_Gray_Captain = "Elf Gray Captain";
         public const string Elf_Gray_Leader = "Elf Gray Leader";
         public const string Elf_Gray_Lieutenant = "Elf Gray Lieutenant";
         public const string Elf_Gray_Noncombatant = "Elf Gray Noncombatant";
         public const string Elf_Gray_Sergeant = "Elf Gray Sergeant";
         public const string Elf_Gray_Warrior = "Elf Gray Warrior";
-        public const string Elf_Half = "Elf Half";
         public const string Elf_Half_Captain = "Elf Half Captain";
         public const string Elf_Half_Leader = "Elf Half Leader";
         public const string Elf_Half_Lieutenant = "Elf Half Lieutenant";
         public const string Elf_Half_Noncombatant = "Elf Half Noncombatant";
         public const string Elf_Half_Sergeant = "Elf Half Sergeant";
         public const string Elf_Half_Warrior = "Elf Half Warrior";
-        public const string Elf_High = "Elf High";
         public const string Elf_High_Captain = "Elf High Captain";
         public const string Elf_High_Leader = "Elf High Leader";
         public const string Elf_High_Lieutenant = "Elf High Lieutenant";
         public const string Elf_High_Noncombatant = "Elf High Noncombatant";
         public const string Elf_High_Sergeant = "Elf High Sergeant";
         public const string Elf_High_Warrior = "Elf High Warrior";
-        public const string Elf_Wild = "Elf Wild";
         public const string Elf_Wild_Captain = "Elf Wild Captain";
         public const string Elf_Wild_Leader = "Elf Wild Leader";
         public const string Elf_Wild_Lieutenant = "Elf Wild Lieutenant";
         public const string Elf_Wild_Noncombatant = "Elf Wild Noncombatant";
         public const string Elf_Wild_Sergeant = "Elf Wild Sergeant";
         public const string Elf_Wild_Warrior = "Elf Wild Warrior";
-        public const string Elf_Wood = "Elf Wood";
         public const string Elf_Wood_Captain = "Elf Wood Captain";
         public const string Elf_Wood_Leader = "Elf Wood Leader";
         public const string Elf_Wood_Lieutenant = "Elf Wood Lieutenant";
@@ -1063,7 +986,6 @@
         public const string EtherealMarauder = "Ethereal Marauder";
         public const string Ettercap = "Ettercap";
         public const string Ettin = "Ettin";
-        public const string Expert_Adviser = "Expert Adviser";
         public const string Expert_Adviser_Level1 = "Expert Adviser Level 1";
         public const string Expert_Adviser_Level2 = "Expert Adviser Level 2";
         public const string Expert_Adviser_Level3 = "Expert Adviser Level 3";
@@ -1084,7 +1006,6 @@
         public const string Expert_Adviser_Level18 = "Expert Adviser Level 18";
         public const string Expert_Adviser_Level19 = "Expert Adviser Level 19";
         public const string Expert_Adviser_Level20 = "Expert Adviser Level 20";
-        public const string Expert_Architect = "Expert Architect";
         public const string Expert_Architect_Level1 = "Expert Architect Level 1";
         public const string Expert_Architect_Level2 = "Expert Architect Level 2";
         public const string Expert_Architect_Level3 = "Expert Architect Level 3";
@@ -1105,7 +1026,6 @@
         public const string Expert_Architect_Level18 = "Expert Architect Level 18";
         public const string Expert_Architect_Level19 = "Expert Architect Level 19";
         public const string Expert_Architect_Level20 = "Expert Architect Level 20";
-        public const string Expert_Artisan = "Expert Artisan";
         public const string Expert_Artisan_Level1 = "Expert Artisan Level 1";
         public const string Expert_Artisan_Level2 = "Expert Artisan Level 2";
         public const string Expert_Artisan_Level3 = "Expert Artisan Level 3";
@@ -1126,8 +1046,6 @@
         public const string Expert_Artisan_Level18 = "Expert Artisan Level 18";
         public const string Expert_Artisan_Level19 = "Expert Artisan Level 19";
         public const string Expert_Artisan_Level20 = "Expert Artisan Level 20";
-        public const string FiendishCreature = "Fiendish Creature";
-        public const string Fighter_Leader = "Fighter Leader";
         public const string Fighter_Leader_Level2 = "Fighter Leader Level 2";
         public const string Fighter_Leader_Level3 = "Fighter Leader Level 3";
         public const string Fighter_Leader_Level4 = "Fighter Leader Level 4";
@@ -1147,7 +1065,6 @@
         public const string Fighter_Leader_Level18 = "Fighter Leader Level 18";
         public const string Fighter_Leader_Level19 = "Fighter Leader Level 19";
         public const string Fighter_Leader_Level20 = "Fighter Leader Level 20";
-        public const string Fighter_Captain = "Fighter Captain";
         public const string Fighter_Captain_Level11 = "Fighter Captain Level 11";
         public const string Fighter_Captain_Level12 = "Fighter Captain Level 12";
         public const string Fighter_Captain_Level13 = "Fighter Captain Level 13";
@@ -1160,23 +1077,19 @@
         public const string Fighter_Captain_Level20 = "Fighter Captain Level 20";
         public const string FireBeetle_Giant = "Fire Beetle Giant";
         public const string FireBeetle_Giant_Celestial = "Fire Beetle Giant Celestial";
-        public const string Formian = "Formian";
         public const string FormianMyrmarch = "Formian Myrmarch";
         public const string FormianQueen = "Formian Queen";
         public const string FormianTaskmaster = "Formian Taskmaster";
         public const string FormianWarrior = "Formian Warrior";
         public const string FormianWorker = "Formian Worker";
-        public const string Fungus = "Fungus";
         public const string Kolyarut = "Kolyarut";
         public const string Marut = "Marut";
         public const string Zelekhut = "Zelekhut";
         public const string FrostWorm = "Frost Worm";
         public const string Gargoyle = "Gargoyle";
         public const string Gargoyle_Kapoacinth = "Gargoyle Kapoacinth";
-        public const string Genie = "Genie";
         public const string GelatinousCube = "Gelatinous Cube";
         public const string Ghaele = "Ghaele";
-        public const string Ghost = "Ghost";
         public const string Ghost_Level1 = "Ghost Level 1";
         public const string Ghost_Level2 = "Ghost Level 2";
         public const string Ghost_Level3 = "Ghost Level 3";
@@ -1249,15 +1162,12 @@
         public const string Gnoll_Lieutenant = "Gnoll Lieutenant";
         public const string Gnoll_Noncombatant = "Gnoll Noncombatant";
         public const string Gnoll_Sergeant = "Gnoll Sergeant";
-        public const string Gnome = "Gnome";
-        public const string Gnome_Forest = "Gnome Forest";
         public const string Gnome_Forest_Captain = "Gnome Forest Captain";
         public const string Gnome_Forest_Leader = "Gnome Forest Leader";
         public const string Gnome_Forest_Lieutenant_3rd = "Gnome Forest Lieutenant 3rd";
         public const string Gnome_Forest_Lieutenant_5th = "Gnome Forest Lieutenant 5th";
         public const string Gnome_Forest_Sergeant = "Gnome Forest Sergeant";
         public const string Gnome_Forest_Warrior = "Gnome Forest Warrior";
-        public const string Gnome_Rock = "Gnome Rock";
         public const string Gnome_Rock_Captain = "Gnome Rock Captain";
         public const string Gnome_Rock_Leader = "Gnome Rock Leader";
         public const string Gnome_Rock_Lieutenant_3rd = "Gnome Rock Lieutenant 3rd";
@@ -1271,7 +1181,6 @@
         public const string Goblin_Noncombatant = "Goblin Noncombatant";
         public const string Goblin_Sergeant = "Goblin Sergeant";
         public const string Goblin_Warrior = "Goblin Warrior";
-        public const string Golem = "Golem";
         public const string Golem_Clay = "Golem Clay";
         public const string Golem_Flesh = "Golem Flesh";
         public const string Golem_Iron = "Golem Iron";
@@ -1286,11 +1195,6 @@
         public const string Grimlock = "Grimlock";
         public const string Grimlock_Leader = "Grimlock Leader";
         public const string Gynosphinx = "Gynosphinx";
-        public const string Hag = "Hag";
-        public const string Halfling = "Halfling";
-        public const string Halfling_Deep = "Halfling Deep";
-        public const string Halfling_Lightfoot = "Halfling Lightfoot";
-        public const string Halfling_Tallfellow = "Halfling Tallfellow";
         public const string Halfling_Deep_Captain = "Halfling Deep Captain";
         public const string Halfling_Deep_Leader = "Halfling Deep Leader";
         public const string Halfling_Deep_Lieutenant = "Halfling Deep Lieutenant";
@@ -1312,10 +1216,8 @@
         public const string Harpy = "Harpy";
         public const string HarpyArcher = "Harpy Archer";
         public const string Hawk = "Hawk";
-        public const string Hellcat = "Hellcat";
         public const string Hellcat_Bezekira = "Hellcat Bezekira";
         public const string HellHound = "Hell Hound";
-        public const string Hellwasp = "Hellwasp";
         public const string Hellwasp_Swarm = "Hellwasp Swarm";
         public const string Hezrou = "Hezrou";
         public const string Hieracosphinx = "Hieracosphinx";
@@ -1328,9 +1230,7 @@
         public const string Hobgoblin_Sergeant = "Hobgoblin Sergeant";
         public const string Hobgoblin_Warrior = "Hobgoblin Warrior";
         public const string Homunculus = "Homunculus";
-        public const string HornedDevil = "Horned Devil";
         public const string HornedDevil_Cornugon = "Horned Devil Cornugon";
-        public const string Horse = "Horse";
         public const string Horse_Heavy = "Horse Heavy";
         public const string Horse_Heavy_War = "Horse Heavy War";
         public const string Horse_Light = "Horse Light";
@@ -1345,7 +1245,6 @@
         public const string Human_Noncombatant = "Human Noncombatant";
         public const string Human_Sergeant = "Human Sergeant";
         public const string Human_Warrior = "Human Warrior";
-        public const string Hydra = "Hydra";
         public const string Hydra_5Heads = "Hydra 5 Heads";
         public const string Hydra_6Heads = "Hydra 6 Heads";
         public const string Hydra_7Heads = "Hydra 7 Heads";
@@ -1354,10 +1253,8 @@
         public const string Hydra_10Heads = "Hydra 10 Heads";
         public const string Hydra_11Heads = "Hydra 11 Heads";
         public const string Hydra_12Heads = "Hydra 12 Heads";
-        public const string IceDevil = "Ice Devil";
         public const string IceDevil_Gelugon = "Ice Devil Gelugon";
         public const string Imp = "Imp";
-        public const string Inevitable = "Inevitable";
         public const string InvisibleStalker = "Invisible Stalker";
         public const string Janni = "Janni";
         public const string Kobold = "Kobold";
@@ -1383,7 +1280,6 @@
         public const string Lemure = "Lemure";
         public const string Leonal = "Leonal";
         public const string Leopard = "Leopard";
-        public const string Lich = "Lich";
         public const string Lich_Level11 = "Lich Level 11";
         public const string Lich_Level12 = "Lich Level 12";
         public const string Lich_Level13 = "Lich Level 13";
@@ -1397,7 +1293,6 @@
         public const string Lillend = "Lillend";
         public const string Lion = "Lion";
         public const string Lion_Dire = "Lion Dire";
-        public const string Livestock = "Livestock";
         public const string Livestock_Noncombatant = "Livestock Noncombatant";
         public const string Lizard = "Lizard";
         public const string Lizard_Monitor = "Lizard Monitor";
@@ -1413,7 +1308,6 @@
         public const string Locathah_Lieutenant = "Locathah Lieutenant";
         public const string Locathah_Sergeant = "Locathah Sergeant";
         public const string Locathah_Warrior = "Locathah Warrior";
-        public const string Locust = "Locust";
         public const string Locust_Swarm = "Locust Swarm";
         public const string Magmin = "Magmin";
         public const string MantaRay = "Manta Ray";
@@ -1421,7 +1315,6 @@
         public const string Marilith = "Marilith";
         public const string Medusa = "Medusa";
         public const string Megaraptor = "Megaraptor";
-        public const string Mephit = "Mephit";
         public const string Mephit_CR3 = "Mephit CR 3";
         public const string Mephit_Air = "Mephit Air";
         public const string Mephit_Dust = "Mephit Dust";
@@ -1450,14 +1343,12 @@
         public const string Mule = "Mule";
         public const string Mummy = "Mummy";
         public const string MummyLord = "Mummy Lord";
-        public const string Naga = "Naga";
         public const string Naga_Dark = "Naga Dark";
         public const string Naga_Guardian = "Naga Guardian";
         public const string Naga_Spirit = "Naga Spirit";
         public const string Naga_Water = "Naga Water";
         public const string Nalfeshnee = "Nalfeshnee";
         public const string NessianWarhound = "Nessian Warhound";
-        public const string Nightshade = "Nightshade";
         public const string Nightcrawler = "Nightcrawler";
         public const string NightHag = "Night Hag";
         public const string Nightmare = "Nightmare";
@@ -1466,7 +1357,6 @@
         public const string Nightwing = "Nightwing";
         public const string Nixie = "Nixie";
         public const string Noncombatant = "Noncombatant";
-        public const string NPC = "NPC";
         public const string NPC_Level1 = "NPC Level 1";
         public const string NPC_Level2 = "NPC Level 2";
         public const string NPC_Level3 = "NPC Level 3";
@@ -1487,7 +1377,6 @@
         public const string NPC_Level18 = "NPC Level 18";
         public const string NPC_Level19 = "NPC Level 19";
         public const string NPC_Level20 = "NPC Level 20";
-        public const string NPC_Traveler = "NPC Traveler";
         public const string NPC_Traveler_Level1 = "NPC Traveler Level 1";
         public const string NPC_Traveler_Level2 = "NPC Traveler Level 2";
         public const string NPC_Traveler_Level3 = "NPC Traveler Level 3";
@@ -1525,7 +1414,6 @@
         public const string Orc_Noncombatant = "Orc Noncombatant";
         public const string Orc_Sergeant = "Orc Sergeant";
         public const string Orc_Warrior = "Orc Warrior";
-        public const string Orc_Half = "Orc Half";
         public const string Orc_Half_Captain = "Orc Half Captain";
         public const string Orc_Half_Leader = "Orc Half Leader";
         public const string Orc_Half_Lieutenant = "Orc Half Lieutenant";
@@ -1537,7 +1425,6 @@
         public const string Owl_Celestial = "Owl Celestial";
         public const string Owl_Giant = "Owl Giant";
         public const string Owlbear = "Owlbear";
-        public const string Paladin_Crusader = "Paladin Crusader";
         public const string Paladin_Crusader_Level1 = "Paladin Crusader Level 1";
         public const string Paladin_Crusader_Level2 = "Paladin Crusader Level 2";
         public const string Paladin_Crusader_Level3 = "Paladin Crusader Level 3";
@@ -1573,7 +1460,6 @@
         public const string PrayingMantis_Giant = "Praying Mantis Giant";
         public const string Pseudodragon = "Pseudodragon";
         public const string PurpleWorm = "Purple Worm";
-        public const string Pyrohydra = "Pyrohydra";
         public const string Pyrohydra_5Heads = "Pyrohydra 5 Heads";
         public const string Pyrohydra_6Heads = "Pyrohydra 6 Heads";
         public const string Pyrohydra_7Heads = "Pyrohydra 7 Heads";
@@ -1597,7 +1483,6 @@
         public const string Retriever = "Retriever";
         public const string Rhinoceras = "Rhinoceras";
         public const string Roc = "Roc";
-        public const string Rogue_Pickpocket = "Rogue Pickpocket";
         public const string Rogue_Pickpocket_Level1 = "Rogue Pickpocket Level 1";
         public const string Rogue_Pickpocket_Level2 = "Rogue Pickpocket Level 2";
         public const string Rogue_Pickpocket_Level3 = "Rogue Pickpocket Level 3";
@@ -1630,11 +1515,9 @@
         public const string Sahuagin_Baron = "Sahuagin Baron";
         public const string Satyr = "Satyr";
         public const string Satyr_WithPipes = "Satyr With Pipes";
-        public const string Salamander = "Salamander";
         public const string Salamander_Average = "Salamander Average";
         public const string Salamander_Flamebrother = "Salamander Flamebrother";
         public const string Salamander_Noble = "Salamander Noble";
-        public const string Scorpion_Monstrous = "Scorpion Monstrous";
         public const string Scorpion_Monstrous_Colossal = "Scorpion Monstrous Colossal";
         public const string Scorpion_Monstrous_Gargantuan = "Scorpion Monstrous Gargantuan";
         public const string Scorpion_Monstrous_Huge = "Scorpion Monstrous Huge";
@@ -1651,7 +1534,6 @@
         public const string Shadow = "Shadow";
         public const string Shadow_Greater = "Shadow Greater";
         public const string ShadowMastiff = "Shadow Mastiff";
-        public const string Shark = "Shark";
         public const string Shark_Dire = "Shark Dire";
         public const string Shark_Medium = "Shark Medium";
         public const string Shark_Large = "Shark Large";
@@ -1660,7 +1542,6 @@
         public const string ShieldGuardian = "Shield Guardian";
         public const string ShockerLizard = "Shocker Lizard";
         public const string Shrieker = "Shrieker";
-        public const string Skeleton = "Skeleton";
         public const string Skeleton_Chimera = "Skeleton Chimera";
         public const string Skeleton_Dragon_Red_YoungAdult = "Skeleton Dragon Red Young Adult";
         public const string Skeleton_Ettin = "Skeleton Ettin";
@@ -1671,7 +1552,6 @@
         public const string Skeleton_Troll = "Skeleton Troll";
         public const string Skeleton_Wolf = "Skeleton Wolf";
         public const string Skum = "Skum";
-        public const string Slaad = "Slaad";
         public const string Slaad_Blue = "Slaad Blue";
         public const string Slaad_Death = "Slaad Death";
         public const string Slaad_Gray = "Slaad Gray";
@@ -1679,7 +1559,6 @@
         public const string Slaad_Red = "Slaad Red";
         public const string Snake_Constrictor = "Snake Constrictor";
         public const string Snake_Constrictor_Giant = "Snake Constrictor Giant";
-        public const string Snake_Viper = "Snake Viper";
         public const string Snake_Viper_Huge = "Snake Viper Huge";
         public const string Snake_Viper_Large = "Snake Viper Large";
         public const string Snake_Viper_Medium = "Snake Viper Medium";
@@ -1687,7 +1566,6 @@
         public const string Snake_Viper_Tiny = "Snake Viper Tiny";
         public const string Solar = "Solar";
         public const string Spectre = "Spectre";
-        public const string Spider_Monstrous = "Spider Monstrous";
         public const string Spider_Monstrous_Colossal = "Spider Monstrous Colossal";
         public const string Spider_Monstrous_Gargantuan = "Spider Monstrous Gargantuan";
         public const string Spider_Monstrous_Huge = "Spider Monstrous Huge";
@@ -1697,7 +1575,6 @@
         public const string Spider_Monstrous_Tiny = "Spider Monstrous Tiny";
         public const string Spider_Swarm = "Spider Swarm";
         public const string SpiderEater = "Spider Eater";
-        public const string Sprite = "Sprite";
         public const string Squid = "Squid";
         public const string Squid_Giant = "Squid Giant";
         public const string StagBeetle_Giant = "Stag Beetle Giant";
@@ -1719,7 +1596,6 @@
         public const string Tiger_Dire = "Tiger Dire";
         public const string Titan = "Titan";
         public const string Toad = "Toad";
-        public const string Tojanida = "Tojanida";
         public const string Tojanida_Adult = "Tojanida Adult";
         public const string Tojanida_Elder = "Tojanida Elder";
         public const string Tojanida_Juvenile = "Tojanida Juvenile";
@@ -1738,7 +1614,6 @@
         public const string UmberHulk_TrulyHorrid = "Umber Hulk Truly Horrid";
         public const string Unicorn = "Unicorn";
         public const string Unicorn_CelestialCharger = "Unicorn Celestial Charger";
-        public const string Vampire = "Vampire";
         public const string Vampire_Level1 = "Vampire Level 1";
         public const string Vampire_Level2 = "Vampire Level 2";
         public const string Vampire_Level3 = "Vampire Level 3";
@@ -1763,7 +1638,6 @@
         public const string Vargouille = "Vargouille";
         public const string VioletFungus = "Violet Fungus";
         public const string Vrock = "Vrock";
-        public const string Warrior_Bandit = "Warrior Bandit";
         public const string Warrior_Bandit_Level1 = "Warrior Bandit Level 1";
         public const string Warrior_Bandit_Level2 = "Warrior Bandit Level 2";
         public const string Warrior_Bandit_Level3 = "Warrior Bandit Level 3";
@@ -1784,7 +1658,6 @@
         public const string Warrior_Bandit_Level18 = "Warrior Bandit Level 18";
         public const string Warrior_Bandit_Level19 = "Warrior Bandit Level 19";
         public const string Warrior_Bandit_Level20 = "Warrior Bandit Level 20";
-        public const string Warrior_Lieutenant = "Warrior Lieutenant";
         public const string Warrior_Lieutenant_Level6 = "Warrior Lieutenant Level 6";
         public const string Warrior_Lieutenant_Level7 = "Warrior Lieutenant Level 7";
         public const string Warrior_Lieutenant_Level8 = "Warrior Lieutenant Level 8";
@@ -1795,7 +1668,6 @@
         public const string Warrior_Lieutenant_Level13 = "Warrior Lieutenant Level 13";
         public const string Warrior_Lieutenant_Level14 = "Warrior Lieutenant Level 14";
         public const string Warrior_Lieutenant_Level15 = "Warrior Lieutenant Level 15";
-        public const string Warrior_Guard = "Warrior Guard";
         public const string Warrior_Guard_Level1 = "Warrior Guard Level 1";
         public const string Warrior_Guard_Level2 = "Warrior Guard Level 2";
         public const string Warrior_Guard_Level3 = "Warrior Guard Level 3";
@@ -1816,7 +1688,6 @@
         public const string Warrior_Guard_Level18 = "Warrior Guard Level 18";
         public const string Warrior_Guard_Level19 = "Warrior Guard Level 19";
         public const string Warrior_Guard_Level20 = "Warrior Guard Level 20";
-        public const string Warrior_Leader = "Warrior Leader";
         public const string Warrior_Leader_Level2 = "Warrior Leader Level 2";
         public const string Warrior_Leader_Level3 = "Warrior Leader Level 3";
         public const string Warrior_Leader_Level4 = "Warrior Leader Level 4";
@@ -1846,14 +1717,12 @@
         public const string Weretiger = "Weretiger";
         public const string Werewolf = "Werewolf";
         public const string WerewolfLord = "Werewolf Lord";
-        public const string Whale = "Whale";
         public const string Whale_Baleen = "Whale Baleen";
         public const string Whale_Cachalot = "Whale Cachalot";
         public const string Whale_Orca = "Whale Orca";
         public const string Wight = "Wight";
         public const string WillOWisp = "Will O Wisp";
         public const string WinterWolf = "Winter Wolf";
-        public const string Wizard_FamousResearcher = "Wizard Famous Researcher";
         public const string Wizard_FamousResearcher_Level11 = "Wizard Famous Researcher Level 11";
         public const string Wizard_FamousResearcher_Level12 = "Wizard Famous Researcher Level 12";
         public const string Wizard_FamousResearcher_Level13 = "Wizard Famous Researcher Level 13";
@@ -1873,17 +1742,14 @@
         public const string Wraith_Dread = "Wraith Dread";
         public const string Wyvern = "Wyvern";
         public const string Xill = "Xill";
-        public const string Xorn = "Xorn";
         public const string Xorn_Average = "Xorn Average";
         public const string Xorn_Elder = "Xorn Elder";
         public const string Xorn_Minor = "Xorn Minor";
         public const string YethHound = "Yeth Hound";
         public const string Yrthak = "Yrthak";
-        public const string YuanTi = "Yuan Ti";
         public const string YuanTi_Abomination = "Yuan Ti Abomination";
         public const string YuanTi_Halfblood = "Yuan Ti Halfblood";
         public const string YuanTi_Pureblood = "Yuan Ti Pureblood";
-        public const string Zombie = "Zombie";
         public const string Zombie_Kobold = "Zombie Kobold";
         public const string Zombie_Human = "Zombie Human";
         public const string Zombie_Troglodyte = "Zombie Troglodyte";

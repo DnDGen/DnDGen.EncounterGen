@@ -171,17 +171,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var table = collectionMapper.Map(Config.Name, tableName);
             var group = table[name];
 
-            if (name != forbiddenEntry)
-                Assert.That(group, Does.Not.Contain(forbiddenEntry));
+            Assert.That(group, Does.Not.Contain(forbiddenEntry), name);
 
             var subgroupNames = group.Intersect(table.Keys);
 
             foreach (var subgroupName in subgroupNames)
             {
-                //INFO: This is so groups can contain themselves (such as Ape containing Ape and Dire ape)
-                if (subgroupName == name)
-                    continue;
-
                 AssertGroupDoesNotContain(subgroupName, forbiddenEntry);
                 AssertGroupDoesNotContain(subgroupName, subgroupName);
             }
