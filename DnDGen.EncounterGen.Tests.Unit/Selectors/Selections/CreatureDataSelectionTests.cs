@@ -13,7 +13,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Selections
         private static readonly string[] descriptions = ["my description", ""];
         private static readonly string[] challengeRatings = ["0", "1/2", "9"];
         private static readonly bool[] booleans = [true, false];
-        //INFO: 0.1, 0.25, and 0.5 were the partial rates of the old treasure constants
+        //INFO: The partial rates are the ones the SRD's treasure entries use:
+        //1/10 coins (Gelatinous Cube), 1/4 goods (Giant Bee, honey only), and 50% (Lizardfolk)
         private static readonly double[] rates = [0, 0.1, 0.25, 0.5, 1, 2];
 
         private static IEnumerable<TestCaseData> AllSelections

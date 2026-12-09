@@ -5,28 +5,21 @@ using System.Collections.Generic;
 
 namespace DnDGen.EncounterGen.Selectors
 {
-    internal class EncounterLevelSelector : IEncounterLevelSelector
+    internal class EncounterLevelSelector(IChallengeRatingSelector challengeRatingSelector) : IEncounterLevelSelector
     {
         private const double EncounterLevelCoefficient = 2.885;
-
-        private readonly IChallengeRatingSelector challengeRatingSelector;
-
-        public EncounterLevelSelector(IChallengeRatingSelector challengeRatingSelector)
-        {
-            this.challengeRatingSelector = challengeRatingSelector;
-        }
 
         //INFO: Characters count by their generated challenge ratings, not their creatures'
         public int Select(IEnumerable<EncounterCreaturePrototype> creatures, IEnumerable<Character> characters)
         {
-            var challengeRatingsAndAmounts = new Dictionary<string, double>();
+            var challengeRatingsAndAmounts = new Dictionary<double, double>();
 
             foreach (var creature in creatures)
             {
                 if (creature.IsCharacter)
                     continue;
 
-                var challengeRating = creature.ChallengeRating;
+                var challengeRating = challengeRatingSelector.Select(creature.ChallengeRating);
 
                 if (!challengeRatingsAndAmounts.ContainsKey(challengeRating))
                     challengeRatingsAndAmounts[challengeRating] = 0;
@@ -36,7 +29,7 @@ namespace DnDGen.EncounterGen.Selectors
 
             foreach (var character in characters)
             {
-                var characterChallengeRating = challengeRatingSelector.Select(character.ChallengeRating);
+                var characterChallengeRating = character.ChallengeRating;
 
                 if (!challengeRatingsAndAmounts.ContainsKey(characterChallengeRating))
                     challengeRatingsAndAmounts[characterChallengeRating] = 0;
@@ -47,7 +40,7 @@ namespace DnDGen.EncounterGen.Selectors
             return ComputeEncounterLevel(challengeRatingsAndAmounts);
         }
 
-        private int ComputeEncounterLevel(Dictionary<string, double> challengeRatingsAndAmounts)
+        private static int ComputeEncounterLevel(Dictionary<double, double> challengeRatingsAndAmounts)
         {
             var amountInOnes = 0.0;
 
@@ -62,9 +55,9 @@ namespace DnDGen.EncounterGen.Selectors
             return ComputeEncounterLevelForChallengeRatingOne(amountInOnes);
         }
 
-        private double ComputeAmountOfOnes(string challengeRating, double amount)
+        private static double ComputeAmountOfOnes(double challengeRating, double amount)
         {
-            var challengeRatingInOnes = challengeRatingSelector.Select(challengeRating);
+            var challengeRatingInOnes = challengeRating;
 
             if (challengeRatingInOnes > 1)
             {
@@ -75,7 +68,7 @@ namespace DnDGen.EncounterGen.Selectors
             return amount * challengeRatingInOnes;
         }
 
-        private int ComputeEncounterLevelForChallengeRatingOne(double amountInOnes)
+        private static int ComputeEncounterLevelForChallengeRatingOne(double amountInOnes)
         {
             var encounterLevel = 0.0;
 

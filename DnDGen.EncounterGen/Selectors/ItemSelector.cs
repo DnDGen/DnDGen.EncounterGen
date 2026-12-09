@@ -102,45 +102,5 @@ namespace DnDGen.EncounterGen.Selectors
 
             return matchValue;
         }
-
-        public string SelectFrom(Item source)
-        {
-            var template = $"{source.Name}[{source.ItemType}]";
-
-            if (source.Traits.Any())
-            {
-                var traits = string.Join(",", source.Traits);
-                template += $"#{traits}#";
-            }
-
-            if (source.Magic.Bonus > 0)
-            {
-                template += $"({source.Magic.Bonus})";
-            }
-
-            if (source.Magic.SpecialAbilities.Any())
-            {
-                var abilitySummaries = source.Magic.SpecialAbilities.Select(a => GetAbilitySummary(a));
-                var summaries = string.Join(",", abilitySummaries);
-                template += $"{{{summaries}}}";
-            }
-
-            if (source.IsMagical)
-            {
-                template += $"@{source.IsMagical}@";
-            }
-
-            return template;
-        }
-
-        private string GetAbilitySummary(SpecialAbility ability)
-        {
-            var summary = ability.Name;
-
-            if (ability.BonusEquivalent > 0)
-                summary += $"${ability.BonusEquivalent}$";
-
-            return summary;
-        }
     }
 }

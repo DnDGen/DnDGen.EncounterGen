@@ -1,7 +1,6 @@
 ﻿using DnDGen.EncounterGen.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Selectors
 {
@@ -20,14 +19,6 @@ namespace DnDGen.EncounterGen.Selectors
                 [ChallengeRatingConstants.OneTenth] = 1 / 10d,
                 [ChallengeRatingConstants.OneThird] = 1 / 3d
             };
-        }
-
-        public string Select(double numericChallengeRating)
-        {
-            if (fractionalChallengeRatings.Any(kvp => kvp.Value == numericChallengeRating))
-                return fractionalChallengeRatings.First(kvp => kvp.Value == numericChallengeRating).Key;
-
-            return Convert.ToInt32(numericChallengeRating).ToString();
         }
 
         public double Select(string challengeRating)

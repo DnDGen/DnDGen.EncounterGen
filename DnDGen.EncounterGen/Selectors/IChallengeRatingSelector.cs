@@ -3,6 +3,5 @@
     internal interface IChallengeRatingSelector
     {
         double Select(string challengeRating);
-        string Select(double challengeRating);
     }
 }

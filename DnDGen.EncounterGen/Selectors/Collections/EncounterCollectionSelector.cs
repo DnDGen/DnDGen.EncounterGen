@@ -8,15 +8,8 @@ using System.Linq;
 
 namespace DnDGen.EncounterGen.Selectors.Collections
 {
-    internal class EncounterCollectionSelector : IEncounterCollectionSelector
+    internal class EncounterCollectionSelector(ICollectionSelector collectionSelector) : IEncounterCollectionSelector
     {
-        private readonly ICollectionSelector collectionSelector;
-
-        public EncounterCollectionSelector(ICollectionSelector collectionSelector)
-        {
-            this.collectionSelector = collectionSelector;
-        }
-
         private (IEnumerable<string> Common, IEnumerable<string> Uncommon, IEnumerable<string> Rare) GetWeightedEncounters(EncounterSpecifications encounterSpecifications)
         {
             var validEncounters = GetValidEncounters(encounterSpecifications);

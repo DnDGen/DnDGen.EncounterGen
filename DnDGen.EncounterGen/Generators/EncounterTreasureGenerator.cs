@@ -17,27 +17,15 @@ using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
-    internal class EncounterTreasureGenerator : IEncounterTreasureGenerator
+    internal class EncounterTreasureGenerator(
+        IPercentileSelector percentileSelector,
+        ICollectionSelector collectionSelector,
+        IItemSelector itemSelector,
+        JustInTimeFactory justInTimeFactory,
+        ICoinGenerator coinGenerator,
+        IGoodsGenerator goodsGenerator,
+        IItemsGenerator itemsGenerator) : IEncounterTreasureGenerator
     {
-        private readonly IPercentileSelector percentileSelector;
-        private readonly ICollectionSelector collectionSelector;
-        private readonly IItemSelector itemSelector;
-        private readonly JustInTimeFactory justInTimeFactory;
-        private readonly ICoinGenerator coinGenerator;
-        private readonly IGoodsGenerator goodsGenerator;
-        private readonly IItemsGenerator itemsGenerator;
-
-        public EncounterTreasureGenerator(IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IItemSelector itemSelector, JustInTimeFactory justInTimeFactory, ICoinGenerator coinGenerator, IGoodsGenerator goodsGenerator, IItemsGenerator itemsGenerator)
-        {
-            this.percentileSelector = percentileSelector;
-            this.collectionSelector = collectionSelector;
-            this.itemSelector = itemSelector;
-            this.justInTimeFactory = justInTimeFactory;
-            this.coinGenerator = coinGenerator;
-            this.goodsGenerator = goodsGenerator;
-            this.itemsGenerator = itemsGenerator;
-        }
-
         public IEnumerable<Treasure> GenerateFor(IEnumerable<EncounterCreaturePrototype> creatures, int level)
         {
             var treasures = new List<Treasure>();

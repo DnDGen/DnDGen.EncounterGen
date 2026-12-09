@@ -7,7 +7,6 @@ namespace DnDGen.EncounterGen.Selectors
     /// </summary>
     internal interface ICreatureTypeFilter
     {
-        bool Matches(string creature, IEnumerable<string> creatureTypes);
         IEnumerable<string> Filter(IEnumerable<string> creatures, IEnumerable<string> creatureTypes);
     }
 }

@@ -1,11 +1,11 @@
 ﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.TreasureGen.Items;
 using DnDGen.TreasureGen.Items.Magical;
 using NUnit.Framework;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
@@ -13,15 +13,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
     [TestFixture]
     public class TreasureGroupsTests : CollectionTests
     {
-        internal IItemSelector itemSelector;
-
         protected override string tableName => TableNameConstants.TreasureGroups;
-
-        [SetUp]
-        public void Setup()
-        {
-            itemSelector = GetNewInstanceOf<IItemSelector>();
-        }
 
         [Test]
         public override void EntriesAreComplete()
@@ -610,7 +602,49 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
             foreach (var trait in traits)
                 item.Traits.Add(trait);
 
-            return itemSelector.SelectFrom(item);
+            return FormatTemplate(item);
+        }
+
+        //INFO: The set item template format that ItemSelector parses
+        private static string FormatTemplate(Item item)
+        {
+            var template = $"{item.Name}[{item.ItemType}]";
+
+            if (item.Traits.Any())
+            {
+                var traits = string.Join(",", item.Traits);
+                template += $"#{traits}#";
+            }
+
+            if (item.Magic.Bonus > 0)
+                template += $"({item.Magic.Bonus})";
+
+            if (item.Magic.SpecialAbilities.Any())
+            {
+                var summaries = new List<string>();
+
+                foreach (var ability in item.Magic.SpecialAbilities)
+                {
+                    var summary = FormatAbility(ability);
+                    summaries.Add(summary);
+                }
+
+                var joinedSummaries = string.Join(",", summaries);
+                template += $"{{{joinedSummaries}}}";
+            }
+
+            if (item.IsMagical)
+                template += $"@{item.IsMagical}@";
+
+            return template;
+        }
+
+        private static string FormatAbility(SpecialAbility ability)
+        {
+            if (ability.BonusEquivalent > 0)
+                return $"{ability.Name}${ability.BonusEquivalent}$";
+
+            return ability.Name;
         }
 
         [Test]

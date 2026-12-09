@@ -10,39 +10,19 @@ using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
-    internal class EncounterGenerator : IEncounterGenerator
+    internal class EncounterGenerator(
+        IEncounterLevelSelector amountSelector,
+        IPercentileSelector percentileSelector,
+        IEncounterCharacterGenerator encounterCharacterGenerator,
+        IEncounterTreasureGenerator encounterTreasureGenerator,
+        IEncounterValidator encounterValidator,
+        ICreatureTypeFilter creatureTypeFilter,
+        ICreatureGenerator creatureGenerator,
+        IEncounterCollectionSelector encounterCollectionSelector) : IEncounterGenerator
     {
         //INFO: The lowest and highest average encounter levels any encounter has; the tables tests confirm them
         internal const int MinimumAverageLevel = 1;
         internal const int MaximumAverageLevel = 29;
-
-        private readonly IEncounterLevelSelector amountSelector;
-        private readonly IPercentileSelector percentileSelector;
-        private readonly IEncounterCharacterGenerator encounterCharacterGenerator;
-        private readonly IEncounterTreasureGenerator encounterTreasureGenerator;
-        private readonly IEncounterValidator encounterValidator;
-        private readonly ICreatureTypeFilter creatureTypeFilter;
-        private readonly ICreatureGenerator creatureGenerator;
-        private readonly IEncounterCollectionSelector encounterCollectionSelector;
-
-        public EncounterGenerator(IEncounterLevelSelector amountSelector,
-            IPercentileSelector percentileSelector,
-            IEncounterCharacterGenerator encounterCharacterGenerator,
-            IEncounterTreasureGenerator encounterTreasureGenerator,
-            IEncounterValidator encounterValidator,
-            ICreatureTypeFilter creatureTypeFilter,
-            ICreatureGenerator creatureGenerator,
-            IEncounterCollectionSelector encounterCollectionSelector)
-        {
-            this.amountSelector = amountSelector;
-            this.percentileSelector = percentileSelector;
-            this.encounterTreasureGenerator = encounterTreasureGenerator;
-            this.encounterCharacterGenerator = encounterCharacterGenerator;
-            this.encounterValidator = encounterValidator;
-            this.creatureTypeFilter = creatureTypeFilter;
-            this.creatureGenerator = creatureGenerator;
-            this.encounterCollectionSelector = encounterCollectionSelector;
-        }
 
         public Encounter Generate(EncounterSpecifications encounterSpecifications)
         {

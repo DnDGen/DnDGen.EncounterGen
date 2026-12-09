@@ -26,33 +26,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         }
 
         [Test]
-        public void Matches_AnyCreature_WhenNoTypes()
-        {
-            var matches = creatureTypeFilter.Matches("wrong creature", []);
-            Assert.That(matches, Is.True);
-        }
-
-        [TestCase("creature", true)]
-        [TestCase("other creature", true)]
-        [TestCase("another creature", false)]
-        [TestCase("wrong creature", false)]
-        public void Matches_CreatureOfType(string creature, bool expected)
-        {
-            var matches = creatureTypeFilter.Matches(creature, ["type"]);
-            Assert.That(matches, Is.EqualTo(expected));
-        }
-
-        [TestCase("creature", true)]
-        [TestCase("other creature", true)]
-        [TestCase("another creature", true)]
-        [TestCase("wrong creature", false)]
-        public void Matches_CreatureOfAnyType(string creature, bool expected)
-        {
-            var matches = creatureTypeFilter.Matches(creature, ["type", "other type"]);
-            Assert.That(matches, Is.EqualTo(expected));
-        }
-
-        [Test]
         public void Filter_KeepsAllCreatures_WhenNoTypes()
         {
             var matches = creatureTypeFilter.Filter(creatures, []);
@@ -81,10 +54,20 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         }
 
         [Test]
-        public void Filter_KeepsRepeatedCreatures()
+        public void Filter_KeepsRepeatedCreaturesOnce()
         {
             var matches = creatureTypeFilter.Filter(["creature", "wrong creature", "creature"], ["type"]);
-            Assert.That(matches, Is.EqualTo(new[] { "creature", "creature" }));
+            Assert.That(matches, Is.EqualTo(new[] { "creature" }));
+        }
+
+        [Test]
+        public void Filter_ReadsEachTypeOnce()
+        {
+            var matches = creatureTypeFilter.Filter(creatures, ["type", "other type"]);
+            Assert.That(matches, Is.EqualTo(new[] { "creature", "other creature", "another creature" }));
+
+            mockCollectionSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "type"), Times.Once);
+            mockCollectionSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "other type"), Times.Once);
         }
     }
 }

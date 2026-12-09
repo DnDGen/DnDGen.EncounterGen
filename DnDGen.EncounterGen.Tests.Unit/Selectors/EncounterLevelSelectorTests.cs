@@ -29,7 +29,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             characters = [];
 
             mockChallengeRatingSelector.Setup(s => s.Select(It.IsAny<string>())).Returns((string s) => Parse(s));
-            mockChallengeRatingSelector.Setup(s => s.Select(It.IsAny<double>())).Returns((double d) => Parse(d));
         }
 
         private double Parse(string challengeRating)
@@ -41,17 +40,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
 
             var divisor = Convert.ToDouble(challengeRating.Split('/')[1]);
             return 1 / divisor;
-        }
-
-        private string Parse(double challengeRating)
-        {
-            var rounded = Convert.ToInt32(challengeRating);
-
-            if (rounded == challengeRating)
-                return rounded.ToString();
-
-            var divisor = Convert.ToInt32(1 / challengeRating);
-            return $"1/{divisor}";
         }
 
         [Test]
