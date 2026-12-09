@@ -1885,8 +1885,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
 
         private int GetCharacterLevel(string levelRoll)
         {
-            var roll = dice.Roll(levelRoll);
-            var average = roll.AsPotentialAverage();
+            var average = dice.Roll(levelRoll).AsPotentialAverage();
             return Convert.ToInt32(Math.Floor(average));
         }
 
