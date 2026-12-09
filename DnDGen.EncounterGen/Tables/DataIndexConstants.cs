@@ -22,5 +22,20 @@
             public const int Classes = 2;
             public const int Level = 3;
         }
+
+        internal static class ItemData
+        {
+            public const int Name = 0;
+            public const int ItemType = 1;
+            public const int Traits = 2;
+            public const int MagicBonus = 3;
+            public const int SpecialAbilities = 4;
+
+            internal static class SpecialAbilityData
+            {
+                public const int Name = 0;
+                public const int BonusEquivalent = 1;
+            }
+        }
     }
 }

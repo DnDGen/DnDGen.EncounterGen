@@ -1,6 +1,5 @@
 ﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
-using DnDGen.EncounterGen.Selectors.Collections;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -13,14 +12,12 @@ using DnDGen.TreasureGen.Items.Magical;
 using DnDGen.TreasureGen.Items.Mundane;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
     internal class EncounterTreasureGenerator(
         IPercentileSelector percentileSelector,
-        ICollectionSelector collectionSelector,
-        IItemSelector itemSelector,
+        ICollectionDataSelector<ItemDataSelection> itemDataSelector,
         JustInTimeFactory justInTimeFactory,
         ICoinGenerator coinGenerator,
         IGoodsGenerator goodsGenerator,
@@ -113,8 +110,8 @@ namespace DnDGen.EncounterGen.Generators
         private IEnumerable<Item> GetSetItems(string creatureName, int quantity)
         {
             var setItems = new List<Item>();
-            var setTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creatureName);
-            var setItemTemplates = GetTemplates(setTreasure);
+            var setItemData = itemDataSelector.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creatureName);
+            var setItemTemplates = BuildTemplates(setItemData);
 
             while (quantity-- > 0)
             {
@@ -140,17 +137,49 @@ namespace DnDGen.EncounterGen.Generators
             return mundaneGenerator.Generate(template, true);
         }
 
-        private IEnumerable<Item> GetTemplates(IEnumerable<string> setTreasure)
+        private static IEnumerable<Item> BuildTemplates(IEnumerable<ItemDataSelection> setItemData)
         {
             var templates = new List<Item>();
 
-            foreach (var setItemTemplate in setTreasure)
+            foreach (var itemData in setItemData)
             {
-                var template = itemSelector.SelectFrom(setItemTemplate);
+                var template = BuildTemplate(itemData);
                 templates.Add(template);
             }
 
             return templates;
+        }
+
+        private static Item BuildTemplate(ItemDataSelection itemData)
+        {
+            var template = new Item
+            {
+                Name = itemData.Name,
+                ItemType = itemData.ItemType,
+            };
+
+            foreach (var trait in itemData.Traits)
+            {
+                template.Traits.Add(trait);
+            }
+
+            template.Magic.Bonus = itemData.MagicBonus;
+
+            var specialAbilities = new List<SpecialAbility>();
+
+            foreach (var abilityData in itemData.SpecialAbilities)
+            {
+                var ability = new SpecialAbility
+                {
+                    Name = abilityData.Name,
+                    BonusEquivalent = abilityData.BonusEquivalent,
+                };
+                specialAbilities.Add(ability);
+            }
+
+            template.Magic.SpecialAbilities = specialAbilities;
+
+            return template;
         }
     }
 }

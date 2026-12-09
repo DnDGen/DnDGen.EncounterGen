@@ -11,13 +11,13 @@ namespace DnDGen.EncounterGen.IoC.Modules
         public override void Load()
         {
             Bind<IEncounterLevelSelector>().To<EncounterLevelSelector>();
-            Bind<IItemSelector>().To<ItemSelector>();
             Bind<IChallengeRatingSelector>().To<ChallengeRatingSelector>();
             Bind<IEncounterCollectionSelector>().To<EncounterCollectionSelector>();
             Bind<ICreatureTypeFilter>().To<CreatureTypeFilter>();
 
             Kernel.BindDataSelection<CharacterDataSelection>();
             Kernel.BindDataSelection<CreatureDataSelection>();
+            Kernel.BindDataSelection<ItemDataSelection>();
         }
     }
 }

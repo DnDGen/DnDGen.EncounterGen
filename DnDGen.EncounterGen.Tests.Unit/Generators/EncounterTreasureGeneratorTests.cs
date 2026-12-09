@@ -27,14 +27,13 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<IGoodsGenerator> mockGoodsGenerator;
         private Mock<IItemsGenerator> mockItemsGenerator;
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<ICollectionSelector> mockCollectionSelector;
         private int level;
         private List<EncounterCreaturePrototype> creatures;
         private EncounterCreaturePrototype creature;
         private List<Good> goods;
         private List<Item> items;
         private Coin coin;
-        private Mock<IItemSelector> mockItemSelector;
+        private Mock<ICollectionDataSelector<ItemDataSelection>> mockItemDataSelector;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
 
         [SetUp]
@@ -44,14 +43,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockGoodsGenerator = new Mock<IGoodsGenerator>();
             mockItemsGenerator = new Mock<IItemsGenerator>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockCollectionSelector = new Mock<ICollectionSelector>();
-            mockItemSelector = new Mock<IItemSelector>();
+            mockItemDataSelector = new Mock<ICollectionDataSelector<ItemDataSelection>>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
 
             encounterTreasureGenerator = new EncounterTreasureGenerator(
                 mockPercentileSelector.Object,
-                mockCollectionSelector.Object,
-                mockItemSelector.Object,
+                mockItemDataSelector.Object,
                 mockJustInTimeFactory.Object,
                 mockCoinGenerator.Object,
                 mockGoodsGenerator.Object,
@@ -431,17 +428,13 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetSetTreasure()
         {
-            var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setTreasureItems);
+            var setItemData = new[]
+            {
+                new ItemDataSelection { Name = "item 1", ItemType = "item type" },
+                new ItemDataSelection { Name = "item 2", ItemType = "other item type" },
+            };
+            mockItemDataSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setItemData);
 
-            var template1 = new Item();
-            var template2 = new Item();
-
-            template1.ItemType = "item type";
-            template2.ItemType = "other item type";
-
-            mockItemSelector.Setup(s => s.SelectFrom("item 1")).Returns(template1);
-            mockItemSelector.Setup(s => s.SelectFrom("item 2")).Returns(template2);
 
             var mockMundaneItemGenerator = new Mock<MundaneItemGenerator>();
             var mockOtherMundaneItemGenerator = new Mock<MundaneItemGenerator>();
@@ -450,8 +443,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var setItem = new Item();
             var otherSetItem = new Item();
-            mockMundaneItemGenerator.Setup(g => g.Generate(template1, true)).Returns(setItem);
-            mockOtherMundaneItemGenerator.Setup(g => g.Generate(template2, true)).Returns(otherSetItem);
+            mockMundaneItemGenerator.Setup(g => g.Generate(It.Is<Item>(t => t.Name == "item 1"), true)).Returns(setItem);
+            mockOtherMundaneItemGenerator.Setup(g => g.Generate(It.Is<Item>(t => t.Name == "item 2"), true)).Returns(otherSetItem);
 
             var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
             Assert.That(treasures, Is.Not.Null);
@@ -471,19 +464,13 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetSetMagicalTreasure()
         {
-            var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setTreasureItems);
+            var setItemData = new[]
+            {
+                new ItemDataSelection { Name = "item 1", ItemType = "item type", MagicBonus = 1 },
+                new ItemDataSelection { Name = "item 2", ItemType = "other item type", MagicBonus = 1 },
+            };
+            mockItemDataSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setItemData);
 
-            var template1 = new Item();
-            var template2 = new Item();
-
-            template1.ItemType = "item type";
-            template1.Magic.Bonus = 1;
-            template2.ItemType = "other item type";
-            template2.Magic.Bonus = 1;
-
-            mockItemSelector.Setup(s => s.SelectFrom("item 1")).Returns(template1);
-            mockItemSelector.Setup(s => s.SelectFrom("item 2")).Returns(template2);
 
             var mockMagicalItemGenerator = new Mock<MagicalItemGenerator>();
             var mockOtherMagicalItemGenerator = new Mock<MagicalItemGenerator>();
@@ -492,8 +479,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var setItem = new Item();
             var otherSetItem = new Item();
-            mockMagicalItemGenerator.Setup(g => g.Generate(template1, true)).Returns(setItem);
-            mockOtherMagicalItemGenerator.Setup(g => g.Generate(template2, true)).Returns(otherSetItem);
+            mockMagicalItemGenerator.Setup(g => g.Generate(It.Is<Item>(t => t.Name == "item 1"), true)).Returns(setItem);
+            mockOtherMagicalItemGenerator.Setup(g => g.Generate(It.Is<Item>(t => t.Name == "item 2"), true)).Returns(otherSetItem);
 
             var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
             Assert.That(treasures, Is.Not.Null);
@@ -513,25 +500,21 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetSetTreasurePerCreature()
         {
-            var setTreasureItems = new[] { "item 1", "item 2" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setTreasureItems);
+            var setItemData = new[]
+            {
+                new ItemDataSelection { Name = "item 1", ItemType = "item type" },
+                new ItemDataSelection { Name = "item 2", ItemType = "other item type" },
+            };
+            mockItemDataSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns(setItemData);
 
-            var template1 = new Item();
-            var template2 = new Item();
-
-            template1.ItemType = "item type";
-            template2.ItemType = "other item type";
-
-            mockItemSelector.Setup(s => s.SelectFrom("item 1")).Returns(template1);
-            mockItemSelector.Setup(s => s.SelectFrom("item 2")).Returns(template2);
 
             var mockMundaneItemGenerator = new Mock<MundaneItemGenerator>();
             var mockOtherMundaneItemGenerator = new Mock<MundaneItemGenerator>();
             mockJustInTimeFactory.Setup(f => f.Build<MundaneItemGenerator>("item type")).Returns(mockMundaneItemGenerator.Object);
             mockJustInTimeFactory.Setup(f => f.Build<MundaneItemGenerator>("other item type")).Returns(mockOtherMundaneItemGenerator.Object);
 
-            mockMundaneItemGenerator.Setup(g => g.Generate(template1, true)).Returns((Item t, bool a) => t.Clone());
-            mockOtherMundaneItemGenerator.Setup(g => g.Generate(template2, true)).Returns((Item t, bool a) => t.Clone());
+            mockMundaneItemGenerator.Setup(g => g.Generate(It.Is<Item>(t => t.Name == "item 1"), true)).Returns((Item t, bool a) => t.Clone());
+            mockOtherMundaneItemGenerator.Setup(g => g.Generate(It.Is<Item>(t => t.Name == "item 2"), true)).Returns((Item t, bool a) => t.Clone());
 
             creature.Quantity = 42;
 
@@ -550,5 +533,72 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(treasure.Items.Count, Is.EqualTo(86));
         }
 
+        [Test]
+        public void GetSetTreasure_TemplateCarriesItemData()
+        {
+            var setItemData = new ItemDataSelection
+            {
+                Name = "item",
+                ItemType = "item type",
+                Traits = ["trait", "other trait"],
+                MagicBonus = 2,
+                SpecialAbilities =
+                [
+                    new ItemDataSelection.SpecialAbilityDataSelection { Name = "ability" },
+                    new ItemDataSelection.SpecialAbilityDataSelection { Name = "other ability", BonusEquivalent = 5 },
+                ],
+            };
+            mockItemDataSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns([setItemData]);
+
+            var mockMagicalItemGenerator = new Mock<MagicalItemGenerator>();
+            mockJustInTimeFactory.Setup(f => f.Build<MagicalItemGenerator>("item type")).Returns(mockMagicalItemGenerator.Object);
+
+            Item template = null;
+            var setItem = new Item();
+            mockMagicalItemGenerator
+                .Setup(g => g.Generate(It.IsAny<Item>(), true))
+                .Callback((Item t, bool a) => template = t)
+                .Returns(setItem);
+
+            var treasures = encounterTreasureGenerator.GenerateFor(creatures, level);
+            var treasure = treasures.Single();
+            Assert.That(treasure.Items, Contains.Item(setItem));
+
+            Assert.That(template, Is.Not.Null);
+            Assert.That(template.Name, Is.EqualTo("item"));
+            Assert.That(template.ItemType, Is.EqualTo("item type"));
+            Assert.That(template.Traits, Is.EquivalentTo(new[] { "trait", "other trait" }));
+            Assert.That(template.Magic.Bonus, Is.EqualTo(2));
+            Assert.That(template.IsMagical, Is.True);
+
+            var abilities = template.Magic.SpecialAbilities.ToArray();
+            Assert.That(abilities, Has.Length.EqualTo(2));
+            Assert.That(abilities[0].Name, Is.EqualTo("ability"));
+            Assert.That(abilities[0].BonusEquivalent, Is.Zero);
+            Assert.That(abilities[1].Name, Is.EqualTo("other ability"));
+            Assert.That(abilities[1].BonusEquivalent, Is.EqualTo(5));
+        }
+
+        [Test]
+        public void GetSetTreasure_MundaneTemplateIsNotMagical()
+        {
+            var setItemData = new ItemDataSelection { Name = "item", ItemType = "item type", Traits = ["trait"] };
+            mockItemDataSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creature.Key)).Returns([setItemData]);
+
+            var mockMundaneItemGenerator = new Mock<MundaneItemGenerator>();
+            mockJustInTimeFactory.Setup(f => f.Build<MundaneItemGenerator>("item type")).Returns(mockMundaneItemGenerator.Object);
+
+            Item template = null;
+            mockMundaneItemGenerator
+                .Setup(g => g.Generate(It.IsAny<Item>(), true))
+                .Callback((Item t, bool a) => template = t)
+                .Returns(new Item());
+
+            encounterTreasureGenerator.GenerateFor(creatures, level);
+
+            Assert.That(template, Is.Not.Null);
+            Assert.That(template.IsMagical, Is.False);
+            Assert.That(template.Magic.SpecialAbilities, Is.Empty);
+        }
     }
 }

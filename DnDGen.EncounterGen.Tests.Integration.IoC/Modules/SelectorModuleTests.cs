@@ -22,9 +22,9 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void ItemSelectorIsNotASingleton()
+        public void ItemDataSelectorIsNotASingleton()
         {
-            AssertNotSingleton<IItemSelector>();
+            AssertNotSingleton<ICollectionDataSelector<ItemDataSelection>>();
         }
 
         [Test]

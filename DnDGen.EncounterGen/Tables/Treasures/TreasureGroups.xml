@@ -78,24 +78,24 @@
   </collection>
   <collection>
     <name>Astral Deva</name>
-    <entry>Heavy mace[Weapon]#Medium#(3){Disruption}@True@</entry>
+    <entry>Heavy mace@Weapon@Medium@3@Disruption#0</entry>
   </collection>
   <collection>
     <name>Assassin Vine</name>
   </collection>
   <collection>
     <name>Athach</name>
-    <entry>Morningstar[Weapon]#Huge#</entry>
-    <entry>Morningstar[Weapon]#Huge#</entry>
-    <entry>Morningstar[Weapon]#Huge#</entry>
+    <entry>Morningstar@Weapon@Huge@0@</entry>
+    <entry>Morningstar@Weapon@Huge@0@</entry>
+    <entry>Morningstar@Weapon@Huge@0@</entry>
   </collection>
   <collection>
     <name>Avoral</name>
   </collection>
   <collection>
     <name>Azer</name>
-    <entry>Warhammer[Weapon]#Medium#</entry>
-    <entry>Shortspear[Weapon]#Medium#</entry>
+    <entry>Warhammer@Weapon@Medium@0@</entry>
+    <entry>Shortspear@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Azer Noncombatant</name>
@@ -129,8 +129,8 @@
   </collection>
   <collection>
     <name>Balor</name>
-    <entry>Longsword[Weapon]#Large#(1){Vorpal}@True@</entry>
-    <entry>Whip[Weapon]#Large#(1){Flaming}@True@</entry>
+    <entry>Longsword@Weapon@Large@1@Vorpal#0</entry>
+    <entry>Whip@Weapon@Large@1@Flaming#0</entry>
   </collection>
   <collection>
     <name>Barghest</name>
@@ -155,7 +155,7 @@
   </collection>
   <collection>
     <name>Bearded Devil Barbazu</name>
-    <entry>Glaive[Weapon]#Medium#</entry>
+    <entry>Glaive@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Bear Black</name>
@@ -210,13 +210,13 @@
   </collection>
   <collection>
     <name>Bralani</name>
-    <entry>Scimitar[Weapon]#Medium#(1){Holy}@True@</entry>
-    <entry>Composite longbow[Weapon]#+4 Strength bonus,Medium#(1){Holy}@True@</entry>
+    <entry>Scimitar@Weapon@Medium@1@Holy#0</entry>
+    <entry>Composite longbow@Weapon@+4 Strength bonus|Medium@1@Holy#0</entry>
   </collection>
   <collection>
     <name>Bugbear</name>
-    <entry>Morningstar[Weapon]#Medium#</entry>
-    <entry>Javelin[Weapon]#Medium#</entry>
+    <entry>Morningstar@Weapon@Medium@0@</entry>
+    <entry>Javelin@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Bugbear Noncombatant</name>
@@ -241,8 +241,8 @@
   </collection>
   <collection>
     <name>Centaur</name>
-    <entry>Longsword[Weapon]#Large#</entry>
-    <entry>Composite longbow[Weapon]#Large,+4 Strength bonus#</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
+    <entry>Composite longbow@Weapon@Large|+4 Strength bonus@0@</entry>
   </collection>
   <collection>
     <name>Centaur Noncombatant</name>
@@ -2817,7 +2817,7 @@
   </collection>
   <collection>
     <name>Horned Devil Cornugon</name>
-    <entry>Spiked chain[Weapon]#Large#</entry>
+    <entry>Spiked chain@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Cockatrice</name>
@@ -2845,8 +2845,8 @@
   </collection>
   <collection>
     <name>Derro</name>
-    <entry>Short sword[Weapon]#Small#</entry>
-    <entry>Light repeating crossbow[Weapon]#Small#</entry>
+    <entry>Short sword@Weapon@Small@0@</entry>
+    <entry>Light repeating crossbow@Weapon@Small@0@</entry>
   </collection>
   <collection>
     <name>Derro Noncombatant</name>
@@ -3264,9 +3264,9 @@
   </collection>
   <collection>
     <name>Drider</name>
-    <entry>Dagger[Weapon]#Large#</entry>
-    <entry>Dagger[Weapon]#Large#</entry>
-    <entry>Shortbow[Weapon]#Large#</entry>
+    <entry>Dagger@Weapon@Large@0@</entry>
+    <entry>Dagger@Weapon@Large@0@</entry>
+    <entry>Shortbow@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Drow Captain</name>
@@ -3288,8 +3288,8 @@
   </collection>
   <collection>
     <name>Dryad</name>
-    <entry>Dagger[Weapon]#Medium#</entry>
-    <entry>Longbow[Weapon]#Medium,Masterwork#</entry>
+    <entry>Dagger@Weapon@Medium@0@</entry>
+    <entry>Longbow@Weapon@Medium|Masterwork@0@</entry>
   </collection>
   <collection>
     <name>Duergar Captain</name>
@@ -3578,9 +3578,9 @@
   </collection>
   <collection>
     <name>Erinyes</name>
-    <entry>Longsword[Weapon]#Medium#</entry>
-    <entry>Composite longbow[Weapon]#+5 Strength bonus,Medium#(1){Flaming}@True@</entry>
-    <entry>Rope, 50 ft.[Tool]</entry>
+    <entry>Longsword@Weapon@Medium@0@</entry>
+    <entry>Composite longbow@Weapon@+5 Strength bonus|Medium@1@Flaming#0</entry>
+    <entry>Rope, 50 ft.@Tool@@0@</entry>
   </collection>
   <collection>
     <name>Ethereal Filcher</name>
@@ -3593,8 +3593,8 @@
   </collection>
   <collection>
     <name>Ettin</name>
-    <entry>Javelin[Weapon]#Large#</entry>
-    <entry>Morningstar[Weapon]#Large#</entry>
+    <entry>Javelin@Weapon@Large@0@</entry>
+    <entry>Morningstar@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Fire Beetle Giant</name>
@@ -3616,14 +3616,14 @@
   </collection>
   <collection>
     <name>Formian Myrmarch</name>
-    <entry>Javelin[Weapon]#Large#</entry>
+    <entry>Javelin@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Frost Worm</name>
   </collection>
   <collection>
     <name>Ice Devil Gelugon</name>
-    <entry>Longspear[Weapon]#Large#</entry>
+    <entry>Longspear@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Gargoyle</name>
@@ -3636,7 +3636,7 @@
   </collection>
   <collection>
     <name>Ghaele</name>
-    <entry>Greatsword[Weapon]#Medium#(4){Holy}@True@</entry>
+    <entry>Greatsword@Weapon@Medium@4@Holy#0</entry>
   </collection>
   <collection>
     <name>Ghost Level 1</name>
@@ -3709,7 +3709,7 @@
   </collection>
   <collection>
     <name>Giant Cloud</name>
-    <entry>Morningstar[Weapon]#Gargantuan#</entry>
+    <entry>Morningstar@Weapon@Gargantuan@0@</entry>
   </collection>
   <collection>
     <name>Giant Cloud Noncombatant</name>
@@ -3719,7 +3719,7 @@
   </collection>
   <collection>
     <name>Giant Fire</name>
-    <entry>Greatsword[Weapon]#Large#</entry>
+    <entry>Greatsword@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Giant Fire Noncombatant</name>
@@ -3744,8 +3744,8 @@
   </collection>
   <collection>
     <name>Giant Frost</name>
-    <entry>Greataxe[Weapon]#Large#</entry>
-    <entry>Chain shirt[Armor]#Large#</entry>
+    <entry>Greataxe@Weapon@Large@0@</entry>
+    <entry>Chain shirt@Armor@Large@0@</entry>
   </collection>
   <collection>
     <name>Giant Frost Noncombatant</name>
@@ -3773,27 +3773,27 @@
   </collection>
   <collection>
     <name>Giant Hill</name>
-    <entry>Greatclub[Weapon]#Large#</entry>
-    <entry>Hide armor[Armor]#Large#</entry>
+    <entry>Greatclub@Weapon@Large@0@</entry>
+    <entry>Hide armor@Armor@Large@0@</entry>
   </collection>
   <collection>
     <name>Giant Hill Noncombatant</name>
   </collection>
   <collection>
     <name>Giant Stone</name>
-    <entry>Greatclub[Weapon]#Large#</entry>
+    <entry>Greatclub@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Giant Stone Noncombatant</name>
   </collection>
   <collection>
     <name>Giant Stone Elder</name>
-    <entry>Greatclub[Weapon]#Large#</entry>
+    <entry>Greatclub@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Giant Storm</name>
-    <entry>Greatsword[Weapon]#Huge#</entry>
-    <entry>Composite longbow[Weapon]#Huge,+14 Strength bonus#</entry>
+    <entry>Greatsword@Weapon@Huge@0@</entry>
+    <entry>Composite longbow@Weapon@Huge|+14 Strength bonus@0@</entry>
   </collection>
   <collection>
     <name>Giant Storm Noncombatant</name>
@@ -3842,8 +3842,8 @@
   </collection>
   <collection>
     <name>Gnoll</name>
-    <entry>Battleaxe[Weapon]#Medium#</entry>
-    <entry>Shortbow[Weapon]#Medium#</entry>
+    <entry>Battleaxe@Weapon@Medium@0@</entry>
+    <entry>Shortbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Gnoll Noncombatant</name>
@@ -3943,15 +3943,15 @@
   </collection>
   <collection>
     <name>Grig</name>
-    <entry>Short sword[Weapon]#Tiny#</entry>
-    <entry>Longbow[Weapon]#Tiny#</entry>
+    <entry>Short sword@Weapon@Tiny@0@</entry>
+    <entry>Longbow@Weapon@Tiny@0@</entry>
   </collection>
   <collection>
     <name>Griffon</name>
   </collection>
   <collection>
     <name>Grimlock</name>
-    <entry>Battleaxe[Weapon]#Medium#</entry>
+    <entry>Battleaxe@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Grimlock Leader</name>
@@ -4018,7 +4018,7 @@
   </collection>
   <collection>
     <name>Harpy</name>
-    <entry>Club[Weapon]#Medium#</entry>
+    <entry>Club@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Harpy Archer</name>
@@ -4079,7 +4079,7 @@
   </collection>
   <collection>
     <name>Hound Archon</name>
-    <entry>Greatsword[Weapon]#Medium#</entry>
+    <entry>Greatsword@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Hound Archon Hero</name>
@@ -4170,12 +4170,12 @@
   </collection>
   <collection>
     <name>Janni</name>
-    <entry>Scimitar[Weapon]#Medium#</entry>
-    <entry>Longbow[Weapon]#Medium#</entry>
+    <entry>Scimitar@Weapon@Medium@0@</entry>
+    <entry>Longbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Chain Devil Kyton</name>
-    <entry>Spiked chain[Weapon]#Medium#</entry>
+    <entry>Spiked chain@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Kobold Noncombatant</name>
@@ -4197,7 +4197,7 @@
   </collection>
   <collection>
     <name>Kolyarut</name>
-    <entry>Longsword[Weapon]#Medium#(2)@True@</entry>
+    <entry>Longsword@Weapon@Medium@2@</entry>
   </collection>
   <collection>
     <name>Kraken</name>
@@ -4207,7 +4207,7 @@
   </collection>
   <collection>
     <name>Kuo Toa</name>
-    <entry>Shortspear[Weapon]#Medium#</entry>
+    <entry>Shortspear@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Kuo Toa Noncombatant</name>
@@ -4229,7 +4229,7 @@
   </collection>
   <collection>
     <name>Lamia</name>
-    <entry>Dagger[Weapon]#Large#</entry>
+    <entry>Dagger@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Lammasu</name>
@@ -4281,7 +4281,7 @@
   </collection>
   <collection>
     <name>Lillend</name>
-    <entry>Short sword[Weapon]#Large#</entry>
+    <entry>Short sword@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Lion</name>
@@ -4297,8 +4297,8 @@
   </collection>
   <collection>
     <name>Lizardfolk</name>
-    <entry>Club[Weapon]#Medium#</entry>
-    <entry>Javelin[Weapon]#Medium#</entry>
+    <entry>Club@Weapon@Medium@0@</entry>
+    <entry>Javelin@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Lizardfolk Noncombatant</name>
@@ -4344,20 +4344,20 @@
   </collection>
   <collection>
     <name>Marilith</name>
-    <entry>Longsword[Weapon]#Large#</entry>
-    <entry>Longsword[Weapon]#Large#</entry>
-    <entry>Longsword[Weapon]#Large#</entry>
-    <entry>Longsword[Weapon]#Large#</entry>
-    <entry>Longsword[Weapon]#Large#</entry>
-    <entry>Longsword[Weapon]#Large#</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
+    <entry>Longsword@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Marut</name>
   </collection>
   <collection>
     <name>Medusa</name>
-    <entry>Shortbow[Weapon]#Medium#</entry>
-    <entry>Dagger[Weapon]#Medium#</entry>
+    <entry>Shortbow@Weapon@Medium@0@</entry>
+    <entry>Dagger@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Megaraptor</name>
@@ -4421,7 +4421,7 @@
   </collection>
   <collection>
     <name>Minotaur</name>
-    <entry>Greataxe[Weapon]#Large#</entry>
+    <entry>Greataxe@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Lizard Monitor</name>
@@ -4461,7 +4461,7 @@
   </collection>
   <collection>
     <name>Nessian Warhound</name>
-    <entry>Chain shirt[Armor]#Barding,Large#(2)@True@</entry>
+    <entry>Chain shirt@Armor@Barding|Large@2@</entry>
   </collection>
   <collection>
     <name>Night Hag</name>
@@ -4483,12 +4483,12 @@
   </collection>
   <collection>
     <name>Nixie</name>
-    <entry>Short sword[Weapon]#Small#</entry>
-    <entry>Light crossbow[Weapon]#Small#</entry>
+    <entry>Short sword@Weapon@Small@0@</entry>
+    <entry>Light crossbow@Weapon@Small@0@</entry>
   </collection>
   <collection>
     <name>Nymph</name>
-    <entry>Dagger[Weapon]#Medium#</entry>
+    <entry>Dagger@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Octopus</name>
@@ -4498,24 +4498,24 @@
   </collection>
   <collection>
     <name>Ogre</name>
-    <entry>Greatclub[Weapon]#Large#</entry>
-    <entry>Javelin[Weapon]#Large#</entry>
+    <entry>Greatclub@Weapon@Large@0@</entry>
+    <entry>Javelin@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Ogre Barbarian</name>
   </collection>
   <collection>
     <name>Ogre Merrow</name>
-    <entry>Longspear[Weapon]#Large#</entry>
-    <entry>Javelin[Weapon]#Large#</entry>
+    <entry>Longspear@Weapon@Large@0@</entry>
+    <entry>Javelin@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Ogre Merrow Barbarian</name>
   </collection>
   <collection>
     <name>Ogre Mage</name>
-    <entry>Greatsword[Weapon]#Large#</entry>
-    <entry>Longbow[Weapon]#Large#</entry>
+    <entry>Greatsword@Weapon@Large@0@</entry>
+    <entry>Longbow@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Ooze Gray</name>
@@ -4594,17 +4594,17 @@
   </collection>
   <collection>
     <name>Pixie</name>
-    <entry>Short sword[Weapon]#Small#</entry>
-    <entry>Longbow[Weapon]#Small#</entry>
+    <entry>Short sword@Weapon@Small@0@</entry>
+    <entry>Longbow@Weapon@Small@0@</entry>
   </collection>
   <collection>
     <name>Pixie With Irresistable Dance</name>
-    <entry>Short sword[Weapon]#Small#</entry>
-    <entry>Longbow[Weapon]#Small#</entry>
+    <entry>Short sword@Weapon@Small@0@</entry>
+    <entry>Longbow@Weapon@Small@0@</entry>
   </collection>
   <collection>
     <name>Planetar</name>
-    <entry>Greatsword[Weapon]#Large#(3)@True@</entry>
+    <entry>Greatsword@Weapon@Large@3@</entry>
   </collection>
   <collection>
     <name>Pony</name>
@@ -4680,8 +4680,8 @@
   </collection>
   <collection>
     <name>Sahuagin</name>
-    <entry>Trident[Weapon]#Medium#</entry>
-    <entry>Heavy crossbow[Weapon]#Medium#</entry>
+    <entry>Trident@Weapon@Medium@0@</entry>
+    <entry>Heavy crossbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Sahuagin Noncombatant</name>
@@ -4706,26 +4706,26 @@
   </collection>
   <collection>
     <name>Salamander Flamebrother</name>
-    <entry>Shortspear[Weapon]#Small#</entry>
+    <entry>Shortspear@Weapon@Small@0@</entry>
   </collection>
   <collection>
     <name>Salamander Average</name>
-    <entry>Shortspear[Weapon]#Medium#</entry>
+    <entry>Shortspear@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Salamander Noble</name>
-    <entry>Longspear[Weapon]#Large#(3)@True@</entry>
+    <entry>Longspear@Weapon@Large@3@</entry>
   </collection>
   <collection>
     <name>Satyr</name>
-    <entry>Dagger[Weapon]#Medium#</entry>
-    <entry>Shortbow[Weapon]#Medium#</entry>
+    <entry>Dagger@Weapon@Medium@0@</entry>
+    <entry>Shortbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Satyr With Pipes</name>
-    <entry>Dagger[Weapon]#Medium#</entry>
-    <entry>Shortbow[Weapon]#Medium#</entry>
-    <entry>Pipes[Tool]</entry>
+    <entry>Dagger@Weapon@Medium@0@</entry>
+    <entry>Shortbow@Weapon@Medium@0@</entry>
+    <entry>Pipes@Tool@@0@</entry>
   </collection>
   <collection>
     <name>Scorpion Monstrous Colossal</name>
@@ -4750,7 +4750,7 @@
   </collection>
   <collection>
     <name>Scorpionfolk</name>
-    <entry>Lance[Weapon]#Large#</entry>
+    <entry>Lance@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Scorpionfolk Ranger 3rd To 5th</name>
@@ -4844,8 +4844,8 @@
   </collection>
   <collection>
     <name>Solar</name>
-    <entry>Greatsword[Weapon]#Large#(5){Dancing}@True@</entry>
-    <entry>Composite longbow[Weapon]#+5 Strength bonus,Large#(2){Creates slaying arrows keyed to any creature type or subtype$5$}@True@</entry>
+    <entry>Greatsword@Weapon@Large@5@Dancing#0</entry>
+    <entry>Composite longbow@Weapon@+5 Strength bonus|Large@2@Creates slaying arrows keyed to any creature type or subtype#5</entry>
   </collection>
   <collection>
     <name>Snake Constrictor</name>
@@ -4951,8 +4951,8 @@
   </collection>
   <collection>
     <name>Titan</name>
-    <entry>Warhammer[Weapon]#Gargantuan,Adamantine#(3)@True@</entry>
-    <entry>Half-plate[Armor]#Huge#(4)@True@</entry>
+    <entry>Warhammer@Weapon@Gargantuan|Adamantine@3@</entry>
+    <entry>Half-plate@Armor@Huge@4@</entry>
   </collection>
   <collection>
     <name>Toad</name>
@@ -4974,13 +4974,13 @@
   </collection>
   <collection>
     <name>Triton</name>
-    <entry>Trident[Weapon]#Medium#</entry>
-    <entry>Heavy crossbow[Weapon]#Medium#</entry>
+    <entry>Trident@Weapon@Medium@0@</entry>
+    <entry>Heavy crossbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Troglodyte</name>
-    <entry>Club[Weapon]#Medium#</entry>
-    <entry>Javelin[Weapon]#Medium#</entry>
+    <entry>Club@Weapon@Medium@0@</entry>
+    <entry>Javelin@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Troglodyte Noncombatant</name>
@@ -4999,7 +4999,7 @@
   </collection>
   <collection>
     <name>Trumpet Archon</name>
-    <entry>Greatsword[Weapon]#Medium#(4)@True@</entry>
+    <entry>Greatsword@Weapon@Medium@4@</entry>
   </collection>
   <collection>
     <name>Tyrannosaurus</name>
@@ -5099,35 +5099,35 @@
   </collection>
   <collection>
     <name>Werebear</name>
-    <entry>Greataxe[Weapon]#Medium#</entry>
-    <entry>Throwing axe[Weapon]#Medium#</entry>
+    <entry>Greataxe@Weapon@Medium@0@</entry>
+    <entry>Throwing axe@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Wereboar</name>
-    <entry>Battleaxe[Weapon]#Medium#</entry>
-    <entry>Javelin[Weapon]#Medium#</entry>
-    <entry>Scale mail[Armor]#Medium#</entry>
-    <entry>Heavy wooden shield[Armor]#Medium#</entry>
+    <entry>Battleaxe@Weapon@Medium@0@</entry>
+    <entry>Javelin@Weapon@Medium@0@</entry>
+    <entry>Scale mail@Armor@Medium@0@</entry>
+    <entry>Heavy wooden shield@Armor@Medium@0@</entry>
   </collection>
   <collection>
     <name>Wereboar Hill Giant Dire</name>
-    <entry>Greatclub[Weapon]#Large#</entry>
-    <entry>Hide armor[Armor]#Large#</entry>
+    <entry>Greatclub@Weapon@Large@0@</entry>
+    <entry>Hide armor@Armor@Large@0@</entry>
   </collection>
   <collection>
     <name>Wererat</name>
-    <entry>Rapier[Weapon]#Medium#</entry>
-    <entry>Light crossbow[Weapon]#Medium#</entry>
+    <entry>Rapier@Weapon@Medium@0@</entry>
+    <entry>Light crossbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Weretiger</name>
-    <entry>Glaive[Weapon]#Medium#</entry>
-    <entry>Composite longbow[Weapon]#Medium,+1 Strength bonus#</entry>
+    <entry>Glaive@Weapon@Medium@0@</entry>
+    <entry>Composite longbow@Weapon@Medium|+1 Strength bonus@0@</entry>
   </collection>
   <collection>
     <name>Werewolf</name>
-    <entry>Longsword[Weapon]#Medium#</entry>
-    <entry>Light crossbow[Weapon]#Medium#</entry>
+    <entry>Longsword@Weapon@Medium@0@</entry>
+    <entry>Light crossbow@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Werewolf Lord</name>
@@ -5194,23 +5194,23 @@
   </collection>
   <collection>
     <name>Yuan Ti Pureblood</name>
-    <entry>Longbow[Weapon]#Medium#</entry>
-    <entry>Scimitar[Weapon]#Medium#</entry>
+    <entry>Longbow@Weapon@Medium@0@</entry>
+    <entry>Scimitar@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Yuan Ti Halfblood</name>
-    <entry>Composite longbow[Weapon]#Medium,+2 Strength bonus#</entry>
-    <entry>Scimitar[Weapon]#Medium#</entry>
+    <entry>Composite longbow@Weapon@Medium|+2 Strength bonus@0@</entry>
+    <entry>Scimitar@Weapon@Medium@0@</entry>
   </collection>
   <collection>
     <name>Yuan Ti Abomination</name>
-    <entry>Composite longbow[Weapon]#Large,+4 Strength bonus#</entry>
-    <entry>Scimitar[Weapon]#Large#</entry>
+    <entry>Composite longbow@Weapon@Large|+4 Strength bonus@0@</entry>
+    <entry>Scimitar@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Zelekhut</name>
-    <entry>Spiked chain[Weapon]#Large#</entry>
-    <entry>Spiked chain[Weapon]#Large#</entry>
+    <entry>Spiked chain@Weapon@Large@0@</entry>
+    <entry>Spiked chain@Weapon@Large@0@</entry>
   </collection>
   <collection>
     <name>Zombie Kobold</name>

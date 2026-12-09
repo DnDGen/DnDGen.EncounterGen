@@ -1,6 +1,7 @@
 ﻿using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Helpers;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.TreasureGen.Items;
 using DnDGen.TreasureGen.Items.Magical;
@@ -23,6 +24,18 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
             allCreatures = allCreatures.Except(groupCreatures);
 
             AssertNamesAreComplete(allCreatures);
+        }
+
+        [Test]
+        public void AllSetItemsAreItemData()
+        {
+            foreach (var kvp in table)
+            {
+                foreach (var entry in kvp.Value)
+                {
+                    Assert.That(() => DataHelper.Parse<ItemDataSelection>(entry), Throws.Nothing, $"{kvp.Key}: {entry}");
+                }
+            }
         }
 
         [TestCase(EncounterCreatureConstants.Aboleth)]
@@ -574,84 +587,38 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [TestCase(EncounterCreatureConstants.TrumpetArchon, WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 4, "", TraitConstants.Sizes.Medium)]
         public void TreasureGroupOfOnePresetItem(string entry, string itemName, string itemType, int itemBonus, string abilityName, params string[] traits)
         {
-            var setItem = FormatSetItem(itemName, itemType, itemBonus, abilityName, 0, false, traits);
+            var setItem = FormatSetItem(itemName, itemType, itemBonus, abilityName, 0, traits);
             base.AssertDistinctCollection(entry, [setItem]);
         }
 
-        private string FormatSetItem(string itemName, string itemType, int itemBonus = 0, string abilityName = "", int abilityBonus = 0, bool isMagic = false, params string[] traits)
+        private static string FormatSetItem(string itemName, string itemType, int itemBonus = 0, string abilityName = "", int abilityBonus = 0, params string[] traits)
         {
-            var item = new Item
+            var itemData = new ItemDataSelection
             {
                 Name = itemName,
-                ItemType = itemType
+                ItemType = itemType,
+                Traits = traits,
+                MagicBonus = itemBonus,
             };
-            item.Magic.Bonus = itemBonus;
 
             if (!string.IsNullOrEmpty(abilityName))
             {
-                var ability = new SpecialAbility
+                var ability = new ItemDataSelection.SpecialAbilityDataSelection
                 {
                     Name = abilityName,
                     BonusEquivalent = abilityBonus
                 };
 
-                item.Magic.SpecialAbilities = [ability];
+                itemData.SpecialAbilities = [ability];
             }
 
-            item.IsMagical = isMagic;
-
-            foreach (var trait in traits)
-                item.Traits.Add(trait);
-
-            return FormatTemplate(item);
-        }
-
-        //INFO: The set item template format that ItemSelector parses
-        private static string FormatTemplate(Item item)
-        {
-            var template = $"{item.Name}[{item.ItemType}]";
-
-            if (item.Traits.Any())
-            {
-                var traits = string.Join(",", item.Traits);
-                template += $"#{traits}#";
-            }
-
-            if (item.Magic.Bonus > 0)
-                template += $"({item.Magic.Bonus})";
-
-            if (item.Magic.SpecialAbilities.Any())
-            {
-                var summaries = new List<string>();
-
-                foreach (var ability in item.Magic.SpecialAbilities)
-                {
-                    var summary = FormatAbility(ability);
-                    summaries.Add(summary);
-                }
-
-                var joinedSummaries = string.Join(",", summaries);
-                template += $"{{{joinedSummaries}}}";
-            }
-
-            if (item.IsMagical)
-                template += $"@{item.IsMagical}@";
-
-            return template;
-        }
-
-        private static string FormatAbility(SpecialAbility ability)
-        {
-            if (ability.BonusEquivalent > 0)
-                return $"{ability.Name}${ability.BonusEquivalent}$";
-
-            return ability.Name;
+            return DataHelper.Parse(itemData);
         }
 
         [Test]
         public void AthachItems()
         {
-            var morningstar = FormatSetItem(WeaponConstants.Morningstar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Huge);
+            var morningstar = FormatSetItem(WeaponConstants.Morningstar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Huge);
 
             base.AssertCollection(EncounterCreatureConstants.Athach, [morningstar, morningstar, morningstar]);
         }
@@ -659,8 +626,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void AzerItems()
         {
-            var warhammer = FormatSetItem(WeaponConstants.Warhammer, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var spear = FormatSetItem(WeaponConstants.Shortspear, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var warhammer = FormatSetItem(WeaponConstants.Warhammer, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var spear = FormatSetItem(WeaponConstants.Shortspear, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Azer, [warhammer, spear]);
         }
@@ -668,8 +635,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void BalorItems()
         {
-            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Vorpal, 0, false, TraitConstants.Sizes.Large);
-            var whip = FormatSetItem(WeaponConstants.Whip, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Flaming, 0, false, TraitConstants.Sizes.Large);
+            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Vorpal, 0, TraitConstants.Sizes.Large);
+            var whip = FormatSetItem(WeaponConstants.Whip, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Flaming, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Balor, [longsword, whip]);
         }
@@ -677,16 +644,16 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void BralaniItems()
         {
-            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Holy, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Holy, 0, false, "+4 Strength bonus", TraitConstants.Sizes.Medium);
+            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Holy, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Holy, 0, "+4 Strength bonus", TraitConstants.Sizes.Medium);
             base.AssertDistinctCollection(EncounterCreatureConstants.Bralani, [scimitar, longbow]);
         }
 
         [Test]
         public void BugbearItems()
         {
-            var morningstar = FormatSetItem(WeaponConstants.Morningstar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var morningstar = FormatSetItem(WeaponConstants.Morningstar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Bugbear, [morningstar, javelin]);
         }
@@ -694,8 +661,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void CentaurItems()
         {
-            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large, "+4 Strength bonus");
+            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large, "+4 Strength bonus");
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Centaur, [longsword, longbow]);
         }
@@ -703,16 +670,16 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void DerroItems()
         {
-            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
-            var crossbow = FormatSetItem(WeaponConstants.LightRepeatingCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
+            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
+            var crossbow = FormatSetItem(WeaponConstants.LightRepeatingCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
             base.AssertDistinctCollection(EncounterCreatureConstants.Derro, [shortSword, crossbow]);
         }
 
         [Test]
         public void DriderItems()
         {
-            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertCollection(EncounterCreatureConstants.Drider, [dagger, dagger, shortbow]);
         }
@@ -720,8 +687,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void DryadItems()
         {
-            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium, TraitConstants.Masterwork);
+            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium, TraitConstants.Masterwork);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Dryad, [dagger, longbow]);
         }
@@ -729,8 +696,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void ErinyesItems()
         {
-            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Flaming, 0, false, "+5 Strength bonus", TraitConstants.Sizes.Medium);
+            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 1, SpecialAbilityConstants.Flaming, 0, "+5 Strength bonus", TraitConstants.Sizes.Medium);
             var rope = FormatSetItem("Rope, 50 ft.", ItemTypeConstants.Tool);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Erinyes, [longsword, longbow, rope]);
@@ -739,8 +706,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void EttinItems()
         {
-            var morningstar = FormatSetItem(WeaponConstants.Morningstar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var morningstar = FormatSetItem(WeaponConstants.Morningstar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Ettin, [morningstar, javelin]);
         }
@@ -748,8 +715,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void FrostGiantItems()
         {
-            var greataxe = FormatSetItem(WeaponConstants.Greataxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var armor = FormatSetItem(ArmorConstants.ChainShirt, ItemTypeConstants.Armor, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var greataxe = FormatSetItem(WeaponConstants.Greataxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var armor = FormatSetItem(ArmorConstants.ChainShirt, ItemTypeConstants.Armor, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Giant_Frost, [greataxe, armor]);
         }
@@ -757,8 +724,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void HillGiantItems()
         {
-            var greatclub = FormatSetItem(WeaponConstants.Greatclub, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var armor = FormatSetItem(ArmorConstants.HideArmor, ItemTypeConstants.Armor, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var greatclub = FormatSetItem(WeaponConstants.Greatclub, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var armor = FormatSetItem(ArmorConstants.HideArmor, ItemTypeConstants.Armor, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Giant_Hill, [greatclub, armor]);
         }
@@ -766,8 +733,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void GnollItems()
         {
-            var battleaxe = FormatSetItem(WeaponConstants.Battleaxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var battleaxe = FormatSetItem(WeaponConstants.Battleaxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Gnoll, [battleaxe, shortbow]);
         }
@@ -775,8 +742,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void GrigItems()
         {
-            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Tiny);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Tiny);
+            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Tiny);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Tiny);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Grig, [shortSword, longbow]);
         }
@@ -784,8 +751,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void JanniItems()
         {
-            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Janni, [scimitar, longbow]);
         }
@@ -793,8 +760,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void LizardfolkItems()
         {
-            var club = FormatSetItem(WeaponConstants.Club, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var club = FormatSetItem(WeaponConstants.Club, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Lizardfolk, [club, javelin]);
         }
@@ -802,7 +769,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void MarilithItems()
         {
-            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertCollection(EncounterCreatureConstants.Marilith, [longsword, longsword, longsword, longsword, longsword, longsword]);
         }
@@ -810,8 +777,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void MedusaItems()
         {
-            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Medusa, [dagger, shortbow]);
         }
@@ -819,8 +786,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void NixieItems()
         {
-            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
-            var crossbow = FormatSetItem(WeaponConstants.LightCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
+            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
+            var crossbow = FormatSetItem(WeaponConstants.LightCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Nixie, [shortSword, crossbow]);
         }
@@ -828,8 +795,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void OgreItems()
         {
-            var greatclub = FormatSetItem(WeaponConstants.Greatclub, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var greatclub = FormatSetItem(WeaponConstants.Greatclub, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Ogre, [greatclub, javelin]);
         }
@@ -837,8 +804,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void OgreMerrowItems()
         {
-            var longspear = FormatSetItem(WeaponConstants.Longspear, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var longspear = FormatSetItem(WeaponConstants.Longspear, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Ogre_Merrow, [longspear, javelin]);
         }
@@ -846,8 +813,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void OgreMageItems()
         {
-            var greatsword = FormatSetItem(WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var greatsword = FormatSetItem(WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.OgreMage, [greatsword, longbow]);
         }
@@ -855,8 +822,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void PixieItems()
         {
-            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
+            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Pixie, [shortSword, longbow]);
         }
@@ -864,8 +831,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void PixieWithIrresistableDanceItems()
         {
-            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Small);
+            var shortSword = FormatSetItem(WeaponConstants.ShortSword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Small);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Pixie_WithIrresistableDance, [shortSword, longbow]);
         }
@@ -873,8 +840,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void SahuaginItems()
         {
-            var trident = FormatSetItem(WeaponConstants.Trident, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var crossbow = FormatSetItem(WeaponConstants.HeavyCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var trident = FormatSetItem(WeaponConstants.Trident, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var crossbow = FormatSetItem(WeaponConstants.HeavyCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Sahuagin, [trident, crossbow]);
         }
@@ -882,8 +849,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void SatyrItems()
         {
-            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Satyr, [dagger, shortbow]);
         }
@@ -891,8 +858,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void SatyrWithPipesItems()
         {
-            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var dagger = FormatSetItem(WeaponConstants.Dagger, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var shortbow = FormatSetItem(WeaponConstants.Shortbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
             var pipes = FormatSetItem("Pipes", ItemTypeConstants.Tool);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Satyr_WithPipes, [dagger, shortbow, pipes]);
@@ -901,8 +868,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void SolarItems()
         {
-            var greatsword = FormatSetItem(WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 5, SpecialAbilityConstants.Dancing, 0, false, TraitConstants.Sizes.Large);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 2, "Creates slaying arrows keyed to any creature type or subtype", 5, false, "+5 Strength bonus", TraitConstants.Sizes.Large);
+            var greatsword = FormatSetItem(WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 5, SpecialAbilityConstants.Dancing, 0, TraitConstants.Sizes.Large);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 2, "Creates slaying arrows keyed to any creature type or subtype", 5, "+5 Strength bonus", TraitConstants.Sizes.Large);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Solar, [greatsword, longbow]);
         }
@@ -910,8 +877,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void StormGiantItems()
         {
-            var greatsword = FormatSetItem(WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Huge);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Huge, "+14 Strength bonus");
+            var greatsword = FormatSetItem(WeaponConstants.Greatsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Huge);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Huge, "+14 Strength bonus");
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Giant_Storm, [greatsword, longbow]);
         }
@@ -919,8 +886,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void TitanItems()
         {
-            var warhammer = FormatSetItem(WeaponConstants.Warhammer, ItemTypeConstants.Weapon, 3, string.Empty, 0, false, TraitConstants.Sizes.Gargantuan, TraitConstants.SpecialMaterials.Adamantine);
-            var armor = FormatSetItem(ArmorConstants.HalfPlate, ItemTypeConstants.Armor, 4, string.Empty, 0, false, TraitConstants.Sizes.Huge);
+            var warhammer = FormatSetItem(WeaponConstants.Warhammer, ItemTypeConstants.Weapon, 3, string.Empty, 0, TraitConstants.Sizes.Gargantuan, TraitConstants.SpecialMaterials.Adamantine);
+            var armor = FormatSetItem(ArmorConstants.HalfPlate, ItemTypeConstants.Armor, 4, string.Empty, 0, TraitConstants.Sizes.Huge);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Titan, [warhammer, armor]);
         }
@@ -928,8 +895,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void TritonItems()
         {
-            var trident = FormatSetItem(WeaponConstants.Trident, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var crossbow = FormatSetItem(WeaponConstants.HeavyCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var trident = FormatSetItem(WeaponConstants.Trident, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var crossbow = FormatSetItem(WeaponConstants.HeavyCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Triton, [trident, crossbow]);
         }
@@ -937,8 +904,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void TroglodyteItems()
         {
-            var club = FormatSetItem(WeaponConstants.Club, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var club = FormatSetItem(WeaponConstants.Club, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Troglodyte, [club, javelin]);
         }
@@ -946,8 +913,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void WerebearItems()
         {
-            var greataxe = FormatSetItem(WeaponConstants.Greataxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var throwingAxe = FormatSetItem(WeaponConstants.ThrowingAxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var greataxe = FormatSetItem(WeaponConstants.Greataxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var throwingAxe = FormatSetItem(WeaponConstants.ThrowingAxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Werebear, [greataxe, throwingAxe]);
         }
@@ -955,10 +922,10 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void WereboarItems()
         {
-            var battleaxe = FormatSetItem(WeaponConstants.Battleaxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var armor = FormatSetItem(ArmorConstants.ScaleMail, ItemTypeConstants.Armor, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var shield = FormatSetItem(ArmorConstants.HeavyWoodenShield, ItemTypeConstants.Armor, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var battleaxe = FormatSetItem(WeaponConstants.Battleaxe, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var javelin = FormatSetItem(WeaponConstants.Javelin, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var armor = FormatSetItem(ArmorConstants.ScaleMail, ItemTypeConstants.Armor, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var shield = FormatSetItem(ArmorConstants.HeavyWoodenShield, ItemTypeConstants.Armor, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Wereboar, [battleaxe, javelin, armor, shield]);
         }
@@ -966,16 +933,16 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void HillGiantDireWereboarItems()
         {
-            var greatclub = FormatSetItem(WeaponConstants.Greatclub, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var armor = FormatSetItem(ArmorConstants.HideArmor, ItemTypeConstants.Armor, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var greatclub = FormatSetItem(WeaponConstants.Greatclub, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var armor = FormatSetItem(ArmorConstants.HideArmor, ItemTypeConstants.Armor, 0, string.Empty, 0, TraitConstants.Sizes.Large);
             base.AssertDistinctCollection(EncounterCreatureConstants.Wereboar_HillGiantDire, [greatclub, armor]);
         }
 
         [Test]
         public void WereratItems()
         {
-            var rapier = FormatSetItem(WeaponConstants.Rapier, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var lightCrossbow = FormatSetItem(WeaponConstants.LightCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var rapier = FormatSetItem(WeaponConstants.Rapier, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var lightCrossbow = FormatSetItem(WeaponConstants.LightCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Wererat, [rapier, lightCrossbow]);
         }
@@ -983,8 +950,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void WeretigerItems()
         {
-            var glaive = FormatSetItem(WeaponConstants.Glaive, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium, "+1 Strength bonus");
+            var glaive = FormatSetItem(WeaponConstants.Glaive, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium, "+1 Strength bonus");
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Weretiger, [glaive, longbow]);
         }
@@ -992,8 +959,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void WerewolfItems()
         {
-            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var lightCrossbow = FormatSetItem(WeaponConstants.LightCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var longsword = FormatSetItem(WeaponConstants.Longsword, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var lightCrossbow = FormatSetItem(WeaponConstants.LightCrossbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.Werewolf, [longsword, lightCrossbow]);
         }
@@ -1001,8 +968,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void YuanTiPurebloodItems()
         {
-            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
+            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.Longbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
 
             base.AssertDistinctCollection(EncounterCreatureConstants.YuanTi_Pureblood, [scimitar, longbow]);
         }
@@ -1010,8 +977,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void YuanTiHalfbloodItems()
         {
-            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Medium, "+2 Strength bonus");
+            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Medium, "+2 Strength bonus");
 
             base.AssertDistinctCollection(EncounterCreatureConstants.YuanTi_Halfblood, [scimitar, longbow]);
         }
@@ -1019,8 +986,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void YuanTiAbominationItems()
         {
-            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
-            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large, "+4 Strength bonus");
+            var scimitar = FormatSetItem(WeaponConstants.Scimitar, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
+            var longbow = FormatSetItem(WeaponConstants.CompositeLongbow, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large, "+4 Strength bonus");
 
             base.AssertDistinctCollection(EncounterCreatureConstants.YuanTi_Abomination, [scimitar, longbow]);
         }
@@ -1028,7 +995,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         [Test]
         public void ZelekhutItems()
         {
-            var chain = FormatSetItem(WeaponConstants.SpikedChain, ItemTypeConstants.Weapon, 0, string.Empty, 0, false, TraitConstants.Sizes.Large);
+            var chain = FormatSetItem(WeaponConstants.SpikedChain, ItemTypeConstants.Weapon, 0, string.Empty, 0, TraitConstants.Sizes.Large);
 
             base.AssertCollection(EncounterCreatureConstants.Zelekhut, [chain, chain]);
         }
