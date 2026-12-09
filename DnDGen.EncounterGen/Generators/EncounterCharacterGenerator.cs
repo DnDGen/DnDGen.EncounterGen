@@ -61,7 +61,7 @@ namespace DnDGen.EncounterGen.Generators
         {
             var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, characterKey);
 
-            var setLevel = GetCharacterLevel(characterKey, characterData.Level);
+            var setLevel = dice.Roll(characterData.Level).AsSum();
             var setClassName = string.Empty;
 
             if (characterData.Classes.Any())
@@ -76,11 +76,7 @@ namespace DnDGen.EncounterGen.Generators
             var chosenBaseRaceRandomizer = justInTimeFactory.Build<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.Default);
             var chosenMetaraceRandomizer = justInTimeFactory.Build<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.Default);
 
-            if (setClass == ClassNameRandomizerTypeConstants.AnyNPC)
-            {
-                chosenClassNameRandomizer = justInTimeFactory.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyNPC);
-            }
-            else if (!string.IsNullOrEmpty(setClass))
+            if (!string.IsNullOrEmpty(setClass))
             {
                 var setClassNameRandomizer = justInTimeFactory.Build<ISetClassNameRandomizer>();
                 setClassNameRandomizer.SetClassName = setClass;
@@ -114,14 +110,6 @@ namespace DnDGen.EncounterGen.Generators
                 chosenBaseRaceRandomizer,
                 chosenMetaraceRandomizer,
                 abilitiesRandomizer);
-        }
-
-        private int GetCharacterLevel(string characterTemplate, string levelRoll)
-        {
-            if (string.IsNullOrEmpty(levelRoll))
-                throw new ArgumentException($"Character level was not provided for the character {characterTemplate}");
-
-            return dice.Roll(levelRoll).AsSum();
         }
     }
 }

@@ -1727,43 +1727,43 @@
   </collection>
   <collection>
     <name>Character Student Level 1</name>
-    <entry>@@Any NPC@1</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@1</entry>
   </collection>
   <collection>
     <name>Character Student Level 2</name>
-    <entry>@@Any NPC@2</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@2</entry>
   </collection>
   <collection>
     <name>Character Student Level 3</name>
-    <entry>@@Any NPC@3</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@3</entry>
   </collection>
   <collection>
     <name>Character Student Level 4</name>
-    <entry>@@Any NPC@4</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@4</entry>
   </collection>
   <collection>
     <name>Character Student Level 5</name>
-    <entry>@@Any NPC@5</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@5</entry>
   </collection>
   <collection>
     <name>Character Student Level 6</name>
-    <entry>@@Any NPC@6</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@6</entry>
   </collection>
   <collection>
     <name>Character Student Level 7</name>
-    <entry>@@Any NPC@7</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@7</entry>
   </collection>
   <collection>
     <name>Character Student Level 8</name>
-    <entry>@@Any NPC@8</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@8</entry>
   </collection>
   <collection>
     <name>Character Student Level 9</name>
-    <entry>@@Any NPC@9</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@9</entry>
   </collection>
   <collection>
     <name>Character Student Level 10</name>
-    <entry>@@Any NPC@10</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@10</entry>
   </collection>
   <collection>
     <name>Character Teacher Level 11</name>
@@ -3491,163 +3491,163 @@
   </collection>
   <collection>
     <name>NPC Traveler Level 1</name>
-    <entry>@@Any NPC@1</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@1</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 2</name>
-    <entry>@@Any NPC@2</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@2</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 3</name>
-    <entry>@@Any NPC@3</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@3</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 4</name>
-    <entry>@@Any NPC@4</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@4</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 5</name>
-    <entry>@@Any NPC@5</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@5</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 6</name>
-    <entry>@@Any NPC@6</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@6</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 7</name>
-    <entry>@@Any NPC@7</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@7</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 8</name>
-    <entry>@@Any NPC@8</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@8</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 9</name>
-    <entry>@@Any NPC@9</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@9</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 10</name>
-    <entry>@@Any NPC@10</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@10</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 11</name>
-    <entry>@@Any NPC@11</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@11</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 12</name>
-    <entry>@@Any NPC@12</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@12</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 13</name>
-    <entry>@@Any NPC@13</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@13</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 14</name>
-    <entry>@@Any NPC@14</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@14</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 15</name>
-    <entry>@@Any NPC@15</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@15</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 16</name>
-    <entry>@@Any NPC@16</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@16</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 17</name>
-    <entry>@@Any NPC@17</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@17</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 18</name>
-    <entry>@@Any NPC@18</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@18</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 19</name>
-    <entry>@@Any NPC@19</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@19</entry>
   </collection>
   <collection>
     <name>NPC Traveler Level 20</name>
-    <entry>@@Any NPC@20</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@20</entry>
   </collection>
   <collection>
     <name>NPC Level 1</name>
-    <entry>@@Any NPC@1</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@1</entry>
   </collection>
   <collection>
     <name>NPC Level 2</name>
-    <entry>@@Any NPC@2</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@2</entry>
   </collection>
   <collection>
     <name>NPC Level 3</name>
-    <entry>@@Any NPC@3</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@3</entry>
   </collection>
   <collection>
     <name>NPC Level 4</name>
-    <entry>@@Any NPC@4</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@4</entry>
   </collection>
   <collection>
     <name>NPC Level 5</name>
-    <entry>@@Any NPC@5</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@5</entry>
   </collection>
   <collection>
     <name>NPC Level 6</name>
-    <entry>@@Any NPC@6</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@6</entry>
   </collection>
   <collection>
     <name>NPC Level 7</name>
-    <entry>@@Any NPC@7</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@7</entry>
   </collection>
   <collection>
     <name>NPC Level 8</name>
-    <entry>@@Any NPC@8</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@8</entry>
   </collection>
   <collection>
     <name>NPC Level 9</name>
-    <entry>@@Any NPC@9</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@9</entry>
   </collection>
   <collection>
     <name>NPC Level 10</name>
-    <entry>@@Any NPC@10</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@10</entry>
   </collection>
   <collection>
     <name>NPC Level 11</name>
-    <entry>@@Any NPC@11</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@11</entry>
   </collection>
   <collection>
     <name>NPC Level 12</name>
-    <entry>@@Any NPC@12</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@12</entry>
   </collection>
   <collection>
     <name>NPC Level 13</name>
-    <entry>@@Any NPC@13</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@13</entry>
   </collection>
   <collection>
     <name>NPC Level 14</name>
-    <entry>@@Any NPC@14</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@14</entry>
   </collection>
   <collection>
     <name>NPC Level 15</name>
-    <entry>@@Any NPC@15</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@15</entry>
   </collection>
   <collection>
     <name>NPC Level 16</name>
-    <entry>@@Any NPC@16</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@16</entry>
   </collection>
   <collection>
     <name>NPC Level 17</name>
-    <entry>@@Any NPC@17</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@17</entry>
   </collection>
   <collection>
     <name>NPC Level 18</name>
-    <entry>@@Any NPC@18</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@18</entry>
   </collection>
   <collection>
     <name>NPC Level 19</name>
-    <entry>@@Any NPC@19</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@19</entry>
   </collection>
   <collection>
     <name>NPC Level 20</name>
-    <entry>@@Any NPC@20</entry>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@20</entry>
   </collection>
   <collection>
     <name>Ogre Barbarian</name>

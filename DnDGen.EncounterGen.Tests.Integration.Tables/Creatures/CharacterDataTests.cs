@@ -1,8 +1,12 @@
-﻿using DnDGen.EncounterGen.Models;
+﻿using DnDGen.CharacterGen.Alignments;
+using DnDGen.CharacterGen.CharacterClasses.Randomizers.ClassNames;
+using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Helpers;
 using DnDGen.Infrastructure.Selectors.Collections;
+using DnDGen.RollGen;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,11 +19,17 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         protected override string tableName => TableNameConstants.CharacterData;
 
         private ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
+        private ICollectionDataSelector<CharacterDataSelection> characterDataSelector;
+        private JustInTimeFactory justInTimeFactory;
+        private Dice dice;
 
         [SetUp]
         public void Setup()
         {
             creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
+            characterDataSelector = GetNewInstanceOf<ICollectionDataSelector<CharacterDataSelection>>();
+            justInTimeFactory = GetNewInstanceOf<JustInTimeFactory>();
+            dice = GetNewInstanceOf<Dice>();
         }
 
         [Test]
@@ -469,16 +479,16 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [TestCase(CreatureDataConstants.Character_StreetPerformer_Level18, "", "", "18", "Bard", "Rogue", "Sorcerer")]
         [TestCase(CreatureDataConstants.Character_StreetPerformer_Level19, "", "", "19", "Bard", "Rogue", "Sorcerer")]
         [TestCase(CreatureDataConstants.Character_StreetPerformer_Level20, "", "", "20", "Bard", "Rogue", "Sorcerer")]
-        [TestCase(CreatureDataConstants.Character_Student_Level1, "", "", "1", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level2, "", "", "2", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level3, "", "", "3", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level4, "", "", "4", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level5, "", "", "5", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level6, "", "", "6", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level7, "", "", "7", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level8, "", "", "8", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level9, "", "", "9", "Any NPC")]
-        [TestCase(CreatureDataConstants.Character_Student_Level10, "", "", "10", "Any NPC")]
+        [TestCase(CreatureDataConstants.Character_Student_Level1, "", "", "1", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level2, "", "", "2", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level3, "", "", "3", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level4, "", "", "4", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level5, "", "", "5", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level6, "", "", "6", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level7, "", "", "7", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level8, "", "", "8", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level9, "", "", "9", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.Character_Student_Level10, "", "", "10", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
         [TestCase(CreatureDataConstants.Character_Teacher_Level11, "", "", "11")]
         [TestCase(CreatureDataConstants.Character_Teacher_Level12, "", "", "12")]
         [TestCase(CreatureDataConstants.Character_Teacher_Level13, "", "", "13")]
@@ -910,46 +920,46 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         [TestCase(CreatureDataConstants.Merfolk_Warrior, "Merfolk", "", "1", "Warrior")]
         [TestCase(CreatureDataConstants.MindFlayer_Sorcerer, "Mind Flayer", "", "9", "Sorcerer")]
         [TestCase(CreatureDataConstants.MummyLord, "Mummy", "", "10", "Cleric")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level1, "", "", "1", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level2, "", "", "2", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level3, "", "", "3", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level4, "", "", "4", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level5, "", "", "5", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level6, "", "", "6", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level7, "", "", "7", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level8, "", "", "8", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level9, "", "", "9", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level10, "", "", "10", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level11, "", "", "11", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level12, "", "", "12", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level13, "", "", "13", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level14, "", "", "14", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level15, "", "", "15", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level16, "", "", "16", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level17, "", "", "17", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level18, "", "", "18", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level19, "", "", "19", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Traveler_Level20, "", "", "20", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level1, "", "", "1", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level2, "", "", "2", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level3, "", "", "3", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level4, "", "", "4", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level5, "", "", "5", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level6, "", "", "6", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level7, "", "", "7", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level8, "", "", "8", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level9, "", "", "9", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level10, "", "", "10", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level11, "", "", "11", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level12, "", "", "12", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level13, "", "", "13", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level14, "", "", "14", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level15, "", "", "15", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level16, "", "", "16", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level17, "", "", "17", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level18, "", "", "18", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level19, "", "", "19", "Any NPC")]
-        [TestCase(CreatureDataConstants.NPC_Level20, "", "", "20", "Any NPC")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level1, "", "", "1", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level2, "", "", "2", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level3, "", "", "3", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level4, "", "", "4", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level5, "", "", "5", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level6, "", "", "6", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level7, "", "", "7", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level8, "", "", "8", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level9, "", "", "9", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level10, "", "", "10", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level11, "", "", "11", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level12, "", "", "12", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level13, "", "", "13", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level14, "", "", "14", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level15, "", "", "15", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level16, "", "", "16", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level17, "", "", "17", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level18, "", "", "18", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level19, "", "", "19", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level20, "", "", "20", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level1, "", "", "1", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level2, "", "", "2", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level3, "", "", "3", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level4, "", "", "4", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level5, "", "", "5", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level6, "", "", "6", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level7, "", "", "7", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level8, "", "", "8", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level9, "", "", "9", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level10, "", "", "10", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level11, "", "", "11", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level12, "", "", "12", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level13, "", "", "13", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level14, "", "", "14", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level15, "", "", "15", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level16, "", "", "16", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level17, "", "", "17", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level18, "", "", "18", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level19, "", "", "19", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
+        [TestCase(CreatureDataConstants.NPC_Level20, "", "", "20", "Adept", "Aristocrat", "Commoner", "Expert", "Warrior")]
         [TestCase(CreatureDataConstants.Ogre_Barbarian, "Ogre", "", "4", "Barbarian")]
         [TestCase(CreatureDataConstants.Ogre_Merrow_Barbarian, "Merrow", "", "4", "Barbarian")]
         [TestCase(CreatureDataConstants.Orc_Warrior, "Orc", "", "1", "Warrior")]
@@ -1131,6 +1141,78 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             };
 
             AssertCollection(character, DataHelper.Parse(selection));
+        }
+
+        [Test]
+        public void LevelRollsAreValid()
+        {
+            var characterData = characterDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CharacterData);
+            Assert.That(characterData, Is.Not.Empty);
+
+            foreach (var kvp in characterData)
+            {
+                var level = kvp.Value.Single().Level;
+                Assert.That(dice.IsValid(level), Is.True, $"{kvp.Key}: '{level}'");
+            }
+        }
+
+        [TestCase(CreatureDataConstants.Character_Student_Level1)]
+        [TestCase(CreatureDataConstants.Character_Student_Level2)]
+        [TestCase(CreatureDataConstants.Character_Student_Level3)]
+        [TestCase(CreatureDataConstants.Character_Student_Level4)]
+        [TestCase(CreatureDataConstants.Character_Student_Level5)]
+        [TestCase(CreatureDataConstants.Character_Student_Level6)]
+        [TestCase(CreatureDataConstants.Character_Student_Level7)]
+        [TestCase(CreatureDataConstants.Character_Student_Level8)]
+        [TestCase(CreatureDataConstants.Character_Student_Level9)]
+        [TestCase(CreatureDataConstants.Character_Student_Level10)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level1)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level2)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level3)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level4)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level5)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level6)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level7)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level8)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level9)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level10)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level11)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level12)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level13)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level14)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level15)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level16)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level17)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level18)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level19)]
+        [TestCase(CreatureDataConstants.NPC_Traveler_Level20)]
+        [TestCase(CreatureDataConstants.NPC_Level1)]
+        [TestCase(CreatureDataConstants.NPC_Level2)]
+        [TestCase(CreatureDataConstants.NPC_Level3)]
+        [TestCase(CreatureDataConstants.NPC_Level4)]
+        [TestCase(CreatureDataConstants.NPC_Level5)]
+        [TestCase(CreatureDataConstants.NPC_Level6)]
+        [TestCase(CreatureDataConstants.NPC_Level7)]
+        [TestCase(CreatureDataConstants.NPC_Level8)]
+        [TestCase(CreatureDataConstants.NPC_Level9)]
+        [TestCase(CreatureDataConstants.NPC_Level10)]
+        [TestCase(CreatureDataConstants.NPC_Level11)]
+        [TestCase(CreatureDataConstants.NPC_Level12)]
+        [TestCase(CreatureDataConstants.NPC_Level13)]
+        [TestCase(CreatureDataConstants.NPC_Level14)]
+        [TestCase(CreatureDataConstants.NPC_Level15)]
+        [TestCase(CreatureDataConstants.NPC_Level16)]
+        [TestCase(CreatureDataConstants.NPC_Level17)]
+        [TestCase(CreatureDataConstants.NPC_Level18)]
+        [TestCase(CreatureDataConstants.NPC_Level19)]
+        [TestCase(CreatureDataConstants.NPC_Level20)]
+        public void CharacterData_ForAnyNPC_HasAllNPCClassNamesFromCharacterGen(string character)
+        {
+            var npcRandomizer = justInTimeFactory.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyNPC);
+            var npcClasses = npcRandomizer.GetAllPossibleResults(new Alignment());
+            var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, character);
+
+            Assert.That(characterData.Classes, Is.EquivalentTo(npcClasses));
         }
     }
 }
