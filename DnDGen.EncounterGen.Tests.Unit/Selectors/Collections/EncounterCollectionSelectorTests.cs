@@ -152,6 +152,47 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
                 Times.Once);
         }
 
+        [TestCase(EnvironmentConstants.Civilized, false, false)]
+        [TestCase(EnvironmentConstants.Aquatic, false, true)]
+        [TestCase(EnvironmentConstants.Underground, true, false)]
+        [TestCase(environment, true, true)]
+        public void SelectRandomEncounterFrom_ReadsEachGroupOnce(string environmentToTest, bool allowAquatic, bool allowUnderground)
+        {
+            specifications.Environment = environmentToTest;
+            specifications.AllowAquatic = allowAquatic;
+            specifications.AllowUnderground = allowUnderground;
+            specifications.CreatureTypeFilters = ["filter", "other filter"];
+
+            SetUpEncounterGroup(specifications.SpecificEnvironment, specificEnvironmentEncounters);
+            SetupEncounterFilter("filter", specificEnvironmentEncounters[0]);
+            SetupEncounterFilter("other filter", specificEnvironmentEncounters[0]);
+            SetUpEncounterGroup(EnvironmentConstants.TimesOfDay.Night, [specificEnvironmentEncounters[0]]);
+
+            encounterCollectionSelector.SelectRandomEncounterFrom(specifications);
+
+            var reads = mockCollectionSelector.Invocations
+                .Where(i => i.Method.Name == nameof(ICollectionSelector.SelectFrom))
+                .Select(i => $"{i.Arguments[1]}: {i.Arguments[2]}");
+            Assert.That(reads, Is.Unique);
+        }
+
+        [TestCase(EnvironmentConstants.Civilized, false, false)]
+        [TestCase(environment, true, true)]
+        public void SelectPossibleEncountersFrom_ReadsEachGroupOnce(string environmentToTest, bool allowAquatic, bool allowUnderground)
+        {
+            specifications.Environment = environmentToTest;
+            specifications.AllowAquatic = allowAquatic;
+            specifications.AllowUnderground = allowUnderground;
+            SetUpEncounterGroup(specifications.SpecificEnvironment, specificEnvironmentEncounters);
+
+            encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+
+            var reads = mockCollectionSelector.Invocations
+                .Where(i => i.Method.Name == nameof(ICollectionSelector.SelectFrom))
+                .Select(i => $"{i.Arguments[1]}: {i.Arguments[2]}");
+            Assert.That(reads, Is.Unique);
+        }
+
         [Test]
         public void SelectRandomEncounterFrom_SelectingRandomGetsEncounterFromSelector()
         {
