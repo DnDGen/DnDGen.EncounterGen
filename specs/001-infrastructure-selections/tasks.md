@@ -410,6 +410,10 @@ expansion; integration tests see members with the group in their description.
     and `DominatedCreatureGroup`) and anything left of the sub-creature code
   - tables, table names, collections, and `GroupConstants` nothing reads any more
   - `INFO` comments and tests that describe code that is gone
+  - Explore: search the code, tests, and tables for other cleanup, consolidation, or
+    simplification (duplicated helpers, dead branches, tests that overlap, needless indirection).
+    Report each finding with where it is and what the change would be, and do none of them until
+    the maintainer picks which to do
 - [ ] T056 [US2] Confirm SC-001: a search of `DnDGen.EncounterGen` for `EncounterFormatter`,
   `TreasureRatesSelector`, `AverageChallengeRatings`, `SubCreature`, `RequiresSubcreature`, and
   `/`-splitting finds nothing; record the result here
