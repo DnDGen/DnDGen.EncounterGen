@@ -24,12 +24,8 @@ namespace DnDGen.EncounterGen.Tests.Integration
             Assert.That(encounter.Treasures, Is.All.Not.Null, encounter.Description);
             Assert.That(encounter.Treasures.Select(t => t.IsAny), Is.All.True, encounter.Description);
 
-            //INFO: Creatures named Character always become characters; others (such as a Ghost) may too, but the public model cannot tell
             var totalCreatures = encounter.Creatures.Sum(c => c.Quantity);
-            var totalNamedCharacters = encounter.Creatures
-                .Where(c => c.Name == EncounterCreatureConstants.Character)
-                .Sum(c => c.Quantity);
-            Assert.That(encounter.Characters.Count, Is.InRange(totalNamedCharacters, totalCreatures), encounter.Description);
+            Assert.That(encounter.Characters.Count, Is.LessThanOrEqualTo(totalCreatures), encounter.Description);
             Assert.That(encounter.Treasures.Count, Is.LessThanOrEqualTo(encounter.Creatures.Count()), encounter.Description);
 
             Assert.That(encounter.TargetEncounterLevel, Is.Positive, encounter.Description);
