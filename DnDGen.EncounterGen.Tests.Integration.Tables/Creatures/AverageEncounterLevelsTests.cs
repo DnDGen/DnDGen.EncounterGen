@@ -1,5 +1,4 @@
 ﻿using DnDGen.EncounterGen.Generators;
-using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
@@ -46,18 +45,19 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
             {
                 var rawCreaturesAndAmounts = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
                 var creaturesAndAmounts = encounterFormatter.SelectCreaturesAndAmountsFrom(rawCreaturesAndAmounts);
-                var creatures = new List<EncounterCreature>();
+                var creatures = new List<RolledCreature>();
 
                 foreach (var kvp in creaturesAndAmounts)
                 {
                     var creatureName = kvp.Key;
                     var amount = kvp.Value;
-                    var creature = new EncounterCreature();
                     var averageQuantity = dice.Roll(amount).AsPotentialAverage();
+                    var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName);
 
-                    //INFO: Using a non-character creature and not the actual creature name so that characters are computed like other creatures
-                    creature.Creature.Key = CreatureDataConstants.Aboleth;
-                    creature.ChallengeRating = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName).ChallengeRating;
+                    //INFO: Not marking characters, so that characters are computed like other creatures
+                    var creature = new RolledCreature();
+                    creature.Creature.Key = creatureName;
+                    creature.Creature.ChallengeRating = creatureData.ChallengeRating;
 
                     //INFO: Rounding away from zero, so that we over-estimate the CR of encounters
                     //Otherwise, you have Adult White Dragon (Solitary) [1] and Adult White Dragons (Family) [1d2 + kids] have the same average CR,
@@ -67,10 +67,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
                     creatures.Add(creature);
                 }
 
-                var averageEncounterLevel = encounterLevelSelector.Select(new Encounter
-                {
-                    Creatures = creatures
-                });
+                var averageEncounterLevel = encounterLevelSelector.Select(creatures, []);
 
                 encounterLevels[averageEncounterLevel].Add(encounter);
             }

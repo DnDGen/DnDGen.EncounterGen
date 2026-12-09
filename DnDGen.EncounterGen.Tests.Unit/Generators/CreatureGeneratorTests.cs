@@ -72,7 +72,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             challengeRatings[cr].Add(creature);
 
             if (!creatureData.ContainsKey(creature))
-                creatureData[creature] = new CreatureDataSelection { Name = $"{creature} name", Description = $"{creature} description" };
+                creatureData[creature] = new CreatureDataSelection { Key = creature, Name = $"{creature} name", Description = $"{creature} description" };
 
             creatureData[creature].ChallengeRating = cr;
         }
@@ -116,9 +116,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
             Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
             Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
+            Assert.That(creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            Assert.That(creature.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]
@@ -149,9 +149,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.Creature.Key, Is.EqualTo("other creature"));
             Assert.That(creature.Creature.Name, Is.EqualTo("other creature name"));
             Assert.That(creature.Creature.Description, Is.EqualTo("other creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
+            Assert.That(creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(69));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("other challenge rating"));
+            Assert.That(creature.Creature.ChallengeRating, Is.EqualTo("other challenge rating"));
         }
 
         [Test]
@@ -173,9 +173,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
             Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
             Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
+            Assert.That(creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            Assert.That(creature.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]
@@ -208,11 +208,11 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             var creature = creatures.Single();
             Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
             Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.SubCreature.Key, Is.EqualTo("other creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("other creature description"));
+            Assert.That(creature.SubCreature.Key, Is.EqualTo("other creature"));
+            Assert.That(creature.SubCreature.Name, Is.EqualTo("other creature name"));
+            Assert.That(creature.SubCreature.Description, Is.EqualTo("other creature description"));
             Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            Assert.That(creature.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]
@@ -248,55 +248,18 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             var first = creatures.First();
             Assert.That(first.Creature.Key, Is.EqualTo("creature"));
             Assert.That(first.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(first.Creature.SubCreature.Key, Is.EqualTo("other creature"));
-            Assert.That(first.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
+            Assert.That(first.SubCreature.Key, Is.EqualTo("other creature"));
+            Assert.That(first.SubCreature.Name, Is.EqualTo("other creature name"));
             Assert.That(first.Quantity, Is.EqualTo(21));
-            Assert.That(first.ChallengeRating, Is.EqualTo("challenge rating"));
+            Assert.That(first.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
 
             var last = creatures.Last();
             Assert.That(last.Creature.Key, Is.EqualTo("creature"));
             Assert.That(last.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(last.Creature.SubCreature.Key, Is.EqualTo("random creature"));
-            Assert.That(last.Creature.SubCreature.Name, Is.EqualTo("random creature name"));
+            Assert.That(last.SubCreature.Key, Is.EqualTo("random creature"));
+            Assert.That(last.SubCreature.Name, Is.EqualTo("random creature name"));
             Assert.That(last.Quantity, Is.EqualTo(21));
-            Assert.That(last.ChallengeRating, Is.EqualTo("challenge rating"));
-        }
-
-        [Test]
-        public void GenerateForEncounter_RandomSubcreatureWithSetSubcreatureHasNoFurtherSubcreature()
-        {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-
-            requiresSubcreature.Add("creature");
-
-            var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature name")).Returns(subcreatures);
-
-            mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
-            var creature = creatures.Single();
-            Assert.That(creature.Creature.Key, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.SubCreature.Key, Is.EqualTo("other creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature name"));
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            Assert.That(last.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         [Test]
@@ -322,9 +285,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             var creature = creatures.Single(c => c.Creature.Key == "creature");
             var otherCreature = creatures.Single(c => c.Creature.Key == "other creature");
             Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            Assert.That(creature.Creature.ChallengeRating, Is.EqualTo("challenge rating"));
             Assert.That(otherCreature.Quantity, Is.EqualTo(600));
-            Assert.That(otherCreature.ChallengeRating, Is.EqualTo("other challenge rating"));
+            Assert.That(otherCreature.Creature.ChallengeRating, Is.EqualTo("other challenge rating"));
         }
 
     }

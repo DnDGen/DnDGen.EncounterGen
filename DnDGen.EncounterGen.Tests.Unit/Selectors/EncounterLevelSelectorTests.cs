@@ -1,12 +1,12 @@
 ﻿using DnDGen.CharacterGen.Characters;
+using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
-using DnDGen.EncounterGen.Tables;
-using DnDGen.Infrastructure.Selectors.Collections;
 using Moq;
 using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Unit.Selectors
@@ -16,21 +16,18 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
     {
         private IEncounterLevelSelector encounterLevelSelector;
         private Mock<IChallengeRatingSelector> mockChallengeRatingSelector;
-        private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
-        private Encounter encounter;
+        private IEnumerable<RolledCreature> creatures;
+        private IEnumerable<Character> characters;
 
         [SetUp]
         public void Setup()
         {
             mockChallengeRatingSelector = new Mock<IChallengeRatingSelector>();
-            mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>();
-            encounterLevelSelector = new EncounterLevelSelector(mockCreatureDataSelector.Object, mockChallengeRatingSelector.Object);
+            encounterLevelSelector = new EncounterLevelSelector(mockChallengeRatingSelector.Object);
 
-            encounter = new Encounter();
+            creatures = [];
+            characters = [];
 
-            mockCreatureDataSelector
-                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, It.IsAny<string>()))
-                .Returns((string a, string t, string c) => new CreatureDataSelection { IsCharacter = c == CreatureDataConstants.Character });
             mockChallengeRatingSelector.Setup(s => s.Select(It.IsAny<string>())).Returns((string s) => Parse(s));
             mockChallengeRatingSelector.Setup(s => s.Select(It.IsAny<double>())).Returns((double d) => Parse(d));
         }
@@ -60,12 +57,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         [Test]
         public void SelectEncounterLevelForCreatures()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" }
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 }
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(75));
         }
 
@@ -1031,12 +1028,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         [TestCase(ChallengeRatingConstants.Two, 120, 16)]
         public void ComputeEncounterLevelForCreatures(string challengeRating, int quantity, int encounterLevel)
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = quantity, ChallengeRating = challengeRating }
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = challengeRating }, Quantity = quantity }
             };
 
-            var computedEncounterLevel = encounterLevelSelector.Select(encounter);
+            var computedEncounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(computedEncounterLevel, Is.EqualTo(encounterLevel));
         }
 
@@ -1073,20 +1070,19 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
             var numericChallengeRating = Convert.ToInt32(challengeRating);
             var difference = numericChallengeRating - 2;
 
-            var creature = new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 0, ChallengeRating = challengeRating };
-            var cr2Creature = new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 0, ChallengeRating = ChallengeRatingConstants.Two };
-            encounter.Creatures = new[] { creature };
+            var creature = new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = challengeRating }, Quantity = 0 };
+            var cr2Creature = new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.Two }, Quantity = 0 };
+            creatures = new[] { creature };
 
-            var cr2Encounter = new Encounter();
-            cr2Encounter.Creatures = new[] { cr2Creature };
+            var cr2Creatures = new[] { cr2Creature };
 
             for (var quantity = 1; quantity <= 120; quantity++)
             {
                 creature.Quantity = quantity;
                 cr2Creature.Quantity = quantity;
 
-                var crTwoEncounterLevel = encounterLevelSelector.Select(cr2Encounter);
-                var encounterLevel = encounterLevelSelector.Select(encounter);
+                var crTwoEncounterLevel = encounterLevelSelector.Select(cr2Creatures, []);
+                var encounterLevel = encounterLevelSelector.Select(creatures, characters);
 
                 Assert.That(encounterLevel, Is.EqualTo(crTwoEncounterLevel + difference), $"Quantity {quantity} failed for challenge rating {challengeRating}");
             }
@@ -1095,33 +1091,33 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         [Test]
         public void SelectEncounterLevelFromMultipleCreatueres()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 1337, ChallengeRating = "600" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "600" }, Quantity = 1337 },
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(621));
         }
 
         [Test]
         public void SelectEncounterLevelFromMultipleCreatueresOfSameChallengeRating()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 1337, ChallengeRating = "42" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "42" }, Quantity = 1337 },
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
 
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210 + 1337, ChallengeRating = "42" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" }, Quantity = 90210 + 1337 },
             };
 
-            var doubledEncounterLevel = encounterLevelSelector.Select(encounter);
+            var doubledEncounterLevel = encounterLevelSelector.Select(creatures, characters);
 
             Assert.That(encounterLevel, Is.EqualTo(doubledEncounterLevel));
             Assert.That(encounterLevel, Is.EqualTo(75));
@@ -1130,169 +1126,160 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors
         [Test]
         public void ChallengeRatingOfZeroFromCreatureDoesNotAffectEncounterLevel()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 100, ChallengeRating = ChallengeRatingConstants.Zero },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 1 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = ChallengeRatingConstants.Zero }, Quantity = 100 },
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(1));
         }
 
         [Test]
         public void AmountOfZeroFromCreatureDoesNotAffectEncounterLevel()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 0, ChallengeRating = "42" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 1 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "42" }, Quantity = 0 },
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(1));
         }
 
         [Test]
         public void NegativeAmountFromCreatureDoesNotAffectEncounterLevel()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 1, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = -1, ChallengeRating = "42" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 1 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "42" }, Quantity = -1 },
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(1));
         }
 
         [Test]
         public void NegativeAmountFromCreatureOfSameChallengeRatingDoesNotAffectEncounterLevel()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 2, ChallengeRating = ChallengeRatingConstants.One },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = -1, ChallengeRating = ChallengeRatingConstants.One },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = 2 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = ChallengeRatingConstants.One }, Quantity = -1 },
             };
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(2));
         }
 
         [Test]
         public void GetEncounterLevelFromCharacters()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 1337, ChallengeRating = "600" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "42", IsCharacter = true }, Quantity = 90210 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "600", IsCharacter = true }, Quantity = 1337 },
             };
 
-            encounter.Characters = new[]
+            characters = new[]
             {
                 new Character(),
                 new Character(),
             };
 
-            encounter.Characters.First().Class.Level = 92;
-            encounter.Characters.First().Class.IsNPC = true;
-            encounter.Characters.Last().Class.Level = 66;
-            encounter.Characters.Last().Race.ChallengeRating = 123;
+            characters.First().Class.Level = 92;
+            characters.First().Class.IsNPC = true;
+            characters.Last().Class.Level = 66;
+            characters.Last().Race.ChallengeRating = 123;
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(189));
         }
 
         [Test]
         public void GetEncounterLevelFromDirtyCharacters()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90210, ChallengeRating = "42" },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 1337, ChallengeRating = "600" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42", IsCharacter = true }, Quantity = 90210 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "600", IsCharacter = true }, Quantity = 1337 },
             };
 
-            encounter.Characters = new[]
+            characters = new[]
             {
                 new Character(),
                 new Character(),
             };
 
-            encounter.Characters.First().Class.Level = 92;
-            encounter.Characters.First().Class.IsNPC = true;
-            encounter.Characters.Last().Class.Level = 66;
-            encounter.Characters.Last().Race.ChallengeRating = 123;
+            characters.First().Class.Level = 92;
+            characters.First().Class.IsNPC = true;
+            characters.Last().Class.Level = 66;
+            characters.Last().Race.ChallengeRating = 123;
 
-            mockCreatureDataSelector
-                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, "creature"))
-                .Returns(new CreatureDataSelection { IsCharacter = true });
-            mockCreatureDataSelector
-                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, "other creature"))
-                .Returns(new CreatureDataSelection { IsCharacter = true });
-
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(189));
         }
 
         [Test]
         public void GetEncounterLevelFromCharactersAndCreatures()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature { Key = "creature" }, Quantity = 90, ChallengeRating = "21" },
-                new EncounterCreature { Creature = new Creature { Key = "other creature" }, Quantity = 13, ChallengeRating = "37" },
-                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 12, ChallengeRating = "34" },
-                new EncounterCreature { Creature = new Creature { Key = CreatureDataConstants.Character }, Quantity = 23, ChallengeRating = "45" },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "21" }, Quantity = 90 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "other creature", ChallengeRating = "37" }, Quantity = 13 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "34", IsCharacter = true }, Quantity = 12 },
+                new RolledCreature { Creature = new CreatureDataSelection { Key = "character", ChallengeRating = "45", IsCharacter = true }, Quantity = 23 },
             };
 
-            encounter.Characters = new[]
+            characters = new[]
             {
                 new Character(),
                 new Character(),
             };
 
-            encounter.Characters.First().Class.Level = 42;
-            encounter.Characters.First().Class.IsNPC = true;
-            encounter.Characters.Last().Class.Level = 60;
-            encounter.Characters.Last().Race.ChallengeRating = 56;
+            characters.First().Class.Level = 42;
+            characters.First().Class.IsNPC = true;
+            characters.Last().Class.Level = 60;
+            characters.Last().Race.ChallengeRating = 56;
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(116));
         }
 
         [Test]
         public void GetEncounterLevelForCharacterSubtypes()
         {
-            encounter.Creatures = new[]
+            creatures = new[]
             {
-                new EncounterCreature { Creature = new Creature 
-                { 
-                    Key = "creature", 
-                    SubCreature = new Creature { Key = CreatureDataConstants.Character } },
-                    Quantity = 90210, 
-                    ChallengeRating = "42"
+                new RolledCreature
+                {
+                    Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "42" },
+                    SubCreature = new CreatureDataSelection { Key = "character", IsCharacter = true },
+                    Quantity = 90210,
                 },
-                new EncounterCreature { Creature = new Creature 
-                { 
-                    Key = "creature",
-                    SubCreature = new Creature { Key = CreatureDataConstants.Character } },
-                    Quantity = 1337, 
-                    ChallengeRating = "600"
+                new RolledCreature
+                {
+                    Creature = new CreatureDataSelection { Key = "creature", ChallengeRating = "600" },
+                    SubCreature = new CreatureDataSelection { Key = "character", IsCharacter = true },
+                    Quantity = 1337,
                 },
             };
 
-            encounter.Characters = new[]
+            characters = new[]
             {
                 new Character(),
                 new Character(),
             };
 
-            encounter.Characters.First().Class.Level = 92;
-            encounter.Characters.First().Class.IsNPC = true;
-            encounter.Characters.Last().Class.Level = 66;
-            encounter.Characters.Last().Race.ChallengeRating = 123;
+            characters.First().Class.Level = 92;
+            characters.First().Class.IsNPC = true;
+            characters.Last().Class.Level = 66;
+            characters.Last().Race.ChallengeRating = 123;
 
-            var encounterLevel = encounterLevelSelector.Select(encounter);
+            var encounterLevel = encounterLevelSelector.Select(creatures, characters);
             Assert.That(encounterLevel, Is.EqualTo(189));
         }
     }

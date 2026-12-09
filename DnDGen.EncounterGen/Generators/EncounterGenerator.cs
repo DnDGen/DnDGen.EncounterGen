@@ -2,6 +2,7 @@
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using System;
@@ -50,43 +51,85 @@ namespace DnDGen.EncounterGen.Generators
             if (!validEncounterExists)
                 throw new ImpossibleEncounterException();
 
-            var encounter = GenerateEncounter(encounterSpecifications);
-            while (!MeetsSpecifications(encounter, encounterSpecifications.CreatureTypeFilters))
-                encounter = GenerateEncounter(encounterSpecifications);
+            var (description, creatures, averageLevel) = GenerateEncounter(encounterSpecifications);
+            while (!MeetsSpecifications(creatures, encounterSpecifications.CreatureTypeFilters))
+                (description, creatures, averageLevel) = GenerateEncounter(encounterSpecifications);
 
-            encounter.Characters = encounterCharacterGenerator.GenerateFrom(encounter.Creatures);
-            encounter.ActualEncounterLevel = amountSelector.Select(encounter);
-            encounter.Treasures = encounterTreasureGenerator.GenerateFor(encounter.Creatures, encounter.ActualEncounterLevel);
+            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
+            var actualLevel = amountSelector.Select(creatures, characters);
+            var treasures = encounterTreasureGenerator.GenerateFor(creatures, actualLevel);
+            var encounterCreatures = MapToEncounterCreatures(creatures);
 
-            return encounter;
+            return new Encounter
+            {
+                Description = description,
+                Creatures = encounterCreatures,
+                Characters = characters,
+                Treasures = treasures,
+                TargetEncounterLevel = encounterSpecifications.Level,
+                AverageEncounterLevel = averageLevel,
+                ActualEncounterLevel = actualLevel,
+            };
         }
 
         //INFO: An encounter may have a chance of a creature that matches a filter (such as a % chance of a dragon),
         //and its rolled amounts may put it out of the valid levels, so the generated encounter is checked too
-        private bool MeetsSpecifications(Encounter encounter, IEnumerable<string> creatureTypes)
+        private bool MeetsSpecifications(IEnumerable<RolledCreature> creatures, IEnumerable<string> creatureTypes)
         {
-            var level = amountSelector.Select(encounter);
+            var level = amountSelector.Select(creatures, []);
             if (!EncounterSpecifications.LevelIsValid(level))
                 return false;
 
-            var creatures = encounter.Creatures.Select(c => c.Creature.Key);
-            var matchingCreatures = creatureTypeFilter.Filter(creatures, creatureTypes);
+            var creatureKeys = creatures.Select(c => c.Creature.Key);
+            var matchingCreatures = creatureTypeFilter.Filter(creatureKeys, creatureTypes);
 
             return matchingCreatures.Any();
         }
 
-        private Encounter GenerateEncounter(EncounterSpecifications encounterSpecifications)
+        private (string Description, IEnumerable<RolledCreature> Creatures, int AverageLevel) GenerateEncounter(EncounterSpecifications encounterSpecifications)
         {
             var modifiedSpecifications = ModifySpecificationsWithEncounterLevel(encounterSpecifications);
-            var encounter = new Encounter();
+            var description = encounterCollectionSelector.SelectRandomEncounterFrom(modifiedSpecifications);
+            var creatures = creatureGenerator.GenerateFor(description);
 
-            encounter.Description = encounterCollectionSelector.SelectRandomEncounterFrom(modifiedSpecifications);
-            encounter.Creatures = creatureGenerator.GenerateFor(encounter.Description);
+            return (description, creatures, modifiedSpecifications.Level);
+        }
 
-            encounter.TargetEncounterLevel = encounterSpecifications.Level;
-            encounter.AverageEncounterLevel = modifiedSpecifications.Level;
+        private static IEnumerable<EncounterCreature> MapToEncounterCreatures(IEnumerable<RolledCreature> creatures)
+        {
+            var encounterCreatures = new List<EncounterCreature>();
 
-            return encounter;
+            foreach (var creature in creatures)
+            {
+                var encounterCreature = MapToEncounterCreature(creature);
+                encounterCreatures.Add(encounterCreature);
+            }
+
+            return encounterCreatures;
+        }
+
+        private static EncounterCreature MapToEncounterCreature(RolledCreature rolledCreature)
+        {
+            var creature = MapToCreature(rolledCreature.Creature);
+
+            if (rolledCreature.SubCreature != null)
+                creature.SubCreature = MapToCreature(rolledCreature.SubCreature);
+
+            return new EncounterCreature
+            {
+                Creature = creature,
+                Quantity = rolledCreature.Quantity,
+                ChallengeRating = rolledCreature.Creature.ChallengeRating,
+            };
+        }
+
+        private static Creature MapToCreature(CreatureDataSelection creatureData)
+        {
+            return new Creature
+            {
+                Name = creatureData.Name,
+                Description = creatureData.Description,
+            };
         }
 
         private EncounterSpecifications ModifySpecificationsWithEncounterLevel(EncounterSpecifications source)

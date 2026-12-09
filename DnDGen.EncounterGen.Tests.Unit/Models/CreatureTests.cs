@@ -22,7 +22,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Models
             Assert.That(creature.Name, Is.Empty);
             Assert.That(creature.Description, Is.Empty);
             Assert.That(creature.SubCreature, Is.Null);
-            Assert.That(creature.Key, Is.Empty);
         }
 
         [Test]
@@ -55,38 +54,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Models
             var source = new Creature();
             var areEqual = Creature.AreEqual(source, null);
             Assert.That(areEqual, Is.False);
-        }
-
-        [Test]
-        public void AreNotEqualIfKeysDiffer()
-        {
-            var source = new Creature();
-            var target = new Creature();
-
-            source.Key = "key";
-            source.Name = "name";
-            source.Description = "description";
-            target.Key = "other key";
-            target.Name = "name";
-            target.Description = "description";
-
-            var areEqual = Creature.AreEqual(source, target);
-            Assert.That(areEqual, Is.False);
-        }
-
-        [Test]
-        public void AreEqualIfKeysAreTheSame()
-        {
-            var source = new Creature();
-            var target = new Creature();
-
-            source.Key = "key";
-            source.Name = "name";
-            target.Key = "key";
-            target.Name = "name";
-
-            var areEqual = Creature.AreEqual(source, target);
-            Assert.That(areEqual, Is.True);
         }
 
         [Test]

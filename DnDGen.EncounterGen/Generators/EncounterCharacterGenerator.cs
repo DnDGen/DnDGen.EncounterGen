@@ -6,7 +6,6 @@ using DnDGen.CharacterGen.Characters;
 using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
-using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
@@ -23,21 +22,23 @@ namespace DnDGen.EncounterGen.Generators
         Dice dice,
         ICollectionDataSelector<CharacterDataSelection> characterDataSelector,
         JustInTimeFactory justInTimeFactory,
-        ICharacterGenerator characterGenerator,
-        ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : IEncounterCharacterGenerator
+        ICharacterGenerator characterGenerator) : IEncounterCharacterGenerator
     {
-        public IEnumerable<Character> GenerateFrom(IEnumerable<EncounterCreature> creatures)
+        public IEnumerable<Character> GenerateFrom(IEnumerable<RolledCreature> creatures)
         {
             var characters = new List<Character>();
-            var characterCreatures = creatures.Where(c => IsCharacter(c.Creature));
 
-            foreach (var characterCreature in characterCreatures)
+            foreach (var creature in creatures)
             {
-                var characterQuantity = characterCreature.Quantity;
+                var characterKey = GetCharacterKey(creature);
+                if (string.IsNullOrEmpty(characterKey))
+                    continue;
+
+                var characterQuantity = creature.Quantity;
 
                 while (characterQuantity-- > 0)
                 {
-                    var character = GenerateCharacter(characterCreature);
+                    var character = GenerateCharacter(characterKey);
                     characters.Add(character);
                 }
             }
@@ -45,29 +46,22 @@ namespace DnDGen.EncounterGen.Generators
             return characters;
         }
 
-        private bool IsCharacter(Creature creature)
+        private static string GetCharacterKey(RolledCreature creature)
         {
-            if (IsCharacter(creature.Key))
-                return true;
+            if (creature.Creature.IsCharacter)
+                return creature.Creature.Key;
 
-            if (creature.SubCreature != null)
-                return IsCharacter(creature.SubCreature);
+            if (creature.SubCreature?.IsCharacter == true)
+                return creature.SubCreature.Key;
 
-            return false;
+            return string.Empty;
         }
 
-        private bool IsCharacter(string creature)
+        private Character GenerateCharacter(string characterKey)
         {
-            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature);
-            return creatureData.IsCharacter;
-        }
+            var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, characterKey);
 
-        private Character GenerateCharacter(EncounterCreature creature)
-        {
-            var characterTemplate = GetCharacterTemplate(creature.Creature);
-            var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, characterTemplate);
-
-            var setLevel = GetCharacterLevel(characterTemplate, characterData.Level);
+            var setLevel = GetCharacterLevel(characterKey, characterData.Level);
             var setClassName = string.Empty;
 
             if (characterData.Classes.Any())
@@ -120,17 +114,6 @@ namespace DnDGen.EncounterGen.Generators
                 chosenBaseRaceRandomizer,
                 chosenMetaraceRandomizer,
                 abilitiesRandomizer);
-        }
-
-        private string GetCharacterTemplate(Creature creature)
-        {
-            if (IsCharacter(creature.Key))
-                return creature.Key;
-
-            if (creature.SubCreature != null)
-                return GetCharacterTemplate(creature.SubCreature);
-
-            return string.Empty;
         }
 
         private int GetCharacterLevel(string characterTemplate, string levelRoll)

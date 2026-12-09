@@ -40,8 +40,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<Dice> mockDice;
         private Mock<ICollectionDataSelector<CharacterDataSelection>> mockCharacterDataSelector;
         private Dictionary<string, CharacterDataSelection> characterData;
-        private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
-        private List<EncounterCreature> creatures;
+        private List<RolledCreature> creatures;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
 
         [SetUp]
@@ -61,7 +60,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockDice = new Mock<Dice>();
             mockCharacterDataSelector = new Mock<ICollectionDataSelector<CharacterDataSelection>>(MockBehavior.Strict);
             characterData = [];
-            mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>(MockBehavior.Strict);
             mockSetBaseRaceRandomizer = new Mock<ISetBaseRaceRandomizer>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
 
@@ -70,10 +68,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 mockDice.Object,
                 mockCharacterDataSelector.Object,
                 mockJustInTimeFactory.Object,
-                mockCharacterGenerator.Object,
-                mockCreatureDataSelector.Object);
+                mockCharacterGenerator.Object);
 
-            creatures = [new EncounterCreature()];
+            creatures = [new RolledCreature()];
             creatures[0].Quantity = 10;
             creatures[0].Creature.Key = "creature";
             creatures[0].Creature.Description = "description";
@@ -87,7 +84,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.Last());
 
-            SetUpCreatureData(creatures[0].Creature.Key, true);
+            SetUpCreatureData(creatures[0], true);
 
             mockJustInTimeFactory.Setup(f => f.Build<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Default)).Returns(mockAnyAlignmentRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.Default)).Returns(mockAnyPlayerClassNameRandomizer.Object);
@@ -101,19 +98,18 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockJustInTimeFactory.Setup(f => f.Build<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default)).Returns(mockRawAbilitiesRandomizer.Object);
         }
 
-        private void SetUpCreatureData(string creature, bool isCharacter)
+        private void SetUpCreatureData(RolledCreature creature, bool isCharacter)
         {
-            mockCreatureDataSelector
-                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature))
-                .Returns(new CreatureDataSelection { Name = creature, IsCharacter = isCharacter });
+            creature.Creature.IsCharacter = isCharacter;
 
             if (!isCharacter)
                 return;
 
-            characterData[creature] = new CharacterDataSelection { Level = "1337" };
+            var key = creature.Creature.Key;
+            characterData[key] = new CharacterDataSelection { Level = "1337" };
             mockCharacterDataSelector
-                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, creature))
-                .Returns(characterData[creature]);
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, key))
+                .Returns(characterData[key]);
         }
 
         private static PartialRoll ParseRoll(string roll)
@@ -168,7 +164,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void DoNotGenerateNonCharacters()
         {
-            SetUpCreatureData(creatures[0].Creature.Key, false);
+            SetUpCreatureData(creatures[0], false);
             var characters = encounterCharacterGenerator.GenerateFrom(creatures);
             Assert.That(characters, Is.Empty);
         }
@@ -564,13 +560,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateCharactersFromSubtype()
         {
-            creatures[0].Creature.Key = "other creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Key = "creature"
-            };
-
-            SetUpCreatureData("other creature", false);
+            var subcreature = creatures[0].Creature;
+            creatures[0].Creature = new CreatureDataSelection { Key = "other creature" };
+            creatures[0].SubCreature = subcreature;
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -590,15 +582,25 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [Test]
+        public void DoNotGenerateCharactersFromNonCharacterSubtype()
+        {
+            creatures[0].Creature = new CreatureDataSelection { Key = "other creature" };
+            creatures[0].SubCreature = new CreatureDataSelection { Key = "subtype" };
+
+            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
+            Assert.That(characters, Is.Empty);
+        }
+
+        [Test]
         public void GenerateMultipleTypesOfCharacters()
         {
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
+            creatures.Add(new RolledCreature());
+            creatures.Add(new RolledCreature());
+            creatures.Add(new RolledCreature());
+            creatures.Add(new RolledCreature());
+            creatures.Add(new RolledCreature());
+            creatures.Add(new RolledCreature());
+            creatures.Add(new RolledCreature());
 
             creatures[1].Creature.Key = "any npc creature";
             creatures[1].Quantity = 12;
@@ -615,30 +617,30 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             creatures[7].Creature.Key = "not a character";
             creatures[7].Quantity = 13;
 
-            SetUpCreatureData(creatures[1].Creature.Key, true);
+            SetUpCreatureData(creatures[1], true);
             characterData[creatures[1].Creature.Key].Level = "1337";
             characterData[creatures[1].Creature.Key].Classes = [ClassNameRandomizerTypeConstants.AnyNPC];
 
-            SetUpCreatureData(creatures[2].Creature.Key, true);
+            SetUpCreatureData(creatures[2], true);
             characterData[creatures[2].Creature.Key].Level = "1337";
             characterData[creatures[2].Creature.Key].Classes = ["class name"];
 
-            SetUpCreatureData(creatures[3].Creature.Key, true);
+            SetUpCreatureData(creatures[3], true);
             characterData[creatures[3].Creature.Key].Level = "1337";
             characterData[creatures[3].Creature.Key].BaseRace = "base race";
 
-            SetUpCreatureData(creatures[4].Creature.Key, true);
+            SetUpCreatureData(creatures[4], true);
             characterData[creatures[4].Creature.Key].Level = "1337";
             characterData[creatures[4].Creature.Key].Metarace = "metarace";
 
-            SetUpCreatureData(creatures[5].Creature.Key, true);
+            SetUpCreatureData(creatures[5], true);
             characterData[creatures[5].Creature.Key].Level = "1337";
             characterData[creatures[5].Creature.Key].Classes = ["class name", "other class name"];
 
-            SetUpCreatureData(creatures[6].Creature.Key, true);
+            SetUpCreatureData(creatures[6], true);
             characterData[creatures[6].Creature.Key].Level = "13d37";
 
-            SetUpCreatureData(creatures[7].Creature.Key, false);
+            SetUpCreatureData(creatures[7], false);
 
             var roll = 0;
             mockDice.Setup(d => d.Roll("13d37")).Returns(() => ParseRoll($"{roll++ % 2 + 1}"));

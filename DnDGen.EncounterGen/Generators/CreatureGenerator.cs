@@ -1,5 +1,4 @@
-﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
+﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
@@ -15,61 +14,58 @@ namespace DnDGen.EncounterGen.Generators
         IEncounterFormatter encounterFormatter,
         ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : ICreatureGenerator
     {
-        private Creature GetCreature(string key, CreatureDataSelection creatureData)
+        public IEnumerable<RolledCreature> GenerateFor(string encounter)
         {
-            return new Creature
+            var creatureData = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
+            var creaturesAndAmounts = encounterFormatter.SelectCreaturesAndAmountsFrom(creatureData);
+            var creatures = new List<RolledCreature>();
+
+            foreach (var kvp in creaturesAndAmounts)
             {
-                Key = key,
-                Name = creatureData.Name,
-                Description = creatureData.Description,
-            };
+                var rolledCreatures = GetCreatures(kvp.Key, kvp.Value);
+                creatures.AddRange(rolledCreatures);
+            }
+
+            return creatures;
         }
 
-        private IEnumerable<EncounterCreature> GetCreatures(string fullCreature, string amountRoll)
+        private IEnumerable<RolledCreature> GetCreatures(string creature, string amountRoll)
         {
             var quantity = dice.Roll(amountRoll).AsSum();
             if (quantity <= 0)
                 return [];
 
-            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, fullCreature);
-            var creature = new EncounterCreature
-            {
-                Quantity = quantity,
-                Creature = GetCreature(fullCreature, creatureData),
-                ChallengeRating = creatureData.ChallengeRating
-            };
-
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature);
             var creaturesRequiringSubcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.RequiresSubcreature);
 
-            if (creaturesRequiringSubcreatures.Contains(fullCreature))
-                return GetCreaturesWithRandomSubcreature(creature, creatureData);
+            if (creaturesRequiringSubcreatures.Contains(creature))
+                return GetCreaturesWithRandomSubcreature(creatureData, quantity);
 
-            return [creature];
+            var rolledCreature = new RolledCreature
+            {
+                Creature = creatureData,
+                Quantity = quantity,
+            };
+
+            return [rolledCreature];
         }
 
-        private IEnumerable<EncounterCreature> GetCreaturesWithRandomSubcreature(EncounterCreature sourceCreature, CreatureDataSelection groupData)
+        private IEnumerable<RolledCreature> GetCreaturesWithRandomSubcreature(CreatureDataSelection groupData, int quantity)
         {
-            var creatures = new List<EncounterCreature>();
+            var creatures = new List<RolledCreature>();
 
-            while (creatures.Sum(c => c.Quantity) < sourceCreature.Quantity)
+            while (quantity-- > 0)
             {
                 var subcreature = GetRandomSubcreature(groupData);
-                var creature = creatures.FirstOrDefault(c => Creature.AreEqual(c.Creature.SubCreature, subcreature));
+                var creature = FindCreatureWithSubcreature(creatures, subcreature);
 
                 if (creature == null)
                 {
-                    creature = new EncounterCreature
+                    creature = new RolledCreature
                     {
-                        ChallengeRating = sourceCreature.ChallengeRating
-                    };
-                    creature.Creature = new Creature
-                    {
-                        Key = sourceCreature.Creature.Key,
-                        Name = sourceCreature.Creature.Name,
-                        Description = sourceCreature.Creature.Description,
+                        Creature = groupData,
                         SubCreature = subcreature,
                     };
-                    creature.Quantity = 0;
 
                     creatures.Add(creature);
                 }
@@ -80,35 +76,26 @@ namespace DnDGen.EncounterGen.Generators
             return creatures;
         }
 
-        //INFO: A group's name is the creature group of its members, and its challenge rating is theirs
-        private Creature GetRandomSubcreature(CreatureDataSelection groupData)
+        private static RolledCreature FindCreatureWithSubcreature(IEnumerable<RolledCreature> creatures, CreatureDataSelection subcreature)
         {
-            var subcreatureNames = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, groupData.Name);
-            var challengeRatingCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, groupData.ChallengeRating);
-            var validSubcreatureNames = subcreatureNames.Intersect(challengeRatingCreatures);
-
-            var fullSubcreature = collectionSelector.SelectRandomFrom(validSubcreatureNames);
-
-            var subcreatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, fullSubcreature);
-            return GetCreature(fullSubcreature, subcreatureData);
-        }
-
-        public IEnumerable<EncounterCreature> GenerateFor(string encounter)
-        {
-            var creatureData = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
-            var creaturesAndAmounts = encounterFormatter.SelectCreaturesAndAmountsFrom(creatureData);
-            var creatures = new List<EncounterCreature>();
-
-            foreach (var kvp in creaturesAndAmounts)
+            foreach (var creature in creatures)
             {
-                var creatureName = kvp.Key;
-                var amount = kvp.Value;
-
-                var subCreatures = GetCreatures(creatureName, amount);
-                creatures.AddRange(subCreatures);
+                if (creature.SubCreature.Key == subcreature.Key)
+                    return creature;
             }
 
-            return creatures;
+            return null;
+        }
+
+        //INFO: A group's name is the creature group of its members, and its challenge rating is theirs
+        private CreatureDataSelection GetRandomSubcreature(CreatureDataSelection groupData)
+        {
+            var subcreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, groupData.Name);
+            var challengeRatingCreatures = collectionSelector.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, groupData.ChallengeRating);
+            var validSubcreatures = subcreatures.Intersect(challengeRatingCreatures);
+
+            var subcreature = collectionSelector.SelectRandomFrom(validSubcreatures);
+            return creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, subcreature);
         }
     }
 }

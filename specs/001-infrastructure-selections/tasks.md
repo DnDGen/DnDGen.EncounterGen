@@ -269,12 +269,15 @@ assert the new values; every re-keyed table's tests pass.
 - [X] T033a [US3] Add `Key` as the first `CreatureData` section (`DataIndexConstants` shift by one;
   `CreatureDataSelectionTests`' permutations include it); write it into every row with the script;
   `CreatureDataTests` asserts each row's `Key` is its own key (research R7)
-- [ ] T033b [US3] Carry selections through generation (research R7): `CreatureGenerator` returns
+- [X] T033b [US3] Carry selections through generation (research R7): `CreatureGenerator` returns
   internal records (selection, optional sub-creature selection, quantity); the character
   generator, treasure generator, level selector, and the generator's reroll condition read them;
   `EncounterGenerator` maps to the public models last; `Creature.Key` goes and `AreEqual` compares
   `Name` and `Description` again. Unit tests set `Key`, `Name`, and `Description` on every mocked
-  selection and assert `Name` and `Description` on the public models
+  selection and assert `Name` and `Description` on the public models. Done: the record is `RolledCreature`; a sub-creature is one
+  level deep, so the tests of a sub-creature's own sub-creature (one in `CreatureGeneratorTests`,
+  three in `EncounterTreasureGeneratorTests`) went, and the level selector takes the creatures
+  and characters
 - [ ] T034 [US3] Remove `EncounterFormatter`'s creature-name parsing that no longer has a caller
   (`BuildCreature`, `SelectBaseRaceFrom`, `SelectCharacterClassesFrom`, `SelectMetaraceFrom`,
   `SelectChallengeRatingFrom`, `SelectDescriptionFrom`, `SelectNameFrom`, and any others now

@@ -1,10 +1,7 @@
-﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors.Selections;
-using DnDGen.EncounterGen.Tables;
-using DnDGen.Infrastructure.Selectors.Collections;
+﻿using DnDGen.CharacterGen.Characters;
+using DnDGen.EncounterGen.Generators;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Selectors
 {
@@ -12,29 +9,32 @@ namespace DnDGen.EncounterGen.Selectors
     {
         private const double EncounterLevelCoefficient = 2.885;
 
-        private readonly ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
         private readonly IChallengeRatingSelector challengeRatingSelector;
 
-        public EncounterLevelSelector(ICollectionDataSelector<CreatureDataSelection> creatureDataSelector, IChallengeRatingSelector challengeRatingSelector)
+        public EncounterLevelSelector(IChallengeRatingSelector challengeRatingSelector)
         {
-            this.creatureDataSelector = creatureDataSelector;
             this.challengeRatingSelector = challengeRatingSelector;
         }
 
-        public int Select(Encounter encounter)
+        //INFO: Characters count by their generated challenge ratings, not their creatures'
+        public int Select(IEnumerable<RolledCreature> creatures, IEnumerable<Character> characters)
         {
             var challengeRatingsAndAmounts = new Dictionary<string, double>();
-            var nonCharacterCreatures = encounter.Creatures.Where(c => !IsCharacter(c.Creature));
 
-            foreach (var creature in nonCharacterCreatures)
+            foreach (var creature in creatures)
             {
-                if (!challengeRatingsAndAmounts.ContainsKey(creature.ChallengeRating))
-                    challengeRatingsAndAmounts[creature.ChallengeRating] = 0;
+                if (IsCharacter(creature))
+                    continue;
 
-                challengeRatingsAndAmounts[creature.ChallengeRating] += Math.Max(creature.Quantity, 0);
+                var challengeRating = creature.Creature.ChallengeRating;
+
+                if (!challengeRatingsAndAmounts.ContainsKey(challengeRating))
+                    challengeRatingsAndAmounts[challengeRating] = 0;
+
+                challengeRatingsAndAmounts[challengeRating] += Math.Max(creature.Quantity, 0);
             }
 
-            foreach (var character in encounter.Characters)
+            foreach (var character in characters)
             {
                 var characterChallengeRating = challengeRatingSelector.Select(character.ChallengeRating);
 
@@ -89,16 +89,12 @@ namespace DnDGen.EncounterGen.Selectors
             return Convert.ToInt32(encounterLevel);
         }
 
-        private bool IsCharacter(Creature creature)
+        private static bool IsCharacter(RolledCreature creature)
         {
-            if (creature == null)
-                return false;
-
-            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature.Key);
-            if (creatureData.IsCharacter)
+            if (creature.Creature.IsCharacter)
                 return true;
 
-            return IsCharacter(creature.SubCreature);
+            return creature.SubCreature?.IsCharacter == true;
         }
     }
 }

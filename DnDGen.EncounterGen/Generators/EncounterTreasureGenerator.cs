@@ -1,5 +1,4 @@
-﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
+﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
@@ -20,7 +19,6 @@ namespace DnDGen.EncounterGen.Generators
 {
     internal class EncounterTreasureGenerator : IEncounterTreasureGenerator
     {
-        private readonly ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
         private readonly IPercentileSelector percentileSelector;
         private readonly ICollectionSelector collectionSelector;
         private readonly IItemSelector itemSelector;
@@ -29,9 +27,8 @@ namespace DnDGen.EncounterGen.Generators
         private readonly IGoodsGenerator goodsGenerator;
         private readonly IItemsGenerator itemsGenerator;
 
-        public EncounterTreasureGenerator(ICollectionDataSelector<CreatureDataSelection> creatureDataSelector, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IItemSelector itemSelector, JustInTimeFactory justInTimeFactory, ICoinGenerator coinGenerator, IGoodsGenerator goodsGenerator, IItemsGenerator itemsGenerator)
+        public EncounterTreasureGenerator(IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IItemSelector itemSelector, JustInTimeFactory justInTimeFactory, ICoinGenerator coinGenerator, IGoodsGenerator goodsGenerator, IItemsGenerator itemsGenerator)
         {
-            this.creatureDataSelector = creatureDataSelector;
             this.percentileSelector = percentileSelector;
             this.collectionSelector = collectionSelector;
             this.itemSelector = itemSelector;
@@ -41,7 +38,7 @@ namespace DnDGen.EncounterGen.Generators
             this.itemsGenerator = itemsGenerator;
         }
 
-        public IEnumerable<Treasure> GenerateFor(IEnumerable<EncounterCreature> creatures, int level)
+        public IEnumerable<Treasure> GenerateFor(IEnumerable<RolledCreature> creatures, int level)
         {
             var treasures = new List<Treasure>();
 
@@ -56,15 +53,14 @@ namespace DnDGen.EncounterGen.Generators
             return treasures;
         }
 
-        private Treasure GenerateFor(EncounterCreature creature, int level)
+        private Treasure GenerateFor(RolledCreature creature, int level)
         {
-            var creatureName = GetCreatureNameForTreasure(creature.Creature);
-            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creatureName);
+            var creatureData = GetCreatureForTreasure(creature);
 
             var treasure = new Treasure();
             treasure.Coin = GetCoin(creatureData.CoinRate, level);
             treasure.Goods = GetGoods(creatureData.GoodsRate, level);
-            treasure.Items = GetItems(creatureData.ItemsRate, level, creatureName, creature.Quantity);
+            treasure.Items = GetItems(creatureData.ItemsRate, level, creatureData.Key, creature.Quantity);
 
             return treasure;
         }
@@ -171,16 +167,14 @@ namespace DnDGen.EncounterGen.Generators
             return templates;
         }
 
-        private string GetCreatureNameForTreasure(Creature creature)
+        private CreatureDataSelection GetCreatureForTreasure(RolledCreature creature)
         {
             var useSubcreatureForTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.UseSubcreatureForTreasure);
 
-            if (useSubcreatureForTreasure.Contains(creature.Key))
-            {
-                return GetCreatureNameForTreasure(creature.SubCreature);
-            }
+            if (useSubcreatureForTreasure.Contains(creature.Creature.Key))
+                return creature.SubCreature;
 
-            return creature.Key;
+            return creature.Creature;
         }
     }
 }

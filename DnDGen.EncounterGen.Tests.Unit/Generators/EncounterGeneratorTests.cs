@@ -3,6 +3,7 @@ using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.TreasureGen;
@@ -29,7 +30,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private int levelModifier;
         private int actualEncounterLevel;
         private EncounterSpecifications specifications;
-        private List<EncounterCreature> creatures;
+        private List<RolledCreature> creatures;
         private List<Treasure> treasures;
 
         private int EncounterLevel => specifications.Level + levelModifier;
@@ -58,7 +59,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             specifications = new EncounterSpecifications();
             treasure = new Treasure();
-            creatures = new List<EncounterCreature>();
+            creatures = new List<RolledCreature>();
             treasures = new List<Treasure>();
 
             levelModifier = 1;
@@ -71,11 +72,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             treasures.Add(treasure);
 
-            var creature = new EncounterCreature();
+            var creature = new RolledCreature();
             creature.Creature.Key = "creature";
             creature.Creature.Name = "creature name";
+            creature.Creature.Description = "creature description";
+            creature.Creature.ChallengeRating = "challenge rating";
             creature.Quantity = 42;
-            creature.ChallengeRating = "challenge rating";
             creatures.Add(creature);
 
             mockPercentileSelector.Setup(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers)).Returns(() => levelModifier);
@@ -83,7 +85,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(g => g.SelectRandomEncounterFrom(It.Is<EncounterSpecifications>(es => es.Level == EncounterLevel)))
                 .Returns("my encounter");
             mockCreatureGenerator.Setup(g => g.GenerateFor("my encounter")).Returns(creatures);
-            mockAmountSelector.Setup(d => d.Select(It.IsAny<Encounter>())).Returns(actualEncounterLevel);
+            mockAmountSelector.Setup(d => d.Select(It.IsAny<IEnumerable<RolledCreature>>(), It.IsAny<IEnumerable<Character>>())).Returns(actualEncounterLevel);
 
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(specifications)).Returns(true);
             mockEncounterValidator.Setup(v => v.ValidEncounterExists(It.Is<EncounterSpecifications>(es => es.Level == EncounterLevel))).Returns(true);
@@ -91,8 +93,25 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(f => f.Filter(It.IsAny<IEnumerable<string>>(), It.IsAny<IEnumerable<string>>()))
                 .Returns((IEnumerable<string> cc, IEnumerable<string> tt) => cc.Where(c => !c.Contains("wrong")));
 
-            mockEncounterTreasureGenerator.Setup(g => g.GenerateFor(It.IsAny<IEnumerable<EncounterCreature>>(), It.IsAny<int>())).Returns(Enumerable.Empty<Treasure>());
+            mockEncounterTreasureGenerator.Setup(g => g.GenerateFor(It.IsAny<IEnumerable<RolledCreature>>(), It.IsAny<int>())).Returns(Enumerable.Empty<Treasure>());
             mockEncounterTreasureGenerator.Setup(g => g.GenerateFor(creatures, actualEncounterLevel)).Returns(treasures);
+        }
+
+        private static void AssertCreatures(IEnumerable<EncounterCreature> actual, IEnumerable<RolledCreature> expected)
+        {
+            var actualCreatures = actual.ToArray();
+            var expectedCreatures = expected.ToArray();
+            Assert.That(actualCreatures, Has.Length.EqualTo(expectedCreatures.Length));
+
+            for (var i = 0; i < expectedCreatures.Length; i++)
+            {
+                Assert.That(actualCreatures[i].Creature.Name, Is.EqualTo(expectedCreatures[i].Creature.Name));
+                Assert.That(actualCreatures[i].Creature.Description, Is.EqualTo(expectedCreatures[i].Creature.Description));
+                Assert.That(actualCreatures[i].Creature.SubCreature?.Name, Is.EqualTo(expectedCreatures[i].SubCreature?.Name));
+                Assert.That(actualCreatures[i].Creature.SubCreature?.Description, Is.EqualTo(expectedCreatures[i].SubCreature?.Description));
+                Assert.That(actualCreatures[i].Quantity, Is.EqualTo(expectedCreatures[i].Quantity));
+                Assert.That(actualCreatures[i].ChallengeRating, Is.EqualTo(expectedCreatures[i].Creature.ChallengeRating));
+            }
         }
 
         [Test]
@@ -106,12 +125,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(11));
             Assert.That(encounter.ActualDifficulty, Is.EqualTo(DifficultyConstants.VeryDifficult));
             Assert.That(encounter.ActualEncounterLevel, Is.EqualTo(12));
-            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            AssertCreatures(encounter.Creatures, creatures);
             Assert.That(encounter.Treasures, Is.EqualTo(treasures));
 
             var creature = encounter.Creatures.Single();
             Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.Empty);
+            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
             Assert.That(creature.Creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
@@ -188,7 +207,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(encounter.Description, Is.EqualTo("my encounter"));
             Assert.That(encounter.TargetEncounterLevel, Is.EqualTo(10));
             Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(12));
-            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            AssertCreatures(encounter.Creatures, creatures);
             mockPercentileSelector.Verify(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers), Times.Once);
         }
 
@@ -207,7 +226,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(encounter.Description, Is.EqualTo("my target level encounter"));
             Assert.That(encounter.TargetEncounterLevel, Is.EqualTo(10));
             Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(10));
-            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            AssertCreatures(encounter.Creatures, creatures);
             mockPercentileSelector.Verify(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers), Times.Once);
         }
 
@@ -215,7 +234,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void GenerateEncounterWithCharacters()
         {
             var characters = new[] { new Character(), new Character() };
-            mockEncounterCharacterGenerator.Setup(g => g.GenerateFrom(It.IsAny<IEnumerable<EncounterCreature>>())).Returns(characters);
+            mockEncounterCharacterGenerator.Setup(g => g.GenerateFrom(creatures)).Returns(characters);
+            mockAmountSelector.Setup(d => d.Select(creatures, characters)).Returns(13);
 
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter, Is.Not.Null);
@@ -223,12 +243,37 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var creature = encounter.Creatures.Single();
             Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.Empty);
+            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
             Assert.That(creature.Creature.SubCreature, Is.Null);
             Assert.That(creature.Quantity, Is.EqualTo(42));
             Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
 
             Assert.That(encounter.Characters, Is.EquivalentTo(characters));
+            Assert.That(encounter.ActualEncounterLevel, Is.EqualTo(13));
+        }
+
+        [Test]
+        public void GenerateEncounterWithSubcreature()
+        {
+            creatures[0].SubCreature = new CreatureDataSelection
+            {
+                Key = "subcreature",
+                Name = "subcreature name",
+                Description = "subcreature description",
+                ChallengeRating = "subcreature challenge rating",
+            };
+
+            var encounter = encounterGenerator.Generate(specifications);
+            Assert.That(encounter, Is.Not.Null);
+
+            var creature = encounter.Creatures.Single();
+            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
+            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
+            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("subcreature name"));
+            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("subcreature description"));
+            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
+            Assert.That(creature.Quantity, Is.EqualTo(42));
+            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
         }
 
         //INFO: This may occur if an encounter has a chance of a creature occurring that matches a filter
@@ -239,7 +284,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             mockCreatureGenerator
                 .SetupSequence(g => g.GenerateFor("my encounter"))
-                .Returns(new[] { new EncounterCreature { Creature = new Creature { Key = "wrong creature", Name = "wrong creature name" }, Quantity = 666 } })
+                .Returns(new[] { new RolledCreature { Creature = new CreatureDataSelection { Key = "wrong creature", Name = "wrong creature name" }, Quantity = 666 } })
                 .Returns(creatures);
 
             var encounter = encounterGenerator.Generate(specifications);
@@ -265,8 +310,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var wrongCreatures = new[]
             {
-                new EncounterCreature(),
-                new EncounterCreature(),
+                new RolledCreature(),
+                new RolledCreature(),
             };
 
             wrongCreatures[0].Creature.Key = "wrong creature";
@@ -278,7 +323,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var otherCreatures = new[]
             {
-                new EncounterCreature(),
+                new RolledCreature(),
             };
 
             otherCreatures[0].Creature.Key = "other creature";
@@ -296,7 +341,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Description, Is.EqualTo("my other encounter"));
-            Assert.That(encounter.Creatures, Is.EqualTo(otherCreatures));
+            AssertCreatures(encounter.Creatures, otherCreatures);
 
             var creature = encounter.Creatures.Single();
             Assert.That(creature.Creature.Name, Is.EqualTo("other creature name"));
@@ -316,7 +361,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GetTreasureForAllCreatures()
         {
-            var otherCreature = new EncounterCreature();
+            var otherCreature = new RolledCreature();
             otherCreature.Creature.Key = "other creature";
             otherCreature.Creature.Name = "other creature name";
             otherCreature.Quantity = 600;
@@ -329,7 +374,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Description, Is.EqualTo("my encounter"));
-            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            AssertCreatures(encounter.Creatures, creatures);
             Assert.That(encounter.Creatures.Count, Is.EqualTo(2));
             Assert.That(encounter.Treasures, Is.EqualTo(treasures));
             Assert.That(encounter.Treasures, Contains.Item(treasure));
@@ -344,8 +389,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var wrongCreatures = new[]
             {
-                new EncounterCreature(),
-                new EncounterCreature(),
+                new RolledCreature(),
+                new RolledCreature(),
             };
 
             wrongCreatures[0].Creature.Key = "wrong creature";
@@ -357,7 +402,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var otherCreatures = new[]
             {
-                new EncounterCreature(),
+                new RolledCreature(),
             };
 
             otherCreatures[0].Creature.Key = "other creature";
@@ -386,7 +431,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Description, Is.EqualTo("my other encounter"));
             Assert.That(encounter.AverageEncounterLevel, Is.EqualTo(14));
-            Assert.That(encounter.Creatures, Is.EqualTo(otherCreatures));
+            AssertCreatures(encounter.Creatures, otherCreatures);
             mockCreatureGenerator.Verify(s => s.GenerateFor("my wrong encounter"), Times.Once);
         }
 
@@ -397,8 +442,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             var invalidCreatures = new[]
             {
-                new EncounterCreature(),
-                new EncounterCreature(),
+                new RolledCreature(),
+                new RolledCreature(),
             };
 
             invalidCreatures[0].Creature.Key = "creature";
@@ -410,7 +455,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var otherCreatures = new[]
             {
-                new EncounterCreature(),
+                new RolledCreature(),
             };
 
             otherCreatures[0].Creature.Key = "other creature";
@@ -423,12 +468,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Returns(otherCreatures)
                 .Returns(creatures);
 
-            mockAmountSelector.Setup(d => d.Select(It.Is<Encounter>(e => e.Creatures == invalidCreatures))).Returns(invalidLevel);
+            mockAmountSelector.Setup(d => d.Select(invalidCreatures, It.IsAny<IEnumerable<Character>>())).Returns(invalidLevel);
 
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter, Is.Not.Null);
             Assert.That(encounter.Description, Is.EqualTo("my encounter"));
-            Assert.That(encounter.Creatures, Is.EqualTo(otherCreatures));
+            AssertCreatures(encounter.Creatures, otherCreatures);
         }
 
         [Test]
@@ -441,7 +486,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var encounter = encounterGenerator.Generate(specifications);
             Assert.That(encounter, Is.Not.Null);
-            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            AssertCreatures(encounter.Creatures, creatures);
         }
 
         [Test]
@@ -454,7 +499,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Verifiable();
 
             var encounter = encounterGenerator.Generate(specifications);
-            Assert.That(encounter.Creatures, Is.EqualTo(creatures));
+            AssertCreatures(encounter.Creatures, creatures);
             mockCreatureTypeFilter.Verify();
         }
     }
