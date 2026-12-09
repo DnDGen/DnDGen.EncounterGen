@@ -83,7 +83,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             SetUpEncounterGroup(EnvironmentConstants.Land, landEncounters);
             SetUpEncounterGroup(EnvironmentConstants.Any, anyEncounters);
             SetUpEncounterGroup(EnvironmentConstants.Civilized, civilizedEncounters);
-            SetUpEncounterGroup(CreatureDataConstants.Types.Undead, undeadEncounters);
+            SetUpEncounterGroup(EncounterCreatureConstants.Types.Undead, undeadEncounters);
             SetUpEncounterGroup(GroupConstants.Wilderness, wildernessEncounters);
             SetUpEncounterGroup(GroupConstants.Character, characterEncounters);
 

@@ -34,6 +34,10 @@ appear alone (`Character[1]#Ghost#`) and with a description and class
 
 ## R3. Keys: `CreatureDataConstants` values become plain names derived from their identifiers
 
+- **Rename** (maintainer, 2026-12-09, Phase 3b review): the class is now `EncounterCreatureConstants`. Its
+  name said the constants held the creature data, which now lives in the `CreatureData` table.
+  `CreatureConstants` would clash with CreatureGen's.
+
 - **Decision**: Each constant's new value is its identifier in words: underscores and camel-case
   humps become spaces, and digits are split from letters. For example, `Aboleth_Mage` →
   `Aboleth Mage`, `Elemental_Air_Elder` → `Elemental Air Elder`, `Adept_Doctor_Level3` →

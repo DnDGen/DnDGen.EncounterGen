@@ -15,21 +15,21 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
             AssertEncounterGroupNamesAreComplete();
         }
 
-        [TestCase(CreatureDataConstants.Types.Aberration)]
-        [TestCase(CreatureDataConstants.Types.Animal)]
-        [TestCase(CreatureDataConstants.Types.Construct)]
-        [TestCase(CreatureDataConstants.Types.Dragon)]
-        [TestCase(CreatureDataConstants.Types.Elemental)]
-        [TestCase(CreatureDataConstants.Types.Fey)]
-        [TestCase(CreatureDataConstants.Types.Giant)]
-        [TestCase(CreatureDataConstants.Types.Humanoid)]
-        [TestCase(CreatureDataConstants.Types.MagicalBeast)]
-        [TestCase(CreatureDataConstants.Types.MonstrousHumanoid)]
-        [TestCase(CreatureDataConstants.Types.Ooze)]
-        [TestCase(CreatureDataConstants.Types.Outsider)]
-        [TestCase(CreatureDataConstants.Types.Plant)]
-        [TestCase(CreatureDataConstants.Types.Undead)]
-        [TestCase(CreatureDataConstants.Types.Vermin)]
+        [TestCase(EncounterCreatureConstants.Types.Aberration)]
+        [TestCase(EncounterCreatureConstants.Types.Animal)]
+        [TestCase(EncounterCreatureConstants.Types.Construct)]
+        [TestCase(EncounterCreatureConstants.Types.Dragon)]
+        [TestCase(EncounterCreatureConstants.Types.Elemental)]
+        [TestCase(EncounterCreatureConstants.Types.Fey)]
+        [TestCase(EncounterCreatureConstants.Types.Giant)]
+        [TestCase(EncounterCreatureConstants.Types.Humanoid)]
+        [TestCase(EncounterCreatureConstants.Types.MagicalBeast)]
+        [TestCase(EncounterCreatureConstants.Types.MonstrousHumanoid)]
+        [TestCase(EncounterCreatureConstants.Types.Ooze)]
+        [TestCase(EncounterCreatureConstants.Types.Outsider)]
+        [TestCase(EncounterCreatureConstants.Types.Plant)]
+        [TestCase(EncounterCreatureConstants.Types.Undead)]
+        [TestCase(EncounterCreatureConstants.Types.Vermin)]
         public void CreatureTypeEncounterGroup(string creatureType)
         {
             var encounters = EncounterConstants.GetAll();

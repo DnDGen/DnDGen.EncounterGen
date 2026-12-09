@@ -25,7 +25,7 @@ rates for `DnDGen.EncounterGen.dll` with the baseline recorded in `tasks.md`. Ne
 ## Expected outcomes
 
 - All tiers pass. Integration and stress tests change only where the public model changes
-  (`SubCreature`, `CreatureDataConstants` values).
+  (`SubCreature`, `EncounterCreatureConstants` values).
 - The tables tests assert every `CreatureData`, `CharacterData`, group member, and
   `EncounterCreatures` row (research R9).
 - A search of `DnDGen.EncounterGen` for `EncounterFormatter`, `TreasureRatesSelector`,

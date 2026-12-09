@@ -30,7 +30,7 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             var tempAquaticEncounters = GetEncountersFromEncounterGroup(encounterSpecifications.Temperature + EnvironmentConstants.Aquatic);
             var undergroundAquaticEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground + EnvironmentConstants.Aquatic);
             var undergroundEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Underground);
-            var undeadEncounters = GetEncountersFromEncounterGroup(CreatureDataConstants.Types.Undead);
+            var undeadEncounters = GetEncountersFromEncounterGroup(EncounterCreatureConstants.Types.Undead);
             var anyEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Any);
             var landEncounters = GetEncountersFromEncounterGroup(EnvironmentConstants.Land);
             var characterEncounters = GetEncountersFromEncounterGroup(GroupConstants.Character);

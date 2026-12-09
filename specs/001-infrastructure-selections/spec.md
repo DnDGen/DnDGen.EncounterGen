@@ -40,7 +40,7 @@ treasure rates, treasure groups, creature groups), and the public `CreatureDataC
   items) fold into the `CreatureData` row, as CharacterGen folded feat requirements into its feat
   rows. `AverageChallengeRatings` (creature → CR) and `TreasureRates` are deleted. A group's
   random pick at a challenge rating must still be possible.
-- Q3: `CreatureDataConstants`? → A: Kept, with plain-name values that are the `CreatureData` keys,
+- Q3: `CreatureDataConstants`? → A: Kept, with plain-name values (renamed `EncounterCreatureConstants` in the Phase 3b review: its values are no longer the data) that are the `CreatureData` keys,
   as `EncounterConstants` keys `EncounterCreatures`. `CreatureDataConstants.Types` is unchanged.
 - Q4: Character classes? → A: One `|`-joined section (`Druid|Ranger`), empty for any class.
 - Q: How does a group creature show in the public model? → A: The member is the creature, with

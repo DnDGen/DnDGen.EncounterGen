@@ -12,7 +12,7 @@ Read every structured row through DnDGen.Infrastructure 8's `ICollectionDataSele
 into a `CreatureData` table, with characters in a `CharacterData` table (#75). The challenge
 rating and treasure rates fold into `CreatureData`, `Creature.SubCreature` goes, variants become
 descriptions, and the dominated creatures and mephits become group creatures whose members are the
-creatures generated. `CreatureDataConstants` keeps its identifiers, with plain-name values.
+creatures generated. `CreatureDataConstants` keeps its identifiers, with plain-name values, and is renamed `EncounterCreatureConstants`.
 Released in 7.0.0 with the .NET 10 work, in PR #100.
 
 ## Technical Context
@@ -73,7 +73,7 @@ One commit per model (eight in all, 3a and 3b separate), each pausing for the ma
    `TreasureRates`, the treasure rates selector, and the creature rows of
    `AverageChallengeRatings` (its challenge-rating collections stay until commit 5).
 3b. **Character data and keys**: add `CharacterData`, then re-key every creature table to the
-   plain-name `CreatureDataConstants` values, and remove the creature-name parsing from
+   plain-name `EncounterCreatureConstants` values, and remove the creature-name parsing from
    `EncounterFormatter`.
 4. **Encounter creatures**: `EncounterCreatures` entries to `Key@Roll`, read through
    `ICollectionTypeAndAmountSelector`. This comes after commit 3b because today's character keys
@@ -82,7 +82,7 @@ One commit per model (eight in all, 3a and 3b separate), each pausing for the ma
    `Requires Sub-creature` and `Use Sub-creature for Treasure` deleted.
 6. **Cleanup**: delete `IEncounterFormatter`/`EncounterFormatter` if anything is left, and confirm
    SC-001.
-7. **Release**: README (`Creature`, `CreatureDataConstants`), `<PackageReleaseNotes>` for 7.0.0,
+7. **Release**: README (`Creature`, `EncounterCreatureConstants`), `<PackageReleaseNotes>` for 7.0.0,
    stress run time after, and the PR #100 description.
 
 ## Project Structure
@@ -108,7 +108,7 @@ DnDGen.EncounterGen/
 ├── Generators/          # CreatureGenerator, EncounterCharacterGenerator,
 │                        # EncounterTreasureGenerator, EncounterValidator
 ├── IoC/Modules/         # SelectorsModule: BindDataSelection<T>
-├── Models/              # Creature (SubCreature removed), CreatureDataConstants (values)
+├── Models/              # Creature (SubCreature removed), EncounterCreatureConstants (values; was CreatureDataConstants)
 ├── Selectors/
 │   ├── Selections/      # CreatureDataSelection, CharacterDataSelection (new);
 │   │                    # TreasureRatesSelection (deleted)

@@ -289,6 +289,18 @@ assert the new values; every re-keyed table's tests pass.
 - [X] T037 [US3] Commit and stop: "Read character data from a table, and key creatures by plain
   names". Wait for the maintainer's review
 
+## Phase 3b review (commit 3b review)
+
+- [X] T037a Chain `dice.Roll(levelRoll).AsPotentialAverage()` in `CreatureDataTests`
+- [X] T037b `CharacterData` lists the five NPC classes instead of `Any NPC`;
+  `CharacterData_ForAnyNPC_HasAllNPCClassNamesFromCharacterGen` checks the 50 NPC characters against
+  CharacterGen's `AnyNPC` randomizer; the generator's `AnyNPC` branch and its test go
+- [X] T037c The character generator rolls the level without an empty check; `LevelRollsAreValid`
+  checks every level roll with RollGen's `IsValid`; `NotSpecifyingLevelForCharacterThrowsException`
+  and `GenerateWithNothingAfterEverything` (from 2017, when the set randomizers were shared fields) go
+- [X] T037d Rename `CreatureDataConstants` to `EncounterCreatureConstants` (research R3)
+- [X] T037e Run all tiers; commit
+
 ## Phase 4: User Story 2: encounter creatures as type and amount (commit 4)
 
 **Goal**: `EncounterCreatures` is read through `ICollectionTypeAndAmountSelector` (FR-002). Keys are already the plain-name `CreatureData` keys from Phase 3b, which contain no `@` or `/`.
@@ -361,6 +373,11 @@ expansion; integration tests see members with the group in their description.
   remove the sub-creature and set-CR code. Remove `SubCreature` from
   `DnDGen.EncounterGen/Models/Creature.cs`, and the `SubCreature` walks in
   `EncounterCharacterGenerator`, `EncounterLevelSelector`, and `EncounterTreasureGenerator`
+- [ ] T050a [US3] Fold `Creature` into `EncounterCreature` (maintainer, Phase 3b review): `Name` and
+  `Description` move onto `EncounterCreature`, and `Creature` is deleted, so nothing clashes with
+  CreatureGen's `Creature`. Public API change: DnDGen.Web reads `creature.creature.name`,
+  `.description`, and `.subCreature` in `encounter.component.html`, so it changes once, here, with
+  the `SubCreature` removal
 - [ ] T051 [US3] Remove `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure` from
   `DnDGen.EncounterGen/Tables/GroupConstants.cs` and their cases in `GroupConstantsTests`, and any
   `EncounterFormatter` member now unused (`SelectSubCreatureFrom`, `SelectChallengeRatingFrom`,

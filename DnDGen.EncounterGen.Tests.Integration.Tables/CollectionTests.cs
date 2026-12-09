@@ -66,22 +66,22 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
                 //INFO: These are creatues that do not explicitly appear in encounters, but we wish to include them anyway
                 var extraCreatures = new[]
                 {
-                    CreatureDataConstants.DominatedCreature_CR1,
-                    CreatureDataConstants.DominatedCreature_CR2,
-                    CreatureDataConstants.DominatedCreature_CR3,
-                    CreatureDataConstants.DominatedCreature_CR4,
-                    CreatureDataConstants.DominatedCreature_CR5,
-                    CreatureDataConstants.DominatedCreature_CR6,
-                    CreatureDataConstants.Mephit_Air,
-                    CreatureDataConstants.Mephit_Dust,
-                    CreatureDataConstants.Mephit_Earth,
-                    CreatureDataConstants.Mephit_Fire,
-                    CreatureDataConstants.Mephit_Ice,
-                    CreatureDataConstants.Mephit_Magma,
-                    CreatureDataConstants.Mephit_Ooze,
-                    CreatureDataConstants.Mephit_Salt,
-                    CreatureDataConstants.Mephit_Steam,
-                    CreatureDataConstants.Mephit_Water,
+                    EncounterCreatureConstants.DominatedCreature_CR1,
+                    EncounterCreatureConstants.DominatedCreature_CR2,
+                    EncounterCreatureConstants.DominatedCreature_CR3,
+                    EncounterCreatureConstants.DominatedCreature_CR4,
+                    EncounterCreatureConstants.DominatedCreature_CR5,
+                    EncounterCreatureConstants.DominatedCreature_CR6,
+                    EncounterCreatureConstants.Mephit_Air,
+                    EncounterCreatureConstants.Mephit_Dust,
+                    EncounterCreatureConstants.Mephit_Earth,
+                    EncounterCreatureConstants.Mephit_Fire,
+                    EncounterCreatureConstants.Mephit_Ice,
+                    EncounterCreatureConstants.Mephit_Magma,
+                    EncounterCreatureConstants.Mephit_Ooze,
+                    EncounterCreatureConstants.Mephit_Salt,
+                    EncounterCreatureConstants.Mephit_Steam,
+                    EncounterCreatureConstants.Mephit_Water,
                 };
 
                 allCreatures = allCreatures.Union(extraCreatures);

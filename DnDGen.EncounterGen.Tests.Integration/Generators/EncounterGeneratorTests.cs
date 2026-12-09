@@ -339,22 +339,22 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
         }
 
-        [TestCase(CreatureDataConstants.Types.Aberration, EnvironmentConstants.Plains, 10)]
-        [TestCase(CreatureDataConstants.Types.Animal)]
-        [TestCase(CreatureDataConstants.Types.Construct)]
-        [TestCase(CreatureDataConstants.Types.Dragon, EnvironmentConstants.Mountain, 10)]
-        [TestCase(CreatureDataConstants.Types.Elemental)]
-        [TestCase(CreatureDataConstants.Types.Fey, EnvironmentConstants.Forest, 10)]
-        [TestCase(CreatureDataConstants.Types.Giant, EnvironmentConstants.Hills, 10)]
-        [TestCase(CreatureDataConstants.Types.Humanoid)]
-        [TestCase(CreatureDataConstants.Types.MagicalBeast)]
-        [TestCase(CreatureDataConstants.Types.MonstrousHumanoid, EnvironmentConstants.Mountain, 10)]
-        [TestCase(CreatureDataConstants.Types.Ooze, EnvironmentConstants.Underground, 7)]
-        [TestCase(CreatureDataConstants.Types.Outsider)]
-        [TestCase(CreatureDataConstants.Types.Outsider, EnvironmentConstants.Plains, 3)]
-        [TestCase(CreatureDataConstants.Types.Plant)]
-        [TestCase(CreatureDataConstants.Types.Undead)]
-        [TestCase(CreatureDataConstants.Types.Vermin)]
+        [TestCase(EncounterCreatureConstants.Types.Aberration, EnvironmentConstants.Plains, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Animal)]
+        [TestCase(EncounterCreatureConstants.Types.Construct)]
+        [TestCase(EncounterCreatureConstants.Types.Dragon, EnvironmentConstants.Mountain, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Elemental)]
+        [TestCase(EncounterCreatureConstants.Types.Fey, EnvironmentConstants.Forest, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Giant, EnvironmentConstants.Hills, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Humanoid)]
+        [TestCase(EncounterCreatureConstants.Types.MagicalBeast)]
+        [TestCase(EncounterCreatureConstants.Types.MonstrousHumanoid, EnvironmentConstants.Mountain, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Ooze, EnvironmentConstants.Underground, 7)]
+        [TestCase(EncounterCreatureConstants.Types.Outsider)]
+        [TestCase(EncounterCreatureConstants.Types.Outsider, EnvironmentConstants.Plains, 3)]
+        [TestCase(EncounterCreatureConstants.Types.Plant)]
+        [TestCase(EncounterCreatureConstants.Types.Undead)]
+        [TestCase(EncounterCreatureConstants.Types.Vermin)]
         public void Generate_ReturnsEncounter_ForFilter(string filter, string environment = EnvironmentConstants.Plains, int level = 1)
         {
             var specifications = new EncounterSpecifications
@@ -390,7 +390,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
                 Level = 3,
                 AllowAquatic = false,
                 AllowUnderground = false,
-                CreatureTypeFilters = [CreatureDataConstants.Types.Outsider],
+                CreatureTypeFilters = [EncounterCreatureConstants.Types.Outsider],
             };
 
             var encounter = encounterGenerator.Generate(specifications);

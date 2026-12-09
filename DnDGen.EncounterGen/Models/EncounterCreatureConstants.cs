@@ -1,6 +1,6 @@
 ﻿namespace DnDGen.EncounterGen.Models
 {
-    public static class CreatureDataConstants
+    public static class EncounterCreatureConstants
     {
         public static class Types
         {

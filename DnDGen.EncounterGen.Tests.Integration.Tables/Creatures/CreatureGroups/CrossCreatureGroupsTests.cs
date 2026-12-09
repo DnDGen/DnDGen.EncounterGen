@@ -101,41 +101,41 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var sourceCreatures = GetAllCreaturesFromEncounterGroup(source);
             var allTypes = new[]
             {
-                CreatureDataConstants.Types.Aberration,
-                CreatureDataConstants.Types.Animal,
-                CreatureDataConstants.Types.Construct,
-                CreatureDataConstants.Types.Dragon,
-                CreatureDataConstants.Types.Elemental,
-                CreatureDataConstants.Types.Fey,
-                CreatureDataConstants.Types.Giant,
-                CreatureDataConstants.Types.Humanoid,
-                CreatureDataConstants.Types.MagicalBeast,
-                CreatureDataConstants.Types.MonstrousHumanoid,
-                CreatureDataConstants.Types.Ooze,
-                CreatureDataConstants.Types.Outsider,
-                CreatureDataConstants.Types.Plant,
-                CreatureDataConstants.Types.Undead,
-                CreatureDataConstants.Types.Vermin,
+                EncounterCreatureConstants.Types.Aberration,
+                EncounterCreatureConstants.Types.Animal,
+                EncounterCreatureConstants.Types.Construct,
+                EncounterCreatureConstants.Types.Dragon,
+                EncounterCreatureConstants.Types.Elemental,
+                EncounterCreatureConstants.Types.Fey,
+                EncounterCreatureConstants.Types.Giant,
+                EncounterCreatureConstants.Types.Humanoid,
+                EncounterCreatureConstants.Types.MagicalBeast,
+                EncounterCreatureConstants.Types.MonstrousHumanoid,
+                EncounterCreatureConstants.Types.Ooze,
+                EncounterCreatureConstants.Types.Outsider,
+                EncounterCreatureConstants.Types.Plant,
+                EncounterCreatureConstants.Types.Undead,
+                EncounterCreatureConstants.Types.Vermin,
             };
 
             var excludedCreatures = new[]
             {
-                CreatureDataConstants.DominatedCreature_CR1,
-                CreatureDataConstants.DominatedCreature_CR2,
-                CreatureDataConstants.DominatedCreature_CR3,
-                CreatureDataConstants.DominatedCreature_CR4,
-                CreatureDataConstants.DominatedCreature_CR5,
-                CreatureDataConstants.DominatedCreature_CR6,
-                CreatureDataConstants.DominatedCreature_CR7,
-                CreatureDataConstants.DominatedCreature_CR8,
-                CreatureDataConstants.DominatedCreature_CR9,
-                CreatureDataConstants.DominatedCreature_CR10,
-                CreatureDataConstants.DominatedCreature_CR11,
-                CreatureDataConstants.DominatedCreature_CR12,
-                CreatureDataConstants.DominatedCreature_CR13,
-                CreatureDataConstants.DominatedCreature_CR14,
-                CreatureDataConstants.DominatedCreature_CR15,
-                CreatureDataConstants.DominatedCreature_CR16,
+                EncounterCreatureConstants.DominatedCreature_CR1,
+                EncounterCreatureConstants.DominatedCreature_CR2,
+                EncounterCreatureConstants.DominatedCreature_CR3,
+                EncounterCreatureConstants.DominatedCreature_CR4,
+                EncounterCreatureConstants.DominatedCreature_CR5,
+                EncounterCreatureConstants.DominatedCreature_CR6,
+                EncounterCreatureConstants.DominatedCreature_CR7,
+                EncounterCreatureConstants.DominatedCreature_CR8,
+                EncounterCreatureConstants.DominatedCreature_CR9,
+                EncounterCreatureConstants.DominatedCreature_CR10,
+                EncounterCreatureConstants.DominatedCreature_CR11,
+                EncounterCreatureConstants.DominatedCreature_CR12,
+                EncounterCreatureConstants.DominatedCreature_CR13,
+                EncounterCreatureConstants.DominatedCreature_CR14,
+                EncounterCreatureConstants.DominatedCreature_CR15,
+                EncounterCreatureConstants.DominatedCreature_CR16,
             };
 
             var creatures = sourceCreatures.Except(excludedCreatures);
@@ -159,37 +159,37 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var allCreatures = GetAllCreatures();
             var creatureTemplates = new[]
             {
-                CreatureDataConstants.DominatedCreature_CR1,
-                CreatureDataConstants.DominatedCreature_CR2,
-                CreatureDataConstants.DominatedCreature_CR3,
-                CreatureDataConstants.DominatedCreature_CR4,
-                CreatureDataConstants.DominatedCreature_CR5,
-                CreatureDataConstants.DominatedCreature_CR6,
-                CreatureDataConstants.DominatedCreature_CR7,
-                CreatureDataConstants.DominatedCreature_CR8,
-                CreatureDataConstants.DominatedCreature_CR9,
-                CreatureDataConstants.DominatedCreature_CR10,
-                CreatureDataConstants.DominatedCreature_CR11,
-                CreatureDataConstants.DominatedCreature_CR12,
-                CreatureDataConstants.DominatedCreature_CR13,
-                CreatureDataConstants.DominatedCreature_CR14,
-                CreatureDataConstants.DominatedCreature_CR15,
-                CreatureDataConstants.DominatedCreature_CR16,
-                CreatureDataConstants.Mephit_CR3,
+                EncounterCreatureConstants.DominatedCreature_CR1,
+                EncounterCreatureConstants.DominatedCreature_CR2,
+                EncounterCreatureConstants.DominatedCreature_CR3,
+                EncounterCreatureConstants.DominatedCreature_CR4,
+                EncounterCreatureConstants.DominatedCreature_CR5,
+                EncounterCreatureConstants.DominatedCreature_CR6,
+                EncounterCreatureConstants.DominatedCreature_CR7,
+                EncounterCreatureConstants.DominatedCreature_CR8,
+                EncounterCreatureConstants.DominatedCreature_CR9,
+                EncounterCreatureConstants.DominatedCreature_CR10,
+                EncounterCreatureConstants.DominatedCreature_CR11,
+                EncounterCreatureConstants.DominatedCreature_CR12,
+                EncounterCreatureConstants.DominatedCreature_CR13,
+                EncounterCreatureConstants.DominatedCreature_CR14,
+                EncounterCreatureConstants.DominatedCreature_CR15,
+                EncounterCreatureConstants.DominatedCreature_CR16,
+                EncounterCreatureConstants.Mephit_CR3,
             };
 
             //SRD 3.5 (Types and Subtypes): constructs, plants, and undead are immune to mind-affecting effects,
             //and oozes and vermin are mindless, so are too, whatever their Intelligence.
             //A swarm is immune to single-target spells, unless it has an Intelligence score and a hive mind.
             //Once EncounterGen reads creatures from CreatureGen, this should ask whether the creature is immune to mind-affecting effects.
-            var constructs = GetCollection(CreatureDataConstants.Types.Construct);
-            var oozes = GetCollection(CreatureDataConstants.Types.Ooze);
-            var plants = GetCollection(CreatureDataConstants.Types.Plant);
-            var undead = GetCollection(CreatureDataConstants.Types.Undead);
-            var vermin = GetCollection(CreatureDataConstants.Types.Vermin);
+            var constructs = GetCollection(EncounterCreatureConstants.Types.Construct);
+            var oozes = GetCollection(EncounterCreatureConstants.Types.Ooze);
+            var plants = GetCollection(EncounterCreatureConstants.Types.Plant);
+            var undead = GetCollection(EncounterCreatureConstants.Types.Undead);
+            var vermin = GetCollection(EncounterCreatureConstants.Types.Vermin);
 
             var swarms = allCreatures.Where(c => c.Contains("swarm", StringComparison.OrdinalIgnoreCase));
-            var swarmsWithHiveMinds = new[] { CreatureDataConstants.Hellwasp_Swarm };
+            var swarmsWithHiveMinds = new[] { EncounterCreatureConstants.Hellwasp_Swarm };
             Assert.That(swarms, Is.SupersetOf(swarmsWithHiveMinds));
             var swarmsWithoutHiveMinds = swarms.Except(swarmsWithHiveMinds);
 
@@ -206,10 +206,10 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             AssertDistinctCollection(DominatedCreatureGroup, [.. dominatableCreatures]);
         }
 
-        [TestCase(CreatureDataConstants.Types.Construct)]
-        [TestCase(CreatureDataConstants.Types.Ooze)]
-        [TestCase(CreatureDataConstants.Types.Plant)]
-        [TestCase(CreatureDataConstants.Types.Undead)]
+        [TestCase(EncounterCreatureConstants.Types.Construct)]
+        [TestCase(EncounterCreatureConstants.Types.Ooze)]
+        [TestCase(EncounterCreatureConstants.Types.Plant)]
+        [TestCase(EncounterCreatureConstants.Types.Undead)]
         public void CreatureTypeCannotBeDominated(string creatureType)
         {
             var creatures = GetCollection(creatureType);

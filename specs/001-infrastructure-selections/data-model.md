@@ -7,7 +7,7 @@ within a section by `|`.
 
 ## `CreatureDataSelection` — table `CreatureData`
 
-One collection per creature, named by its `CreatureDataConstants` value (research R3), with one
+One collection per creature, named by its `EncounterCreatureConstants` value (research R3), with one
 entry.
 
 | # | Section | Type | Example (`Aboleth Mage`) | Notes |
