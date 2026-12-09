@@ -364,9 +364,10 @@ expansion; integration tests see members with the group in their description.
 - [ ] T047 [P] [US1] Add a tables case that, for every encounter containing a group, each
   creature-type encounter group holding it also holds another creature of that type, or every
   member is of that type (research R5: filtering by members changes no result)
-- [ ] T048 [US3] Change `DnDGen.EncounterGen.Tests.Unit/Models/CreatureTests.cs` for `Creature`
-  without `SubCreature` (`AreEqual` compares `Key`, `Name`, and `Description`), and the generator, verifier,
-  level selector, and treasure generator unit tests for group expansion: a group of quantity 0, 1,
+- [ ] T048 [US3] Change the model tests for `EncounterCreature` without `Creature` or `SubCreature`
+  (T050a: `Name` and `Description` sit on `EncounterCreature`; `CreatureTests` goes with
+  `Creature`), and the generator, verifier, level selector, and treasure generator unit tests for
+  group expansion: a group of quantity 0, 1,
   and many; repeats merged into one `EncounterCreature`; a member that is a character; a member
   that is itself a group; the member's description joined with the group's; see them fail
 - [ ] T049 [US3] Set the group `Description` and `0` rates on the 17 group rows (`IsGroup` is `True` since Phase 3a)
@@ -392,9 +393,8 @@ expansion; integration tests see members with the group in their description.
   and treasure generator each take keys and read the rows they need; `EncounterGenerator` builds
   the `EncounterCreature`s from the rows last
 - [ ] T051 [US3] Remove `GroupConstants.RequiresSubcreature` and `UseSubcreatureForTreasure` from
-  `DnDGen.EncounterGen/Tables/GroupConstants.cs` and their cases in `GroupConstantsTests`, and any
-  `EncounterFormatter` member now unused (`SelectSubCreatureFrom`, `SelectChallengeRatingFrom`,
-  `SelectDescriptionFrom`, `SelectNameFrom`)
+  `DnDGen.EncounterGen/Tables/GroupConstants.cs` and their cases in `GroupConstantsTests`. (The
+  formatter members this task once listed went in Phase 4, with the formatter.)
 - [ ] T052 [US1] Update the integration and stress tests in `DnDGen.EncounterGen.Tests.Integration`
   and `DnDGen.EncounterGen.Tests.Integration.Stress` only where they read `SubCreature`; run them
 - [ ] T053 [US4] Verify, and record the coverage row
