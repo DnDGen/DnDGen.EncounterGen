@@ -141,9 +141,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
         }
 
         [Test]
-        public void MephitMembers_HaveTheOldMephitTreasure()
+        public void MephitMembers_HaveMephitTreasure()
         {
-            //INFO: Before Phase 5, a mephit's treasure came from the Mephit CR 3 row: 1 coin, 1 goods, 1 items, and no set items
             var members = GetCollection(EncounterCreatureConstants.Mephit_CR3);
 
             foreach (var member in members)
