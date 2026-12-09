@@ -19,7 +19,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Treasures
         public override void EntriesAreComplete()
         {
             var allCreatures = GetAllCreaturesFromEncounters();
-            allCreatures = allCreatures.Except(GroupCreatures);
+            var groupCreatures = GetGroupCreatures();
+            allCreatures = allCreatures.Except(groupCreatures);
 
             AssertNamesAreComplete(allCreatures);
         }

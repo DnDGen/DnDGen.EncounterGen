@@ -1,4 +1,5 @@
 ﻿using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Mappers.Collections;
 using DnDGen.Infrastructure.Models;
@@ -19,26 +20,21 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
         protected Dictionary<string, IEnumerable<string>> table;
 
         //INFO: A group creature becomes its members, which carry the type, treasure, and character data
-        protected static readonly string[] GroupCreatures =
-        [
-            EncounterCreatureConstants.Mephit_CR3,
-            EncounterCreatureConstants.DominatedCreature_CR1,
-            EncounterCreatureConstants.DominatedCreature_CR2,
-            EncounterCreatureConstants.DominatedCreature_CR3,
-            EncounterCreatureConstants.DominatedCreature_CR4,
-            EncounterCreatureConstants.DominatedCreature_CR5,
-            EncounterCreatureConstants.DominatedCreature_CR6,
-            EncounterCreatureConstants.DominatedCreature_CR7,
-            EncounterCreatureConstants.DominatedCreature_CR8,
-            EncounterCreatureConstants.DominatedCreature_CR9,
-            EncounterCreatureConstants.DominatedCreature_CR10,
-            EncounterCreatureConstants.DominatedCreature_CR11,
-            EncounterCreatureConstants.DominatedCreature_CR12,
-            EncounterCreatureConstants.DominatedCreature_CR13,
-            EncounterCreatureConstants.DominatedCreature_CR14,
-            EncounterCreatureConstants.DominatedCreature_CR15,
-            EncounterCreatureConstants.DominatedCreature_CR16,
-        ];
+        protected IEnumerable<string> GetGroupCreatures()
+        {
+            var creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
+            var creatureData = creatureDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CreatureData);
+            var groups = new List<string>();
+
+            foreach (var kvp in creatureData)
+            {
+                var data = kvp.Value.Single();
+                if (data.IsGroup)
+                    groups.Add(kvp.Key);
+            }
+
+            return groups;
+        }
 
         [SetUp]
         public void CollectionSetup()

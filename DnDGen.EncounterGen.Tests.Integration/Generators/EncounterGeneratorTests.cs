@@ -12,14 +12,15 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
     internal class EncounterGeneratorTests : IntegrationTests
     {
         private IEncounterGenerator encounterGenerator;
-        private Dice dice;
+        private EncounterAsserter encounterAsserter;
         private Stopwatch stopwatch;
 
         [SetUp]
         public void Setup()
         {
             encounterGenerator = GetNewInstanceOf<IEncounterGenerator>();
-            dice = GetNewInstanceOf<Dice>();
+            var dice = GetNewInstanceOf<Dice>();
+            encounterAsserter = new EncounterAsserter(dice);
             stopwatch = new Stopwatch();
         }
 
@@ -43,7 +44,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -281,7 +282,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -333,7 +334,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -372,7 +373,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -394,47 +395,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             };
 
             var encounter = encounterGenerator.Generate(specifications);
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
         }
 
-        private void AssertEncounter(Encounter encounter)
-        {
-            Assert.That(encounter.Description, Is.Not.Empty);
-            Assert.That(encounter.Creatures, Is.Not.Empty, encounter.Description);
-            Assert.That(encounter.Creatures, Is.All.Not.Null, encounter.Description);
-            Assert.That(encounter.Characters, Is.Not.Null, encounter.Description);
-            Assert.That(encounter.Characters, Is.All.Not.Null, encounter.Description);
-
-            foreach (var creature in encounter.Creatures)
-            {
-                AssertCreature(creature);
-            }
-
-            Assert.That(encounter.Treasures, Is.Not.Null, encounter.Description);
-            Assert.That(encounter.Treasures, Is.All.Not.Null, encounter.Description);
-            Assert.That(encounter.Treasures.Select(t => t.IsAny), Is.All.True, encounter.Description);
-
-            var totalCreatures = encounter.Creatures.Sum(c => c.Quantity);
-            Assert.That(encounter.Characters.Count, Is.LessThanOrEqualTo(totalCreatures), encounter.Description);
-            Assert.That(encounter.Treasures.Count, Is.LessThanOrEqualTo(encounter.Creatures.Count()), encounter.Description);
-
-            Assert.That(encounter.TargetEncounterLevel, Is.Positive, encounter.Description);
-            Assert.That(encounter.AverageEncounterLevel, Is.Positive, encounter.Description);
-            Assert.That(encounter.ActualEncounterLevel, Is.Positive, encounter.Description);
-
-            Assert.That(encounter.AverageDifficulty, Is.Not.Empty, encounter.Description);
-            Assert.That(encounter.ActualDifficulty, Is.Not.Empty, encounter.Description);
-        }
-
-        private void AssertCreature(EncounterCreature creature)
-        {
-            Assert.That(creature.Name, Is.Not.Empty);
-            Assert.That(creature.Description, Is.Not.Null, creature.Name);
-            Assert.That(creature.Quantity, Is.Positive, creature.Name);
-            Assert.That(creature.ChallengeRating, Is.Not.Empty, creature.Name);
-
-            Assert.That(dice.ContainsRoll(creature.Name), Is.False, creature.Name);
-            Assert.That(dice.ContainsRoll(creature.Description), Is.False, creature.Name);
-        }
     }
 }

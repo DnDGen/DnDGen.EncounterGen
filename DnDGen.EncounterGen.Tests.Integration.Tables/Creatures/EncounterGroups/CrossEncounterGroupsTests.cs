@@ -121,29 +121,10 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
                 EncounterCreatureConstants.Types.Vermin,
             };
 
-            var excludedCreatures = new[] {
-                EncounterCreatureConstants.Mephit_CR3,
-                EncounterCreatureConstants.DominatedCreature_CR1,
-                EncounterCreatureConstants.DominatedCreature_CR10,
-                EncounterCreatureConstants.DominatedCreature_CR11,
-                EncounterCreatureConstants.DominatedCreature_CR12,
-                EncounterCreatureConstants.DominatedCreature_CR13,
-                EncounterCreatureConstants.DominatedCreature_CR14,
-                EncounterCreatureConstants.DominatedCreature_CR15,
-                EncounterCreatureConstants.DominatedCreature_CR16,
-                EncounterCreatureConstants.DominatedCreature_CR2,
-                EncounterCreatureConstants.DominatedCreature_CR3,
-                EncounterCreatureConstants.DominatedCreature_CR4,
-                EncounterCreatureConstants.DominatedCreature_CR5,
-                EncounterCreatureConstants.DominatedCreature_CR6,
-                EncounterCreatureConstants.DominatedCreature_CR7,
-                EncounterCreatureConstants.DominatedCreature_CR8,
-                EncounterCreatureConstants.DominatedCreature_CR9,
-                EncounterCreatureConstants.Noncombatant,
-            };
-
+            //INFO: A group has no type of its own: its members do
+            var groupCreatures = GetGroupCreatures();
             var allCreatures = GetAllCreaturesFromEncounters();
-            allCreatures = allCreatures.Except(excludedCreatures);
+            allCreatures = allCreatures.Except(groupCreatures);
 
             var creaturesWithType = creatureTypeFilter.Filter(allCreatures, types);
             var creaturesWithoutType = allCreatures.Except(creaturesWithType);
