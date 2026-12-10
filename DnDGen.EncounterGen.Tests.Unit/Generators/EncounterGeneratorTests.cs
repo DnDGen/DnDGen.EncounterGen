@@ -1,5 +1,6 @@
 ﻿using DnDGen.CharacterGen.Characters;
 using DnDGen.EncounterGen.Generators;
+using DnDGen.EncounterGen.Generators.Exceptions;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
@@ -300,6 +301,16 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockPercentileSelector.Verify(s => s.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers), Times.Once);
             mockEncounterCollectionSelector.Verify(s => s.SelectRandomEncounterFrom(It.IsAny<EncounterSpecifications>()), Times.Once);
             mockCreatureGenerator.Verify(g => g.GenerateFor(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()), Times.Once);
+        }
+
+        [Test]
+        public void Generate_Throws_WhenNoEncounterIsValid()
+        {
+            mockEncounterValidator.Setup(v => v.ValidEncounterExists(specifications)).Returns(false);
+
+            Assert.That(() => encounterGenerator.Generate(specifications), Throws.InstanceOf<ImpossibleEncounterException>());
+            mockEncounterCollectionSelector.Verify(s => s.SelectRandomEncounterFrom(It.IsAny<EncounterSpecifications>()), Times.Never);
+            mockCreatureGenerator.Verify(g => g.GenerateFor(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()), Times.Never);
         }
     }
 }

@@ -2848,7 +2848,7 @@ namespace DnDGen.EncounterGen.Models
         {
             var encounterConstants = typeof(EncounterConstants)
                 .GetFields(BindingFlags.Public | BindingFlags.Static)
-                .Where(f => f.IsLiteral && !f.IsInitOnly)
+                .Where(f => f.IsLiteral)
                 .Select(f => f.GetValue(null) as string);
 
             return encounterConstants;

@@ -455,11 +455,13 @@ expansion; integration tests see members with the group in their description.
 - [X] T056b `IEncounterCollectionSelector.SelectPossibleEncountersFrom` returns `bool` (say
   `EncounterExists`) and stops at the first valid encounter (research R13), if the maintainer agrees.
   Done as `EncounterExists`
-- [ ] T056c Close the coverage gaps (maintainer, Phase 6), once the cleanup above is done: list every
+- [X] T056c Close the coverage gaps (maintainer, Phase 6), once the cleanup above is done: list every
   line and branch no tier covers, then for each either add a test that covers it or remove the
   code if nothing can reach it. The aim is 100% line and branch coverage across the tiers; any gap
-  left gets a reason in the coverage log
-- [ ] T057 [US4] Verify, and record the coverage row
+  left gets a reason in the coverage log. Done: the last two gaps were `Generate` throwing
+  `ImpossibleEncounterException` (now unit tested) and the `!f.IsInitOnly` half of
+  `EncounterConstants.GetAll`'s filter (removed: a const is never read-only). None are left
+- [X] T057 [US4] Verify, and record the coverage row
 - [ ] T058 Commit and stop: "Remove the encounter formatter and the regeneration loop". Wait for the maintainer's review
 
 ## Phase 7: Polish: release (commit 7)
@@ -532,6 +534,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Character data and plain-name keys (Phase 3b) | 99.69% (645/647) | 100.00% (240/240) merged; 98.79% (245/248) union | The formatter's parsing gaps and the character generator's template fallback are gone; 5 lines and 3 branches remain uncovered in a single tier, all from before |
 | Encounter creatures as type and amount (Phase 4) | 99.69% (634/636) | 100.00% (202/202) merged; 98.74% (235/238) union | Same 5 uncovered lines and 3 branches as Phase 3b; the formatter is gone, so the totals drop |
 | Group creatures replace sub-creatures (Phase 5) | 99.67% (608/610) | 100.00% (218/218) merged; 98.66% (221/224) union | Same uncovered lines and branches as Phase 4, at new line numbers |
+| Cleanup, encounter data, and no regeneration (Phase 6) | 100.00% (616/616) | 100.00% (226/226) merged; 100.00% (226/226) union | No gaps, and nothing only the random tiers reach. Measured with SDK 11.0.101, after an installer replaced 10.0.401 |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
