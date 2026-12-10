@@ -48,6 +48,9 @@
     <EmbeddedResource Include="Tables\Creatures\EncounterCreatures.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Tables\Creatures\EncounterData.xml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Tables\Creatures\EncounterGroups.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>

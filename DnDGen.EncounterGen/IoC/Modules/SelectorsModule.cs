@@ -17,6 +17,7 @@ namespace DnDGen.EncounterGen.IoC.Modules
 
             Kernel.BindDataSelection<CharacterDataSelection>();
             Kernel.BindDataSelection<CreatureDataSelection>();
+            Kernel.BindDataSelection<EncounterDataSelection>();
             Kernel.BindDataSelection<ItemDataSelection>();
         }
     }
