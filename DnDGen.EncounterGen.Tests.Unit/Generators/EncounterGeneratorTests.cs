@@ -285,8 +285,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCreatureGenerator.Verify(g => g.GenerateFor("my encounter", specifications.CreatureTypeFilters), Times.Once);
         }
 
-        //INFO: The tables tests make sure every encounter has a creature and a valid level, and the creature generator
-        //makes sure of the creature types, so nothing is rerolled
+        //INFO: The tables tests make sure every encounter has a creature, and the creature generator makes sure of the creature types.
+        //The actual level is not checked: only the target and average levels must be 1 to 30, and TreasureGen accepts any level
         [Test]
         public void GeneratesTheEncounterOnce()
         {

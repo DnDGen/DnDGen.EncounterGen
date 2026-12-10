@@ -445,10 +445,10 @@ expansion; integration tests see members with the group in their description.
   - With both checks gone, `MeetsSpecifications` and the `while` loop go: one modifier draw, one
     encounter pick, one creature roll
 
-  Done (maintainer agreed, 2026-12-10). The tables tests are `EncounterAlwaysHasACreature` and
-  `EncounterLevelIsAlwaysValid` in `EncounterCreaturesTests`; the level test counts every amount at its
-  highest, each group as its strongest member, and a character at its highest level (not its race's or
-  metarace's adjustments, which the removed check never counted either: it skipped characters). The
+  Done (maintainer agreed, 2026-12-10). The tables test is `EncounterAlwaysHasACreature` in
+  `EncounterCreaturesTests`. The actual-level check goes with no replacing test (maintainer, Phase 6):
+  only the target and average levels must be 1 to 30, for choosing encounters; the actual level only
+  sets the difficulty and the treasure level, and TreasureGen accepts levels above 30. The
   guarantee is in `CreatureGenerator.GenerateFor(encounter, creatureTypes)`, so `EncounterGenerator`
   no longer takes `ICreatureTypeFilter`. `BUG_NoEncountersHaveMultipleEntriesOfSameCreature` still
   split entries on `/`, so it compared whole entries; it now compares creature keys
