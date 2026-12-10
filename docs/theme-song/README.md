@@ -3,7 +3,7 @@
 [![Who Comes Down the Road album art](cover.png)](SUNO_LINK)
 
 The DnDGen.EncounterGen theme song: a slow crossroads blues for the encounter, because an encounter isn't always a fight.
-It is the road you meet a stranger on, who might be a doctor, a friend, a foe, or someone to talk your way around.
+It is the crossroads where you read the signposts, choose your way, and meet whoever comes: a doctor, a friend, a foe, or someone to talk your way around.
 Its lyrics come from the [DnDGen.EncounterGen README](https://github.com/DnDGen/DnDGen.EncounterGen/blob/main/README.md), sung in plain English,
 and the crossroads is *Enge Nocturne*, EncounterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
@@ -40,57 +40,60 @@ Who Comes Down the Road -DnDGen.EncounterGen Theme-
 ## Style
 
 ```
-Slow Delta blues, twelve-bar, one man alone on a back porch at dusk. A mellow, dry, conversational male blues singer, close to the microphone and unhurried, sings each line and a bottleneck slide guitar on an acoustic resonator answers it, line by line. Every verse is three lines: the first line, the same line sung again with a small change, then a longer line that answers it. A stomping foot on wooden boards keeps a steady, lazy pace, with a low thumbed bass string underneath. A reedy harmonica takes one twelve-bar break alone, between verses. Loose tuning, bent and held notes, plenty of space between the lines. Warm, dry, intimate, recorded live in one take with a little porch room tone and crickets.
+Slow Delta blues, twelve-bar, one man alone on a back porch at dusk. A mellow, dry, conversational male blues singer, close to the microphone and unhurried, sings each line and a bottleneck slide guitar on an acoustic resonator answers it, line by line. A stomping foot on wooden boards keeps a steady, lazy pace, with a low thumbed bass string underneath. A reedy harmonica takes one twelve-bar break alone, between verses. Loose tuning, bent and held notes, plenty of space between the lines. Warm, dry, intimate, recorded live in one take with a little porch room tone and crickets.
 ```
 
 ## Lyrics
 
 ```
-[Intro - slow twelve-bar blues, a lone slide guitar and a stomping foot, no singing yet]
+[Intro - slow twelve-bar blues, a lone slide guitar and a stomping foot]
 
-[Verse 1 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
+[Verse 1 - the slide guitar answers each line]
 Well, I'm standing at Enge Nocturne, the crossroads in the night
 Yes, I'm standing at Enge Nocturne, the crossroads in the night
 An encounter is whatever you run into, and it's not always a fight
 
-[Verse 2 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
+[Verse 2 - the slide guitar answers each line]
 Well, you might meet a doctor in a civilized town
 Yes, you might meet a doctor in a civilized town
 Or a creature that might trade, help, or be talked around
 
-[Verse 3 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
-Then a stranger said, describe the encounter you want to see
-Yes, the stranger said, describe the encounter you want to see
-Name the place, the temperature, the time of day, and leave the rest to me
+[Verse 3 - the slide guitar answers each line]
+Well, the signposts at the crossroads ask me which way I want to go
+Yes, the signposts at the crossroads ask me which way I want to go
+Environment, temperature, time of day, I read each sign, and now I know
 
-[Verse 4 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
+[Verse 4 - the slide guitar answers each line]
 Well, level one is the lowest, and the highest is twenty-nine
 Yes, level one is the lowest, and the highest is twenty-nine
-It's rated Very Easy to Overpowering, you'll know it down the line
+Rated Very Easy to Overpowering, but Challenging would be just fine
 
-[Instrumental Break - the harmonica takes twelve bars alone over the stomping foot and the slide guitar, no singing]
+[Instrumental Break - the harmonica takes twelve bars over the stomping foot and the slide guitar]
 
-[Verse 5 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
-Well, I'll pick the creatures, and I'll roll how many in the crew
-Yes, I'll pick the creatures, and I'll roll how many in the crew
+[Verse 5 - the slide guitar answers each line]
+Well, the crossroads picks the creatures, and it rolls how many in the crew
+Yes, the crossroads picks the creatures, and it rolls how many in the crew
 Full characters for the NPCs, and their treasure too
 
-[Verse 6 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
-Well, some combinations have no encounter, so check before you roam
-Yes, some combinations have no encounter, so check before you roam
-Always validate first, or you'll never make it home
+[Verse 6 - the slide guitar answers each line]
+Well, Roll Gen, Treasure Gen, Character Gen all travel in the pack
+Yes, Roll Gen, Treasure Gen, Character Gen all travel in the pack
+Infrastructure and Ninject load them all, and one module loader has your back
 
-[Verse 7 - slow twelve-bar blues, the voice sings each line and the slide guitar answers it]
-Version seven and later need dot net ten
-Yes, version seven and later need dot net ten
-Get it from NuGet, and I'll meet you at Enge Nocturne again
+[Verse 7 - the slide guitar answers each line]
+Well, some roads run under water, and some roads run underground
+Yes, some roads run under water, and some roads run underground
+Allow them, but validate first, or no encounter will be found
 
 [Outro - the slide guitar plays one last slow turnaround and the stomping foot stops]
+Meet me at Enge Nocturne, where the roads all meet
 ```
 
-*Enge Nocturne* is the crossroads. It is EncounterGen's leitmotif from the main theme, so the leitmotif is where the song begins and where it ends.
+*Enge Nocturne* is the crossroads, and the crossroads is EncounterGen itself: the signposts are its parameters and the road it picks is the encounter. It is also EncounterGen's leitmotif from the main theme, so the leitmotif is where the song begins and where it ends.
 
 ## Sources
+
+**Stale: this table is for the previous draft, and is rebuilt once the lyrics are approved.**
 
 | Lyric | From the README |
 |---|---|
@@ -115,19 +118,22 @@ Nothing has been generated yet. This is the first draft, so everything below is 
 
 ### Genre choices and assumptions
 
-What the genre sources say, and where this draft goes beyond them. **Researched** means a source describes it; **assumed** means it is my reading of the genre or a house pattern, for review.
+What the sources say, and where this draft goes beyond them. **Researched** means a source describes it; **assumed** means it is my reading or a house pattern, for review.
 
-- **Researched: the verse is three lines, AAB.** Over a 12-bar blues, a line fills the first four bars, the same line returns for the next four, and a longer concluding line closes the last four ([Popular Music, Western Washington University](https://human.libretexts.org/Courses/Western_Washington_University/Popular_Music_(Smith)/01:_Readings/1.03:_The_Blues); [PBS, The Blues: 12-bar form](https://www.pbs.org/theblues/classroom/essays12bar.html)). Every verse here is that: two lines that are the same, then a longer answer.
-- **Researched: the third line rhymes with the first two.** A teaching guide for Robert Johnson's "Cross Road Blues" describes each verse as two antecedents followed by a rhyming consequent ([Voices from the Gaps, Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm)). So the rhyme scheme is AAB with the B line rhyming with the end of the A line: night/fight, town/around, see/me, twenty-nine/line, crew/too, roam/home, ten/again. Each verse has its own rhyme, none repeats across verses.
-- **Researched: the repeat is sung with a small change, and the answer is a response with a twist.** Teaching sources describe the repeated line as varied but keeping its final word, and the third line as a response, often with a twist. Each verse's second line swaps its first word ("Well," then "Yes,") and keeps the rest and the final word. Verse 3 swaps "Then a" for "Yes, the".
-- **Researched: the form is strophic.** There is no chorus or bridge, because the standard blues is a run of identical verses, and choruses and bridges are departures from it ([Carter, "Beyond Strophic: Prolonged Refrains, Choruses, and Bridges in the Blues, 1923-1966", Music Theory Online](https://www.mtosmt.org/issues/mto.25.31.1/mto.25.31.1.carter.php)). So the usual "return to the chorus every one or two sections" advice doesn't apply here. The song is seven verses of one form, not verse and chorus. **Assumed:** that seven identical verses won't feel repetitive; the harmonica break and the changing rhymes are what vary it.
-- **Researched: the crossroads is a place for chance meetings with a stranger.** The legend of meeting a stranger, or the devil, at a crossroads belongs to Southern and Delta folklore, and was told of Tommy Johnson before Robert Johnson ([Mississippi Encyclopedia, "Crossroads Myth"](https://mississippiencyclopedia.org/entries/crossroads-myth/); [Ted Gioia, "The Real Story of Blues Legend Robert Johnson's Deal with the Devil at the Crossroads"](https://tedgioia.substack.com/p/the-real-story-of-blues-legend-robert)). The song "Cross Road Blues" itself never mentions the devil, so this song takes the setting, not the bargain. The stranger here is EncounterGen, and what he offers is an encounter you describe.
-- **Assumed: the guitar answers each sung line.** I found no source in the research for this. It is how I know blues to work (the voice sings for about the first half of each four-bar line, and the guitar answers in the rest), and it is why the Style and every verse tag say the slide guitar answers each line. It also stands in for the call and response the other songs get from a second voice.
-- **Assumed: line length.** Blues lines are not strict about syllables. A lines here run 10 to 14 syllables and the B lines run longer, 11 to 17, because the concluding line is the longer one. Lines are written to be sung with space left after them for the guitar.
-- **Assumed: plain, slightly spoken English.** The idiom is conversational ("Well," "Yes," "you'll know it down the line"), which fits the genre, but I kept the grammar standard (no "ain't") because these lyrics are read in a record that stays in step with a README.
-- **Assumed: a harmonica break after verse 4.** A solo twelve-bar chorus between verses is common practice, and it splits the song at its natural midpoint: the first half is what you ask for, the second is what you get and how to run it. It is not from a source.
-- **Assumed: the leitmotif opens and closes the song.** *Enge Nocturne* is the crossroads in the first and last verses. That follows the main theme's pattern of bringing the leitmotif back, but the main theme's meaning is "a narrow pass at night: an ambush". Here it is the place where paths meet at night. The Leitmotifs table in the main theme still says ambush, so that row may want a new meaning, such as "a narrow pass at night, where you meet whoever comes". That is yours to decide.
-- **Assumed: sung as the stranger.** Verses 3 and 5 are the stranger speaking, with no marker for the change. Blues often shifts speaker without warning, but Suno will not know, so it will all be sung as one voice. That is fine for the song as written.
+**What "crossroads blues" is.** I found nothing that defines it as a musical form of its own. It is the blues (below) plus a lyric theme: a lone traveler at a crossroads, at dusk, with a chance meeting, a bargain, or desperate loneliness. Johnson's "Cross Road Blues" is read as a historical account of a Black man alone on a rural road at night, a metaphor, or the folklore, and Wald calls its feeling "a desperate loneliness that is the flip side of a traveler's freedom" ([Voices from the Gaps, Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm); [PBS, The Blues: Crossroads](https://www.pbs.org/theblues/classroom/intcrossroads.html); [Shmoop, Cross Road Blues](https://www.shmoop.com/study-guides/cross-road-blues/songwriting.html)). So the sub-genre's pull here is the setting (a crossroads at night, the chance meeting) and the sound named in the Style, not a different lyric form. The Delta sound is an **assumption** about what listeners expect of the name.
+
+- **Researched: the verse is three lines, AAB.** In a 12-bar blues a line fills four bars, returns for the next four, and a longer concluding line closes the last four ([Popular Music, Western Washington University](https://human.libretexts.org/Courses/Western_Washington_University/Popular_Music_(Smith)/01:_Readings/1.03:_The_Blues); [PBS, The Blues: 12-bar form](https://www.pbs.org/theblues/classroom/essays12bar.html)). The Style no longer says so, because the lyrics already show it.
+- **Researched: the third line rhymes.** "Cross Road Blues" is described as two antecedents followed by a rhyming consequent ([Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm)). Rhymes: night/fight, town/around, go/know, twenty-nine/fine, crew/too, pack/back, underground/found, and the outro closes on meet. Each verse has its own rhyme.
+- **Researched: the repeat is varied and keeps its final word.** The second line swaps its first word ("Well," then "Yes,").
+- **Researched: strict form is not a rule even in the model song.** Johnson's verses run 14 to 15 bars, not 12, and the progression is often implied rather than stated ([Wikipedia](https://en.wikipedia.org/wiki/Cross_Road_Blues); [Songfacts](https://www.songfacts.com/facts/robert-johnson/cross-road-blues)). So the song's twelve-bar claim in the tags is a target, not something the genre demands.
+- **Researched: the form is strophic.** No chorus or bridge, just a run of verses; choruses and bridges are departures ([Carter, Music Theory Online](https://www.mtosmt.org/issues/mto.25.31.1/mto.25.31.1.carter.php)). So the usual "return to the chorus" advice doesn't apply.
+- **Researched, but thinly: how many verses.** Johnson recorded the song twice; the second take dropped the first take's fifth verse, so the model song is four or five verses, with no mention of a solo break ([Wikipedia](https://en.wikipedia.org/wiki/Cross_Road_Blues)). Seven verses and a break is therefore long for the genre. I found no source that lists the instrumental breaks of a crossroads blues, so one break is **assumed**: it splits the song at the half, between asking for an encounter and what you get. The variety is meant to come mostly from the content shifting each verse (the place, the doctor, the signposts, the levels, the generators, the dependencies, the validation), not from the music. If a take drags, cut verse 4 or verse 7 first; if it feels flat, the break is the first place to add something.
+- **Researched: the crossroads is a place for chance meetings.** The legend of meeting a stranger or the devil there belongs to Southern and Delta folklore, and was told of Tommy Johnson before Robert Johnson ([Mississippi Encyclopedia](https://mississippiencyclopedia.org/entries/crossroads-myth/); [Ted Gioia](https://tedgioia.substack.com/p/the-real-story-of-blues-legend-robert)). The song itself has no devil, so this song takes the setting, not the bargain. There is no stranger here: the crossroads is EncounterGen, and the signposts are what you choose.
+- **Assumed: the guitar answers each sung line.** No source found. It is how I know blues to work, and it is why the Style and each verse tag name the slide guitar. The verse tags say only that, since Suno already sings the lyrics; the contrast is the point.
+- **Assumed: line length.** Blues lines are loose about syllables. A lines run 10 to 14 syllables and B lines run longer, 12 to 17.
+- **Assumed: plain English.** Conversational ("Well," "Yes,") but standard grammar, no "ain't".
+- **Assumed: the leitmotif opens and closes the song.** *Enge Nocturne* is the crossroads in verse 1 and again in the outro. The main theme glosses it as "a narrow pass at night: an ambush". The Leitmotifs row may want a new meaning, such as "a narrow pass at night, where you meet whoever comes". Yours to decide.
+- **Assumed: the signposts.** The README says nothing of signposts. They stand for the Specifications the caller sets (environment, temperature, time of day); "I read each sign" is the caller choosing. The dependencies verse names Roll Gen, Treasure Gen, Character Gen, Infrastructure and Ninject, spaced as words so Suno doesn't read them as one.
 
 ### Still untested
 
@@ -135,8 +141,8 @@ What the genre sources say, and where this draft goes beyond them. **Researched*
 - **The singer is a guess.** "Mellow, dry, conversational" is named because RollGen's lesson was to name the singer. "Dry" may sound thin, and "close to the microphone" may make it breathy.
 - **The answering guitar is the thing most likely to drop.** Infrastructure's parenthesised Latin echoes and TreasureGen's crew answers were dropped until they were assigned in the section tag and the Style. This song does the same with the guitar: it is named in the Style, and in every verse tag. If a take only has the guitar underneath the voice and not in the gaps, say so and restructure before adding more emphasis.
 - **"Enge Nocturne"** is Middle High German and Latinate. Suno may say it wrong. If it does, try a spelling that sounds right ("Engeh Nockturn") in the lyrics only, and note it here.
-- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so seven verses, a twelve-bar break, an intro, and an outro should run about 5 to 6 minutes, and the sung lines are about 1,260 characters (about 2,200 with the section tags). Record the real duration after the first generation. If it runs too long, cut verse 4 (the levels), or verse 7, first.
-- **Words Suno may mishear:** "dot net ten" is spelled out so ".NET" isn't read as a symbol (as in RollGen's and TreasureGen's songs); "NPCs" may be sung as letters, which is right.
+- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so seven verses, a twelve-bar break, an intro, and an outro should run about 5 to 6 minutes. Record the real duration after the first generation. If it runs too long, cut verse 4 (the levels), or verse 7, first.
+- **Words Suno may mishear:** "NPCs" may be sung as letters, which is right; "Ninject" and "Infrastructure" are the likeliest to be mangled.
 
 ## Album Art
 
