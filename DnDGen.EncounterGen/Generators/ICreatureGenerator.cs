@@ -5,6 +5,6 @@ namespace DnDGen.EncounterGen.Generators
 {
     internal interface ICreatureGenerator
     {
-        IEnumerable<EncounterCreaturePrototype> GenerateFor(string encounter);
+        IEnumerable<EncounterCreaturePrototype> GenerateFor(string encounter, IEnumerable<string> creatureTypes);
     }
 }

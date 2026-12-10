@@ -1,5 +1,4 @@
 ﻿using DnDGen.EncounterGen.Selectors.Collections;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
@@ -10,9 +9,7 @@ namespace DnDGen.EncounterGen.Generators
             if (!encounterSpecifications.IsValid())
                 return false;
 
-            var possibleEncounters = encounterCollectionSelector.SelectPossibleEncountersFrom(encounterSpecifications);
-
-            return possibleEncounters.Any();
+            return encounterCollectionSelector.EncounterExists(encounterSpecifications);
         }
     }
 }

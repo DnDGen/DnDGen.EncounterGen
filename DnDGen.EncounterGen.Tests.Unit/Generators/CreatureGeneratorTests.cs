@@ -1,5 +1,6 @@
 ﻿using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Models;
@@ -18,6 +19,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
+        private Mock<ICreatureTypeFilter> mockCreatureTypeFilter;
         private List<TypeAndAmountDataSelection> encounterCreatures;
         private Dictionary<string, CreatureDataSelection> creatureData;
 
@@ -27,11 +29,13 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCollectionSelector = new Mock<ICollectionSelector>();
             mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
             mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>();
+            mockCreatureTypeFilter = new Mock<ICreatureTypeFilter>();
 
             creatureGenerator = new CreatureGenerator(
                 mockCollectionSelector.Object,
                 mockTypeAndAmountSelector.Object,
-                mockCreatureDataSelector.Object);
+                mockCreatureDataSelector.Object,
+                mockCreatureTypeFilter.Object);
 
             encounterCreatures = [];
             creatureData = [];
@@ -48,6 +52,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCreatureDataSelector
                 .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, It.IsAny<string>()))
                 .Returns((string a, string t, string c) => creatureData[c]);
+            mockCreatureTypeFilter
+                .Setup(f => f.Filter(It.IsAny<IEnumerable<string>>(), new[] { "type" }))
+                .Returns((IEnumerable<string> cc, IEnumerable<string> tt) => cc.Where(c => c.Contains("typed")).ToArray());
         }
 
         private CreatureDataSelection AddCreatureData(string creature)
@@ -109,7 +116,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateFor_GeneratesCreature()
         {
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             Assert.That(creatures, Is.Not.Null);
 
             var creature = creatures.Single();
@@ -121,7 +128,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             creatureData["creature"].IsCharacter = true;
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
             AssertPrototype(creature, "creature", "creature description", 42);
             Assert.That(creature.IsCharacter, Is.True);
@@ -138,7 +145,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             AddEncounterCreature("other creature", 69);
             AddCreatureData("other creature");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var keys = creatures.Select(c => c.Key);
 
             if (kept)
@@ -156,7 +163,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             AddEncounterCreature("other creature", 600);
             AddCreatureData("other creature");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter").ToArray();
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
             Assert.That(creatures, Has.Length.EqualTo(2));
             AssertPrototype(creatures[0], "creature", "creature description", 42);
             AssertPrototype(creatures[1], "other creature", "other creature description", 600);
@@ -174,7 +181,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Setup(s => s.SelectRandomFrom(new[] { "member", "other member" }))
                 .Returns("member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
             AssertPrototype(creature, "member", "member description, group description", 1);
         }
@@ -195,7 +202,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Returns("other member")
                 .Returns("member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter").ToArray();
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
             Assert.That(creatures, Has.Length.EqualTo(2));
             AssertPrototype(creatures[0], "other member", "other member description, group description", 3);
             AssertPrototype(creatures[1], "member", "member description, group description", 2);
@@ -209,7 +216,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             AddCreatureData("member");
             MakeGroup("creature", "group description", "member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             Assert.That(creatures, Is.Empty);
             mockCollectionSelector.Verify(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>()), Times.Never);
         }
@@ -222,7 +229,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             member.IsCharacter = true;
             MakeGroup("creature", "group description", "member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
             AssertPrototype(creature, "member", "member description, group description", 2);
             Assert.That(creature.IsCharacter, Is.True);
@@ -237,7 +244,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             MakeGroup("creature", "group description", "inner group");
             MakeGroup("inner group", "inner group description", "member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
             AssertPrototype(creature, "member", "member description, inner group description, group description", 3);
         }
@@ -259,7 +266,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
                 .Returns("other inner group")
                 .Returns("inner group");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter").ToArray();
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
             Assert.That(creatures, Has.Length.EqualTo(2));
             AssertPrototype(creatures[0], "member", "member description, inner group description, group description", 2);
             AssertPrototype(creatures[1], "member", "member description, other inner group description, group description", 1);
@@ -276,7 +283,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             member.Description = memberDescription;
             MakeGroup("creature", groupDescription, "member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
             AssertPrototype(creature, "member", expected, 1);
         }
@@ -288,10 +295,60 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             AddCreatureData("group");
             MakeGroup("group", "group description", "creature");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter").ToArray();
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
             Assert.That(creatures, Has.Length.EqualTo(2));
             AssertPrototype(creatures[0], "creature", "creature description", 42);
             AssertPrototype(creatures[1], "creature", "creature description, group description", 2);
+        }
+
+        [Test]
+        public void GenerateFor_WithoutCreatureTypes_DoesNotFilter()
+        {
+            creatureGenerator.GenerateFor("my encounter", []);
+            mockCreatureTypeFilter.Verify(f => f.Filter(It.IsAny<IEnumerable<string>>(), It.IsAny<IEnumerable<string>>()), Times.Never);
+        }
+
+        [Test]
+        public void GenerateFor_WithCreatureTypes_KeepsTheRoll_WhenACreatureOfTheTypesRolled()
+        {
+            AddEncounterCreature("typed creature", 2);
+            AddCreatureData("typed creature");
+            AddEncounterCreature("other typed creature", 0);
+            AddCreatureData("other typed creature");
+
+            var creatures = creatureGenerator.GenerateFor("my encounter", ["type"]).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "typed creature", "typed creature description", 2);
+        }
+
+        [Test]
+        public void GenerateFor_WithCreatureTypes_SetsOneCreatureOfTheTypesTo1_WhenNoneRolled()
+        {
+            AddEncounterCreature("typed creature", 0);
+            AddCreatureData("typed creature");
+            AddEncounterCreature("other typed creature", -1);
+            AddCreatureData("other typed creature");
+
+            var creatures = creatureGenerator.GenerateFor("my encounter", ["type"]).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "other typed creature", "other typed creature description", 1);
+            mockCollectionSelector.Verify(s => s.SelectRandomFrom(It.Is<IEnumerable<string>>(c => c.SequenceEqual(new[] { "typed creature", "other typed creature" }))), Times.Once);
+        }
+
+        [Test]
+        public void GenerateFor_WithCreatureTypes_SetGroupGeneratesOneMember()
+        {
+            AddEncounterCreature("typed group", 0);
+            AddCreatureData("typed group");
+            AddCreatureData("member");
+            MakeGroup("typed group", "group description", "member");
+
+            var creatures = creatureGenerator.GenerateFor("my encounter", ["type"]).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "member", "member description, group description", 1);
         }
     }
 }

@@ -91,6 +91,17 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             return encounterData[encounter];
         }
 
+        //INFO: Encounters with no rarity flags are all common, so the common tier is every valid encounter
+        private IEnumerable<string> SelectValidEncounters()
+        {
+            encounterCollectionSelector.SelectRandomEncounterFrom(specifications);
+
+            Assert.That(uncommon, Is.Empty);
+            Assert.That(rare, Is.Empty);
+
+            return common;
+        }
+
         private void AssertWeights(string[] expectedCommon, string[] expectedUncommon, string[] expectedRare)
         {
             Assert.That(common, Is.EquivalentTo(expectedCommon), "Common");
@@ -143,7 +154,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
         [TestCase(EnvironmentConstants.Underground, true, false,
             temperature + EnvironmentConstants.Underground, EnvironmentConstants.Any, GroupConstants.Extraplanar, EnvironmentConstants.Land,
             EnvironmentConstants.Aquatic, temperatureAquatic, EnvironmentConstants.Underground, undergroundAquatic)]
-        public void SelectPossibleEncountersFrom_GathersTheEnvironmentsGroups(string environment, bool allowAquatic, bool allowUnderground, params string[] expectedGroups)
+        public void SelectRandomEncounterFrom_GathersTheEnvironmentsGroups(string environment, bool allowAquatic, bool allowUnderground, params string[] expectedGroups)
         {
             specifications.Environment = environment;
             specifications.AllowAquatic = allowAquatic;
@@ -169,44 +180,44 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             foreach (var group in expectedGroups)
                 expected.Add($"{group} encounter");
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EquivalentTo(expected));
         }
 
         [Test]
-        public void SelectPossibleEncountersFrom_ReturnsAnEncounterInSeveralGroupsOnce()
+        public void SelectRandomEncounterFrom_ReturnsAnEncounterInSeveralGroupsOnce()
         {
             AddEncounter("my encounter", specificEnvironment, EnvironmentConstants.Any, EnvironmentConstants.Land);
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EqualTo(new[] { "my encounter" }));
         }
 
         [Test]
-        public void SelectPossibleEncountersFrom_LeavesOutOtherLevels()
+        public void SelectRandomEncounterFrom_LeavesOutOtherLevels()
         {
             AddEncounter("my encounter", specificEnvironment);
             var otherLevel = AddEncounter("other level", specificEnvironment);
             otherLevel.AverageLevel = 90210;
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EqualTo(new[] { "my encounter" }));
         }
 
         [Test]
-        public void SelectPossibleEncountersFrom_LeavesOutOtherTimesOfDay()
+        public void SelectRandomEncounterFrom_LeavesOutOtherTimesOfDay()
         {
             AddEncounter("my encounter", specificEnvironment);
             var otherTime = AddEncounter("other time", specificEnvironment);
             otherTime.TimesOfDay = ["other time of day"];
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EqualTo(new[] { "my encounter" }));
         }
 
         [TestCase(EnvironmentConstants.Underground, false)]
         [TestCase(environment, true)]
-        public void SelectPossibleEncountersFrom_IsAlwaysNightUnderground(string environment, bool allowUnderground)
+        public void SelectRandomEncounterFrom_IsAlwaysNightUnderground(string environment, bool allowUnderground)
         {
             specifications.Environment = environment;
             specifications.AllowUnderground = allowUnderground;
@@ -216,14 +227,14 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             var day = AddEncounter("day encounter", EnvironmentConstants.Any);
             day.TimesOfDay = [timeOfDay];
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EqualTo(new[] { "night encounter" }));
             Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay));
         }
 
         [TestCase(EnvironmentConstants.Civilized, false)]
         [TestCase(environment, true)]
-        public void SelectPossibleEncountersFrom_LeavesOutWildernessOnlyWhenCivilized(string environment, bool keepsWilderness)
+        public void SelectRandomEncounterFrom_LeavesOutWildernessOnlyWhenCivilized(string environment, bool keepsWilderness)
         {
             specifications.Environment = environment;
 
@@ -231,24 +242,24 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             var wild = AddEncounter("wild encounter", EnvironmentConstants.Any);
             wild.IsWilderness = true;
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Does.Contain("my encounter"));
             Assert.That(encounters.Contains("wild encounter"), Is.EqualTo(keepsWilderness));
         }
 
         [Test]
-        public void SelectPossibleEncountersFrom_KeepsEveryCreatureType_WhenNoFilters()
+        public void SelectRandomEncounterFrom_KeepsEveryCreatureType_WhenNoFilters()
         {
             var typed = AddEncounter("typed encounter", specificEnvironment);
             typed.CreatureTypes = ["type"];
             AddEncounter("untyped encounter", specificEnvironment);
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EquivalentTo(new[] { "typed encounter", "untyped encounter" }));
         }
 
         [Test]
-        public void SelectPossibleEncountersFrom_KeepsEncountersWithAnyFilteredType()
+        public void SelectRandomEncounterFrom_KeepsEncountersWithAnyFilteredType()
         {
             specifications.CreatureTypeFilters = ["filter", "other filter"];
 
@@ -260,7 +271,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             neither.CreatureTypes = ["type"];
             AddEncounter("no types", specificEnvironment);
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
+            var encounters = SelectValidEncounters();
             Assert.That(encounters, Is.EquivalentTo(new[] { "first filter", "other filter" }));
         }
 
@@ -384,13 +395,46 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
         }
 
         [Test]
-        public void SelectPossibleEncountersFrom_ReturnsNothing_WhenNoneAreValid()
+        public void EncounterExists_ReturnsTrue_WhenAnEncounterIsValid()
+        {
+            var invalid = AddEncounter("invalid", specificEnvironment);
+            invalid.AverageLevel = 90210;
+            AddEncounter("valid", specificEnvironment);
+
+            var exists = encounterCollectionSelector.EncounterExists(specifications);
+            Assert.That(exists, Is.True);
+        }
+
+        [Test]
+        public void EncounterExists_ReturnsFalse_WhenNoneAreValid()
         {
             var data = AddEncounter("my encounter", specificEnvironment);
             data.AverageLevel = 90210;
 
-            var encounters = encounterCollectionSelector.SelectPossibleEncountersFrom(specifications);
-            Assert.That(encounters, Is.Empty);
+            var exists = encounterCollectionSelector.EncounterExists(specifications);
+            Assert.That(exists, Is.False);
+        }
+
+        [Test]
+        public void EncounterExists_StopsAtTheFirstValidEncounter()
+        {
+            AddEncounter("first", specificEnvironment);
+            AddEncounter("second", specificEnvironment);
+
+            var exists = encounterCollectionSelector.EncounterExists(specifications);
+            Assert.That(exists, Is.True);
+            mockEncounterDataSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.EncounterData, "first"), Times.Once);
+            mockEncounterDataSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.EncounterData, "second"), Times.Never);
+        }
+
+        [Test]
+        public void EncounterExists_DoesNotChangeSpecifications()
+        {
+            specifications.AllowUnderground = true;
+            AddEncounter("my encounter", EnvironmentConstants.Any);
+
+            encounterCollectionSelector.EncounterExists(specifications);
+            Assert.That(specifications.TimeOfDay, Is.EqualTo(timeOfDay));
         }
     }
 }

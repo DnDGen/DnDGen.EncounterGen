@@ -34,24 +34,24 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             };
         }
 
-        private void SetupEncounter(string encounter, int setupLevel)
+        private void SetupEncounter(int setupLevel)
         {
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom(It.Is<EncounterSpecifications>(es => es.Level == setupLevel)))
-                .Returns([encounter]);
+                .Setup(s => s.EncounterExists(It.Is<EncounterSpecifications>(es => es.Level == setupLevel)))
+                .Returns(true);
         }
 
-        private void SetupEncounterWithFilters(string encounter, int setupLevel)
+        private void SetupEncounterWithFilters(int setupLevel)
         {
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom(It.Is<EncounterSpecifications>(es => es.Level == setupLevel && es.CreatureTypeFilters.SequenceEqual(specifications.CreatureTypeFilters))))
-                .Returns([encounter]);
+                .Setup(s => s.EncounterExists(It.Is<EncounterSpecifications>(es => es.Level == setupLevel && es.CreatureTypeFilters.SequenceEqual(specifications.CreatureTypeFilters))))
+                .Returns(true);
         }
 
         [Test]
         public void ValidEncounterExistsIfAnyCreaturesInEncounter()
         {
-            SetupEncounter("my encounter", Level);
+            SetupEncounter(Level);
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.True);
         }
@@ -60,7 +60,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterExistsIfAnyCreaturesInEncounterWithFilter()
         {
             specifications.CreatureTypeFilters = [Filter];
-            SetupEncounterWithFilters("my encounter", Level);
+            SetupEncounterWithFilters(Level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.True);
@@ -75,7 +75,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterDoesNotExistAtLevelIfLevelInvalid(int level)
         {
             specifications.Level = level;
-            SetupEncounter("my encounter", level);
+            SetupEncounter(level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);
@@ -88,7 +88,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterExistsAtLevelIfLevelValid(int level)
         {
             specifications.Level = level;
-            SetupEncounter("my encounter", level);
+            SetupEncounter(level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.True);
@@ -99,7 +99,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterDoesNotExistIfEnvironmentMissing(string environment)
         {
             specifications.Environment = environment;
-            SetupEncounter("my encounter", Level);
+            SetupEncounter(Level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);
@@ -110,7 +110,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterDoesNotExistIfTemperatureMissing(string temperature)
         {
             specifications.Temperature = temperature;
-            SetupEncounter("my encounter", Level);
+            SetupEncounter(Level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);
@@ -121,7 +121,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterDoesNotExistIfTimeOfDayMissing(string timeOfDay)
         {
             specifications.TimeOfDay = timeOfDay;
-            SetupEncounter("my encounter", Level);
+            SetupEncounter(Level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);
@@ -131,7 +131,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterDoesNotExistIfCreatureTypeFiltersMissing()
         {
             specifications.CreatureTypeFilters = null;
-            SetupEncounter("my encounter", Level);
+            SetupEncounter(Level);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);
@@ -141,7 +141,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         public void ValidEncounterDoesNotExistAtLevelIfNoCreaturesAvailable()
         {
             specifications.CreatureTypeFilters = [Filter];
-            SetupEncounter("my encounter", Level - 1);
+            SetupEncounter(Level - 1);
 
             var isValid = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(isValid, Is.False);
@@ -155,8 +155,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             var specifications = Specifications(aquatic, underground);
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom(specifications))
-                .Returns(["my encounter"]);
+                .Setup(s => s.EncounterExists(specifications))
+                .Returns(true);
 
             var exists = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(exists, Is.True);
@@ -170,8 +170,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         {
             var specifications = Specifications(aquatic, underground);
             mockEncounterCollectionSelector
-                .Setup(s => s.SelectPossibleEncountersFrom(specifications))
-                .Returns([]);
+                .Setup(s => s.EncounterExists(specifications))
+                .Returns(false);
 
             var exists = encounterValidator.ValidEncounterExists(specifications);
             Assert.That(exists, Is.False);

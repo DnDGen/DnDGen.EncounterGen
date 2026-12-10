@@ -1,8 +1,12 @@
-﻿using DnDGen.EncounterGen.Models;
+﻿using DnDGen.EncounterGen.Generators;
+using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Helpers;
 using DnDGen.Infrastructure.Models;
+using DnDGen.Infrastructure.Selectors.Collections;
+using DnDGen.RollGen;
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +17,24 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
     public class EncounterCreaturesTests : CollectionTests
     {
         protected override string tableName => TableNameConstants.EncounterCreatures;
+
+        private Dice dice;
+        private IEncounterLevelSelector encounterLevelSelector;
+        private IChallengeRatingSelector challengeRatingSelector;
+        private ICollectionDataSelector<CreatureDataSelection> creatureDataSelector;
+        private ICollectionDataSelector<CharacterDataSelection> characterDataSelector;
+
+        private static IEnumerable<string> AllEncounters => EncounterConstants.GetAll();
+
+        [SetUp]
+        public void Setup()
+        {
+            dice = GetNewInstanceOf<Dice>();
+            encounterLevelSelector = GetNewInstanceOf<IEncounterLevelSelector>();
+            challengeRatingSelector = GetNewInstanceOf<IChallengeRatingSelector>();
+            creatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
+            characterDataSelector = GetNewInstanceOf<ICollectionDataSelector<CharacterDataSelection>>();
+        }
 
         [Test]
         public override void EntriesAreComplete()
@@ -4493,9 +4515,90 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
                 var encounter = kvp.Key;
                 var creaturesAndAmounts = kvp.Value;
 
-                var creatures = creaturesAndAmounts.Select(ca => ca.Split('/')[0]);
+                var creatures = new List<string>();
+
+                foreach (var creatureAndAmount in creaturesAndAmounts)
+                {
+                    var selection = DataHelper.Parse<TypeAndAmountDataSelection>(creatureAndAmount);
+                    creatures.Add(selection.Type);
+                }
+
                 Assert.That(creatures, Is.Unique, encounter);
             }
+        }
+
+        //INFO: So the generator never has to reroll an encounter that came out empty
+        [TestCaseSource(nameof(AllEncounters))]
+        public void EncounterAlwaysHasACreature(string encounter)
+        {
+            var creaturesAndAmounts = encounterCreatureSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
+            var lowestAmounts = new List<int>();
+
+            foreach (var creatureAndAmount in creaturesAndAmounts)
+            {
+                var lowest = dice.Roll(creatureAndAmount.Roll).AsPotentialMinimum();
+                lowestAmounts.Add(lowest);
+            }
+
+            Assert.That(lowestAmounts, Has.Some.Positive);
+        }
+
+        //INFO: So the generator never has to reroll an encounter whose level came out too high.
+        //Every amount is at its highest, each group is all its strongest member, and a character counts at its highest level.
+        //A character's race and metarace can raise its challenge rating further, which this does not count.
+        [TestCaseSource(nameof(AllEncounters))]
+        public void EncounterLevelIsAlwaysValid(string encounter)
+        {
+            var creaturesAndAmounts = encounterCreatureSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
+            var strongest = new List<EncounterCreaturePrototype>();
+
+            foreach (var creatureAndAmount in creaturesAndAmounts)
+            {
+                var highestAmount = dice.Roll(creatureAndAmount.Roll).AsPotentialMaximum();
+                var highestChallengeRating = GetHighestChallengeRating(creatureAndAmount.Type);
+
+                var creature = new EncounterCreaturePrototype
+                {
+                    Key = creatureAndAmount.Type,
+                    ChallengeRating = highestChallengeRating,
+                    Quantity = highestAmount,
+                };
+
+                strongest.Add(creature);
+            }
+
+            var highestLevel = encounterLevelSelector.Select(strongest, []);
+            Assert.That(highestLevel, Is.InRange(EncounterSpecifications.MinimumLevel, EncounterSpecifications.MaximumLevel));
+        }
+
+        private string GetHighestChallengeRating(string creature)
+        {
+            var creatureData = creatureDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, creature);
+
+            if (creatureData.IsCharacter)
+            {
+                var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, creature);
+                var highestLevel = dice.Roll(characterData.Level).AsPotentialMaximum();
+                return highestLevel.ToString();
+            }
+
+            if (!creatureData.IsGroup)
+                return creatureData.ChallengeRating;
+
+            var members = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, creature);
+            var highest = "0";
+
+            foreach (var member in members)
+            {
+                var memberChallengeRating = GetHighestChallengeRating(member);
+                var memberValue = challengeRatingSelector.Select(memberChallengeRating);
+                var highestValue = challengeRatingSelector.Select(highest);
+
+                if (memberValue > highestValue)
+                    highest = memberChallengeRating;
+            }
+
+            return highest;
         }
     }
 }

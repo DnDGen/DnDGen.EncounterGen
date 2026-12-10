@@ -434,7 +434,7 @@ expansion; integration tests see members with the group in their description.
   `TreasureRatesSelector`, `AverageChallengeRatings`, `SubCreature`, `RequiresSubcreature`, and
   `/`-splitting finds nothing; record the result here. **Result** (`55c4285`): nothing found in the
   code, tables, or project file, and no `'/'` or `"/"` split anywhere
-- [ ] T056a Remove the last regeneration loop in `EncounterGenerator.Generate` (research R13,
+- [X] T056a Remove the last regeneration loop in `EncounterGenerator.Generate` (research R13,
   items 2–4; after Phases 3b and 5, because characters' real CRs and the groups change what an
   encounter can roll). Unit tests first; get the maintainer's agreement on R13 before starting:
   - A tables test asserts every encounter's highest possible actual level is at most 30, with
@@ -444,8 +444,17 @@ expansion; integration tests see members with the group in their description.
     random from `ICreatureTypeFilter.Filter`) to 1 when none rolled any, so the filter check goes
   - With both checks gone, `MeetsSpecifications` and the `while` loop go: one modifier draw, one
     encounter pick, one creature roll
-- [ ] T056b `IEncounterCollectionSelector.SelectPossibleEncountersFrom` returns `bool` (say
-  `EncounterExists`) and stops at the first valid encounter (research R13), if the maintainer agrees
+
+  Done (maintainer agreed, 2026-12-10). The tables tests are `EncounterAlwaysHasACreature` and
+  `EncounterLevelIsAlwaysValid` in `EncounterCreaturesTests`; the level test counts every amount at its
+  highest, each group as its strongest member, and a character at its highest level (not its race's or
+  metarace's adjustments, which the removed check never counted either: it skipped characters). The
+  guarantee is in `CreatureGenerator.GenerateFor(encounter, creatureTypes)`, so `EncounterGenerator`
+  no longer takes `ICreatureTypeFilter`. `BUG_NoEncountersHaveMultipleEntriesOfSameCreature` still
+  split entries on `/`, so it compared whole entries; it now compares creature keys
+- [X] T056b `IEncounterCollectionSelector.SelectPossibleEncountersFrom` returns `bool` (say
+  `EncounterExists`) and stops at the first valid encounter (research R13), if the maintainer agrees.
+  Done as `EncounterExists`
 - [ ] T056c Close the coverage gaps (maintainer, Phase 6), once the cleanup above is done: list every
   line and branch no tier covers, then for each either add a test that covers it or remove the
   code if nothing can reach it. The aim is 100% line and branch coverage across the tiers; any gap

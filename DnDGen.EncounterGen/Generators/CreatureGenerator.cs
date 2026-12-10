@@ -1,19 +1,24 @@
 ﻿using DnDGen.EncounterGen.Models;
+using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
     internal class CreatureGenerator(
         ICollectionSelector collectionSelector,
         ICollectionTypeAndAmountSelector typeAndAmountSelector,
-        ICollectionDataSelector<CreatureDataSelection> creatureDataSelector) : ICreatureGenerator
+        ICollectionDataSelector<CreatureDataSelection> creatureDataSelector,
+        ICreatureTypeFilter creatureTypeFilter) : ICreatureGenerator
     {
-        public IEnumerable<EncounterCreaturePrototype> GenerateFor(string encounter)
+        public IEnumerable<EncounterCreaturePrototype> GenerateFor(string encounter, IEnumerable<string> creatureTypes)
         {
-            var creaturesAndAmounts = typeAndAmountSelector.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter);
+            var creaturesAndAmounts = typeAndAmountSelector
+                .SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, encounter)
+                .ToArray();
             var creatures = new List<EncounterCreaturePrototype>();
 
             foreach (var creatureAndAmount in creaturesAndAmounts)
@@ -21,6 +26,22 @@ namespace DnDGen.EncounterGen.Generators
                 var generatedCreatures = GenerateCreatures(creatureAndAmount.Type, creatureAndAmount.Amount);
                 creatures.AddRange(generatedCreatures);
             }
+
+            if (!creatureTypes.Any())
+                return creatures;
+
+            var generatedKeys = creatures.Select(c => c.Key);
+            var generatedOfTypes = creatureTypeFilter.Filter(generatedKeys, creatureTypes);
+            if (generatedOfTypes.Any())
+                return creatures;
+
+            //INFO: An encounter's creatures of the asked-for types can all roll none (such as a hag covey's ogres and giants),
+            //so one of them, at random, is set to 1
+            var encounterKeys = creaturesAndAmounts.Select(c => c.Type);
+            var encounterOfTypes = creatureTypeFilter.Filter(encounterKeys, creatureTypes);
+            var guaranteed = collectionSelector.SelectRandomFrom(encounterOfTypes);
+            var guaranteedCreatures = GenerateCreatures(guaranteed, 1);
+            creatures.AddRange(guaranteedCreatures);
 
             return creatures;
         }

@@ -46,10 +46,18 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             return collectionSelector.SelectRandomFrom(common, uncommon, rare);
         }
 
-        public IEnumerable<string> SelectPossibleEncountersFrom(EncounterSpecifications encounterSpecifications)
+        public bool EncounterExists(EncounterSpecifications encounterSpecifications)
         {
-            var validEncounters = GetValidEncounters(encounterSpecifications);
-            return validEncounters.Select(e => e.Name);
+            var environmentEncounters = GetEnvironmentEncounters(encounterSpecifications);
+
+            foreach (var encounter in environmentEncounters)
+            {
+                var encounterData = encounterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.EncounterData, encounter);
+                if (IsValid(encounterData, encounterSpecifications))
+                    return true;
+            }
+
+            return false;
         }
 
         private List<EncounterDataSelection> GetValidEncounters(EncounterSpecifications specifications)
