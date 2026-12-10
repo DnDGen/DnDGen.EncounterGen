@@ -4,78 +4,84 @@ using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using System;
+using System.Collections.Generic;
 
 namespace DnDGen.EncounterGen.Generators
 {
-    internal class EncounterGenerator : IEncounterGenerator
+    internal class EncounterGenerator(
+        IEncounterLevelSelector amountSelector,
+        IPercentileSelector percentileSelector,
+        IEncounterCharacterGenerator encounterCharacterGenerator,
+        IEncounterTreasureGenerator encounterTreasureGenerator,
+        IEncounterValidator encounterValidator,
+        ICreatureGenerator creatureGenerator,
+        IEncounterCollectionSelector encounterCollectionSelector) : IEncounterGenerator
     {
-        private readonly IEncounterLevelSelector amountSelector;
-        private readonly IPercentileSelector percentileSelector;
-        private readonly IEncounterCharacterGenerator encounterCharacterGenerator;
-        private readonly IEncounterTreasureGenerator encounterTreasureGenerator;
-        private readonly IEncounterVerifier encounterVerifier;
-        private readonly ICreatureGenerator creatureGenerator;
-        private readonly IEncounterCollectionSelector encounterCollectionSelector;
-
-        public EncounterGenerator(IEncounterLevelSelector amountSelector,
-            IPercentileSelector percentileSelector,
-            IEncounterCharacterGenerator encounterCharacterGenerator,
-            IEncounterTreasureGenerator encounterTreasureGenerator,
-            IEncounterVerifier encounterVerifier,
-            ICreatureGenerator creatureGenerator,
-            IEncounterCollectionSelector encounterCollectionSelector)
-        {
-            this.amountSelector = amountSelector;
-            this.percentileSelector = percentileSelector;
-            this.encounterTreasureGenerator = encounterTreasureGenerator;
-            this.encounterCharacterGenerator = encounterCharacterGenerator;
-            this.encounterVerifier = encounterVerifier;
-            this.creatureGenerator = creatureGenerator;
-            this.encounterCollectionSelector = encounterCollectionSelector;
-        }
-
         public Encounter Generate(EncounterSpecifications encounterSpecifications)
         {
-            var validEncounterExists = encounterVerifier.ValidEncounterExists(encounterSpecifications);
+            var validEncounterExists = encounterValidator.ValidEncounterExists(encounterSpecifications);
             if (!validEncounterExists)
                 throw new ImpossibleEncounterException();
 
-            var encounter = GenerateEncounter(encounterSpecifications);
-            while (!encounterVerifier.EncounterIsValid(encounter, encounterSpecifications.CreatureTypeFilters))
-                encounter = GenerateEncounter(encounterSpecifications);
+            var modifiedSpecifications = ModifySpecificationsWithEncounterLevel(encounterSpecifications);
+            var description = encounterCollectionSelector.SelectRandomEncounterFrom(modifiedSpecifications);
+            var creatures = creatureGenerator.GenerateFor(description, encounterSpecifications.CreatureTypeFilters);
 
-            encounter.Characters = encounterCharacterGenerator.GenerateFrom(encounter.Creatures);
-            encounter.ActualEncounterLevel = amountSelector.Select(encounter);
-            encounter.Treasures = encounterTreasureGenerator.GenerateFor(encounter.Creatures, encounter.ActualEncounterLevel);
-            encounter.Creatures = creatureGenerator.CleanCreatures(encounter.Creatures);
+            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
+            var actualLevel = amountSelector.Select(creatures, characters);
+            var treasures = encounterTreasureGenerator.GenerateFor(creatures, actualLevel);
+            var encounterCreatures = MapToEncounterCreatures(creatures);
 
-            return encounter;
+            return new Encounter
+            {
+                Description = description,
+                Creatures = encounterCreatures,
+                Characters = characters,
+                Treasures = treasures,
+                TargetEncounterLevel = encounterSpecifications.Level,
+                AverageEncounterLevel = modifiedSpecifications.Level,
+                ActualEncounterLevel = actualLevel,
+            };
         }
 
-        private Encounter GenerateEncounter(EncounterSpecifications encounterSpecifications)
+        private static IEnumerable<EncounterCreature> MapToEncounterCreatures(IEnumerable<EncounterCreaturePrototype> creatures)
         {
-            var modifiedSpecifications = ModifySpecificationsWithEncounterLevel(encounterSpecifications);
-            var encounter = new Encounter();
+            var encounterCreatures = new List<EncounterCreature>();
 
-            encounter.Description = encounterCollectionSelector.SelectRandomEncounterFrom(modifiedSpecifications);
-            encounter.Creatures = creatureGenerator.GenerateFor(encounter.Description);
+            foreach (var creature in creatures)
+            {
+                var encounterCreature = MapToEncounterCreature(creature);
+                encounterCreatures.Add(encounterCreature);
+            }
 
-            encounter.TargetEncounterLevel = encounterSpecifications.Level;
-            encounter.AverageEncounterLevel = modifiedSpecifications.Level;
+            return encounterCreatures;
+        }
 
-            return encounter;
+        private static EncounterCreature MapToEncounterCreature(EncounterCreaturePrototype prototype)
+        {
+            return new EncounterCreature
+            {
+                Name = prototype.Name,
+                Description = prototype.Description,
+                Quantity = prototype.Quantity,
+                ChallengeRating = prototype.ChallengeRating,
+            };
         }
 
         private EncounterSpecifications ModifySpecificationsWithEncounterLevel(EncounterSpecifications source)
         {
-            var modifiedSpecifications = source.Clone();
+            var encounterLevelModifier = percentileSelector.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers);
+            var modifiedLevel = source.Level + encounterLevelModifier;
+            modifiedLevel = Math.Max(modifiedLevel, EncounterSpecifications.MinimumLevel);
+            modifiedLevel = Math.Min(modifiedLevel, EncounterSpecifications.MaximumLevel);
 
-            do
-            {
-                var encounterLevelModifier = percentileSelector.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers);
-                modifiedSpecifications.Level = source.Level + encounterLevelModifier;
-            }
-            while (!encounterVerifier.ValidEncounterExists(modifiedSpecifications));
+            var modifiedSpecifications = source.Clone();
+            modifiedSpecifications.Level = modifiedLevel;
+
+            //INFO: Generate has already checked the target level, so it is the fallback when the modified level has no encounters
+            if (!encounterValidator.ValidEncounterExists(modifiedSpecifications))
+                modifiedSpecifications.Level = source.Level;
 
             return modifiedSpecifications;
         }

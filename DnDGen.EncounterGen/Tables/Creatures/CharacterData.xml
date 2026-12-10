@@ -1,0 +1,4332 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>Aasimar Warrior</name>
+    <entry>Aasimar@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 1)</name>
+    <entry>@@Adept@1</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 10)</name>
+    <entry>@@Adept@10</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 11)</name>
+    <entry>@@Adept@11</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 12)</name>
+    <entry>@@Adept@12</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 13)</name>
+    <entry>@@Adept@13</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 14)</name>
+    <entry>@@Adept@14</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 15)</name>
+    <entry>@@Adept@15</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 16)</name>
+    <entry>@@Adept@16</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 17)</name>
+    <entry>@@Adept@17</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 18)</name>
+    <entry>@@Adept@18</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 19)</name>
+    <entry>@@Adept@19</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 20)</name>
+    <entry>@@Adept@20</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 2)</name>
+    <entry>@@Adept@2</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 3)</name>
+    <entry>@@Adept@3</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 4)</name>
+    <entry>@@Adept@4</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 5)</name>
+    <entry>@@Adept@5</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 6)</name>
+    <entry>@@Adept@6</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 7)</name>
+    <entry>@@Adept@7</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 8)</name>
+    <entry>@@Adept@8</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Adept Level 9)</name>
+    <entry>@@Adept@9</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 1)</name>
+    <entry>@@Adept@1</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 10)</name>
+    <entry>@@Adept@10</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 11)</name>
+    <entry>@@Adept@11</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 12)</name>
+    <entry>@@Adept@12</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 13)</name>
+    <entry>@@Adept@13</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 14)</name>
+    <entry>@@Adept@14</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 15)</name>
+    <entry>@@Adept@15</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 16)</name>
+    <entry>@@Adept@16</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 17)</name>
+    <entry>@@Adept@17</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 18)</name>
+    <entry>@@Adept@18</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 19)</name>
+    <entry>@@Adept@19</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 20)</name>
+    <entry>@@Adept@20</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 2)</name>
+    <entry>@@Adept@2</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 3)</name>
+    <entry>@@Adept@3</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 4)</name>
+    <entry>@@Adept@4</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 5)</name>
+    <entry>@@Adept@5</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 6)</name>
+    <entry>@@Adept@6</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 7)</name>
+    <entry>@@Adept@7</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 8)</name>
+    <entry>@@Adept@8</entry>
+  </collection>
+  <collection>
+    <name>Fortuneteller (Adept Level 9)</name>
+    <entry>@@Adept@9</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 1)</name>
+    <entry>@@Adept@1</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 10)</name>
+    <entry>@@Adept@10</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 11)</name>
+    <entry>@@Adept@11</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 12)</name>
+    <entry>@@Adept@12</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 13)</name>
+    <entry>@@Adept@13</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 14)</name>
+    <entry>@@Adept@14</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 15)</name>
+    <entry>@@Adept@15</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 16)</name>
+    <entry>@@Adept@16</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 17)</name>
+    <entry>@@Adept@17</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 18)</name>
+    <entry>@@Adept@18</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 19)</name>
+    <entry>@@Adept@19</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 20)</name>
+    <entry>@@Adept@20</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 2)</name>
+    <entry>@@Adept@2</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 3)</name>
+    <entry>@@Adept@3</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 4)</name>
+    <entry>@@Adept@4</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 5)</name>
+    <entry>@@Adept@5</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 6)</name>
+    <entry>@@Adept@6</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 7)</name>
+    <entry>@@Adept@7</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 8)</name>
+    <entry>@@Adept@8</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Adept Level 9)</name>
+    <entry>@@Adept@9</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 1)</name>
+    <entry>@@Adept@1</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 10)</name>
+    <entry>@@Adept@10</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 11)</name>
+    <entry>@@Adept@11</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 12)</name>
+    <entry>@@Adept@12</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 13)</name>
+    <entry>@@Adept@13</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 14)</name>
+    <entry>@@Adept@14</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 15)</name>
+    <entry>@@Adept@15</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 16)</name>
+    <entry>@@Adept@16</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 17)</name>
+    <entry>@@Adept@17</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 18)</name>
+    <entry>@@Adept@18</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 19)</name>
+    <entry>@@Adept@19</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 20)</name>
+    <entry>@@Adept@20</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 2)</name>
+    <entry>@@Adept@2</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 3)</name>
+    <entry>@@Adept@3</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 4)</name>
+    <entry>@@Adept@4</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 5)</name>
+    <entry>@@Adept@5</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 6)</name>
+    <entry>@@Adept@6</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 7)</name>
+    <entry>@@Adept@7</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 8)</name>
+    <entry>@@Adept@8</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Adept Level 9)</name>
+    <entry>@@Adept@9</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 1)</name>
+    <entry>@@Aristocrat@1</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 10)</name>
+    <entry>@@Aristocrat@10</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 11)</name>
+    <entry>@@Aristocrat@11</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 12)</name>
+    <entry>@@Aristocrat@12</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 13)</name>
+    <entry>@@Aristocrat@13</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 14)</name>
+    <entry>@@Aristocrat@14</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 15)</name>
+    <entry>@@Aristocrat@15</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 16)</name>
+    <entry>@@Aristocrat@16</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 17)</name>
+    <entry>@@Aristocrat@17</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 18)</name>
+    <entry>@@Aristocrat@18</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 19)</name>
+    <entry>@@Aristocrat@19</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 20)</name>
+    <entry>@@Aristocrat@20</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 2)</name>
+    <entry>@@Aristocrat@2</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 3)</name>
+    <entry>@@Aristocrat@3</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 4)</name>
+    <entry>@@Aristocrat@4</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 5)</name>
+    <entry>@@Aristocrat@5</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 6)</name>
+    <entry>@@Aristocrat@6</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 7)</name>
+    <entry>@@Aristocrat@7</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 8)</name>
+    <entry>@@Aristocrat@8</entry>
+  </collection>
+  <collection>
+    <name>Business Person (Aristocrat Level 9)</name>
+    <entry>@@Aristocrat@9</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 1)</name>
+    <entry>@@Aristocrat@1</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 10)</name>
+    <entry>@@Aristocrat@10</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 11)</name>
+    <entry>@@Aristocrat@11</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 12)</name>
+    <entry>@@Aristocrat@12</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 13)</name>
+    <entry>@@Aristocrat@13</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 14)</name>
+    <entry>@@Aristocrat@14</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 15)</name>
+    <entry>@@Aristocrat@15</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 16)</name>
+    <entry>@@Aristocrat@16</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 17)</name>
+    <entry>@@Aristocrat@17</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 18)</name>
+    <entry>@@Aristocrat@18</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 19)</name>
+    <entry>@@Aristocrat@19</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 20)</name>
+    <entry>@@Aristocrat@20</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 2)</name>
+    <entry>@@Aristocrat@2</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 3)</name>
+    <entry>@@Aristocrat@3</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 4)</name>
+    <entry>@@Aristocrat@4</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 5)</name>
+    <entry>@@Aristocrat@5</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 6)</name>
+    <entry>@@Aristocrat@6</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 7)</name>
+    <entry>@@Aristocrat@7</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 8)</name>
+    <entry>@@Aristocrat@8</entry>
+  </collection>
+  <collection>
+    <name>Gentry (Aristocrat Level 9)</name>
+    <entry>@@Aristocrat@9</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 1)</name>
+    <entry>@@Aristocrat@1</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 10)</name>
+    <entry>@@Aristocrat@10</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 11)</name>
+    <entry>@@Aristocrat@11</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 12)</name>
+    <entry>@@Aristocrat@12</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 13)</name>
+    <entry>@@Aristocrat@13</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 14)</name>
+    <entry>@@Aristocrat@14</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 15)</name>
+    <entry>@@Aristocrat@15</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 16)</name>
+    <entry>@@Aristocrat@16</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 17)</name>
+    <entry>@@Aristocrat@17</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 18)</name>
+    <entry>@@Aristocrat@18</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 19)</name>
+    <entry>@@Aristocrat@19</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 20)</name>
+    <entry>@@Aristocrat@20</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 2)</name>
+    <entry>@@Aristocrat@2</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 3)</name>
+    <entry>@@Aristocrat@3</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 4)</name>
+    <entry>@@Aristocrat@4</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 5)</name>
+    <entry>@@Aristocrat@5</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 6)</name>
+    <entry>@@Aristocrat@6</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 7)</name>
+    <entry>@@Aristocrat@7</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 8)</name>
+    <entry>@@Aristocrat@8</entry>
+  </collection>
+  <collection>
+    <name>Politician (Aristocrat Level 9)</name>
+    <entry>@@Aristocrat@9</entry>
+  </collection>
+  <collection>
+    <name>Azer Captain</name>
+    <entry>Azer@@@7</entry>
+  </collection>
+  <collection>
+    <name>Azer Leader</name>
+    <entry>Azer@@@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Azer Lieutenant</name>
+    <entry>Azer@@@5</entry>
+  </collection>
+  <collection>
+    <name>Azer Sergeant</name>
+    <entry>Azer@@@3</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 1)</name>
+    <entry>@@Bard@1</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 2)</name>
+    <entry>@@Bard@2</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 3)</name>
+    <entry>@@Bard@3</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 4)</name>
+    <entry>@@Bard@4</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 5)</name>
+    <entry>@@Bard@5</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 6)</name>
+    <entry>@@Bard@6</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 7)</name>
+    <entry>@@Bard@7</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 8)</name>
+    <entry>@@Bard@8</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 9)</name>
+    <entry>@@Bard@9</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 10)</name>
+    <entry>@@Bard@10</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 11)</name>
+    <entry>@@Bard@11</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 12)</name>
+    <entry>@@Bard@12</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 13)</name>
+    <entry>@@Bard@13</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 14)</name>
+    <entry>@@Bard@14</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 15)</name>
+    <entry>@@Bard@15</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 16)</name>
+    <entry>@@Bard@16</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 17)</name>
+    <entry>@@Bard@17</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 18)</name>
+    <entry>@@Bard@18</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 19)</name>
+    <entry>@@Bard@19</entry>
+  </collection>
+  <collection>
+    <name>Leader (Bard Level 20)</name>
+    <entry>@@Bard@20</entry>
+  </collection>
+  <collection>
+    <name>Bugbear Leader</name>
+    <entry>Bugbear@@@1d4+1</entry>
+  </collection>
+  <collection>
+    <name>Bugbear Sergeant</name>
+    <entry>Bugbear@@@2</entry>
+  </collection>
+  <collection>
+    <name>Centaur Leader (2nd to 5th level)</name>
+    <entry>Centaur@@Druid@1d4+1</entry>
+  </collection>
+  <collection>
+    <name>Centaur Leader (5th to 9th level)</name>
+    <entry>Centaur@@Druid@2d3+3</entry>
+  </collection>
+  <collection>
+    <name>Centaur Lieutenant</name>
+    <entry>Centaur@@@5</entry>
+  </collection>
+  <collection>
+    <name>Centaur Sergeant</name>
+    <entry>Centaur@@@3</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 1)</name>
+    <entry>@@@1</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 2)</name>
+    <entry>@@@2</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 3)</name>
+    <entry>@@@3</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 4)</name>
+    <entry>@@@4</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 5)</name>
+    <entry>@@@5</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 6)</name>
+    <entry>@@@6</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 7)</name>
+    <entry>@@@7</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 8)</name>
+    <entry>@@@8</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 9)</name>
+    <entry>@@@9</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 10)</name>
+    <entry>@@@10</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 11)</name>
+    <entry>@@@11</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 12)</name>
+    <entry>@@@12</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 13)</name>
+    <entry>@@@13</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 14)</name>
+    <entry>@@@14</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 15)</name>
+    <entry>@@@15</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 16)</name>
+    <entry>@@@16</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 17)</name>
+    <entry>@@@17</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 18)</name>
+    <entry>@@@18</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 19)</name>
+    <entry>@@@19</entry>
+  </collection>
+  <collection>
+    <name>Adventurer (Level 20)</name>
+    <entry>@@@20</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 1)</name>
+    <entry>@@Druid|Ranger@1</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 2)</name>
+    <entry>@@Druid|Ranger@2</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 3)</name>
+    <entry>@@Druid|Ranger@3</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 4)</name>
+    <entry>@@Druid|Ranger@4</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 5)</name>
+    <entry>@@Druid|Ranger@5</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 6)</name>
+    <entry>@@Druid|Ranger@6</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 7)</name>
+    <entry>@@Druid|Ranger@7</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 8)</name>
+    <entry>@@Druid|Ranger@8</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 9)</name>
+    <entry>@@Druid|Ranger@9</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 10)</name>
+    <entry>@@Druid|Ranger@10</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 11)</name>
+    <entry>@@Druid|Ranger@11</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 12)</name>
+    <entry>@@Druid|Ranger@12</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 13)</name>
+    <entry>@@Druid|Ranger@13</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 14)</name>
+    <entry>@@Druid|Ranger@14</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 15)</name>
+    <entry>@@Druid|Ranger@15</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 16)</name>
+    <entry>@@Druid|Ranger@16</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 17)</name>
+    <entry>@@Druid|Ranger@17</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 18)</name>
+    <entry>@@Druid|Ranger@18</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 19)</name>
+    <entry>@@Druid|Ranger@19</entry>
+  </collection>
+  <collection>
+    <name>Animal Trainer (Level 20)</name>
+    <entry>@@Druid|Ranger@20</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 1)</name>
+    <entry>@@Cleric|Druid@1</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 2)</name>
+    <entry>@@Cleric|Druid@2</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 3)</name>
+    <entry>@@Cleric|Druid@3</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 4)</name>
+    <entry>@@Cleric|Druid@4</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 5)</name>
+    <entry>@@Cleric|Druid@5</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 6)</name>
+    <entry>@@Cleric|Druid@6</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 7)</name>
+    <entry>@@Cleric|Druid@7</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 8)</name>
+    <entry>@@Cleric|Druid@8</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 9)</name>
+    <entry>@@Cleric|Druid@9</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 10)</name>
+    <entry>@@Cleric|Druid@10</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 11)</name>
+    <entry>@@Cleric|Druid@11</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 12)</name>
+    <entry>@@Cleric|Druid@12</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 13)</name>
+    <entry>@@Cleric|Druid@13</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 14)</name>
+    <entry>@@Cleric|Druid@14</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 15)</name>
+    <entry>@@Cleric|Druid@15</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 16)</name>
+    <entry>@@Cleric|Druid@16</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 17)</name>
+    <entry>@@Cleric|Druid@17</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 18)</name>
+    <entry>@@Cleric|Druid@18</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 19)</name>
+    <entry>@@Cleric|Druid@19</entry>
+  </collection>
+  <collection>
+    <name>Doctor (Level 20)</name>
+    <entry>@@Cleric|Druid@20</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 11)</name>
+    <entry>@@Bard|Sorcerer@11</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 12)</name>
+    <entry>@@Bard|Sorcerer@12</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 13)</name>
+    <entry>@@Bard|Sorcerer@13</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 14)</name>
+    <entry>@@Bard|Sorcerer@14</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 15)</name>
+    <entry>@@Bard|Sorcerer@15</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 16)</name>
+    <entry>@@Bard|Sorcerer@16</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 17)</name>
+    <entry>@@Bard|Sorcerer@17</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 18)</name>
+    <entry>@@Bard|Sorcerer@18</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 19)</name>
+    <entry>@@Bard|Sorcerer@19</entry>
+  </collection>
+  <collection>
+    <name>Famous Entertainer (Level 20)</name>
+    <entry>@@Bard|Sorcerer@20</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 11)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@11</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 12)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@12</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 13)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@13</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 14)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@14</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 15)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@15</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 16)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@16</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 17)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@17</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 18)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@18</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 19)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@19</entry>
+  </collection>
+  <collection>
+    <name>Famous Priest (Level 20)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@20</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 1)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@1</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 2)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@2</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 3)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@3</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 4)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@4</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 5)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@5</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 6)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@6</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 7)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@7</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 8)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@8</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 9)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@9</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 10)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@10</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 11)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@11</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 12)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@12</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 13)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@13</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 14)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@14</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 15)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@15</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 16)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@16</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 17)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@17</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 18)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@18</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 19)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@19</entry>
+  </collection>
+  <collection>
+    <name>Contract Killer (Level 20)</name>
+    <entry>@@Barbarian|Fighter|Ranger|Rogue@20</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 1)</name>
+    <entry>@@Commoner|Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 10)</name>
+    <entry>@@Commoner|Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 11)</name>
+    <entry>@@Commoner|Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 12)</name>
+    <entry>@@Commoner|Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 13)</name>
+    <entry>@@Commoner|Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 14)</name>
+    <entry>@@Commoner|Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 15)</name>
+    <entry>@@Commoner|Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 16)</name>
+    <entry>@@Commoner|Warrior@16</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 17)</name>
+    <entry>@@Commoner|Warrior@17</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 18)</name>
+    <entry>@@Commoner|Warrior@18</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 19)</name>
+    <entry>@@Commoner|Warrior@19</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 20)</name>
+    <entry>@@Commoner|Warrior@20</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 2)</name>
+    <entry>@@Commoner|Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 3)</name>
+    <entry>@@Commoner|Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 4)</name>
+    <entry>@@Commoner|Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 5)</name>
+    <entry>@@Commoner|Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 6)</name>
+    <entry>@@Commoner|Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 7)</name>
+    <entry>@@Commoner|Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 8)</name>
+    <entry>@@Commoner|Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Hunter (Level 9)</name>
+    <entry>@@Commoner|Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 1)</name>
+    <entry>@@Commoner|Expert@1</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 10)</name>
+    <entry>@@Commoner|Expert@10</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 11)</name>
+    <entry>@@Commoner|Expert@11</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 12)</name>
+    <entry>@@Commoner|Expert@12</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 13)</name>
+    <entry>@@Commoner|Expert@13</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 14)</name>
+    <entry>@@Commoner|Expert@14</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 15)</name>
+    <entry>@@Commoner|Expert@15</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 16)</name>
+    <entry>@@Commoner|Expert@16</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 17)</name>
+    <entry>@@Commoner|Expert@17</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 18)</name>
+    <entry>@@Commoner|Expert@18</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 19)</name>
+    <entry>@@Commoner|Expert@19</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 20)</name>
+    <entry>@@Commoner|Expert@20</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 2)</name>
+    <entry>@@Commoner|Expert@2</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 3)</name>
+    <entry>@@Commoner|Expert@3</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 4)</name>
+    <entry>@@Commoner|Expert@4</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 5)</name>
+    <entry>@@Commoner|Expert@5</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 6)</name>
+    <entry>@@Commoner|Expert@6</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 7)</name>
+    <entry>@@Commoner|Expert@7</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 8)</name>
+    <entry>@@Commoner|Expert@8</entry>
+  </collection>
+  <collection>
+    <name>Merchant (Level 9)</name>
+    <entry>@@Commoner|Expert@9</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 1)</name>
+    <entry>@@Commoner|Expert@1</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 10)</name>
+    <entry>@@Commoner|Expert@10</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 11)</name>
+    <entry>@@Commoner|Expert@11</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 12)</name>
+    <entry>@@Commoner|Expert@12</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 13)</name>
+    <entry>@@Commoner|Expert@13</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 14)</name>
+    <entry>@@Commoner|Expert@14</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 15)</name>
+    <entry>@@Commoner|Expert@15</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 16)</name>
+    <entry>@@Commoner|Expert@16</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 17)</name>
+    <entry>@@Commoner|Expert@17</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 18)</name>
+    <entry>@@Commoner|Expert@18</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 19)</name>
+    <entry>@@Commoner|Expert@19</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 20)</name>
+    <entry>@@Commoner|Expert@20</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 2)</name>
+    <entry>@@Commoner|Expert@2</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 3)</name>
+    <entry>@@Commoner|Expert@3</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 4)</name>
+    <entry>@@Commoner|Expert@4</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 5)</name>
+    <entry>@@Commoner|Expert@5</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 6)</name>
+    <entry>@@Commoner|Expert@6</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 7)</name>
+    <entry>@@Commoner|Expert@7</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 8)</name>
+    <entry>@@Commoner|Expert@8</entry>
+  </collection>
+  <collection>
+    <name>Minstrel (Level 9)</name>
+    <entry>@@Commoner|Expert@9</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 1)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@1</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 2)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@2</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 3)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@3</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 4)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@4</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 5)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@5</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 6)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@6</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 7)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@7</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 8)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@8</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 9)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@9</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 10)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@10</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 11)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@11</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 12)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@12</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 13)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@13</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 14)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@14</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 15)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@15</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 16)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@16</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 17)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@17</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 18)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@18</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 19)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@19</entry>
+  </collection>
+  <collection>
+    <name>Missionary (Level 20)</name>
+    <entry>@@Cleric|Druid|Monk|Paladin@20</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 11)</name>
+    <entry>@@@11</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 12)</name>
+    <entry>@@@12</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 13)</name>
+    <entry>@@@13</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 14)</name>
+    <entry>@@@14</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 15)</name>
+    <entry>@@@15</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 16)</name>
+    <entry>@@@16</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 17)</name>
+    <entry>@@@17</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 18)</name>
+    <entry>@@@18</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 19)</name>
+    <entry>@@@19</entry>
+  </collection>
+  <collection>
+    <name>Retired Adventurer (Level 20)</name>
+    <entry>@@@20</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 1)</name>
+    <entry>@@Monk|Wizard@1</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 2)</name>
+    <entry>@@Monk|Wizard@2</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 3)</name>
+    <entry>@@Monk|Wizard@3</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 4)</name>
+    <entry>@@Monk|Wizard@4</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 5)</name>
+    <entry>@@Monk|Wizard@5</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 6)</name>
+    <entry>@@Monk|Wizard@6</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 7)</name>
+    <entry>@@Monk|Wizard@7</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 8)</name>
+    <entry>@@Monk|Wizard@8</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 9)</name>
+    <entry>@@Monk|Wizard@9</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 10)</name>
+    <entry>@@Monk|Wizard@10</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 11)</name>
+    <entry>@@Monk|Wizard@11</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 12)</name>
+    <entry>@@Monk|Wizard@12</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 13)</name>
+    <entry>@@Monk|Wizard@13</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 14)</name>
+    <entry>@@Monk|Wizard@14</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 15)</name>
+    <entry>@@Monk|Wizard@15</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 16)</name>
+    <entry>@@Monk|Wizard@16</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 17)</name>
+    <entry>@@Monk|Wizard@17</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 18)</name>
+    <entry>@@Monk|Wizard@18</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 19)</name>
+    <entry>@@Monk|Wizard@19</entry>
+  </collection>
+  <collection>
+    <name>Scholar (Level 20)</name>
+    <entry>@@Monk|Wizard@20</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 1)</name>
+    <entry>@@@1</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 2)</name>
+    <entry>@@@2</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 3)</name>
+    <entry>@@@3</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 4)</name>
+    <entry>@@@4</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 5)</name>
+    <entry>@@@5</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 6)</name>
+    <entry>@@@6</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 7)</name>
+    <entry>@@@7</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 8)</name>
+    <entry>@@@8</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 9)</name>
+    <entry>@@@9</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 10)</name>
+    <entry>@@@10</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 11)</name>
+    <entry>@@@11</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 12)</name>
+    <entry>@@@12</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 13)</name>
+    <entry>@@@13</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 14)</name>
+    <entry>@@@14</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 15)</name>
+    <entry>@@@15</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 16)</name>
+    <entry>@@@16</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 17)</name>
+    <entry>@@@17</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 18)</name>
+    <entry>@@@18</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 19)</name>
+    <entry>@@@19</entry>
+  </collection>
+  <collection>
+    <name>Sellsword (Level 20)</name>
+    <entry>@@@20</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 6)</name>
+    <entry>@@@6</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 7)</name>
+    <entry>@@@7</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 8)</name>
+    <entry>@@@8</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 9)</name>
+    <entry>@@@9</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 10)</name>
+    <entry>@@@10</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 11)</name>
+    <entry>@@@11</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 12)</name>
+    <entry>@@@12</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 13)</name>
+    <entry>@@@13</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 14)</name>
+    <entry>@@@14</entry>
+  </collection>
+  <collection>
+    <name>Star Student (Level 15)</name>
+    <entry>@@@15</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 1)</name>
+    <entry>@@Bard|Rogue|Sorcerer@1</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 2)</name>
+    <entry>@@Bard|Rogue|Sorcerer@2</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 3)</name>
+    <entry>@@Bard|Rogue|Sorcerer@3</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 4)</name>
+    <entry>@@Bard|Rogue|Sorcerer@4</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 5)</name>
+    <entry>@@Bard|Rogue|Sorcerer@5</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 6)</name>
+    <entry>@@Bard|Rogue|Sorcerer@6</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 7)</name>
+    <entry>@@Bard|Rogue|Sorcerer@7</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 8)</name>
+    <entry>@@Bard|Rogue|Sorcerer@8</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 9)</name>
+    <entry>@@Bard|Rogue|Sorcerer@9</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 10)</name>
+    <entry>@@Bard|Rogue|Sorcerer@10</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 11)</name>
+    <entry>@@Bard|Rogue|Sorcerer@11</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 12)</name>
+    <entry>@@Bard|Rogue|Sorcerer@12</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 13)</name>
+    <entry>@@Bard|Rogue|Sorcerer@13</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 14)</name>
+    <entry>@@Bard|Rogue|Sorcerer@14</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 15)</name>
+    <entry>@@Bard|Rogue|Sorcerer@15</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 16)</name>
+    <entry>@@Bard|Rogue|Sorcerer@16</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 17)</name>
+    <entry>@@Bard|Rogue|Sorcerer@17</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 18)</name>
+    <entry>@@Bard|Rogue|Sorcerer@18</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 19)</name>
+    <entry>@@Bard|Rogue|Sorcerer@19</entry>
+  </collection>
+  <collection>
+    <name>Street Performer (Level 20)</name>
+    <entry>@@Bard|Rogue|Sorcerer@20</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 1)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 2)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 3)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 4)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 5)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 6)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 7)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 8)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 9)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Student (Level 10)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 11)</name>
+    <entry>@@@11</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 12)</name>
+    <entry>@@@12</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 13)</name>
+    <entry>@@@13</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 14)</name>
+    <entry>@@@14</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 15)</name>
+    <entry>@@@15</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 16)</name>
+    <entry>@@@16</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 17)</name>
+    <entry>@@@17</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 18)</name>
+    <entry>@@@18</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 19)</name>
+    <entry>@@@19</entry>
+  </collection>
+  <collection>
+    <name>Teacher (Level 20)</name>
+    <entry>@@@20</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 11)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@11</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 12)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@12</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 13)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@13</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 14)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@14</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 15)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@15</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 16)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@16</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 17)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@17</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 18)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@18</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 19)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@19</entry>
+  </collection>
+  <collection>
+    <name>War Hero (Level 20)</name>
+    <entry>@@Barbarian|Cleric|Fighter|Monk|Paladin|Ranger|Sorcerer|Wizard@20</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 11)</name>
+    <entry>@@Cleric@11</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 12)</name>
+    <entry>@@Cleric@12</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 13)</name>
+    <entry>@@Cleric@13</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 14)</name>
+    <entry>@@Cleric@14</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 15)</name>
+    <entry>@@Cleric@15</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 16)</name>
+    <entry>@@Cleric@16</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 17)</name>
+    <entry>@@Cleric@17</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 18)</name>
+    <entry>@@Cleric@18</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 19)</name>
+    <entry>@@Cleric@19</entry>
+  </collection>
+  <collection>
+    <name>Leader (Cleric Level 20)</name>
+    <entry>@@Cleric@20</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 11)</name>
+    <entry>@@Commoner@11</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 12)</name>
+    <entry>@@Commoner@12</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 13)</name>
+    <entry>@@Commoner@13</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 14)</name>
+    <entry>@@Commoner@14</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 15)</name>
+    <entry>@@Commoner@15</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 16)</name>
+    <entry>@@Commoner@16</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 17)</name>
+    <entry>@@Commoner@17</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 18)</name>
+    <entry>@@Commoner@18</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 19)</name>
+    <entry>@@Commoner@19</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 20)</name>
+    <entry>@@Commoner@20</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Beggar (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 11)</name>
+    <entry>@@Commoner@11</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 12)</name>
+    <entry>@@Commoner@12</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 13)</name>
+    <entry>@@Commoner@13</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 14)</name>
+    <entry>@@Commoner@14</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 15)</name>
+    <entry>@@Commoner@15</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 16)</name>
+    <entry>@@Commoner@16</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 17)</name>
+    <entry>@@Commoner@17</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 18)</name>
+    <entry>@@Commoner@18</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 19)</name>
+    <entry>@@Commoner@19</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 20)</name>
+    <entry>@@Commoner@20</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Construction Worker (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 11)</name>
+    <entry>@@Commoner@11</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 12)</name>
+    <entry>@@Commoner@12</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 13)</name>
+    <entry>@@Commoner@13</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 14)</name>
+    <entry>@@Commoner@14</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 15)</name>
+    <entry>@@Commoner@15</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 16)</name>
+    <entry>@@Commoner@16</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 17)</name>
+    <entry>@@Commoner@17</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 18)</name>
+    <entry>@@Commoner@18</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 19)</name>
+    <entry>@@Commoner@19</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 20)</name>
+    <entry>@@Commoner@20</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Farmer (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 11)</name>
+    <entry>@@Commoner@11</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 12)</name>
+    <entry>@@Commoner@12</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 13)</name>
+    <entry>@@Commoner@13</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 14)</name>
+    <entry>@@Commoner@14</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 15)</name>
+    <entry>@@Commoner@15</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 16)</name>
+    <entry>@@Commoner@16</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 17)</name>
+    <entry>@@Commoner@17</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 18)</name>
+    <entry>@@Commoner@18</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 19)</name>
+    <entry>@@Commoner@19</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 20)</name>
+    <entry>@@Commoner@20</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Herder (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Pilgrim (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 11)</name>
+    <entry>@@Commoner@11</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 12)</name>
+    <entry>@@Commoner@12</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 13)</name>
+    <entry>@@Commoner@13</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 14)</name>
+    <entry>@@Commoner@14</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 15)</name>
+    <entry>@@Commoner@15</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 16)</name>
+    <entry>@@Commoner@16</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 17)</name>
+    <entry>@@Commoner@17</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 18)</name>
+    <entry>@@Commoner@18</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 19)</name>
+    <entry>@@Commoner@19</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 20)</name>
+    <entry>@@Commoner@20</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Protestor (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 1)</name>
+    <entry>@@Commoner@1</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 10)</name>
+    <entry>@@Commoner@10</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 11)</name>
+    <entry>@@Commoner@11</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 12)</name>
+    <entry>@@Commoner@12</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 13)</name>
+    <entry>@@Commoner@13</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 14)</name>
+    <entry>@@Commoner@14</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 15)</name>
+    <entry>@@Commoner@15</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 2)</name>
+    <entry>@@Commoner@2</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 3)</name>
+    <entry>@@Commoner@3</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 4)</name>
+    <entry>@@Commoner@4</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 5)</name>
+    <entry>@@Commoner@5</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 6)</name>
+    <entry>@@Commoner@6</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 7)</name>
+    <entry>@@Commoner@7</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 8)</name>
+    <entry>@@Commoner@8</entry>
+  </collection>
+  <collection>
+    <name>Servant (Commoner Level 9)</name>
+    <entry>@@Commoner@9</entry>
+  </collection>
+  <collection>
+    <name>Derro Sorcerer (3rd level)</name>
+    <entry>Derro@@Sorcerer@3</entry>
+  </collection>
+  <collection>
+    <name>Derro Sorcerer (5th to 8th level)</name>
+    <entry>Derro@@Sorcerer@1d4+4</entry>
+  </collection>
+  <collection>
+    <name>Drow Warrior</name>
+    <entry>Drow@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Drow Captain</name>
+    <entry>Drow@@Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Drow Leader</name>
+    <entry>Drow@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Drow Lieutenant</name>
+    <entry>Drow@@Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Drow Sergeant</name>
+    <entry>Drow@@Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Duergar Warrior</name>
+    <entry>Duergar Dwarf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Duergar Captain</name>
+    <entry>Duergar Dwarf@@Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Duergar Leader</name>
+    <entry>Duergar Dwarf@@Warrior@1d6+2</entry>
+  </collection>
+  <collection>
+    <name>Duergar Lieutenant</name>
+    <entry>Duergar Dwarf@@Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Duergar Sergeant</name>
+    <entry>Duergar Dwarf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf Captain</name>
+    <entry>Deep Dwarf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf Leader</name>
+    <entry>Deep Dwarf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf Lieutenant</name>
+    <entry>Deep Dwarf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf Sergeant</name>
+    <entry>Deep Dwarf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Deep Dwarf Warrior</name>
+    <entry>Deep Dwarf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf Captain</name>
+    <entry>Hill Dwarf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf Leader</name>
+    <entry>Hill Dwarf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf Lieutenant</name>
+    <entry>Hill Dwarf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf Sergeant</name>
+    <entry>Hill Dwarf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Hill Dwarf Warrior</name>
+    <entry>Hill Dwarf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf Captain</name>
+    <entry>Mountain Dwarf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf Leader</name>
+    <entry>Mountain Dwarf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf Lieutenant</name>
+    <entry>Mountain Dwarf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf Sergeant</name>
+    <entry>Mountain Dwarf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Mountain Dwarf Warrior</name>
+    <entry>Mountain Dwarf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf Warrior</name>
+    <entry>Aquatic Elf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf Captain</name>
+    <entry>Aquatic Elf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf Leader</name>
+    <entry>Aquatic Elf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf Lieutenant</name>
+    <entry>Aquatic Elf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Aquatic Elf Sergeant</name>
+    <entry>Aquatic Elf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf Warrior</name>
+    <entry>Gray Elf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf Captain</name>
+    <entry>Gray Elf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf Leader</name>
+    <entry>Gray Elf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf Lieutenant</name>
+    <entry>Gray Elf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Gray Elf Sergeant</name>
+    <entry>Gray Elf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf Warrior</name>
+    <entry>Half-Elf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf Captain</name>
+    <entry>Half-Elf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf Leader</name>
+    <entry>Half-Elf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf Lieutenant</name>
+    <entry>Half-Elf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Half-Elf Sergeant</name>
+    <entry>Half-Elf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>High Elf Warrior</name>
+    <entry>High Elf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>High Elf Captain</name>
+    <entry>High Elf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>High Elf Leader</name>
+    <entry>High Elf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>High Elf Lieutenant</name>
+    <entry>High Elf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>High Elf Sergeant</name>
+    <entry>High Elf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf Warrior</name>
+    <entry>Wild Elf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf Captain</name>
+    <entry>Wild Elf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf Leader</name>
+    <entry>Wild Elf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf Lieutenant</name>
+    <entry>Wild Elf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Wild Elf Sergeant</name>
+    <entry>Wild Elf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf Warrior</name>
+    <entry>Wood Elf@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf Captain</name>
+    <entry>Wood Elf@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf Leader</name>
+    <entry>Wood Elf@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf Lieutenant</name>
+    <entry>Wood Elf@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Wood Elf Sergeant</name>
+    <entry>Wood Elf@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 1)</name>
+    <entry>@@Expert@1</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 10)</name>
+    <entry>@@Expert@10</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 11)</name>
+    <entry>@@Expert@11</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 12)</name>
+    <entry>@@Expert@12</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 13)</name>
+    <entry>@@Expert@13</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 14)</name>
+    <entry>@@Expert@14</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 15)</name>
+    <entry>@@Expert@15</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 16)</name>
+    <entry>@@Expert@16</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 17)</name>
+    <entry>@@Expert@17</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 18)</name>
+    <entry>@@Expert@18</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 19)</name>
+    <entry>@@Expert@19</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 20)</name>
+    <entry>@@Expert@20</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 2)</name>
+    <entry>@@Expert@2</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 3)</name>
+    <entry>@@Expert@3</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 4)</name>
+    <entry>@@Expert@4</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 5)</name>
+    <entry>@@Expert@5</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 6)</name>
+    <entry>@@Expert@6</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 7)</name>
+    <entry>@@Expert@7</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 8)</name>
+    <entry>@@Expert@8</entry>
+  </collection>
+  <collection>
+    <name>Adviser (Expert Level 9)</name>
+    <entry>@@Expert@9</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 1)</name>
+    <entry>@@Expert@1</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 10)</name>
+    <entry>@@Expert@10</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 11)</name>
+    <entry>@@Expert@11</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 12)</name>
+    <entry>@@Expert@12</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 13)</name>
+    <entry>@@Expert@13</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 14)</name>
+    <entry>@@Expert@14</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 15)</name>
+    <entry>@@Expert@15</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 16)</name>
+    <entry>@@Expert@16</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 17)</name>
+    <entry>@@Expert@17</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 18)</name>
+    <entry>@@Expert@18</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 19)</name>
+    <entry>@@Expert@19</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 20)</name>
+    <entry>@@Expert@20</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 2)</name>
+    <entry>@@Expert@2</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 3)</name>
+    <entry>@@Expert@3</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 4)</name>
+    <entry>@@Expert@4</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 5)</name>
+    <entry>@@Expert@5</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 6)</name>
+    <entry>@@Expert@6</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 7)</name>
+    <entry>@@Expert@7</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 8)</name>
+    <entry>@@Expert@8</entry>
+  </collection>
+  <collection>
+    <name>Architect (Expert Level 9)</name>
+    <entry>@@Expert@9</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 1)</name>
+    <entry>@@Expert@1</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 2)</name>
+    <entry>@@Expert@2</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 3)</name>
+    <entry>@@Expert@3</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 4)</name>
+    <entry>@@Expert@4</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 5)</name>
+    <entry>@@Expert@5</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 6)</name>
+    <entry>@@Expert@6</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 7)</name>
+    <entry>@@Expert@7</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 8)</name>
+    <entry>@@Expert@8</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 9)</name>
+    <entry>@@Expert@9</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 10)</name>
+    <entry>@@Expert@10</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 11)</name>
+    <entry>@@Expert@11</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 12)</name>
+    <entry>@@Expert@12</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 13)</name>
+    <entry>@@Expert@13</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 14)</name>
+    <entry>@@Expert@14</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 15)</name>
+    <entry>@@Expert@15</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 16)</name>
+    <entry>@@Expert@16</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 17)</name>
+    <entry>@@Expert@17</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 18)</name>
+    <entry>@@Expert@18</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 19)</name>
+    <entry>@@Expert@19</entry>
+  </collection>
+  <collection>
+    <name>Artisan (Expert Level 20)</name>
+    <entry>@@Expert@20</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 11)</name>
+    <entry>@@Fighter@11</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 12)</name>
+    <entry>@@Fighter@12</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 13)</name>
+    <entry>@@Fighter@13</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 14)</name>
+    <entry>@@Fighter@14</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 15)</name>
+    <entry>@@Fighter@15</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 16)</name>
+    <entry>@@Fighter@16</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 17)</name>
+    <entry>@@Fighter@17</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 18)</name>
+    <entry>@@Fighter@18</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 19)</name>
+    <entry>@@Fighter@19</entry>
+  </collection>
+  <collection>
+    <name>Captain (Fighter Level 20)</name>
+    <entry>@@Fighter@20</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 2)</name>
+    <entry>@@Fighter@2</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 3)</name>
+    <entry>@@Fighter@3</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 4)</name>
+    <entry>@@Fighter@4</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 5)</name>
+    <entry>@@Fighter@5</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 6)</name>
+    <entry>@@Fighter@6</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 7)</name>
+    <entry>@@Fighter@7</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 8)</name>
+    <entry>@@Fighter@8</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 9)</name>
+    <entry>@@Fighter@9</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 10)</name>
+    <entry>@@Fighter@10</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 11)</name>
+    <entry>@@Fighter@11</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 12)</name>
+    <entry>@@Fighter@12</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 13)</name>
+    <entry>@@Fighter@13</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 14)</name>
+    <entry>@@Fighter@14</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 15)</name>
+    <entry>@@Fighter@15</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 16)</name>
+    <entry>@@Fighter@16</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 17)</name>
+    <entry>@@Fighter@17</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 18)</name>
+    <entry>@@Fighter@18</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 19)</name>
+    <entry>@@Fighter@19</entry>
+  </collection>
+  <collection>
+    <name>Leader (Fighter Level 20)</name>
+    <entry>@@Fighter@20</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 1)</name>
+    <entry>@Ghost@@1</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 2)</name>
+    <entry>@Ghost@@2</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 3)</name>
+    <entry>@Ghost@@3</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 4)</name>
+    <entry>@Ghost@@4</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 5)</name>
+    <entry>@Ghost@@5</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 6)</name>
+    <entry>@Ghost@@6</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 7)</name>
+    <entry>@Ghost@@7</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 8)</name>
+    <entry>@Ghost@@8</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 9)</name>
+    <entry>@Ghost@@9</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 10)</name>
+    <entry>@Ghost@@10</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 11)</name>
+    <entry>@Ghost@@11</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 12)</name>
+    <entry>@Ghost@@12</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 13)</name>
+    <entry>@Ghost@@13</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 14)</name>
+    <entry>@Ghost@@14</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 15)</name>
+    <entry>@Ghost@@15</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 16)</name>
+    <entry>@Ghost@@16</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 17)</name>
+    <entry>@Ghost@@17</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 18)</name>
+    <entry>@Ghost@@18</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 19)</name>
+    <entry>@Ghost@@19</entry>
+  </collection>
+  <collection>
+    <name>Ghost (Level 20)</name>
+    <entry>@Ghost@@20</entry>
+  </collection>
+  <collection>
+    <name>Cloud Giant Leader</name>
+    <entry>Cloud Giant@@Cleric|Sorcerer@1d4+3</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant Adept (1st to 2nd level)</name>
+    <entry>Fire Giant@@Adept@1d2</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant Adept (3rd to 5th level)</name>
+    <entry>Fire Giant@@Adept@1d3+2</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant Adept (6th to 7th level)</name>
+    <entry>Fire Giant@@Adept@1d2+5</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant Cleric (1st to 2nd level)</name>
+    <entry>Fire Giant@@Cleric@1d2</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant Leader (6th to 7th level)</name>
+    <entry>Fire Giant@@Cleric|Sorcerer@1d2+5</entry>
+  </collection>
+  <collection>
+    <name>Fire Giant Sorcerer (3rd to 5th level)</name>
+    <entry>Fire Giant@@Sorcerer@1d3+2</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Adept (1st to 2nd level)</name>
+    <entry>Frost Giant@@Adept@1d2</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Adept (3rd to 5th level)</name>
+    <entry>Frost Giant@@Adept@1d3+2</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Adept (6th to 7th level)</name>
+    <entry>Frost Giant@@Adept@1d2+5</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Cleric (1st to 2nd level)</name>
+    <entry>Frost Giant@@Cleric@1d2</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Leader (6th to 7th level)</name>
+    <entry>Frost Giant@@Cleric|Sorcerer@1d2+5</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Sorcerer (3rd to 5th level)</name>
+    <entry>Frost Giant@@Sorcerer@1d3+2</entry>
+  </collection>
+  <collection>
+    <name>Frost Giant Jarl</name>
+    <entry>Frost Giant@@Barbarian|Cleric|Fighter|Sorcerer@8</entry>
+  </collection>
+  <collection>
+    <name>Storm Giant Leader</name>
+    <entry>Storm Giant@@Cleric|Sorcerer@1d4+6</entry>
+  </collection>
+  <collection>
+    <name>Githyanki Captain</name>
+    <entry>Githyanki@@@9</entry>
+  </collection>
+  <collection>
+    <name>Githyanki Fighter</name>
+    <entry>Githyanki@@Fighter@3</entry>
+  </collection>
+  <collection>
+    <name>Githyanki Lieutenant</name>
+    <entry>Githyanki@@@7</entry>
+  </collection>
+  <collection>
+    <name>Githyanki Sergeant</name>
+    <entry>Githyanki@@@7</entry>
+  </collection>
+  <collection>
+    <name>Githyanki Supreme Leader</name>
+    <entry>Githyanki@@@16</entry>
+  </collection>
+  <collection>
+    <name>Githzerai Master</name>
+    <entry>Githzerai@@@13</entry>
+  </collection>
+  <collection>
+    <name>Githzerai Mentor</name>
+    <entry>Githzerai@@@9</entry>
+  </collection>
+  <collection>
+    <name>Githzerai Sensei</name>
+    <entry>Githzerai@@@16</entry>
+  </collection>
+  <collection>
+    <name>Githzerai Student</name>
+    <entry>Githzerai@@@3</entry>
+  </collection>
+  <collection>
+    <name>Githzerai Teacher</name>
+    <entry>Githzerai@@@7</entry>
+  </collection>
+  <collection>
+    <name>Gnoll Leader (4th to 6th level)</name>
+    <entry>Gnoll@@@1d3+3</entry>
+  </collection>
+  <collection>
+    <name>Gnoll Leader (6th to 8th level)</name>
+    <entry>Gnoll@@@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Gnoll Lieutenant</name>
+    <entry>Gnoll@@@1d2+3</entry>
+  </collection>
+  <collection>
+    <name>Gnoll Sergeant</name>
+    <entry>Gnoll@@@3</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome Warrior</name>
+    <entry>Forest Gnome@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome Captain</name>
+    <entry>Forest Gnome@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome Leader</name>
+    <entry>Forest Gnome@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome Lieutenant (3rd level)</name>
+    <entry>Forest Gnome@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome Lieutenant (5th level)</name>
+    <entry>Forest Gnome@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Forest Gnome Sergeant</name>
+    <entry>Forest Gnome@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome Warrior</name>
+    <entry>Rock Gnome@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome Captain</name>
+    <entry>Rock Gnome@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome Leader</name>
+    <entry>Rock Gnome@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome Lieutenant (3rd level)</name>
+    <entry>Rock Gnome@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome Lieutenant (5th level)</name>
+    <entry>Rock Gnome@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Rock Gnome Sergeant</name>
+    <entry>Rock Gnome@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Goblin Warrior</name>
+    <entry>Goblin@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Goblin Leader (4th to 6th level)</name>
+    <entry>Goblin@@Warrior@1d3+3</entry>
+  </collection>
+  <collection>
+    <name>Goblin Leader (6th to 8th level)</name>
+    <entry>Goblin@@Warrior@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Goblin Lieutenant</name>
+    <entry>Goblin@@Warrior@1d2+3</entry>
+  </collection>
+  <collection>
+    <name>Goblin Sergeant</name>
+    <entry>Goblin@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Grimlock Leader</name>
+    <entry>Grimlock@@@1d3+2</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling Warrior</name>
+    <entry>Deep Halfling@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling Captain</name>
+    <entry>Deep Halfling@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling Leader</name>
+    <entry>Deep Halfling@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling Lieutenant</name>
+    <entry>Deep Halfling@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Deep Halfling Sergeant</name>
+    <entry>Deep Halfling@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling Warrior</name>
+    <entry>Lightfoot Halfling@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling Captain</name>
+    <entry>Lightfoot Halfling@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling Leader</name>
+    <entry>Lightfoot Halfling@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling Lieutenant</name>
+    <entry>Lightfoot Halfling@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Lightfoot Halfling Sergeant</name>
+    <entry>Lightfoot Halfling@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling Warrior</name>
+    <entry>Tallfellow Halfling@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling Captain</name>
+    <entry>Tallfellow Halfling@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling Leader</name>
+    <entry>Tallfellow Halfling@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling Lieutenant</name>
+    <entry>Tallfellow Halfling@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Tallfellow Halfling Sergeant</name>
+    <entry>Tallfellow Halfling@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Harpy Archer</name>
+    <entry>Harpy@@Fighter@7</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin Warrior</name>
+    <entry>Hobgoblin@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin Leader (4th to 6th level)</name>
+    <entry>Hobgoblin@@Warrior@1d3+3</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin Leader (6th to 8th level)</name>
+    <entry>Hobgoblin@@Warrior@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin Lieutenant</name>
+    <entry>Hobgoblin@@Warrior@1d2+3</entry>
+  </collection>
+  <collection>
+    <name>Hobgoblin Sergeant</name>
+    <entry>Hobgoblin@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Hound Archon Hero</name>
+    <entry>Hound Archon@@Paladin@11</entry>
+  </collection>
+  <collection>
+    <name>Human Warrior</name>
+    <entry>Human@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Human Captain</name>
+    <entry>Human@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Human Leader</name>
+    <entry>Human@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Human Lieutenant</name>
+    <entry>Human@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Human Sergeant</name>
+    <entry>Human@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Kobold Warrior</name>
+    <entry>Kobold@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Kobold Leader (4th to 6th level)</name>
+    <entry>Kobold@@Warrior@1d3+3</entry>
+  </collection>
+  <collection>
+    <name>Kobold Leader (6th to 8th level)</name>
+    <entry>Kobold@@Warrior@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Kobold Lieutenant</name>
+    <entry>Kobold@@Warrior@1d2+3</entry>
+  </collection>
+  <collection>
+    <name>Kobold Sergeant</name>
+    <entry>Kobold@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa Fighter (10th level)</name>
+    <entry>Kuo-toa@@Fighter@10</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa Fighter (8th level)</name>
+    <entry>Kuo-toa@@Fighter@8</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa Monitor</name>
+    <entry>Kuo-toa@@Monk@4</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa Whip (10th level)</name>
+    <entry>Kuo-toa@@Cleric@10</entry>
+  </collection>
+  <collection>
+    <name>Kuo-toa Whip (3rd level)</name>
+    <entry>Kuo-toa@@Cleric@3</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 11)</name>
+    <entry>@Lich@@11</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 12)</name>
+    <entry>@Lich@@12</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 13)</name>
+    <entry>@Lich@@13</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 14)</name>
+    <entry>@Lich@@14</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 15)</name>
+    <entry>@Lich@@15</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 16)</name>
+    <entry>@Lich@@16</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 17)</name>
+    <entry>@Lich@@17</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 18)</name>
+    <entry>@Lich@@18</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 19)</name>
+    <entry>@Lich@@19</entry>
+  </collection>
+  <collection>
+    <name>Lich (Level 20)</name>
+    <entry>@Lich@@20</entry>
+  </collection>
+  <collection>
+    <name>Lizardfolk Leader (3rd to 6th level)</name>
+    <entry>Lizardfolk@@@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Lizardfolk Leader (4th to 10th level)</name>
+    <entry>Lizardfolk@@@2d4+2</entry>
+  </collection>
+  <collection>
+    <name>Lizardfolk Lieutenant</name>
+    <entry>Lizardfolk@@@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Locathah Captain</name>
+    <entry>Locathah@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Locathah Leader</name>
+    <entry>Locathah@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Locathah Lieutenant</name>
+    <entry>Locathah@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Locathah Sergeant</name>
+    <entry>Locathah@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Locathah Warrior</name>
+    <entry>Locathah@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Merfolk Captain</name>
+    <entry>Merfolk@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Merfolk Leader</name>
+    <entry>Merfolk@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Merfolk Lieutenant (3rd level)</name>
+    <entry>Merfolk@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Merfolk Lieutenant (5th level)</name>
+    <entry>Merfolk@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Merfolk Sergeant</name>
+    <entry>Merfolk@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Merfolk Warrior</name>
+    <entry>Merfolk@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Mind Flayer (Illithid) Sorcerer</name>
+    <entry>Mind Flayer@@Sorcerer@9</entry>
+  </collection>
+  <collection>
+    <name>Mummy Lord</name>
+    <entry>Mummy@@Cleric@10</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 1)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 2)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 3)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 4)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 5)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 6)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 7)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 8)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 9)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 10)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 11)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 12)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 13)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 14)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 15)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 16)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@16</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 17)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@17</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 18)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@18</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 19)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@19</entry>
+  </collection>
+  <collection>
+    <name>Traveler (NPC Level 20)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@20</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 1)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 2)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 3)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 4)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 5)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 6)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 7)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 8)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 9)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 10)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 11)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 12)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 13)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 14)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 15)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 16)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@16</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 17)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@17</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 18)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@18</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 19)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@19</entry>
+  </collection>
+  <collection>
+    <name>NPC (Level 20)</name>
+    <entry>@@Adept|Aristocrat|Commoner|Expert|Warrior@20</entry>
+  </collection>
+  <collection>
+    <name>Ogre Barbarian</name>
+    <entry>Ogre@@Barbarian@4</entry>
+  </collection>
+  <collection>
+    <name>Merrow Barbarian</name>
+    <entry>Merrow@@Barbarian@4</entry>
+  </collection>
+  <collection>
+    <name>Orc Warrior</name>
+    <entry>Orc@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Orc Captain</name>
+    <entry>Orc@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Orc Leader</name>
+    <entry>Orc@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Orc Lieutenant</name>
+    <entry>Orc@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Orc Sergeant</name>
+    <entry>Orc@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc Warrior</name>
+    <entry>Half-Orc@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc Captain</name>
+    <entry>Half-Orc@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc Leader</name>
+    <entry>Half-Orc@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc Lieutenant</name>
+    <entry>Half-Orc@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Half-Orc Sergeant</name>
+    <entry>Half-Orc@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 1)</name>
+    <entry>@@Paladin@1</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 2)</name>
+    <entry>@@Paladin@2</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 3)</name>
+    <entry>@@Paladin@3</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 4)</name>
+    <entry>@@Paladin@4</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 5)</name>
+    <entry>@@Paladin@5</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 6)</name>
+    <entry>@@Paladin@6</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 7)</name>
+    <entry>@@Paladin@7</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 8)</name>
+    <entry>@@Paladin@8</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 9)</name>
+    <entry>@@Paladin@9</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 10)</name>
+    <entry>@@Paladin@10</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 11)</name>
+    <entry>@@Paladin@11</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 12)</name>
+    <entry>@@Paladin@12</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 13)</name>
+    <entry>@@Paladin@13</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 14)</name>
+    <entry>@@Paladin@14</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 15)</name>
+    <entry>@@Paladin@15</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 16)</name>
+    <entry>@@Paladin@16</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 17)</name>
+    <entry>@@Paladin@17</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 18)</name>
+    <entry>@@Paladin@18</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 19)</name>
+    <entry>@@Paladin@19</entry>
+  </collection>
+  <collection>
+    <name>Crusader (Paladin Level 20)</name>
+    <entry>@@Paladin@20</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 1)</name>
+    <entry>@@Rogue@1</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 2)</name>
+    <entry>@@Rogue@2</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 3)</name>
+    <entry>@@Rogue@3</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 4)</name>
+    <entry>@@Rogue@4</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 5)</name>
+    <entry>@@Rogue@5</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 6)</name>
+    <entry>@@Rogue@6</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 7)</name>
+    <entry>@@Rogue@7</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 8)</name>
+    <entry>@@Rogue@8</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 9)</name>
+    <entry>@@Rogue@9</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 10)</name>
+    <entry>@@Rogue@10</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 11)</name>
+    <entry>@@Rogue@11</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 12)</name>
+    <entry>@@Rogue@12</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 13)</name>
+    <entry>@@Rogue@13</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 14)</name>
+    <entry>@@Rogue@14</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 15)</name>
+    <entry>@@Rogue@15</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 16)</name>
+    <entry>@@Rogue@16</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 17)</name>
+    <entry>@@Rogue@17</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 18)</name>
+    <entry>@@Rogue@18</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 19)</name>
+    <entry>@@Rogue@19</entry>
+  </collection>
+  <collection>
+    <name>Pickpocket (Rogue Level 20)</name>
+    <entry>@@Rogue@20</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin Baron</name>
+    <entry>Sahuagin@@@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin Chieftain</name>
+    <entry>Sahuagin@@@4</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin Guard</name>
+    <entry>Sahuagin@@@4</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin Lieutenant</name>
+    <entry>Sahuagin@@@3</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin Priest</name>
+    <entry>Sahuagin@@Cleric@7</entry>
+  </collection>
+  <collection>
+    <name>Sahuagin Underpriest</name>
+    <entry>Sahuagin@@Cleric@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Scorpionfolk Cleric</name>
+    <entry>Scorpionfolk@@Cleric@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Scorpionfolk Ranger (3rd to 5th level)</name>
+    <entry>Scorpionfolk@@Ranger@1d3+2</entry>
+  </collection>
+  <collection>
+    <name>Scorpionfolk Ranger (6th to 8th level)</name>
+    <entry>Scorpionfolk@@Ranger@1d3+5</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin Warrior</name>
+    <entry>Svirfneblin@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin Captain</name>
+    <entry>Svirfneblin@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin Leader</name>
+    <entry>Svirfneblin@@Warrior@1d4+2</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin Lieutenant (3rd level)</name>
+    <entry>Svirfneblin@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin Lieutenant (5th level)</name>
+    <entry>Svirfneblin@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Svirfneblin Sergeant</name>
+    <entry>Svirfneblin@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Tiefling Warrior</name>
+    <entry>Tiefling@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Troll Hunter</name>
+    <entry>Troll@@Ranger@6</entry>
+  </collection>
+  <collection>
+    <name>Scrag Hunter</name>
+    <entry>Scrag@@Ranger@6</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 1)</name>
+    <entry>@Vampire@@1</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 2)</name>
+    <entry>@Vampire@@2</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 3)</name>
+    <entry>@Vampire@@3</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 4)</name>
+    <entry>@Vampire@@4</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 5)</name>
+    <entry>@Vampire@@5</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 6)</name>
+    <entry>@Vampire@@6</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 7)</name>
+    <entry>@Vampire@@7</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 8)</name>
+    <entry>@Vampire@@8</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 9)</name>
+    <entry>@Vampire@@9</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 10)</name>
+    <entry>@Vampire@@10</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 11)</name>
+    <entry>@Vampire@@11</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 12)</name>
+    <entry>@Vampire@@12</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 13)</name>
+    <entry>@Vampire@@13</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 14)</name>
+    <entry>@Vampire@@14</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 15)</name>
+    <entry>@Vampire@@15</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 16)</name>
+    <entry>@Vampire@@16</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 17)</name>
+    <entry>@Vampire@@17</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 18)</name>
+    <entry>@Vampire@@18</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 19)</name>
+    <entry>@Vampire@@19</entry>
+  </collection>
+  <collection>
+    <name>Vampire (Level 20)</name>
+    <entry>@Vampire@@20</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 1)</name>
+    <entry>@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 10)</name>
+    <entry>@@Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 11)</name>
+    <entry>@@Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 12)</name>
+    <entry>@@Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 13)</name>
+    <entry>@@Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 14)</name>
+    <entry>@@Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 15)</name>
+    <entry>@@Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 16)</name>
+    <entry>@@Warrior@16</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 17)</name>
+    <entry>@@Warrior@17</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 18)</name>
+    <entry>@@Warrior@18</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 19)</name>
+    <entry>@@Warrior@19</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 20)</name>
+    <entry>@@Warrior@20</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 2)</name>
+    <entry>@@Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 3)</name>
+    <entry>@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 4)</name>
+    <entry>@@Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 5)</name>
+    <entry>@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 6)</name>
+    <entry>@@Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 7)</name>
+    <entry>@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 8)</name>
+    <entry>@@Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Bandit (Warrior Level 9)</name>
+    <entry>@@Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 6)</name>
+    <entry>@@Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 7)</name>
+    <entry>@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 8)</name>
+    <entry>@@Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 9)</name>
+    <entry>@@Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 10)</name>
+    <entry>@@Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 11)</name>
+    <entry>@@Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 12)</name>
+    <entry>@@Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 13)</name>
+    <entry>@@Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 14)</name>
+    <entry>@@Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>Lieutenant (Warrior Level 15)</name>
+    <entry>@@Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 1)</name>
+    <entry>@@Warrior@1</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 10)</name>
+    <entry>@@Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 11)</name>
+    <entry>@@Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 12)</name>
+    <entry>@@Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 13)</name>
+    <entry>@@Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 14)</name>
+    <entry>@@Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 15)</name>
+    <entry>@@Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 16)</name>
+    <entry>@@Warrior@16</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 17)</name>
+    <entry>@@Warrior@17</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 18)</name>
+    <entry>@@Warrior@18</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 19)</name>
+    <entry>@@Warrior@19</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 20)</name>
+    <entry>@@Warrior@20</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 2)</name>
+    <entry>@@Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 3)</name>
+    <entry>@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 4)</name>
+    <entry>@@Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 5)</name>
+    <entry>@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 6)</name>
+    <entry>@@Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 7)</name>
+    <entry>@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 8)</name>
+    <entry>@@Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Guard (Warrior Level 9)</name>
+    <entry>@@Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 10)</name>
+    <entry>@@Warrior@10</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 11)</name>
+    <entry>@@Warrior@11</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 12)</name>
+    <entry>@@Warrior@12</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 13)</name>
+    <entry>@@Warrior@13</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 14)</name>
+    <entry>@@Warrior@14</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 15)</name>
+    <entry>@@Warrior@15</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 16)</name>
+    <entry>@@Warrior@16</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 17)</name>
+    <entry>@@Warrior@17</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 18)</name>
+    <entry>@@Warrior@18</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 19)</name>
+    <entry>@@Warrior@19</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 20)</name>
+    <entry>@@Warrior@20</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 2)</name>
+    <entry>@@Warrior@2</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 3)</name>
+    <entry>@@Warrior@3</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 4)</name>
+    <entry>@@Warrior@4</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 5)</name>
+    <entry>@@Warrior@5</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 6)</name>
+    <entry>@@Warrior@6</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 7)</name>
+    <entry>@@Warrior@7</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 8)</name>
+    <entry>@@Warrior@8</entry>
+  </collection>
+  <collection>
+    <name>Leader (Warrior Level 9)</name>
+    <entry>@@Warrior@9</entry>
+  </collection>
+  <collection>
+    <name>Werewolf Lord</name>
+    <entry>@Dire Werewolf@Fighter@10</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 11)</name>
+    <entry>@@Wizard@11</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 12)</name>
+    <entry>@@Wizard@12</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 13)</name>
+    <entry>@@Wizard@13</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 14)</name>
+    <entry>@@Wizard@14</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 15)</name>
+    <entry>@@Wizard@15</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 16)</name>
+    <entry>@@Wizard@16</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 17)</name>
+    <entry>@@Wizard@17</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 18)</name>
+    <entry>@@Wizard@18</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 19)</name>
+    <entry>@@Wizard@19</entry>
+  </collection>
+  <collection>
+    <name>Famous Researcher (Wizard Level 20)</name>
+    <entry>@@Wizard@20</entry>
+  </collection>
+</collections>

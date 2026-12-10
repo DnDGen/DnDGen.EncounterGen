@@ -10,20 +10,15 @@ namespace DnDGen.EncounterGen.IoC
 {
     public class EncounterGenModuleLoader
     {
-        public void LoadModules(IKernel kernel)
+        public static void LoadModules(IKernel kernel)
         {
             //Dependencies
             var rollGenLoader = new RollGenModuleLoader();
             rollGenLoader.LoadModules(kernel);
 
-            var infrastructureLoader = new InfrastructureModuleLoader();
-            infrastructureLoader.LoadModules(kernel);
-
-            var treasureGenLoader = new TreasureGenModuleLoader();
-            treasureGenLoader.LoadModules(kernel);
-
-            var characterGenLoader = new CharacterGenModuleLoader();
-            characterGenLoader.LoadModules(kernel);
+            InfrastructureModuleLoader.LoadModules(kernel);
+            TreasureGenModuleLoader.LoadModules(kernel);
+            CharacterGenModuleLoader.LoadModules(kernel);
 
             //EncounterGen
             var modules = kernel.GetModules();

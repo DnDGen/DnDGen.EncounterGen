@@ -1,7 +1,8 @@
-﻿using DnDGen.EncounterGen.Generators;
+﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -10,12 +11,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
     [TestFixture]
     public class CrossCreatureGroupsTests : CreatureGroupsTableTests
     {
-        private IEncounterVerifier encounterVerifier;
+        private ICreatureTypeFilter creatureTypeFilter;
 
         [SetUp]
         public void Setup()
         {
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            creatureTypeFilter = GetNewInstanceOf<ICreatureTypeFilter>();
         }
 
         [Test]
@@ -100,46 +101,30 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var sourceCreatures = GetAllCreaturesFromEncounterGroup(source);
             var allTypes = new[]
             {
-                CreatureDataConstants.Types.Aberration,
-                CreatureDataConstants.Types.Animal,
-                CreatureDataConstants.Types.Construct,
-                CreatureDataConstants.Types.Dragon,
-                CreatureDataConstants.Types.Elemental,
-                CreatureDataConstants.Types.Fey,
-                CreatureDataConstants.Types.Giant,
-                CreatureDataConstants.Types.Humanoid,
-                CreatureDataConstants.Types.MagicalBeast,
-                CreatureDataConstants.Types.MonstrousHumanoid,
-                CreatureDataConstants.Types.Ooze,
-                CreatureDataConstants.Types.Outsider,
-                CreatureDataConstants.Types.Plant,
-                CreatureDataConstants.Types.Undead,
-                CreatureDataConstants.Types.Vermin,
+                EncounterCreatureConstants.Types.Aberration,
+                EncounterCreatureConstants.Types.Animal,
+                EncounterCreatureConstants.Types.Construct,
+                EncounterCreatureConstants.Types.Dragon,
+                EncounterCreatureConstants.Types.Elemental,
+                EncounterCreatureConstants.Types.Fey,
+                EncounterCreatureConstants.Types.Giant,
+                EncounterCreatureConstants.Types.Humanoid,
+                EncounterCreatureConstants.Types.MagicalBeast,
+                EncounterCreatureConstants.Types.MonstrousHumanoid,
+                EncounterCreatureConstants.Types.Ooze,
+                EncounterCreatureConstants.Types.Outsider,
+                EncounterCreatureConstants.Types.Plant,
+                EncounterCreatureConstants.Types.Undead,
+                EncounterCreatureConstants.Types.Vermin,
             };
 
-            var excludedCreatures = new[]
-            {
-                CreatureDataConstants.DominatedCreature_CR1,
-                CreatureDataConstants.DominatedCreature_CR2,
-                CreatureDataConstants.DominatedCreature_CR3,
-                CreatureDataConstants.DominatedCreature_CR4,
-                CreatureDataConstants.DominatedCreature_CR5,
-                CreatureDataConstants.DominatedCreature_CR6,
-                CreatureDataConstants.DominatedCreature_CR7,
-                CreatureDataConstants.DominatedCreature_CR8,
-                CreatureDataConstants.DominatedCreature_CR9,
-                CreatureDataConstants.DominatedCreature_CR10,
-                CreatureDataConstants.DominatedCreature_CR11,
-                CreatureDataConstants.DominatedCreature_CR12,
-                CreatureDataConstants.DominatedCreature_CR13,
-                CreatureDataConstants.DominatedCreature_CR14,
-                CreatureDataConstants.DominatedCreature_CR15,
-                CreatureDataConstants.DominatedCreature_CR16,
-            };
+            //INFO: A group has no type of its own: its members do
+            var groupCreatures = GetGroupCreatures();
 
-            var creatures = sourceCreatures.Except(excludedCreatures);
+            var creatures = sourceCreatures.Except(groupCreatures);
 
-            var creaturesWithoutType = creatures.Where(c => encounterVerifier.CreatureIsValid(c, allTypes) == false);
+            var creaturesWithType = creatureTypeFilter.Filter(creatures, allTypes);
+            var creaturesWithoutType = creatures.Except(creaturesWithType);
             Assert.That(creaturesWithoutType, Is.Empty, "Creatures not in a type category");
         }
 
@@ -149,58 +134,6 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var nightCreatures = GetAllCreaturesFromEncounterGroup(EnvironmentConstants.TimesOfDay.Night);
 
             return dayCreatures.Union(nightCreatures);
-        }
-
-        [Test]
-        public void NoMissingCreaturesFromDominatedCreatureGroup()
-        {
-            var allCreatures = GetAllCreatures();
-            var creatureTemplates = new[]
-            {
-                CreatureDataConstants.DominatedCreature_CR1,
-                CreatureDataConstants.DominatedCreature_CR2,
-                CreatureDataConstants.DominatedCreature_CR3,
-                CreatureDataConstants.DominatedCreature_CR4,
-                CreatureDataConstants.DominatedCreature_CR5,
-                CreatureDataConstants.DominatedCreature_CR6,
-                CreatureDataConstants.DominatedCreature_CR7,
-                CreatureDataConstants.DominatedCreature_CR8,
-                CreatureDataConstants.DominatedCreature_CR9,
-                CreatureDataConstants.DominatedCreature_CR10,
-                CreatureDataConstants.DominatedCreature_CR11,
-                CreatureDataConstants.DominatedCreature_CR12,
-                CreatureDataConstants.DominatedCreature_CR13,
-                CreatureDataConstants.DominatedCreature_CR14,
-                CreatureDataConstants.DominatedCreature_CR15,
-                CreatureDataConstants.DominatedCreature_CR16,
-                CreatureDataConstants.Mephit_CR3,
-            };
-
-            var constructs = ExplodeCollection(CreatureDataConstants.Types.Construct);
-            var oozes = ExplodeCollection(CreatureDataConstants.Types.Ooze);
-            var plants = ExplodeCollection(CreatureDataConstants.Types.Plant);
-            var undead = ExplodeCollection(CreatureDataConstants.Types.Undead);
-
-            var creaturesWithBrains = allCreatures
-                .Except(creatureTemplates)
-                .Except(constructs)
-                .Except(oozes)
-                .Except(plants)
-                .Except(undead);
-
-            var dominatedCreatures = ExplodeCollection(CreatureDataConstants.DominatedCreature);
-            AssertCollection(creaturesWithBrains, dominatedCreatures);
-        }
-
-        [TestCase(CreatureDataConstants.Types.Construct)]
-        [TestCase(CreatureDataConstants.Types.Ooze)]
-        [TestCase(CreatureDataConstants.Types.Plant)]
-        [TestCase(CreatureDataConstants.Types.Undead)]
-        public void CreatureTypeCannotBeDominated(string creatureType)
-        {
-            var creatures = ExplodeCollection(creatureType);
-            var dominatedCreatues = ExplodeCollection(CreatureDataConstants.DominatedCreature);
-            Assert.That(creatures.Intersect(dominatedCreatues), Is.Empty);
         }
 
         [Test]
@@ -219,17 +152,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
             var table = collectionMapper.Map(Config.Name, tableName);
             var group = table[name];
 
-            if (name != forbiddenEntry)
-                Assert.That(group, Does.Not.Contain(forbiddenEntry));
+            Assert.That(group, Does.Not.Contain(forbiddenEntry), name);
 
             var subgroupNames = group.Intersect(table.Keys);
 
             foreach (var subgroupName in subgroupNames)
             {
-                //INFO: This is so groups can contain themselves (such as Ape containing Ape and Dire ape)
-                if (subgroupName == name)
-                    continue;
-
                 AssertGroupDoesNotContain(subgroupName, forbiddenEntry);
                 AssertGroupDoesNotContain(subgroupName, subgroupName);
             }

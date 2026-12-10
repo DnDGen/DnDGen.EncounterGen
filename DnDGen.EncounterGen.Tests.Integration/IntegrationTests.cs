@@ -16,9 +16,7 @@ namespace DnDGen.EncounterGen.Tests.Integration
         public void IntegrationTestsFixtureSetup()
         {
             kernel = new StandardKernel(new NinjectSettings() { InjectNonPublic = true });
-
-            var encounterGenLoader = new EncounterGenModuleLoader();
-            encounterGenLoader.LoadModules(kernel);
+            EncounterGenModuleLoader.LoadModules(kernel);
         }
 
         protected T GetNewInstanceOf<T>()

@@ -12,7 +12,7 @@ namespace DnDGen.EncounterGen.IoC.Modules
             Bind<IEncounterCharacterGenerator>().To<EncounterCharacterGenerator>();
             Bind<IEncounterTreasureGenerator>().To<EncounterTreasureGenerator>();
 
-            Bind<IEncounterVerifier>().To<EncounterVerifier>();
+            Bind<IEncounterValidator>().To<EncounterValidator>();
         }
     }
 }

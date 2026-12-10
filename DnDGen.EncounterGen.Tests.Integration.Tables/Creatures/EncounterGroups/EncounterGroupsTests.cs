@@ -33,16 +33,16 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
         {
             var wildernessTypes = new[]
             {
-                CreatureDataConstants.Types.Aberration,
-                CreatureDataConstants.Types.Dragon,
-                CreatureDataConstants.Types.Elemental,
-                CreatureDataConstants.Types.Fey,
-                CreatureDataConstants.Types.Giant,
-                CreatureDataConstants.Types.MagicalBeast,
-                CreatureDataConstants.Types.MonstrousHumanoid,
-                CreatureDataConstants.Types.Ooze,
-                CreatureDataConstants.Types.Outsider,
-                CreatureDataConstants.Types.Plant,
+                EncounterCreatureConstants.Types.Aberration,
+                EncounterCreatureConstants.Types.Dragon,
+                EncounterCreatureConstants.Types.Elemental,
+                EncounterCreatureConstants.Types.Fey,
+                EncounterCreatureConstants.Types.Giant,
+                EncounterCreatureConstants.Types.MagicalBeast,
+                EncounterCreatureConstants.Types.MonstrousHumanoid,
+                EncounterCreatureConstants.Types.Ooze,
+                EncounterCreatureConstants.Types.Outsider,
+                EncounterCreatureConstants.Types.Plant,
             };
 
             var wildernessEncounters = new List<string>();

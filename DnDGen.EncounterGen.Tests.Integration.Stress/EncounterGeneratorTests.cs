@@ -14,6 +14,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
         private IEncounterGenerator encounterGenerator;
         private HashSet<string> testedFilters;
         private Stopwatch stopwatch;
+        private EncounterAsserter encounterAsserter;
 
         [SetUp]
         public void Setup()
@@ -21,6 +22,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             testedFilters = [];
             encounterGenerator = GetNewInstanceOf<IEncounterGenerator>();
             stopwatch = new Stopwatch();
+            encounterAsserter = GetNewInstanceOf<EncounterAsserter>();
         }
 
         [Test]
@@ -40,15 +42,15 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             Console.WriteLine($"Did not stress the following filters: {string.Join(", ", untestedFilters.OrderBy(f => f))}");
         }
 
-        private void AssertEncounterInRandomEnvironment(string environment = "", string temperature = "", string timeOfDay = "", int level = 0, string filter = "", bool useFilter = false)
+        private void AssertEncounterInRandomEnvironment(string environment = "", string temperature = "", string timeOfDay = "", int level = 0, bool useFilter = false)
         {
-            var encounter = MakeEncounterInRandomEnvironment(level, environment, temperature, timeOfDay, filter, useFilter);
+            var encounter = MakeEncounterInRandomEnvironment(level, environment, temperature, timeOfDay, useFilter);
             AssertEncounter(encounter);
         }
 
-        private Encounter MakeEncounterInRandomEnvironment(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", string filter = "", bool useFilter = false)
+        private Encounter MakeEncounterInRandomEnvironment(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)
         {
-            var specifications = RandomizeSpecifications(level, environment, temperature, timeOfDay, filter, useFilter);
+            var specifications = RandomizeSpecifications(level, environment, temperature, timeOfDay, useFilter);
 
             if (specifications.CreatureTypeFilters.Any())
                 testedFilters.Add(specifications.CreatureTypeFilters.Single());
@@ -62,48 +64,10 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
 
         private void AssertEncounter(Encounter encounter)
         {
-            Assert.That(encounter.Description, Is.Not.Empty);
-            Assert.That(encounter.Creatures, Is.Not.Empty, encounter.Description);
-            Assert.That(encounter.Creatures, Is.All.Not.Null, encounter.Description);
-            Assert.That(encounter.Characters, Is.Not.Null, encounter.Description);
-            Assert.That(encounter.Characters, Is.All.Not.Null, encounter.Description);
-
-            foreach (var creature in encounter.Creatures)
-            {
-                AssertCreature(creature.Creature);
-                Assert.That(creature.Quantity, Is.Positive, creature.Creature.Name);
-                Assert.That(creature.ChallengeRating, Is.Not.Empty, creature.Creature.Name);
-            }
-
-            Assert.That(encounter.Treasures, Is.Not.Null, encounter.Description);
-            Assert.That(encounter.Treasures, Is.All.Not.Null, encounter.Description);
-            Assert.That(encounter.Treasures.Select(t => t.IsAny), Is.All.True, encounter.Description);
-
-            var totalCreatures = encounter.Creatures.Sum(c => c.Quantity);
-            Assert.That(encounter.Characters.Count, Is.LessThanOrEqualTo(totalCreatures), encounter.Description);
-            Assert.That(encounter.Treasures.Count, Is.LessThanOrEqualTo(encounter.Creatures.Count()), encounter.Description);
-
-            Assert.That(encounter.TargetEncounterLevel, Is.Positive, encounter.Description);
-            Assert.That(encounter.AverageEncounterLevel, Is.Positive, encounter.Description);
-            Assert.That(encounter.ActualEncounterLevel, Is.Positive, encounter.Description);
-
-            Assert.That(encounter.AverageDifficulty, Is.Not.Empty, encounter.Description);
-            Assert.That(encounter.ActualDifficulty, Is.Not.Empty, encounter.Description);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
-        }
-
-        private void AssertCreature(Creature creature)
-        {
-            Assert.That(creature.Name, Is.Not.Empty);
-            Assert.That(creature.Description, Is.Not.Null, creature.Name);
-
-            Assert.That(dice.ContainsRoll(creature.Name), Is.False, creature.Name);
-            Assert.That(dice.ContainsRoll(creature.Description), Is.False, creature.Name);
-
-            if (creature.SubCreature != null)
-                AssertCreature(creature.SubCreature);
         }
 
         [Test]
@@ -132,12 +96,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             stressor.Stress(TestHighLevelEncounters);
         }
 
-        //INFO: This tests encounter level 20 to 29. There are no encounters with average level 30, although actual encounter levels may get up there
+        //INFO: This tests encounter levels 20 to the highest
         private void TestHighLevelEncounters()
         {
-            var highLevels = Enumerable.Range(20, 10);
+            var highLevels = Enumerable.Range(20, EncounterSpecifications.MaximumLevel - 19);
             Assert.That(highLevels.Min(), Is.EqualTo(20));
-            Assert.That(highLevels.Max(), Is.EqualTo(29));
+            Assert.That(highLevels.Max(), Is.EqualTo(EncounterSpecifications.MaximumLevel));
             var level = collectionSelector.SelectRandomFrom(highLevels);
 
             AssertEncounterInRandomEnvironment(level: level);

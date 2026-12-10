@@ -1,6 +1,4 @@
 ﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
-using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
@@ -14,34 +12,18 @@ using DnDGen.TreasureGen.Items.Magical;
 using DnDGen.TreasureGen.Items.Mundane;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace DnDGen.EncounterGen.Generators
 {
-    internal class EncounterTreasureGenerator : IEncounterTreasureGenerator
+    internal class EncounterTreasureGenerator(
+        IPercentileSelector percentileSelector,
+        ICollectionDataSelector<ItemDataSelection> itemDataSelector,
+        JustInTimeFactory justInTimeFactory,
+        ICoinGenerator coinGenerator,
+        IGoodsGenerator goodsGenerator,
+        IItemsGenerator itemsGenerator) : IEncounterTreasureGenerator
     {
-        private readonly ITreasureRatesSelector treasureAdjustmentSelector;
-        private readonly IPercentileSelector percentileSelector;
-        private readonly ICollectionSelector collectionSelector;
-        private readonly IItemSelector itemSelector;
-        private readonly JustInTimeFactory justInTimeFactory;
-        private readonly ICoinGenerator coinGenerator;
-        private readonly IGoodsGenerator goodsGenerator;
-        private readonly IItemsGenerator itemsGenerator;
-
-        public EncounterTreasureGenerator(ITreasureRatesSelector treasureAdjustmentSelector, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IItemSelector itemSelector, JustInTimeFactory justInTimeFactory, ICoinGenerator coinGenerator, IGoodsGenerator goodsGenerator, IItemsGenerator itemsGenerator)
-        {
-            this.treasureAdjustmentSelector = treasureAdjustmentSelector;
-            this.percentileSelector = percentileSelector;
-            this.collectionSelector = collectionSelector;
-            this.itemSelector = itemSelector;
-            this.justInTimeFactory = justInTimeFactory;
-            this.coinGenerator = coinGenerator;
-            this.goodsGenerator = goodsGenerator;
-            this.itemsGenerator = itemsGenerator;
-        }
-
-        public IEnumerable<Treasure> GenerateFor(IEnumerable<EncounterCreature> creatures, int level)
+        public IEnumerable<Treasure> GenerateFor(IEnumerable<EncounterCreaturePrototype> creatures, int level)
         {
             var treasures = new List<Treasure>();
 
@@ -56,38 +38,35 @@ namespace DnDGen.EncounterGen.Generators
             return treasures;
         }
 
-        private Treasure GenerateFor(EncounterCreature creature, int level)
+        private Treasure GenerateFor(EncounterCreaturePrototype creature, int level)
         {
-            var creatureName = GetCreatureNameForTreasure(creature.Creature);
-            var treasureRates = treasureAdjustmentSelector.SelectFor(creatureName);
-
             var treasure = new Treasure();
-            treasure.Coin = GetCoin(treasureRates, level);
-            treasure.Goods = GetGoods(treasureRates, level);
-            treasure.Items = GetItems(treasureRates, level, creatureName, creature.Quantity);
+            treasure.Coin = GetCoin(creature.CoinRate, level);
+            treasure.Goods = GetGoods(creature.GoodsRate, level);
+            treasure.Items = GetItems(creature.ItemsRate, level, creature.Key, creature.Quantity);
 
             return treasure;
         }
 
-        private Coin GetCoin(TreasureRatesSelection treasureRates, int level)
+        private Coin GetCoin(double coinRate, int level)
         {
             var coin = coinGenerator.GenerateAtLevel(level);
 
-            var rawQuantity = treasureRates.Coin * coin.Quantity;
+            var rawQuantity = coinRate * coin.Quantity;
             coin.Quantity = Convert.ToInt32(rawQuantity);
 
             return coin;
         }
 
-        private IEnumerable<Good> GetGoods(TreasureRatesSelection treasureRates, int level)
+        private IEnumerable<Good> GetGoods(double goodsRate, int level)
         {
             var goods = new List<Good>();
 
-            while (treasureRates.Goods > 0)
+            while (goodsRate > 0)
             {
                 //INFO: The rate here might be 25%, meaning only 25% of creatures should have treasure.
                 //The percentile selector wants a threshold, where above is true. So 25% likelihood would translate to threshold of 75%
-                var threshold = 1 - treasureRates.Goods;
+                var threshold = 1 - goodsRate;
                 var hasGoods = percentileSelector.SelectFrom(threshold);
 
                 if (hasGoods)
@@ -96,21 +75,21 @@ namespace DnDGen.EncounterGen.Generators
                     goods.AddRange(generatedGoods);
                 }
 
-                treasureRates.Goods--;
+                goodsRate--;
             }
 
             return goods;
         }
 
-        private IEnumerable<Item> GetItems(TreasureRatesSelection treasureRates, int level, string creatureName, int quantity)
+        private IEnumerable<Item> GetItems(double itemsRate, int level, string creatureName, int quantity)
         {
             var items = new List<Item>();
 
-            while (treasureRates.Items > 0)
+            while (itemsRate > 0)
             {
                 //INFO: The rate here might be 25%, meaning only 25% of creatures should have treasure.
                 //The percentile selector wants a threshold, where above is true. So 25% likelihood would translate to threshold of 75%
-                var threshold = 1 - treasureRates.Items;
+                var threshold = 1 - itemsRate;
                 var hasItems = percentileSelector.SelectFrom(threshold);
 
                 if (hasItems)
@@ -119,7 +98,7 @@ namespace DnDGen.EncounterGen.Generators
                     items.AddRange(generatedItems);
                 }
 
-                treasureRates.Items--;
+                itemsRate--;
             }
 
             var setItems = GetSetItems(creatureName, quantity);
@@ -131,8 +110,8 @@ namespace DnDGen.EncounterGen.Generators
         private IEnumerable<Item> GetSetItems(string creatureName, int quantity)
         {
             var setItems = new List<Item>();
-            var setTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creatureName);
-            var setItemTemplates = GetTemplates(setTreasure);
+            var setItemData = itemDataSelector.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creatureName);
+            var setItemTemplates = BuildTemplates(setItemData);
 
             while (quantity-- > 0)
             {
@@ -158,29 +137,49 @@ namespace DnDGen.EncounterGen.Generators
             return mundaneGenerator.Generate(template, true);
         }
 
-        private IEnumerable<Item> GetTemplates(IEnumerable<string> setTreasure)
+        private static IEnumerable<Item> BuildTemplates(IEnumerable<ItemDataSelection> setItemData)
         {
             var templates = new List<Item>();
 
-            foreach (var setItemTemplate in setTreasure)
+            foreach (var itemData in setItemData)
             {
-                var template = itemSelector.SelectFrom(setItemTemplate);
+                var template = BuildTemplate(itemData);
                 templates.Add(template);
             }
 
             return templates;
         }
 
-        private string GetCreatureNameForTreasure(Creature creature)
+        private static Item BuildTemplate(ItemDataSelection itemData)
         {
-            var useSubcreatureForTreasure = collectionSelector.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.UseSubcreatureForTreasure);
-
-            if (useSubcreatureForTreasure.Contains(creature.Name))
+            var template = new Item
             {
-                return GetCreatureNameForTreasure(creature.SubCreature);
+                Name = itemData.Name,
+                ItemType = itemData.ItemType,
+            };
+
+            foreach (var trait in itemData.Traits)
+            {
+                template.Traits.Add(trait);
             }
 
-            return creature.Name;
+            template.Magic.Bonus = itemData.MagicBonus;
+
+            var specialAbilities = new List<SpecialAbility>();
+
+            foreach (var abilityData in itemData.SpecialAbilities)
+            {
+                var ability = new SpecialAbility
+                {
+                    Name = abilityData.Name,
+                    BonusEquivalent = abilityData.BonusEquivalent,
+                };
+                specialAbilities.Add(ability);
+            }
+
+            template.Magic.SpecialAbilities = specialAbilities;
+
+            return template;
         }
     }
 }

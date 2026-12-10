@@ -8,7 +8,8 @@ using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
@@ -27,7 +28,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<ICharacterGenerator> mockCharacterGenerator;
         private Mock<IAlignmentRandomizer> mockAnyAlignmentRandomizer;
         private Mock<IClassNameRandomizer> mockAnyPlayerClassNameRandomizer;
-        private Mock<IClassNameRandomizer> mockAnyNPCClassNameRandomizer;
         private Mock<ISetLevelRandomizer> mockSetLevelRandomizer;
         private Mock<RaceRandomizer> mockAnyBaseRaceRandomizer;
         private Mock<RaceRandomizer> mockAnyMetaraceRandomizer;
@@ -37,8 +37,9 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<ISetClassNameRandomizer> mockSetClassNameRandomizer;
         private Mock<Dice> mockDice;
-        private Mock<IEncounterFormatter> mockEncounterFormatter;
-        private List<EncounterCreature> creatures;
+        private Mock<ICollectionDataSelector<CharacterDataSelection>> mockCharacterDataSelector;
+        private Dictionary<string, CharacterDataSelection> characterData;
+        private List<EncounterCreaturePrototype> creatures;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
 
         [SetUp]
@@ -54,23 +55,23 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockCollectionSelector = new Mock<ICollectionSelector>();
             mockSetMetaraceRandomizer = new Mock<ISetMetaraceRandomizer>();
             mockSetClassNameRandomizer = new Mock<ISetClassNameRandomizer>();
-            mockAnyNPCClassNameRandomizer = new Mock<IClassNameRandomizer>();
             mockDice = new Mock<Dice>();
-            mockEncounterFormatter = new Mock<IEncounterFormatter>();
+            mockCharacterDataSelector = new Mock<ICollectionDataSelector<CharacterDataSelection>>(MockBehavior.Strict);
+            characterData = [];
             mockSetBaseRaceRandomizer = new Mock<ISetBaseRaceRandomizer>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
 
             encounterCharacterGenerator = new EncounterCharacterGenerator(
                 mockCollectionSelector.Object,
                 mockDice.Object,
-                mockEncounterFormatter.Object,
+                mockCharacterDataSelector.Object,
                 mockJustInTimeFactory.Object,
                 mockCharacterGenerator.Object);
 
-            creatures = [new EncounterCreature()];
+            creatures = [new EncounterCreaturePrototype()];
             creatures[0].Quantity = 10;
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.Description = "description";
+            creatures[0].Key = "creature";
+            creatures[0].Description = "description";
 
             mockSetMetaraceRandomizer.SetupAllProperties();
             mockSetBaseRaceRandomizer.SetupAllProperties();
@@ -81,12 +82,10 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.Last());
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("1337");
+            SetUpCreatureData(creatures[0], true);
 
             mockJustInTimeFactory.Setup(f => f.Build<IAlignmentRandomizer>(AlignmentRandomizerTypeConstants.Default)).Returns(mockAnyAlignmentRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.Default)).Returns(mockAnyPlayerClassNameRandomizer.Object);
-            mockJustInTimeFactory.Setup(f => f.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyNPC)).Returns(mockAnyNPCClassNameRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<ISetClassNameRandomizer>()).Returns(mockSetClassNameRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<ISetLevelRandomizer>()).Returns(mockSetLevelRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.Default)).Returns(mockAnyBaseRaceRandomizer.Object);
@@ -94,6 +93,20 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             mockJustInTimeFactory.Setup(f => f.Build<ISetBaseRaceRandomizer>()).Returns(mockSetBaseRaceRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<ISetMetaraceRandomizer>()).Returns(mockSetMetaraceRandomizer.Object);
             mockJustInTimeFactory.Setup(f => f.Build<IAbilitiesRandomizer>(AbilitiesRandomizerTypeConstants.Default)).Returns(mockRawAbilitiesRandomizer.Object);
+        }
+
+        private void SetUpCreatureData(EncounterCreaturePrototype creature, bool isCharacter)
+        {
+            creature.IsCharacter = isCharacter;
+
+            if (!isCharacter)
+                return;
+
+            var key = creature.Key;
+            characterData[key] = new CharacterDataSelection { Level = "1337" };
+            mockCharacterDataSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, key))
+                .Returns(characterData[key]);
         }
 
         private static PartialRoll ParseRoll(string roll)
@@ -148,7 +161,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void DoNotGenerateNonCharacters()
         {
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("not a character");
+            SetUpCreatureData(creatures[0], false);
             var characters = encounterCharacterGenerator.GenerateFrom(creatures);
             Assert.That(characters, Is.Empty);
         }
@@ -156,7 +169,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateCharactersWithVariableLevels()
         {
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("13d37");
+            characterData[creatures[0].Key].Level = "13d37";
             mockDice.Setup(d => d.Roll("13d37")).Returns(ParseRoll("1337"));
 
             mockCharacterGenerator
@@ -181,7 +194,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void VariableLevelsAreUniquePerCharacter()
         {
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("13d37");
+            characterData[creatures[0].Key].Level = "13d37";
             creatures[0].Quantity = 2;
 
             mockDice.SetupSequence(d => d.Roll("13d37")).Returns(ParseRoll("1337")).Returns(ParseRoll("1234"));
@@ -219,7 +232,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetBaseRace()
         {
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Name)).Returns("base race");
+            characterData[creatures[0].Key].BaseRace = "base race";
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -244,7 +257,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetMetarace()
         {
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Name)).Returns("metarace");
+            characterData[creatures[0].Key].Metarace = "metarace";
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -269,7 +282,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetClassName()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns(["class name"]);
+            characterData[creatures[0].Key].Classes = ["class name"];
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -294,7 +307,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithSetClassNames()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns(["class name", "other class name"]);
+            characterData[creatures[0].Key].Classes = ["class name", "other class name"];
 
             mockCharacterGenerator
                 .Setup(g => g.GenerateWith(
@@ -319,7 +332,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [Test]
         public void GenerateWithRandomSetClassNames()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns(["class name", "other class name"]);
+            characterData[creatures[0].Key].Classes = ["class name", "other class name"];
 
             var index = 0;
             mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.ElementAt(index++ % c.Count()));
@@ -356,36 +369,12 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateSetToAnyNPC()
-        {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns([ClassNameRandomizerTypeConstants.AnyNPC]);
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    mockAnyNPCClassNameRandomizer.Object,
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 1337),
-                    mockAnyBaseRaceRandomizer.Object,
-                    mockAnyMetaraceRandomizer.Object,
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(1337));
-
-            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
-            Assert.That(characters, Is.Not.Null);
-            Assert.That(characters, Is.All.Not.Null);
-            Assert.That(characters.Count, Is.EqualTo(10));
-            Assert.That(characters, Is.Unique);
-            Assert.That(characters.Select(c => c.InterestingTrait), Is.Unique);
-            Assert.That(characters.Select(c => c.Class.Level), Is.All.EqualTo(1337));
-        }
-
-        [Test]
         public void GenerateWithEverything()
         {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns(["class name", "other class name"]);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("13d37");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Name)).Returns("base race");
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Name)).Returns("metarace");
+            characterData[creatures[0].Key].Classes = ["class name", "other class name"];
+            characterData[creatures[0].Key].Level = "13d37";
+            characterData[creatures[0].Key].BaseRace = "base race";
+            characterData[creatures[0].Key].Metarace = "metarace";
 
             var roll = 0;
             mockDice.Setup(d => d.Roll("13d37")).Returns(() => ParseRoll($"{roll++ % 2 + 1}"));
@@ -445,178 +434,58 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             Assert.That(characters.Select(c => c.Class.Name), Contains.Item("other class name"));
             Assert.That(characters.Select(c => c.Race.Metarace), Is.All.EqualTo("metarace"));
             Assert.That(characters.Select(c => c.Race.BaseRace), Is.All.EqualTo("base race"));
-        }
-
-        [Test]
-        public void GenerateWithNothingAfterEverything()
-        {
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns(["class name", "other class name"]);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("13d37");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Name)).Returns("base race");
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Name)).Returns("metarace");
-
-            var roll = 0;
-            mockDice.Setup(d => d.Roll("13d37")).Returns(() => ParseRoll($"{roll++ % 2 + 1}"));
-
-            var index = 0;
-            mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.ElementAt(index++ % c.Count()));
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    It.Is<ISetClassNameRandomizer>(r => r.SetClassName == "class name"),
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 1),
-                    It.Is<ISetBaseRaceRandomizer>(r => r.SetBaseRace == "base race"),
-                    It.Is<ISetMetaraceRandomizer>(r => r.SetMetarace == "metarace"),
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(1, "class name", "metarace", "base race"));
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    It.Is<ISetClassNameRandomizer>(r => r.SetClassName == "other class name"),
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 2),
-                    It.Is<ISetBaseRaceRandomizer>(r => r.SetBaseRace == "base race"),
-                    It.Is<ISetMetaraceRandomizer>(r => r.SetMetarace == "metarace"),
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(2, "other class name", "metarace", "base race"));
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    It.Is<ISetClassNameRandomizer>(r => r.SetClassName == "class name"),
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 2),
-                    It.Is<ISetBaseRaceRandomizer>(r => r.SetBaseRace == "base race"),
-                    It.Is<ISetMetaraceRandomizer>(r => r.SetMetarace == "metarace"),
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(2, "class name", "metarace", "base race"));
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    It.Is<ISetClassNameRandomizer>(r => r.SetClassName == "other class name"),
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 1),
-                    It.Is<ISetBaseRaceRandomizer>(r => r.SetBaseRace == "base race"),
-                    It.Is<ISetMetaraceRandomizer>(r => r.SetMetarace == "metarace"),
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(1, "other class name", "metarace", "base race"));
-
-            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
-            Assert.That(characters, Is.Not.Null);
-            Assert.That(characters, Is.All.Not.Null);
-            Assert.That(characters.Count, Is.EqualTo(10));
-            Assert.That(characters, Is.Unique);
-            Assert.That(characters.Select(c => c.InterestingTrait), Is.Unique);
-            Assert.That(characters.Select(c => c.Class.Level), Contains.Item(1));
-            Assert.That(characters.Select(c => c.Class.Level), Contains.Item(2));
-            Assert.That(characters.Select(c => c.Class.Name), Contains.Item("class name"));
-            Assert.That(characters.Select(c => c.Class.Name), Contains.Item("other class name"));
-            Assert.That(characters.Select(c => c.Race.Metarace), Is.All.EqualTo("metarace"));
-            Assert.That(characters.Select(c => c.Race.BaseRace), Is.All.EqualTo("base race"));
-
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[0].Creature.Name)).Returns([]);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Name)).Returns(string.Empty);
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Name)).Returns(string.Empty);
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    mockAnyPlayerClassNameRandomizer.Object,
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 1337),
-                    mockAnyBaseRaceRandomizer.Object,
-                    mockAnyMetaraceRandomizer.Object,
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(1337));
-
-            characters = encounterCharacterGenerator.GenerateFrom(creatures);
-            Assert.That(characters, Is.Not.Null);
-            Assert.That(characters, Is.All.Not.Null);
-            Assert.That(characters.Count, Is.EqualTo(10));
-            Assert.That(characters, Is.Unique);
-            Assert.That(characters.Select(c => c.InterestingTrait), Is.Unique);
-            Assert.That(characters.Select(c => c.Class.Level), Is.All.EqualTo(1337));
-            Assert.That(characters.Select(c => c.Class.Name), Is.All.EqualTo("random class name"));
-            Assert.That(characters.Select(c => c.Race.Metarace), Is.All.EqualTo("random metarace"));
-            Assert.That(characters.Select(c => c.Race.BaseRace), Is.All.EqualTo("random base race"));
-        }
-
-        [Test]
-        public void GenerateCharactersFromSubtype()
-        {
-            creatures[0].Creature.Name = "other creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "creature"
-            };
-
-            mockCharacterGenerator
-                .Setup(g => g.GenerateWith(
-                    mockAnyAlignmentRandomizer.Object,
-                    mockAnyPlayerClassNameRandomizer.Object,
-                    It.Is<ISetLevelRandomizer>(r => r.SetLevel == 1337),
-                    mockAnyBaseRaceRandomizer.Object,
-                    mockAnyMetaraceRandomizer.Object,
-                    mockRawAbilitiesRandomizer.Object))
-                .Returns(() => BuildCharacter(1337));
-
-            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
-            Assert.That(characters, Is.Not.Null);
-            Assert.That(characters.Count, Is.EqualTo(10));
-            Assert.That(characters, Is.Unique);
-            Assert.That(characters.Select(c => c.InterestingTrait), Is.Unique);
         }
 
         [Test]
         public void GenerateMultipleTypesOfCharacters()
         {
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
-            creatures.Add(new EncounterCreature());
+            creatures.Add(new EncounterCreaturePrototype());
+            creatures.Add(new EncounterCreaturePrototype());
+            creatures.Add(new EncounterCreaturePrototype());
+            creatures.Add(new EncounterCreaturePrototype());
+            creatures.Add(new EncounterCreaturePrototype());
+            creatures.Add(new EncounterCreaturePrototype());
+            creatures.Add(new EncounterCreaturePrototype());
 
-            creatures[1].Creature.Name = "any npc creature";
+            creatures[1].Key = "other set class creature";
             creatures[1].Quantity = 12;
-            creatures[2].Creature.Name = "set class creature";
+            creatures[2].Key = "set class creature";
             creatures[2].Quantity = 9;
-            creatures[3].Creature.Name = "set base race creature";
+            creatures[3].Key = "set base race creature";
             creatures[3].Quantity = 11;
-            creatures[4].Creature.Name = "set metarace creature";
+            creatures[4].Key = "set metarace creature";
             creatures[4].Quantity = 10;
-            creatures[5].Creature.Name = "random class creature";
+            creatures[5].Key = "random class creature";
             creatures[5].Quantity = 7;
-            creatures[6].Creature.Name = "random level creature";
+            creatures[6].Key = "random level creature";
             creatures[6].Quantity = 8;
-            creatures[7].Creature.Name = "not a character";
+            creatures[7].Key = "not a character";
             creatures[7].Quantity = 13;
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[1].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[1].Creature.Name)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[1].Creature.Name)).Returns([ClassNameRandomizerTypeConstants.AnyNPC]);
+            SetUpCreatureData(creatures[1], true);
+            characterData[creatures[1].Key].Level = "1337";
+            characterData[creatures[1].Key].Classes = ["other class name"];
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[2].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[2].Creature.Name)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[2].Creature.Name)).Returns(["class name"]);
+            SetUpCreatureData(creatures[2], true);
+            characterData[creatures[2].Key].Level = "1337";
+            characterData[creatures[2].Key].Classes = ["class name"];
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[3].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[3].Creature.Name)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[3].Creature.Name)).Returns("base race");
+            SetUpCreatureData(creatures[3], true);
+            characterData[creatures[3].Key].Level = "1337";
+            characterData[creatures[3].Key].BaseRace = "base race";
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[4].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[4].Creature.Name)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[4].Creature.Name)).Returns("metarace");
+            SetUpCreatureData(creatures[4], true);
+            characterData[creatures[4].Key].Level = "1337";
+            characterData[creatures[4].Key].Metarace = "metarace";
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[5].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[5].Creature.Name)).Returns("1337");
-            mockEncounterFormatter.Setup(s => s.SelectCharacterClassesFrom(creatures[5].Creature.Name)).Returns(["class name", "other class name"]);
+            SetUpCreatureData(creatures[5], true);
+            characterData[creatures[5].Key].Level = "1337";
+            characterData[creatures[5].Key].Classes = ["class name", "other class name"];
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[6].Creature.Name)).Returns(CreatureDataConstants.Character);
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[6].Creature.Name)).Returns("13d37");
+            SetUpCreatureData(creatures[6], true);
+            characterData[creatures[6].Key].Level = "13d37";
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[7].Creature.Name)).Returns("really not a character");
+            SetUpCreatureData(creatures[7], false);
 
             var roll = 0;
             mockDice.Setup(d => d.Roll("13d37")).Returns(() => ParseRoll($"{roll++ % 2 + 1}"));
@@ -644,23 +513,6 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
             var levels = Enumerable.Range(1, 67);
             Assert.That(characters.Select(c => c.Class.Level), Is.EquivalentTo(levels));
-        }
-
-        [Test]
-        public void WholeCreatureMustMatchToBeCharacter()
-        {
-            creatures[0].Creature.Name = $"{CreatureDataConstants.Character} but not really[6789]";
-
-            var characters = encounterCharacterGenerator.GenerateFrom(creatures);
-            Assert.That(characters, Is.Not.Null);
-            Assert.That(characters, Is.Empty);
-        }
-
-        [Test]
-        public void NotSpecifyingLevelForCharacterThrowsException()
-        {
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns(string.Empty);
-            Assert.That(() => encounterCharacterGenerator.GenerateFrom(creatures), Throws.InstanceOf<ArgumentException>().With.Message.EqualTo("Character level was not provided for a character creature"));
         }
     }
 }

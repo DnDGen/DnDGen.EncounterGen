@@ -1,5 +1,7 @@
 ﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Selectors.Collections;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 
 namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
@@ -14,33 +16,45 @@ namespace DnDGen.EncounterGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void TreasureAdjustmentSelectorIsNotASingleton()
-        {
-            AssertNotSingleton<ITreasureRatesSelector>();
-        }
-
-        [Test]
         public void EncounterCollectionSelectorIsNotASingleton()
         {
             AssertNotSingleton<IEncounterCollectionSelector>();
         }
 
         [Test]
-        public void EncounterFormatterIsNotASingleton()
+        public void ItemDataSelectorIsNotASingleton()
         {
-            AssertNotSingleton<IEncounterFormatter>();
+            AssertNotSingleton<ICollectionDataSelector<ItemDataSelection>>();
         }
 
         [Test]
-        public void ItemSelectorIsNotASingleton()
+        public void EncounterDataSelectorIsNotASingleton()
         {
-            AssertNotSingleton<IItemSelector>();
+            AssertNotSingleton<ICollectionDataSelector<EncounterDataSelection>>();
+        }
+
+        [Test]
+        public void CreatureDataSelectorIsNotASingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<CreatureDataSelection>>();
+        }
+
+        [Test]
+        public void CharacterDataSelectorIsNotASingleton()
+        {
+            AssertNotSingleton<ICollectionDataSelector<CharacterDataSelection>>();
         }
 
         [Test]
         public void ChallengeRatingSelectorIsNotASingleton()
         {
             AssertNotSingleton<IChallengeRatingSelector>();
+        }
+
+        [Test]
+        public void CreatureTypeFilterIsNotASingleton()
+        {
+            AssertNotSingleton<ICreatureTypeFilter>();
         }
     }
 }

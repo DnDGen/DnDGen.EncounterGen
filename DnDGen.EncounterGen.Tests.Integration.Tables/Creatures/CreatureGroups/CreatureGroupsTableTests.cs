@@ -2,6 +2,7 @@
 using DnDGen.EncounterGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 {
@@ -12,33 +13,31 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.CreatureGroups
 
         protected void AssertCreatureGroupEntriesAreComplete()
         {
-            var entries = new[]
+            var entries = new List<string>
             {
                 string.Empty,
-                CreatureDataConstants.Character,
-                CreatureDataConstants.DominatedCreature,
-                CreatureDataConstants.Mephit,
-                CreatureDataConstants.Types.Aberration,
-                CreatureDataConstants.Types.Animal,
-                CreatureDataConstants.Types.Construct,
-                CreatureDataConstants.Types.Dragon,
-                CreatureDataConstants.Types.Elemental,
-                CreatureDataConstants.Types.Fey,
-                CreatureDataConstants.Types.Giant,
-                CreatureDataConstants.Types.Humanoid,
-                CreatureDataConstants.Types.MagicalBeast,
-                CreatureDataConstants.Types.MonstrousHumanoid,
-                CreatureDataConstants.Types.Ooze,
-                CreatureDataConstants.Types.Outsider,
-                CreatureDataConstants.Types.Plant,
-                CreatureDataConstants.Types.Undead,
-                CreatureDataConstants.Types.Vermin,
-                GroupConstants.RequiresSubcreature,
-                GroupConstants.UseSubcreatureForTreasure,
+                EncounterCreatureConstants.Character,
+                EncounterCreatureConstants.Types.Aberration,
+                EncounterCreatureConstants.Types.Animal,
+                EncounterCreatureConstants.Types.Construct,
+                EncounterCreatureConstants.Types.Dragon,
+                EncounterCreatureConstants.Types.Elemental,
+                EncounterCreatureConstants.Types.Fey,
+                EncounterCreatureConstants.Types.Giant,
+                EncounterCreatureConstants.Types.Humanoid,
+                EncounterCreatureConstants.Types.MagicalBeast,
+                EncounterCreatureConstants.Types.MonstrousHumanoid,
+                EncounterCreatureConstants.Types.Ooze,
+                EncounterCreatureConstants.Types.Outsider,
+                EncounterCreatureConstants.Types.Plant,
+                EncounterCreatureConstants.Types.Undead,
+                EncounterCreatureConstants.Types.Vermin,
             };
+
+            var groupCreatures = GetGroupCreatures();
+            entries.AddRange(groupCreatures);
 
             AssertNamesAreComplete(entries);
         }
-        protected IEnumerable<string> GetAllCreatures() => ExplodeCollections(table.Keys);
     }
 }

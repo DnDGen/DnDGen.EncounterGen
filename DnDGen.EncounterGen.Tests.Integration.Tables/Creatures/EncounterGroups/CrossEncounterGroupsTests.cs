@@ -1,4 +1,4 @@
-﻿using DnDGen.EncounterGen.Generators;
+﻿using DnDGen.EncounterGen.Selectors;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors.Collections;
 using DnDGen.EncounterGen.Tables;
@@ -10,13 +10,13 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
     [TestFixture]
     public class CrossEncounterGroupsTests : EncounterGroupsTableTests
     {
-        private IEncounterVerifier encounterVerifier;
+        private ICreatureTypeFilter creatureTypeFilter;
         private IEncounterCollectionSelector encounterCollectionSelector;
 
         [SetUp]
         public void Setup()
         {
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            creatureTypeFilter = GetNewInstanceOf<ICreatureTypeFilter>();
             encounterCollectionSelector = GetNewInstanceOf<IEncounterCollectionSelector>();
         }
 
@@ -104,49 +104,31 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures.EncounterGroups
         {
             var types = new[]
             {
-                CreatureDataConstants.Types.Aberration,
-                CreatureDataConstants.Types.Animal,
-                CreatureDataConstants.Types.Construct,
-                CreatureDataConstants.Types.Dragon,
-                CreatureDataConstants.Types.Elemental,
-                CreatureDataConstants.Types.Fey,
-                CreatureDataConstants.Types.Giant,
-                CreatureDataConstants.Types.Humanoid,
-                CreatureDataConstants.Types.MagicalBeast,
-                CreatureDataConstants.Types.MonstrousHumanoid,
-                CreatureDataConstants.Types.Ooze,
-                CreatureDataConstants.Types.Outsider,
-                CreatureDataConstants.Types.Plant,
-                CreatureDataConstants.Types.Undead,
-                CreatureDataConstants.Types.Vermin,
+                EncounterCreatureConstants.Types.Aberration,
+                EncounterCreatureConstants.Types.Animal,
+                EncounterCreatureConstants.Types.Construct,
+                EncounterCreatureConstants.Types.Dragon,
+                EncounterCreatureConstants.Types.Elemental,
+                EncounterCreatureConstants.Types.Fey,
+                EncounterCreatureConstants.Types.Giant,
+                EncounterCreatureConstants.Types.Humanoid,
+                EncounterCreatureConstants.Types.MagicalBeast,
+                EncounterCreatureConstants.Types.MonstrousHumanoid,
+                EncounterCreatureConstants.Types.Ooze,
+                EncounterCreatureConstants.Types.Outsider,
+                EncounterCreatureConstants.Types.Plant,
+                EncounterCreatureConstants.Types.Undead,
+                EncounterCreatureConstants.Types.Vermin,
             };
 
-            var excludedCreatures = new[] {
-                CreatureDataConstants.DominatedCreature,
-                CreatureDataConstants.DominatedCreature_CR1,
-                CreatureDataConstants.DominatedCreature_CR10,
-                CreatureDataConstants.DominatedCreature_CR11,
-                CreatureDataConstants.DominatedCreature_CR12,
-                CreatureDataConstants.DominatedCreature_CR13,
-                CreatureDataConstants.DominatedCreature_CR14,
-                CreatureDataConstants.DominatedCreature_CR15,
-                CreatureDataConstants.DominatedCreature_CR16,
-                CreatureDataConstants.DominatedCreature_CR2,
-                CreatureDataConstants.DominatedCreature_CR3,
-                CreatureDataConstants.DominatedCreature_CR4,
-                CreatureDataConstants.DominatedCreature_CR5,
-                CreatureDataConstants.DominatedCreature_CR6,
-                CreatureDataConstants.DominatedCreature_CR7,
-                CreatureDataConstants.DominatedCreature_CR8,
-                CreatureDataConstants.DominatedCreature_CR9,
-                CreatureDataConstants.Noncombatant,
-            };
-
+            //INFO: A group has no type of its own: its members do
+            var groupCreatures = GetGroupCreatures();
             var allCreatures = GetAllCreaturesFromEncounters();
-            allCreatures = allCreatures.Except(excludedCreatures);
+            allCreatures = allCreatures.Except(groupCreatures);
 
-            var creaturesWithType = allCreatures.Where(c => encounterVerifier.CreatureIsValid(c, types));
-            AssertCollection(allCreatures, creaturesWithType);
+            var creaturesWithType = creatureTypeFilter.Filter(allCreatures, types);
+            var creaturesWithoutType = allCreatures.Except(creaturesWithType);
+            Assert.That(creaturesWithoutType, Is.Empty, "Creatures not in a type category");
         }
     }
 }

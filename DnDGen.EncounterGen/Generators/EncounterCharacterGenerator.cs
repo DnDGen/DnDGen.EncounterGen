@@ -7,7 +7,8 @@ using DnDGen.CharacterGen.Races.Randomizers;
 using DnDGen.CharacterGen.Races.Randomizers.BaseRaces;
 using DnDGen.CharacterGen.Races.Randomizers.Metaraces;
 using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
+using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.RollGen;
@@ -20,22 +21,24 @@ namespace DnDGen.EncounterGen.Generators
     internal class EncounterCharacterGenerator(
         ICollectionSelector collectionSelector,
         Dice dice,
-        IEncounterFormatter encounterFormatter,
+        ICollectionDataSelector<CharacterDataSelection> characterDataSelector,
         JustInTimeFactory justInTimeFactory,
         ICharacterGenerator characterGenerator) : IEncounterCharacterGenerator
     {
-        public IEnumerable<Character> GenerateFrom(IEnumerable<EncounterCreature> creatures)
+        public IEnumerable<Character> GenerateFrom(IEnumerable<EncounterCreaturePrototype> creatures)
         {
             var characters = new List<Character>();
-            var characterCreatures = creatures.Where(c => IsCharacter(c.Creature));
 
-            foreach (var characterCreature in characterCreatures)
+            foreach (var creature in creatures)
             {
-                var characterQuantity = characterCreature.Quantity;
+                if (!creature.IsCharacter)
+                    continue;
+
+                var characterQuantity = creature.Quantity;
 
                 while (characterQuantity-- > 0)
                 {
-                    var character = GenerateCharacter(characterCreature);
+                    var character = GenerateCharacter(creature.Key);
                     characters.Add(character);
                 }
             }
@@ -43,38 +46,17 @@ namespace DnDGen.EncounterGen.Generators
             return characters;
         }
 
-        private bool IsCharacter(Creature creature)
+        private Character GenerateCharacter(string characterKey)
         {
-            if (IsCharacter(creature.Name))
-                return true;
+            var characterData = characterDataSelector.SelectOneFrom(Config.Name, TableNameConstants.CharacterData, characterKey);
 
-            if (creature.SubCreature != null)
-                return IsCharacter(creature.SubCreature);
-
-            return false;
-        }
-
-        private bool IsCharacter(string creature)
-        {
-            var name = encounterFormatter.SelectNameFrom(creature);
-            return name == CreatureDataConstants.Character;
-        }
-
-        private Character GenerateCharacter(EncounterCreature creature)
-        {
-            var characterTemplate = GetCharacterTemplate(creature.Creature);
-
-            var setBaseRace = encounterFormatter.SelectBaseRaceFrom(characterTemplate);
-            var setMetarace = encounterFormatter.SelectMetaraceFrom(characterTemplate);
-            var setLevel = GetCharacterLevel(characterTemplate);
+            var setLevel = dice.Roll(characterData.Level).AsSum();
             var setClassName = string.Empty;
 
-            var classes = encounterFormatter.SelectCharacterClassesFrom(characterTemplate);
+            if (characterData.Classes.Any())
+                setClassName = collectionSelector.SelectRandomFrom(characterData.Classes);
 
-            if (classes.Any())
-                setClassName = collectionSelector.SelectRandomFrom(classes);
-
-            return GenerateCharacter(setLevel, setBaseRace, setMetarace, setClassName);
+            return GenerateCharacter(setLevel, characterData.BaseRace, characterData.Metarace, setClassName);
         }
 
         private Character GenerateCharacter(int setLevel, string setBaseRace = "", string setMetarace = "", string setClass = "")
@@ -83,11 +65,7 @@ namespace DnDGen.EncounterGen.Generators
             var chosenBaseRaceRandomizer = justInTimeFactory.Build<RaceRandomizer>(RaceRandomizerTypeConstants.BaseRace.Default);
             var chosenMetaraceRandomizer = justInTimeFactory.Build<RaceRandomizer>(RaceRandomizerTypeConstants.Metarace.Default);
 
-            if (setClass == ClassNameRandomizerTypeConstants.AnyNPC)
-            {
-                chosenClassNameRandomizer = justInTimeFactory.Build<IClassNameRandomizer>(ClassNameRandomizerTypeConstants.AnyNPC);
-            }
-            else if (!string.IsNullOrEmpty(setClass))
+            if (!string.IsNullOrEmpty(setClass))
             {
                 var setClassNameRandomizer = justInTimeFactory.Build<ISetClassNameRandomizer>();
                 setClassNameRandomizer.SetClassName = setClass;
@@ -121,27 +99,6 @@ namespace DnDGen.EncounterGen.Generators
                 chosenBaseRaceRandomizer,
                 chosenMetaraceRandomizer,
                 abilitiesRandomizer);
-        }
-
-        private string GetCharacterTemplate(Creature creature)
-        {
-            if (IsCharacter(creature.Name))
-                return creature.Name;
-
-            if (creature.SubCreature != null)
-                return GetCharacterTemplate(creature.SubCreature);
-
-            return string.Empty;
-        }
-
-        private int GetCharacterLevel(string characterTemplate)
-        {
-            var challengeRatingRoll = encounterFormatter.SelectChallengeRatingFrom(characterTemplate);
-
-            if (string.IsNullOrEmpty(challengeRatingRoll))
-                throw new ArgumentException($"Character level was not provided for a character {characterTemplate}");
-
-            return dice.Roll(challengeRatingRoll).AsSum();
         }
     }
 }

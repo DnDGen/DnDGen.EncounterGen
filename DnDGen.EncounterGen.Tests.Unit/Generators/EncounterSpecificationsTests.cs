@@ -30,7 +30,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [TestCase(EncounterSpecifications.MinimumLevel, 1)]
-        [TestCase(EncounterSpecifications.MaximumLevel, 30)]
+        [TestCase(EncounterSpecifications.MaximumLevel, 29)]
         public void SpecificationConstant(int constant, int value)
         {
             Assert.That(constant, Is.EqualTo(value));
@@ -133,7 +133,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             encounterSpecifications.Temperature = "temperature";
             encounterSpecifications.TimeOfDay = "time of day";
 
-            Assert.That(encounterSpecifications.Description, Is.EqualTo("Level 15 temperature environment time of day"));
+            Assert.That(encounterSpecifications.Summary, Is.EqualTo("Level 15 temperature environment time of day"));
         }
 
         [Test]
@@ -147,7 +147,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
             encounterSpecifications.AllowUnderground = true;
             encounterSpecifications.CreatureTypeFilters = new[] { "filter 1", "filter 2" };
 
-            Assert.That(encounterSpecifications.Description, Is.EqualTo("Level 15 temperature environment time of day, allowing aquatic, allowing underground, allowing [filter 1, filter 2]"));
+            Assert.That(encounterSpecifications.Summary, Is.EqualTo("Level 15 temperature environment time of day, allowing aquatic, allowing underground, allowing [filter 1, filter 2]"));
         }
 
         [Test]

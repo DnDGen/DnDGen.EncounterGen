@@ -16,7 +16,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
     {
         protected Dice dice;
         protected ICollectionSelector collectionSelector;
-        protected IEncounterVerifier encounterVerifier;
+        protected IEncounterValidator encounterValidator;
 
         protected Stressor stressor;
 
@@ -55,21 +55,21 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
 
             allFilters = new[]
             {
-                CreatureDataConstants.Types.Aberration,
-                CreatureDataConstants.Types.Animal,
-                CreatureDataConstants.Types.Construct,
-                CreatureDataConstants.Types.Dragon,
-                CreatureDataConstants.Types.Elemental,
-                CreatureDataConstants.Types.Fey,
-                CreatureDataConstants.Types.Giant,
-                CreatureDataConstants.Types.Humanoid,
-                CreatureDataConstants.Types.MagicalBeast,
-                CreatureDataConstants.Types.MonstrousHumanoid,
-                CreatureDataConstants.Types.Ooze,
-                CreatureDataConstants.Types.Outsider,
-                CreatureDataConstants.Types.Plant,
-                CreatureDataConstants.Types.Undead,
-                CreatureDataConstants.Types.Vermin,
+                EncounterCreatureConstants.Types.Aberration,
+                EncounterCreatureConstants.Types.Animal,
+                EncounterCreatureConstants.Types.Construct,
+                EncounterCreatureConstants.Types.Dragon,
+                EncounterCreatureConstants.Types.Elemental,
+                EncounterCreatureConstants.Types.Fey,
+                EncounterCreatureConstants.Types.Giant,
+                EncounterCreatureConstants.Types.Humanoid,
+                EncounterCreatureConstants.Types.MagicalBeast,
+                EncounterCreatureConstants.Types.MonstrousHumanoid,
+                EncounterCreatureConstants.Types.Ooze,
+                EncounterCreatureConstants.Types.Outsider,
+                EncounterCreatureConstants.Types.Plant,
+                EncounterCreatureConstants.Types.Undead,
+                EncounterCreatureConstants.Types.Vermin,
             };
         }
 
@@ -94,82 +94,66 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
         {
             dice = GetNewInstanceOf<Dice>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
-            encounterVerifier = GetNewInstanceOf<IEncounterVerifier>();
+            encounterValidator = GetNewInstanceOf<IEncounterValidator>();
         }
 
-        protected EncounterSpecifications RandomizeSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", string filter = "", bool useFilter = false)
+        protected EncounterSpecifications RandomizeSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)
         {
-            var validPresets = encounterVerifier.ValidEncounterExists(environment, temperature, timeOfDay, level, true, true);
-            if (!string.IsNullOrEmpty(filter))
-                validPresets = encounterVerifier.ValidEncounterExists(environment, temperature, timeOfDay, level, true, true, filter);
-
-            if (!validPresets)
-                Assert.Fail($"Presets are not valid: {environment}, {temperature}, {timeOfDay}, {level}, {filter}");
-
-            var specifications = new EncounterSpecifications();
-            var isValid = false;
-
-            while (!isValid)
+            if (level == 0)
             {
-                specifications.Environment = string.IsNullOrEmpty(environment) ? GetRandomFrom(allEnvironments) : environment;
+                //INFO: Without a filter, every level has encounters in every environment, temperature, and time of day
+                var levels = Enumerable.Range(EncounterSpecifications.MinimumLevel, EncounterSpecifications.MaximumLevel);
+                level = collectionSelector.SelectRandomFrom(levels);
+            }
 
-                var validTemperatures = encounterVerifier.GetValidTemperatues(specifications.Environment);
-                if (!validTemperatures.Any() || (!string.IsNullOrEmpty(temperature) && !validTemperatures.Contains(temperature)))
-                    continue;
+            var specifications = DrawSpecifications(level, environment, temperature, timeOfDay);
+            var validEncounterExists = encounterValidator.ValidEncounterExists(specifications);
+            Assert.That(validEncounterExists, Is.True, specifications.Summary);
 
-                specifications.Temperature = string.IsNullOrEmpty(temperature) ? GetRandomFrom(validTemperatures) : temperature;
+            if (!useFilter)
+                return specifications;
 
-                var validTimesOfDay = encounterVerifier.GetValidTimesOfDay(specifications.Environment, specifications.Temperature);
-                if (!validTimesOfDay.Any() || (!string.IsNullOrEmpty(timeOfDay) && !validTimesOfDay.Contains(timeOfDay)))
-                    continue;
+            var validFilters = GetValidFilters(specifications);
+            var filter = GetRandomFrom(validFilters);
+            specifications.CreatureTypeFilters = [filter];
 
-                specifications.TimeOfDay = string.IsNullOrEmpty(timeOfDay) ? GetRandomFrom(validTimesOfDay) : timeOfDay;
+            return specifications;
+        }
 
-                var validLevels = encounterVerifier.GetValidLevels(specifications.Environment, specifications.Temperature, specifications.TimeOfDay);
-                if (!validLevels.Any() || (level > 0 && !validLevels.Contains(level)))
-                    continue;
+        private IEnumerable<string> GetValidFilters(EncounterSpecifications specifications)
+        {
+            var validFilters = new List<string>();
+            foreach (var filter in allFilters)
+            {
+                var filteredSpecifications = specifications.Clone();
+                filteredSpecifications.CreatureTypeFilters = [filter];
 
-                specifications.Level = level > 0 ? level : collectionSelector.SelectRandomFrom(validLevels);
+                if (encounterValidator.ValidEncounterExists(filteredSpecifications))
+                    validFilters.Add(filter);
+            }
 
-                var validAquatic = encounterVerifier.GetValidAllowAquatic(
-                    specifications.Environment,
-                    specifications.Temperature,
-                    specifications.TimeOfDay,
-                    specifications.Level);
+            Assert.That(validFilters, Is.Not.Empty, specifications.Summary);
+            return validFilters;
+        }
 
-                specifications.AllowAquatic = collectionSelector.SelectRandomFrom(validAquatic);
+        protected EncounterSpecifications DrawSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)
+        {
+            var levels = Enumerable.Range(EncounterSpecifications.MinimumLevel, EncounterSpecifications.MaximumLevel);
 
-                var validUnderground = encounterVerifier.GetValidAllowUnderground(
-                    specifications.Environment,
-                    specifications.Temperature,
-                    specifications.TimeOfDay,
-                    specifications.Level,
-                    specifications.AllowAquatic);
+            var specifications = new EncounterSpecifications
+            {
+                Environment = string.IsNullOrEmpty(environment) ? GetRandomFrom(allEnvironments) : environment,
+                Temperature = string.IsNullOrEmpty(temperature) ? GetRandomFrom(allTemperatures) : temperature,
+                TimeOfDay = string.IsNullOrEmpty(timeOfDay) ? GetRandomFrom(allTimesOfDay) : timeOfDay,
+                Level = level > 0 ? level : collectionSelector.SelectRandomFrom(levels),
+                AllowAquatic = collectionSelector.SelectRandomFrom([true, false]),
+                AllowUnderground = collectionSelector.SelectRandomFrom([true, false]),
+            };
 
-                specifications.AllowUnderground = collectionSelector.SelectRandomFrom(validUnderground);
-
-
-                var validFilters = encounterVerifier.GetValidFilters(
-                    specifications.Environment,
-                    specifications.Temperature,
-                    specifications.TimeOfDay,
-                    specifications.Level,
-                    specifications.AllowAquatic,
-                    specifications.AllowUnderground);
-                if ((useFilter && !validFilters.Any()) || (!string.IsNullOrEmpty(filter) && !validFilters.Contains(filter)))
-                    continue;
-
-                if (!string.IsNullOrEmpty(filter))
-                {
-                    specifications.CreatureTypeFilters = new[] { filter };
-                }
-                else if (useFilter)
-                {
-                    var randomFilter = GetRandomFrom(validFilters);
-                    specifications.CreatureTypeFilters = new[] { randomFilter };
-                }
-
-                isValid = specifications.IsValid() && encounterVerifier.ValidEncounterExists(specifications);
+            if (useFilter)
+            {
+                var filter = GetRandomFrom(allFilters);
+                specifications.CreatureTypeFilters = [filter];
             }
 
             return specifications;

@@ -1,7 +1,8 @@
 ﻿using DnDGen.EncounterGen.Models;
-using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
 using DnDGen.Infrastructure.Mappers.Collections;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
 using NUnit.Framework;
 using System.Collections.Generic;
@@ -14,16 +15,27 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
     {
         internal CollectionMapper collectionMapper;
         internal ICollectionSelector collectionSelector;
-        internal IEncounterFormatter encounterFormatter;
+        internal ICollectionDataSelector<TypeAndAmountDataSelection> encounterCreatureSelector;
+        private ICollectionDataSelector<CreatureDataSelection> groupCreatureDataSelector;
 
         protected Dictionary<string, IEnumerable<string>> table;
+
+        //INFO: A group creature becomes its members, which carry the type, treasure, and character data
+        protected IEnumerable<string> GetGroupCreatures()
+        {
+            var creatureData = groupCreatureDataSelector.SelectAllFrom(Config.Name, TableNameConstants.CreatureData);
+            return creatureData
+                .Where(kvp => kvp.Value.Single().IsGroup)
+                .Select(kvp => kvp.Key);
+        }
 
         [SetUp]
         public void CollectionSetup()
         {
             collectionMapper = GetNewInstanceOf<CollectionMapper>();
             collectionSelector = GetNewInstanceOf<ICollectionSelector>();
-            encounterFormatter = GetNewInstanceOf<IEncounterFormatter>();
+            encounterCreatureSelector = GetNewInstanceOf<ICollectionDataSelector<TypeAndAmountDataSelection>>();
+            groupCreatureDataSelector = GetNewInstanceOf<ICollectionDataSelector<CreatureDataSelection>>();
 
             table = collectionMapper.Map(Config.Name, tableName);
         }
@@ -47,36 +59,16 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
             return table[entry];
         }
 
-        protected IEnumerable<string> ExplodeCollection(string name)
-        {
-            if (collectionSelector.IsCollection(Config.Name, tableName, name))
-                return collectionSelector.SelectFrom(Config.Name, tableName, name);
-
-            return [name];
-        }
-
-        protected IEnumerable<string> ExplodeCollections(IEnumerable<string> names)
-        {
-            var collection = new List<string>();
-
-            foreach (var name in names)
-            {
-                var explodedCollection = ExplodeCollection(name);
-                collection.AddRange(explodedCollection);
-            }
-
-            return collection.Distinct();
-        }
-
         protected IEnumerable<string> GetAllCreaturesFromEncounters(bool addExtra = true) => GetAllCreaturesFromEncounterGroup(GroupConstants.All, addExtra);
 
         protected IEnumerable<string> GetAllCreaturesFromEncounterGroup(string group, bool addExtra = true)
         {
             var encounters = collectionSelector.SelectFrom(Config.Name, TableNameConstants.EncounterGroups, group);
-            var creaturesAndAmounts = collectionSelector.SelectAllFrom(Config.Name, TableNameConstants.EncounterCreatures);
+            var creaturesAndAmounts = encounterCreatureSelector.SelectAllFrom(Config.Name, TableNameConstants.EncounterCreatures);
             var allCreatures = creaturesAndAmounts
                 .Where(kvp => encounters.Contains(kvp.Key))
-                .SelectMany(kvp => encounterFormatter.SelectCreaturesAndAmountsFrom(kvp.Value).Keys)
+                .SelectMany(kvp => kvp.Value)
+                .Select(s => s.Type)
                 .Distinct();
 
             if (group == GroupConstants.All && addExtra)
@@ -84,22 +76,22 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables
                 //INFO: These are creatues that do not explicitly appear in encounters, but we wish to include them anyway
                 var extraCreatures = new[]
                 {
-                    CreatureDataConstants.DominatedCreature_CR1,
-                    CreatureDataConstants.DominatedCreature_CR2,
-                    CreatureDataConstants.DominatedCreature_CR3,
-                    CreatureDataConstants.DominatedCreature_CR4,
-                    CreatureDataConstants.DominatedCreature_CR5,
-                    CreatureDataConstants.DominatedCreature_CR6,
-                    CreatureDataConstants.Mephit_Air,
-                    CreatureDataConstants.Mephit_Dust,
-                    CreatureDataConstants.Mephit_Earth,
-                    CreatureDataConstants.Mephit_Fire,
-                    CreatureDataConstants.Mephit_Ice,
-                    CreatureDataConstants.Mephit_Magma,
-                    CreatureDataConstants.Mephit_Ooze,
-                    CreatureDataConstants.Mephit_Salt,
-                    CreatureDataConstants.Mephit_Steam,
-                    CreatureDataConstants.Mephit_Water,
+                    EncounterCreatureConstants.DominatedCreature_CR1,
+                    EncounterCreatureConstants.DominatedCreature_CR2,
+                    EncounterCreatureConstants.DominatedCreature_CR3,
+                    EncounterCreatureConstants.DominatedCreature_CR4,
+                    EncounterCreatureConstants.DominatedCreature_CR5,
+                    EncounterCreatureConstants.DominatedCreature_CR6,
+                    EncounterCreatureConstants.Mephit_Air,
+                    EncounterCreatureConstants.Mephit_Dust,
+                    EncounterCreatureConstants.Mephit_Earth,
+                    EncounterCreatureConstants.Mephit_Fire,
+                    EncounterCreatureConstants.Mephit_Ice,
+                    EncounterCreatureConstants.Mephit_Magma,
+                    EncounterCreatureConstants.Mephit_Ooze,
+                    EncounterCreatureConstants.Mephit_Salt,
+                    EncounterCreatureConstants.Mephit_Steam,
+                    EncounterCreatureConstants.Mephit_Water,
                 };
 
                 allCreatures = allCreatures.Union(extraCreatures);

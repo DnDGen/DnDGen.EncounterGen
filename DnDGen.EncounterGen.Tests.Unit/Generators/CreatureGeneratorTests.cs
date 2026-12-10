@@ -1,12 +1,12 @@
 ﻿using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.EncounterGen.Selectors;
+using DnDGen.EncounterGen.Selectors.Selections;
 using DnDGen.EncounterGen.Tables;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
-using DnDGen.RollGen;
 using Moq;
 using NUnit.Framework;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,847 +16,339 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
     public class CreatureGeneratorTests
     {
         private ICreatureGenerator creatureGenerator;
-        private Mock<Dice> mockDice;
         private Mock<ICollectionSelector> mockCollectionSelector;
-        private Mock<IEncounterFormatter> mockEncounterFormatter;
-        private Dictionary<string, string> creaturesAndAmounts;
-        private List<string> requiresSubcreature;
-        private Mock<IChallengeRatingSelector> mockChallengeRatingSelector;
-        private Dictionary<string, List<string>> challengeRatings;
+        private Mock<ICollectionTypeAndAmountSelector> mockTypeAndAmountSelector;
+        private Mock<ICollectionDataSelector<CreatureDataSelection>> mockCreatureDataSelector;
+        private Mock<ICreatureTypeFilter> mockCreatureTypeFilter;
+        private List<TypeAndAmountDataSelection> encounterCreatures;
+        private Dictionary<string, CreatureDataSelection> creatureData;
 
         [SetUp]
         public void Setup()
         {
-            mockDice = new Mock<Dice>();
             mockCollectionSelector = new Mock<ICollectionSelector>();
-            mockEncounterFormatter = new Mock<IEncounterFormatter>();
-            mockChallengeRatingSelector = new Mock<IChallengeRatingSelector>();
+            mockTypeAndAmountSelector = new Mock<ICollectionTypeAndAmountSelector>();
+            mockCreatureDataSelector = new Mock<ICollectionDataSelector<CreatureDataSelection>>();
+            mockCreatureTypeFilter = new Mock<ICreatureTypeFilter>();
 
             creatureGenerator = new CreatureGenerator(
-                mockDice.Object,
                 mockCollectionSelector.Object,
-                mockEncounterFormatter.Object,
-                mockChallengeRatingSelector.Object);
+                mockTypeAndAmountSelector.Object,
+                mockCreatureDataSelector.Object,
+                mockCreatureTypeFilter.Object);
 
-            creaturesAndAmounts = [];
-            requiresSubcreature = [];
-            challengeRatings = [];
+            encounterCreatures = [];
+            creatureData = [];
 
-            creaturesAndAmounts["creature"] = "creature amount";
-            AddChallengeRating("creature", "challenge rating");
+            AddEncounterCreature("creature", 42);
+            AddCreatureData("creature");
 
-            mockDice.Setup(d => d.Roll(It.IsAny<string>())).Returns(ParseRoll);
-            mockDice.Setup(d => d.Roll("creature amount")).Returns(ParseRoll("42"));
+            mockTypeAndAmountSelector
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
+                .Returns(encounterCreatures);
+            mockCollectionSelector
+                .Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>()))
+                .Returns((IEnumerable<string> c) => c.Last());
+            mockCreatureDataSelector
+                .Setup(s => s.SelectOneFrom(Config.Name, TableNameConstants.CreatureData, It.IsAny<string>()))
+                .Returns((string a, string t, string c) => creatureData[c]);
+            mockCreatureTypeFilter
+                .Setup(f => f.Filter(It.IsAny<IEnumerable<string>>(), new[] { "type" }))
+                .Returns((IEnumerable<string> cc, IEnumerable<string> tt) => cc.Where(c => c.Contains("typed")).ToArray());
+        }
+
+        private CreatureDataSelection AddCreatureData(string creature)
+        {
+            creatureData[creature] = new CreatureDataSelection
+            {
+                Key = creature,
+                Name = $"{creature} name",
+                Description = $"{creature} description",
+                ChallengeRating = $"{creature} challenge rating",
+                CoinRate = 1.2,
+                GoodsRate = 3.4,
+                ItemsRate = 5.6,
+            };
+
+            return creatureData[creature];
+        }
+
+        private void MakeGroup(string group, string description, params string[] members)
+        {
+            var data = creatureData[group];
+            data.Description = description;
+            data.IsGroup = true;
+            data.CoinRate = 0;
+            data.GoodsRate = 0;
+            data.ItemsRate = 0;
 
             mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.AverageChallengeRatings, It.IsAny<string>()))
-                .Returns((string a, string t, string g) => challengeRatings.ContainsKey(g) ? challengeRatings[g] : Enumerable.Empty<string>());
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, GroupConstants.RequiresSubcreature)).Returns(requiresSubcreature);
-            mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.Last());
-
-            mockChallengeRatingSelector.Setup(s => s.SelectAverageForCreature(It.IsAny<string>())).Returns((string s) => challengeRatings[s].Single());
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(It.IsAny<string>())).Returns((string s) => s);
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(It.IsAny<string>())).Returns(string.Empty);
+                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, group))
+                .Returns(members);
         }
 
-        private void AddChallengeRating(string creature, string cr)
+        private void AddEncounterCreature(string creature, int quantity)
         {
-            challengeRatings[creature] = [cr];
-
-            if (!challengeRatings.ContainsKey(cr))
-                challengeRatings[cr] = [];
-
-            challengeRatings[cr].Add(creature);
-        }
-
-        private PartialRoll ParseRoll(string roll)
-        {
-            var mockPartialRoll = new Mock<PartialRoll>();
-
-            if (int.TryParse(roll, out var value))
+            var selection = new TypeAndAmountDataSelection
             {
-                mockPartialRoll.Setup(r => r.AsSum<int>()).Returns(value);
-                return mockPartialRoll.Object;
-            }
+                Type = creature,
+                Roll = $"{creature} roll",
+                AmountAsDouble = quantity,
+            };
 
-            throw new ArgumentException("This roll was not set up to be parsed: " + roll);
+            encounterCreatures.Add(selection);
         }
 
-        private static int GetIndex(int count) => (count % 6) switch
+        private void AssertPrototype(EncounterCreaturePrototype prototype, string key, string description, int quantity)
         {
-            0 or 2 or 3 => 0,
-            1 or 4 or 5 => 1,
-            _ => 0,
-        };
+            var data = creatureData[key];
+            Assert.That(prototype.Key, Is.EqualTo(key));
+            Assert.That(prototype.Name, Is.EqualTo(data.Name));
+            Assert.That(prototype.Description, Is.EqualTo(description));
+            Assert.That(prototype.ChallengeRating, Is.EqualTo(data.ChallengeRating));
+            Assert.That(prototype.IsCharacter, Is.EqualTo(data.IsCharacter));
+            Assert.That(prototype.CoinRate, Is.EqualTo(data.CoinRate));
+            Assert.That(prototype.GoodsRate, Is.EqualTo(data.GoodsRate));
+            Assert.That(prototype.ItemsRate, Is.EqualTo(data.ItemsRate));
+            Assert.That(prototype.Quantity, Is.EqualTo(quantity));
+        }
 
         [Test]
-        public void GenerateForEncounter_GenerateCreatures()
+        public void GenerateFor_GeneratesCreature()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
 
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.Empty);
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            AssertPrototype(creature, "creature", "creature description", 42);
         }
 
         [Test]
-        public void GenerateForEncounter_IfCreatureHasCountOf0OrLess_ThenRemoveCreature()
+        public void GenerateFor_GeneratesCharacter()
         {
-            creaturesAndAmounts["other creature"] = "other amount";
-            creaturesAndAmounts["another creature"] = "another amount";
-            AddChallengeRating("other creature", "other challenge rating");
-            AddChallengeRating("another creature", "another challenge rating");
+            creatureData["creature"].IsCharacter = true;
 
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            mockDice.Setup(d => d.Roll("creature amount")).Returns(ParseRoll("0"));
-            mockDice.Setup(d => d.Roll("another amount")).Returns(ParseRoll("-42"));
-            mockDice.Setup(d => d.Roll("other amount")).Returns(ParseRoll("69"));
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("other creature"));
-            Assert.That(creature.Creature.Description, Is.Empty);
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-            Assert.That(creature.Quantity, Is.EqualTo(69));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("other challenge rating"));
+            AssertPrototype(creature, "creature", "creature description", 42);
+            Assert.That(creature.IsCharacter, Is.True);
+        }
+
+        [TestCase(-1, false)]
+        [TestCase(0, false)]
+        [TestCase(1, true)]
+        [TestCase(2, true)]
+        [TestCase(42, true)]
+        public void GenerateFor_DropsCreaturesWithNoQuantity(int quantity, bool kept)
+        {
+            encounterCreatures[0].AmountAsDouble = quantity;
+            AddEncounterCreature("other creature", 69);
+            AddCreatureData("other creature");
+
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
+            var keys = creatures.Select(c => c.Key);
+
+            if (kept)
+                Assert.That(keys, Is.EqualTo(new[] { "creature", "other creature" }));
+            else
+                Assert.That(keys, Is.EqualTo(new[] { "other creature" }));
+
+            var creature = creatures.Last();
+            AssertPrototype(creature, "other creature", "other creature description", 69);
         }
 
         [Test]
-        public void GenerateForEncounter_GenerateCreatureWithDescription()
+        public void GenerateFor_GeneratesMultipleCreatures()
         {
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creaturesAndAmounts.First().Key)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creaturesAndAmounts.First().Key)).Returns("creature description");
+            AddEncounterCreature("other creature", 600);
+            AddCreatureData("other creature");
 
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "other creature", "other creature description", 600);
+        }
+
+        [Test]
+        public void GenerateFor_Group_GeneratesARandomMember()
+        {
+            encounterCreatures[0].AmountAsDouble = 1;
+            AddCreatureData("member");
+            AddCreatureData("other member");
+            MakeGroup("creature", "group description", "member", "other member");
+
             mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+                .Setup(s => s.SelectRandomFrom(new[] { "member", "other member" }))
+                .Returns("member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            AssertPrototype(creature, "member", "member description, group description", 1);
         }
 
         [Test]
-        public void GenerateForEncounter_GenerateCreatureWithSetSubcreature()
+        public void GenerateFor_Group_PicksAMemberForEachInQuantity_AndMergesRepeats()
         {
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creaturesAndAmounts.First().Key)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom(creaturesAndAmounts.First().Key)).Returns("sub-creature");
+            encounterCreatures[0].AmountAsDouble = 5;
+            AddCreatureData("member");
+            AddCreatureData("other member");
+            MakeGroup("creature", "group description", "member", "other member");
 
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
             mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+                .SetupSequence(s => s.SelectRandomFrom(new[] { "member", "other member" }))
+                .Returns("other member")
+                .Returns("member")
+                .Returns("other member")
+                .Returns("other member")
+                .Returns("member");
 
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "other member", "other member description, group description", 3);
+            AssertPrototype(creatures[1], "member", "member description, group description", 2);
+        }
 
+        [TestCase(0)]
+        [TestCase(-1)]
+        public void GenerateFor_Group_WithNoQuantity_GeneratesNoMembers(int quantity)
+        {
+            encounterCreatures[0].AmountAsDouble = quantity;
+            AddCreatureData("member");
+            MakeGroup("creature", "group description", "member");
+
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
+            Assert.That(creatures, Is.Empty);
+            mockCollectionSelector.Verify(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>()), Times.Never);
+        }
+
+        [Test]
+        public void GenerateFor_Group_MemberIsACharacter()
+        {
+            encounterCreatures[0].AmountAsDouble = 2;
+            var member = AddCreatureData("member");
+            member.IsCharacter = true;
+            MakeGroup("creature", "group description", "member");
+
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.Empty);
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.Empty);
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
+            AssertPrototype(creature, "member", "member description, group description", 2);
+            Assert.That(creature.IsCharacter, Is.True);
         }
 
         [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureShouldUseSetAmountAndSetChallengeRating()
+        public void GenerateFor_Group_MemberIsAGroup()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+            encounterCreatures[0].AmountAsDouble = 3;
+            AddCreatureData("inner group");
+            AddCreatureData("member");
+            MakeGroup("creature", "group description", "inner group");
+            MakeGroup("inner group", "inner group description", "member");
 
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
-
-            requiresSubcreature.Add("creature");
-
-            var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
-
-            mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature"));
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
+            AssertPrototype(creature, "member", "member description, inner group description, group description", 3);
         }
 
         [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureShouldPickNewSubtypeForEachInQuantity()
+        public void GenerateFor_Group_SameMemberOfDifferentInnerGroupsIsNotMerged()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
+            encounterCreatures[0].AmountAsDouble = 3;
+            AddCreatureData("inner group");
+            AddCreatureData("other inner group");
+            AddCreatureData("member");
+            MakeGroup("creature", "group description", "inner group", "other inner group");
+            MakeGroup("inner group", "inner group description", "member");
+            MakeGroup("other inner group", "other inner group description", "member");
+
             mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+                .SetupSequence(s => s.SelectRandomFrom(new[] { "inner group", "other inner group" }))
+                .Returns("inner group")
+                .Returns("other inner group")
+                .Returns("inner group");
 
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
-
-            requiresSubcreature.Add("creature");
-
-            var subcreatures = new[] { "other creature", "random creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
-
-            var count = 0;
-            mockCollectionSelector.Setup(s => s.SelectRandomFrom(subcreatures)).Returns((IEnumerable<string> c) => c.ElementAt(GetIndex(count++)));
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating("random creature", "challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-            Assert.That(creatures.Count, Is.EqualTo(2));
-
-            var first = creatures.First();
-            Assert.That(first.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(first.Creature.SubCreature.Name, Is.EqualTo("other creature"));
-            Assert.That(first.Quantity, Is.EqualTo(21));
-            Assert.That(first.ChallengeRating, Is.EqualTo("specific challenge rating"));
-
-            var last = creatures.Last();
-            Assert.That(last.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(last.Creature.SubCreature.Name, Is.EqualTo("random creature"));
-            Assert.That(last.Quantity, Is.EqualTo(21));
-            Assert.That(last.ChallengeRating, Is.EqualTo("specific challenge rating"));
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "member", "member description, inner group description, group description", 2);
+            AssertPrototype(creatures[1], "member", "member description, other inner group description, group description", 1);
         }
 
-        [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureWithoutSetChallengeRatingThrowsException()
+        [TestCase("", "", "")]
+        [TestCase("member description", "", "member description")]
+        [TestCase("", "group description", "group description")]
+        [TestCase("member description", "group description", "member description, group description")]
+        public void GenerateFor_Group_JoinsTheMemberDescriptionWithTheGroupDescription(string memberDescription, string groupDescription, string expected)
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+            encounterCreatures[0].AmountAsDouble = 1;
+            var member = AddCreatureData("member");
+            member.Description = memberDescription;
+            MakeGroup("creature", groupDescription, "member");
 
-            requiresSubcreature.Add("creature");
-
-            var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
-
-            mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-
-            Assert.That(
-                () => creatureGenerator.GenerateFor("my encounter"),
-                Throws.InvalidOperationException.With.Message.EqualTo("Cannot generate random sub-creature of creature without a set challenge rating"));
-        }
-
-        [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureWithFurtherSubcreatureShouldUseSetAmountAndSetChallengeRating()
-        {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom("other creature")).Returns("sub-creature");
-
-            requiresSubcreature.Add("creature");
-
-            var subcreatures = new[] { "wrong creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subcreatures);
-
-            mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subcreatures)).Returns(subcreatures.First()).Returns(subcreatures.Last());
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
+            var creatures = creatureGenerator.GenerateFor("my encounter", []);
             var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("sub-creature"));
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
-        }
-
-        //INFO: Example of this might be a dominated mephit
-        [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureHasFurtherRandomSubcreature()
-        {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom("other creature")).Returns("sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom("other creature")).Returns("other challenge rating");
-
-            requiresSubcreature.Add("creature");
-            requiresSubcreature.Add("other creature");
-
-            var subSubcreatures = new[] { "wrong sub-creature", "sub-creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "other creature")).Returns(subSubcreatures);
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(["wrong creature", "other creature"]);
-
-            mockCollectionSelector.SetupSequence(s => s.SelectRandomFrom(subSubcreatures)).Returns(subSubcreatures.First()).Returns(subSubcreatures.Last());
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating("wrong sub-creature", "wrong challenge rating");
-            AddChallengeRating("sub-creature", "other challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
-            var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("other creature"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("sub-creature"));
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("specific challenge rating"));
-        }
-
-        //INFO: Example of this might be a dominated mephit
-        [Test]
-        public void GenerateForEncounter_CreatureWithRandomSubcreatureAndFurtherRandomSubcreatureSelectsRandomEachTime()
-        {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom("other creature")).Returns("other challenge rating");
-
-            requiresSubcreature.Add("creature");
-            requiresSubcreature.Add("other creature");
-
-            var subtypes = new[] { "wrong creature", "random creature", "other creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(subtypes);
-
-            var subSubtypes = new[] { "wrong sub-creature", "other sub-creature", "sub-creature" };
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "other creature")).Returns(subSubtypes);
-
-            var count = 0;
-            mockCollectionSelector.Setup(s => s.SelectRandomFrom(It.IsAny<IEnumerable<string>>())).Returns((IEnumerable<string> c) => c.ElementAt(GetIndex(count++)));
-
-            AddChallengeRating("other creature", "challenge rating");
-            AddChallengeRating("random creature", "challenge rating");
-            AddChallengeRating("wrong creature", "wrong challenge rating");
-            AddChallengeRating("wrong sub-creature", "wrong challenge rating");
-            AddChallengeRating("sub-creature", "other challenge rating");
-            AddChallengeRating("other sub-creature", "other challenge rating");
-            AddChallengeRating(creaturesAndAmounts.Keys.First(), "specific challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter").ToArray();
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-            Assert.That(creatures.Length, Is.EqualTo(3));
-
-            Assert.That(creatures[0].Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creatures[0].Creature.SubCreature.Name, Is.EqualTo("random creature"));
-            Assert.That(creatures[0].Quantity, Is.EqualTo(21));
-            Assert.That(creatures[0].ChallengeRating, Is.EqualTo("specific challenge rating"));
-
-            Assert.That(creatures[1].Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creatures[1].Creature.SubCreature.Name, Is.EqualTo("other creature"));
-            Assert.That(creatures[1].Creature.SubCreature.SubCreature.Name, Is.EqualTo("other sub-creature"));
-            Assert.That(creatures[1].Quantity, Is.EqualTo(11));
-            Assert.That(creatures[1].ChallengeRating, Is.EqualTo("specific challenge rating"));
-
-            Assert.That(creatures[2].Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creatures[2].Creature.SubCreature.Name, Is.EqualTo("other creature"));
-            Assert.That(creatures[2].Creature.SubCreature.SubCreature.Name, Is.EqualTo("sub-creature"));
-            Assert.That(creatures[2].Quantity, Is.EqualTo(10));
-            Assert.That(creatures[2].ChallengeRating, Is.EqualTo("specific challenge rating"));
+            AssertPrototype(creature, "member", expected, 1);
         }
 
         [Test]
-        public void GenerateForEncounter_DoNotGetRandomSubcreatureIfSet()
+        public void GenerateFor_Group_MemberIsNotMergedWithTheSameCreatureOutsideTheGroup()
         {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
+            AddEncounterCreature("group", 2);
+            AddCreatureData("group");
+            MakeGroup("group", "group description", "creature");
 
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creaturesAndAmounts.First().Key)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creaturesAndAmounts.First().Key)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom(creaturesAndAmounts.First().Key)).Returns("sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-
-            requiresSubcreature.Add("creature");
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature")).Returns(["wrong sub-creature"]);
-
-            AddChallengeRating("wrong sub-creature", "creature challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter").ToArray();
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
-            var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-        }
-
-        //INFO: There is no current example of this in the system, but it is a good thing to test
-        [Test]
-        public void GenerateForEncounter_DeepRecursiveCreaturesAreOkay()
-        {
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creaturesAndAmounts.First().Key)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creaturesAndAmounts.First().Key)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creaturesAndAmounts.First().Key)).Returns("creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom("sub-creature")).Returns("sub-creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("further sub-creature")).Returns("further sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("further sub-creature")).Returns("further sub-creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom("further sub-creature")).Returns("last sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("last sub-creature")).Returns("last sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("last sub-creature")).Returns("last sub-creature description");
-
-            requiresSubcreature.Add(creaturesAndAmounts.First().Key);
-            requiresSubcreature.Add("sub-creature");
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "creature name")).Returns(["sub-creature"]);
-            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.CreatureGroups, "sub-creature name")).Returns(["further sub-creature"]);
-
-            AddChallengeRating("sub-creature", "creature challenge rating");
-            AddChallengeRating("further sub-creature", "sub-creature challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
-            var creature = creatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("further sub-creature"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Description, Is.EqualTo("further sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature.Name, Is.EqualTo("last sub-creature"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature.Description, Is.EqualTo("last sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature.SubCreature, Is.Null);
+            var creatures = creatureGenerator.GenerateFor("my encounter", []).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "creature", "creature description, group description", 2);
         }
 
         [Test]
-        public void GenerateForEncounter_GetMultipleCreatures()
+        public void GenerateFor_WithoutCreatureTypes_DoesNotFilter()
         {
-            creaturesAndAmounts["other creature"] = "other creature amount";
-            mockDice.Setup(d => d.Roll("other creature amount")).Returns(ParseRoll("600"));
-
-            var creatureData = creaturesAndAmounts.Select(kvp => $"{kvp.Key}/{kvp.Value}");
-            mockCollectionSelector
-                .Setup(s => s.SelectFrom(Config.Name, TableNameConstants.EncounterCreatures, "my encounter"))
-                .Returns(creatureData);
-            mockEncounterFormatter
-                .Setup(f => f.SelectCreaturesAndAmountsFrom(creatureData))
-                .Returns(creaturesAndAmounts);
-
-            AddChallengeRating("other creature", "other challenge rating");
-
-            var creatures = creatureGenerator.GenerateFor("my encounter");
-            Assert.That(creatures, Is.Not.Null);
-            Assert.That(creatures, Is.Not.Empty);
-
-            var creature = creatures.Single(c => c.Creature.Name == "creature");
-            var otherCreature = creatures.Single(c => c.Creature.Name == "other creature");
-            Assert.That(creature.Quantity, Is.EqualTo(42));
-            Assert.That(creature.ChallengeRating, Is.EqualTo("challenge rating"));
-            Assert.That(otherCreature.Quantity, Is.EqualTo(600));
-            Assert.That(otherCreature.ChallengeRating, Is.EqualTo("other challenge rating"));
+            creatureGenerator.GenerateFor("my encounter", []);
+            mockCreatureTypeFilter.Verify(f => f.Filter(It.IsAny<IEnumerable<string>>(), It.IsAny<IEnumerable<string>>()), Times.Never);
         }
 
         [Test]
-        public void CleanCreatures_CleanUpCreatureName()
+        public void GenerateFor_WithCreatureTypes_KeepsTheRoll_WhenACreatureOfTheTypesRolled()
         {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
+            AddEncounterCreature("typed creature", 2);
+            AddCreatureData("typed creature");
+            AddEncounterCreature("other typed creature", 0);
+            AddCreatureData("other typed creature");
 
-            creatures[0].Creature.Name = "creature";
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
+            var creatures = creatureGenerator.GenerateFor("my encounter", ["type"]).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "typed creature", "typed creature description", 2);
         }
 
         [Test]
-        public void CleanCreatures_DoNotOverwriteExistingDescriptionWhenCleaningCreature()
+        public void GenerateFor_WithCreatureTypes_SetsOneCreatureOfTheTypesTo1_WhenNoneRolled()
         {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
+            AddEncounterCreature("typed creature", 0);
+            AddCreatureData("typed creature");
+            AddEncounterCreature("other typed creature", -1);
+            AddCreatureData("other typed creature");
 
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.Description = "description";
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("wrong description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
+            var creatures = creatureGenerator.GenerateFor("my encounter", ["type"]).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "other typed creature", "other typed creature description", 1);
+            mockCollectionSelector.Verify(s => s.SelectRandomFrom(It.Is<IEnumerable<string>>(c => c.SequenceEqual(new[] { "typed creature", "other typed creature" }))), Times.Once);
         }
 
         [Test]
-        public void CleanCreatures_CleanUpRandomSubcreature()
+        public void GenerateFor_WithCreatureTypes_SetGroupGeneratesOneMember()
         {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
+            AddEncounterCreature("typed group", 0);
+            AddCreatureData("typed group");
+            AddCreatureData("member");
+            MakeGroup("typed group", "group description", "member");
 
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "sub-creature"
-            };
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpSetSubcreature()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom(creatures[0].Creature.Name)).Returns("sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_DoNotOverwriteExistingSubcreatureWhenCleaning()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "existing sub-creature"
-            };
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom(creatures[0].Creature.Name)).Returns("sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("existing sub-creature")).Returns("existing sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("existing sub-creature")).Returns("existing sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("existing sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("existing sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpRandomSubcreatureWithFurtherRandomSubcreature()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "sub-creature",
-                SubCreature = new Creature()
-            };
-            creatures[0].Creature.SubCreature.SubCreature.Name = "further sub-creature";
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom("sub-creature")).Returns("sub-creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("further sub-creature")).Returns("further sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("further sub-creature")).Returns("further sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("further sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Description, Is.EqualTo("further sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpRandomSubcreatureWithFurtherSetSubcreature()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-            creatures[0].Creature.SubCreature = new Creature
-            {
-                Name = "sub-creature"
-            };
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectChallengeRatingFrom(creatures[0].Creature.Name)).Returns("creature challenge rating");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom("sub-creature")).Returns("further sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("further sub-creature")).Returns("further sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("further sub-creature")).Returns("further sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("further sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Description, Is.EqualTo("further sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_CleanUpSetSubcreatureWithFurtherSetSubcreature()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom(creatures[0].Creature.Name)).Returns("creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom(creatures[0].Creature.Name)).Returns("sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("sub-creature")).Returns("sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("sub-creature")).Returns("sub-creature description");
-            mockEncounterFormatter.Setup(s => s.SelectSubCreatureFrom("sub-creature")).Returns("further sub-creature");
-            mockEncounterFormatter.Setup(s => s.SelectNameFrom("further sub-creature")).Returns("further sub-creature name");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom("further sub-creature")).Returns("further sub-creature description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("creature name"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("creature description"));
-            Assert.That(creature.Creature.SubCreature.Name, Is.EqualTo("sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.Description, Is.EqualTo("sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Name, Is.EqualTo("further sub-creature name"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.Description, Is.EqualTo("further sub-creature description"));
-            Assert.That(creature.Creature.SubCreature.SubCreature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_IfCreatureHasSetMetarace_UseThatAsNameWhenCleaningUp()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-
-            mockEncounterFormatter.Setup(s => s.SelectMetaraceFrom(creatures[0].Creature.Name)).Returns("metarace");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("metarace"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
-        }
-
-        [Test]
-        public void CleanCreatures_IfCreatureHasSetBaseRace_UseThatAsNameWhenCleaningUp()
-        {
-            var creatures = new[]
-            {
-                new EncounterCreature(),
-            };
-
-            creatures[0].Creature.Name = "creature";
-
-            mockEncounterFormatter.Setup(s => s.SelectBaseRaceFrom(creatures[0].Creature.Name)).Returns("base race");
-            mockEncounterFormatter.Setup(s => s.SelectDescriptionFrom(creatures[0].Creature.Name)).Returns("description");
-
-            var cleanedCreatures = creatureGenerator.CleanCreatures(creatures);
-            Assert.That(cleanedCreatures, Is.Not.Null);
-            Assert.That(cleanedCreatures, Is.Not.Empty);
-            Assert.That(cleanedCreatures, Is.EqualTo(creatures));
-
-            var creature = cleanedCreatures.Single();
-            Assert.That(creature.Creature.Name, Is.EqualTo("base race"));
-            Assert.That(creature.Creature.Description, Is.EqualTo("description"));
-            Assert.That(creature.Creature.SubCreature, Is.Null);
+            var creatures = creatureGenerator.GenerateFor("my encounter", ["type"]).ToArray();
+            Assert.That(creatures, Has.Length.EqualTo(2));
+            AssertPrototype(creatures[0], "creature", "creature description", 42);
+            AssertPrototype(creatures[1], "member", "member description, group description", 1);
         }
     }
 }

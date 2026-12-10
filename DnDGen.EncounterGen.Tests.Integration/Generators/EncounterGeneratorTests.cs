@@ -1,6 +1,5 @@
 ﻿using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.RollGen;
 using NUnit.Framework;
 using System;
 using System.Diagnostics;
@@ -12,14 +11,14 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
     internal class EncounterGeneratorTests : IntegrationTests
     {
         private IEncounterGenerator encounterGenerator;
-        private Dice dice;
+        private EncounterAsserter encounterAsserter;
         private Stopwatch stopwatch;
 
         [SetUp]
         public void Setup()
         {
             encounterGenerator = GetNewInstanceOf<IEncounterGenerator>();
-            dice = GetNewInstanceOf<Dice>();
+            encounterAsserter = GetNewInstanceOf<EncounterAsserter>();
             stopwatch = new Stopwatch();
         }
 
@@ -43,7 +42,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -281,7 +280,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -315,8 +314,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
         [TestCase(26)]
         [TestCase(27)]
         [TestCase(28)]
-        [TestCase(29)]
-        [TestCase(EncounterSpecifications.MaximumLevel, Ignore = "There are no level 30 encounters")]
+        [TestCase(EncounterSpecifications.MaximumLevel)]
         public void Generate_ReturnsEncounter_ForLevel(int level)
         {
             var specifications = new EncounterSpecifications
@@ -333,28 +331,28 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
         }
 
-        [TestCase(CreatureDataConstants.Types.Aberration, EnvironmentConstants.Plains, 10)]
-        [TestCase(CreatureDataConstants.Types.Animal)]
-        [TestCase(CreatureDataConstants.Types.Construct)]
-        [TestCase(CreatureDataConstants.Types.Dragon, EnvironmentConstants.Mountain, 10)]
-        [TestCase(CreatureDataConstants.Types.Elemental)]
-        [TestCase(CreatureDataConstants.Types.Fey, EnvironmentConstants.Forest, 10)]
-        [TestCase(CreatureDataConstants.Types.Giant, EnvironmentConstants.Hills, 10)]
-        [TestCase(CreatureDataConstants.Types.Humanoid)]
-        [TestCase(CreatureDataConstants.Types.MagicalBeast)]
-        [TestCase(CreatureDataConstants.Types.MonstrousHumanoid, EnvironmentConstants.Mountain, 10)]
-        [TestCase(CreatureDataConstants.Types.Ooze, EnvironmentConstants.Underground, 7)]
-        [TestCase(CreatureDataConstants.Types.Outsider)]
-        [TestCase(CreatureDataConstants.Types.Outsider, EnvironmentConstants.Plains, 3)]
-        [TestCase(CreatureDataConstants.Types.Plant)]
-        [TestCase(CreatureDataConstants.Types.Undead)]
-        [TestCase(CreatureDataConstants.Types.Vermin)]
+        [TestCase(EncounterCreatureConstants.Types.Aberration, EnvironmentConstants.Plains, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Animal)]
+        [TestCase(EncounterCreatureConstants.Types.Construct)]
+        [TestCase(EncounterCreatureConstants.Types.Dragon, EnvironmentConstants.Mountain, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Elemental)]
+        [TestCase(EncounterCreatureConstants.Types.Fey, EnvironmentConstants.Forest, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Giant, EnvironmentConstants.Hills, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Humanoid)]
+        [TestCase(EncounterCreatureConstants.Types.MagicalBeast)]
+        [TestCase(EncounterCreatureConstants.Types.MonstrousHumanoid, EnvironmentConstants.Mountain, 10)]
+        [TestCase(EncounterCreatureConstants.Types.Ooze, EnvironmentConstants.Underground, 7)]
+        [TestCase(EncounterCreatureConstants.Types.Outsider)]
+        [TestCase(EncounterCreatureConstants.Types.Outsider, EnvironmentConstants.Plains, 3)]
+        [TestCase(EncounterCreatureConstants.Types.Plant)]
+        [TestCase(EncounterCreatureConstants.Types.Undead)]
+        [TestCase(EncounterCreatureConstants.Types.Vermin)]
         public void Generate_ReturnsEncounter_ForFilter(string filter, string environment = EnvironmentConstants.Plains, int level = 1)
         {
             var specifications = new EncounterSpecifications
@@ -372,7 +370,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
             var encounter = encounterGenerator.Generate(specifications);
             stopwatch.Stop();
 
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
 
             var timeLimit = GetTimeLimitInSeconds(encounter);
             Assert.That(stopwatch.Elapsed.TotalSeconds, Is.LessThan(timeLimit), encounter.Description);
@@ -390,54 +388,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
                 Level = 3,
                 AllowAquatic = false,
                 AllowUnderground = false,
-                CreatureTypeFilters = [CreatureDataConstants.Types.Outsider],
+                CreatureTypeFilters = [EncounterCreatureConstants.Types.Outsider],
             };
 
             var encounter = encounterGenerator.Generate(specifications);
-            AssertEncounter(encounter);
+            encounterAsserter.AssertEncounter(encounter);
         }
 
-        private void AssertEncounter(Encounter encounter)
-        {
-            Assert.That(encounter.Description, Is.Not.Empty);
-            Assert.That(encounter.Creatures, Is.Not.Empty, encounter.Description);
-            Assert.That(encounter.Creatures, Is.All.Not.Null, encounter.Description);
-            Assert.That(encounter.Characters, Is.Not.Null, encounter.Description);
-            Assert.That(encounter.Characters, Is.All.Not.Null, encounter.Description);
-
-            foreach (var creature in encounter.Creatures)
-            {
-                AssertCreature(creature.Creature);
-                Assert.That(creature.Quantity, Is.Positive, creature.Creature.Name);
-                Assert.That(creature.ChallengeRating, Is.Not.Empty, creature.Creature.Name);
-            }
-
-            Assert.That(encounter.Treasures, Is.Not.Null, encounter.Description);
-            Assert.That(encounter.Treasures, Is.All.Not.Null, encounter.Description);
-            Assert.That(encounter.Treasures.Select(t => t.IsAny), Is.All.True, encounter.Description);
-
-            var totalCreatures = encounter.Creatures.Sum(c => c.Quantity);
-            Assert.That(encounter.Characters.Count, Is.LessThanOrEqualTo(totalCreatures), encounter.Description);
-            Assert.That(encounter.Treasures.Count, Is.LessThanOrEqualTo(encounter.Creatures.Count()), encounter.Description);
-
-            Assert.That(encounter.TargetEncounterLevel, Is.Positive, encounter.Description);
-            Assert.That(encounter.AverageEncounterLevel, Is.Positive, encounter.Description);
-            Assert.That(encounter.ActualEncounterLevel, Is.Positive, encounter.Description);
-
-            Assert.That(encounter.AverageDifficulty, Is.Not.Empty, encounter.Description);
-            Assert.That(encounter.ActualDifficulty, Is.Not.Empty, encounter.Description);
-        }
-
-        private void AssertCreature(Creature creature)
-        {
-            Assert.That(creature.Name, Is.Not.Empty);
-            Assert.That(creature.Description, Is.Not.Null, creature.Name);
-
-            Assert.That(dice.ContainsRoll(creature.Name), Is.False, creature.Name);
-            Assert.That(dice.ContainsRoll(creature.Description), Is.False, creature.Name);
-
-            if (creature.SubCreature != null)
-                AssertCreature(creature.SubCreature);
-        }
     }
 }
