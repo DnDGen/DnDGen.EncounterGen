@@ -33,9 +33,6 @@
 		  <Pack>True</Pack>
 		  <PackagePath>\</PackagePath>
 	  </None>
-    <EmbeddedResource Include="Tables\Creatures\AverageEncounterLevels.xml">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Tables\Creatures\CharacterData.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>

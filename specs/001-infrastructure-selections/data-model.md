@@ -40,6 +40,27 @@ One collection per character creature, named by the same key, with one entry.
 
 Entry: `Gnoll@@@1d3+3`.
 
+## `EncounterDataSelection` — table `EncounterData`
+
+One collection per encounter, named by its `EncounterConstants` value, with one entry. It holds what
+is always true of an encounter, so `EncounterCollectionSelector` reads one entry per candidate
+instead of working out group membership with set operations.
+
+| # | Section | Type | Example (`Hags (Covey with Hill Giants)`) | Notes |
+|---|---|---|---|---|
+| 0 | `Name` | string | `Hags (Covey with Hill Giants)` | The row's own key |
+| 1 | `AverageLevel` | int | `11` | Replaces the `AverageEncounterLevels` table |
+| 2 | `CreatureTypes` | string list | `Giant\|Monstrous Humanoid` | The creature-type `EncounterGroups` it is in |
+| 3 | `TimesOfDay` | string list | `Day\|Night` | The `Day` and `Night` groups it is in |
+| 4 | `IsExtraplanar` | bool | `False` | In `Extraplanar` |
+| 5 | `IsCharacter` | bool | `False` | In `Character` |
+| 6 | `IsWilderness` | bool | `True` | In `Wilderness` |
+| 7 | `IsAquaticOnly` | bool | `False` | In an aquatic group and in no land environment of any temperature |
+| 8 | `IsUndergroundOnly` | bool | `False` | In `Underground` or `UndergroundAquatic`, not `Any` or `Land` |
+
+Validation (tables tests): each entry is built again from the `EncounterGroups` and the computed
+average level, so the groups stay the source and the data is checked against them.
+
 ## `TypeAndAmountDataSelection` — table `EncounterCreatures`
 
 Unchanged collection names (the `EncounterConstants` values). Each entry changes from
@@ -54,11 +75,12 @@ Unchanged collection names (the `EncounterConstants` values). Each entry changes
   `Requires Sub-creature`, and `Use Sub-creature for Treasure` are deleted (R5).
 - `TreasureGroups`: set item templates, re-keyed by `CreatureData` key. The item template format
   is unchanged.
-- `EncounterGroups`, `AverageEncounterLevels`, `EncounterLevelModifiers`: unchanged.
+- `EncounterGroups`, `EncounterLevelModifiers`: unchanged.
 
 ## Tables deleted
 
-`AverageChallengeRatings`, `TreasureRates` (folded into `CreatureData`). `EncounterDifficulty`
+`AverageChallengeRatings`, `TreasureRates` (folded into `CreatureData`). `AverageEncounterLevels`
+(folded into `EncounterData`). `EncounterDifficulty`
 if the maintainer agrees (research R10).
 
 ## Public model
