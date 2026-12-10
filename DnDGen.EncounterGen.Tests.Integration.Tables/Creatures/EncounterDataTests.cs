@@ -77,7 +77,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
         }
 
         [Test]
-        public void AverageLevelsMatchTheGenerator()
+        public void AverageLevelsMatchTheSpecificationLevels()
         {
             var data = encounterDataSelector.SelectAllFrom(Config.Name, TableNameConstants.EncounterData);
             var levels = new List<int>();
@@ -88,8 +88,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Tables.Creatures
                 levels.Add(single.AverageLevel);
             }
 
-            Assert.That(levels.Min(), Is.EqualTo(EncounterGenerator.MinimumAverageLevel), "Change EncounterGenerator.MinimumAverageLevel");
-            Assert.That(levels.Max(), Is.EqualTo(EncounterGenerator.MaximumAverageLevel), "Change EncounterGenerator.MaximumAverageLevel");
+            Assert.That(levels.Min(), Is.EqualTo(EncounterSpecifications.MinimumLevel), "Change EncounterSpecifications.MinimumLevel");
+            Assert.That(levels.Max(), Is.EqualTo(EncounterSpecifications.MaximumLevel), "Change EncounterSpecifications.MaximumLevel");
         }
 
         [TestCaseSource(nameof(AllEncounters))]

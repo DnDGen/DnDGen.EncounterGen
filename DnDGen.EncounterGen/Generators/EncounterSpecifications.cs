@@ -5,8 +5,10 @@ namespace DnDGen.EncounterGen.Generators
 {
     public class EncounterSpecifications
     {
+        //INFO: The lowest and highest average levels any encounter has, so every level in the range can have an encounter.
+        //The tables tests fail if the tables change either end
         public const int MinimumLevel = 1;
-        public const int MaximumLevel = 30;
+        public const int MaximumLevel = 29;
 
         public string Environment { get; set; }
         public int Level { get; set; }

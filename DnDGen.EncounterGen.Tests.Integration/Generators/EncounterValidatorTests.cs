@@ -306,8 +306,8 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
         [TestCase(26)]
         [TestCase(27)]
         [TestCase(28)]
-        [TestCase(29)]
-        [TestCase(EncounterSpecifications.MaximumLevel, false)]
+        [TestCase(EncounterSpecifications.MaximumLevel)]
+        [TestCase(EncounterSpecifications.MaximumLevel + 1, false)]
         public void ValidEncounterExists_ReturnsValidity_ForLevel(int level, bool expectedValid = true)
         {
             var specifications = new EncounterSpecifications

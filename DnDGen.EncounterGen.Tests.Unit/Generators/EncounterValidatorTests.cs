@@ -69,6 +69,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         [TestCase(0)]
         [TestCase(-1)]
         [TestCase(-2)]
+        [TestCase(30)]
         [TestCase(31)]
         [TestCase(32)]
         [TestCase(100)]
@@ -83,8 +84,8 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
 
         [TestCase(1)]
         [TestCase(2)]
+        [TestCase(28)]
         [TestCase(29)]
-        [TestCase(30)]
         public void ValidEncounterExistsAtLevelIfLevelValid(int level)
         {
             specifications.Level = level;

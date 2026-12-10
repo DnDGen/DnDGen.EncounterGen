@@ -96,12 +96,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             stressor.Stress(TestHighLevelEncounters);
         }
 
-        //INFO: This tests encounter level 20 to 29. There are no encounters with average level 30, although actual encounter levels may get up there
+        //INFO: This tests encounter levels 20 to the highest
         private void TestHighLevelEncounters()
         {
-            var highLevels = Enumerable.Range(20, 10);
+            var highLevels = Enumerable.Range(20, EncounterSpecifications.MaximumLevel - 19);
             Assert.That(highLevels.Min(), Is.EqualTo(20));
-            Assert.That(highLevels.Max(), Is.EqualTo(29));
+            Assert.That(highLevels.Max(), Is.EqualTo(EncounterSpecifications.MaximumLevel));
             var level = collectionSelector.SelectRandomFrom(highLevels);
 
             AssertEncounterInRandomEnvironment(level: level);

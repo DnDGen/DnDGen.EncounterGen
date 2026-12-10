@@ -314,8 +314,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Generators
         [TestCase(26)]
         [TestCase(27)]
         [TestCase(28)]
-        [TestCase(29)]
-        [TestCase(EncounterSpecifications.MaximumLevel, Ignore = "There are no level 30 encounters")]
+        [TestCase(EncounterSpecifications.MaximumLevel)]
         public void Generate_ReturnsEncounter_ForLevel(int level)
         {
             var specifications = new EncounterSpecifications

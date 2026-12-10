@@ -97,15 +97,12 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
             encounterValidator = GetNewInstanceOf<IEncounterValidator>();
         }
 
-        //INFO: No encounter averages level 30, and without a filter every other level has encounters
-        //in every environment, temperature, and time of day
-        private const int MaximumAverageLevel = EncounterSpecifications.MaximumLevel - 1;
-
         protected EncounterSpecifications RandomizeSpecifications(int level = 0, string environment = "", string temperature = "", string timeOfDay = "", bool useFilter = false)
         {
             if (level == 0)
             {
-                var levels = Enumerable.Range(EncounterSpecifications.MinimumLevel, MaximumAverageLevel);
+                //INFO: Without a filter, every level has encounters in every environment, temperature, and time of day
+                var levels = Enumerable.Range(EncounterSpecifications.MinimumLevel, EncounterSpecifications.MaximumLevel);
                 level = collectionSelector.SelectRandomFrom(levels);
             }
 

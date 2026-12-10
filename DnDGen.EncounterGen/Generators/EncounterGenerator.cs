@@ -18,10 +18,6 @@ namespace DnDGen.EncounterGen.Generators
         ICreatureGenerator creatureGenerator,
         IEncounterCollectionSelector encounterCollectionSelector) : IEncounterGenerator
     {
-        //INFO: The lowest and highest average encounter levels any encounter has; the tables tests confirm them
-        internal const int MinimumAverageLevel = 1;
-        internal const int MaximumAverageLevel = 29;
-
         public Encounter Generate(EncounterSpecifications encounterSpecifications)
         {
             var validEncounterExists = encounterValidator.ValidEncounterExists(encounterSpecifications);
@@ -77,8 +73,8 @@ namespace DnDGen.EncounterGen.Generators
         {
             var encounterLevelModifier = percentileSelector.SelectFrom<int>(Config.Name, TableNameConstants.EncounterLevelModifiers);
             var modifiedLevel = source.Level + encounterLevelModifier;
-            modifiedLevel = Math.Max(modifiedLevel, MinimumAverageLevel);
-            modifiedLevel = Math.Min(modifiedLevel, MaximumAverageLevel);
+            modifiedLevel = Math.Max(modifiedLevel, EncounterSpecifications.MinimumLevel);
+            modifiedLevel = Math.Min(modifiedLevel, EncounterSpecifications.MaximumLevel);
 
             var modifiedSpecifications = source.Clone();
             modifiedSpecifications.Level = modifiedLevel;

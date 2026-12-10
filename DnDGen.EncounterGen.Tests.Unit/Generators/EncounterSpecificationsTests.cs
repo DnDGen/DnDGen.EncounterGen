@@ -30,7 +30,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Generators
         }
 
         [TestCase(EncounterSpecifications.MinimumLevel, 1)]
-        [TestCase(EncounterSpecifications.MaximumLevel, 30)]
+        [TestCase(EncounterSpecifications.MaximumLevel, 29)]
         public void SpecificationConstant(int constant, int value)
         {
             Assert.That(constant, Is.EqualTo(value));
