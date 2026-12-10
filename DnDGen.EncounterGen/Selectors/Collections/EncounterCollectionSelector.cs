@@ -33,13 +33,13 @@ namespace DnDGen.EncounterGen.Selectors.Collections
         {
             var encounters = GetEnvironmentEncounters(specifications);
             encounters = FilterByLevel(encounters, specifications.Level);
-            encounters = FilterByCreatureTypes(encounters, specifications.CreatureTypeFilters);
+            encounters = FilterEncountersFrom(encounters, [.. specifications.CreatureTypeFilters]);
 
             if (specifications.Environment == EnvironmentConstants.Civilized)
                 encounters = ExceptEncountersFrom(encounters, GroupConstants.Wilderness);
 
             var timeOfDay = GetTimeOfDay(specifications);
-            encounters = IntersectEncountersFrom(encounters, timeOfDay);
+            encounters = FilterEncountersFrom(encounters, timeOfDay);
 
             return encounters;
         }
@@ -78,20 +78,20 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             return encounters.Intersect(levelEncounters).ToArray();
         }
 
-        private string[] FilterByCreatureTypes(string[] encounters, IEnumerable<string> creatureTypeFilters)
+        private string[] FilterEncountersFrom(string[] encounters, params string[] filterGroups)
         {
-            if (!creatureTypeFilters.Any())
+            if (filterGroups.Length == 0)
                 return encounters;
 
             var filterEncounters = new List<string>();
 
-            foreach (var filter in creatureTypeFilters)
+            foreach (var filter in filterGroups)
             {
                 var encountersOfFilter = GetEncountersFromEncounterGroup(filter);
                 filterEncounters.AddRange(encountersOfFilter);
             }
 
-            return encounters.Intersect(filterEncounters).ToArray();
+            return [.. encounters.Intersect(filterEncounters)];
         }
 
         //INFO: It is always night underground
@@ -150,11 +150,11 @@ namespace DnDGen.EncounterGen.Selectors.Collections
         //INFO: Rare: extraplanar encounters, plus undead in civilization
         private string[] GetRareEncounters(string[] validEncounters, EncounterSpecifications specifications)
         {
-            var rare = IntersectEncountersFrom(validEncounters, GroupConstants.Extraplanar);
+            var rare = FilterEncountersFrom(validEncounters, GroupConstants.Extraplanar);
 
             if (specifications.Environment == EnvironmentConstants.Civilized)
             {
-                var undead = IntersectEncountersFrom(validEncounters, EncounterCreatureConstants.Types.Undead);
+                var undead = FilterEncountersFrom(validEncounters, EncounterCreatureConstants.Types.Undead);
                 rare = rare.Union(undead).ToArray();
             }
 
@@ -199,12 +199,6 @@ namespace DnDGen.EncounterGen.Selectors.Collections
         {
             var groupEncounters = GetEncountersFromEncounterGroup(encounterGroup);
             return encounters.Union(groupEncounters).ToArray();
-        }
-
-        private string[] IntersectEncountersFrom(string[] encounters, string encounterGroup)
-        {
-            var groupEncounters = GetEncountersFromEncounterGroup(encounterGroup);
-            return encounters.Intersect(groupEncounters).ToArray();
         }
 
         private string[] ExceptEncountersFrom(string[] encounters, string encounterGroup)
