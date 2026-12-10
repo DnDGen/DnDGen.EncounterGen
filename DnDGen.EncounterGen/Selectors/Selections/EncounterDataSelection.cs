@@ -7,7 +7,7 @@ using System.Linq;
 namespace DnDGen.EncounterGen.Selectors.Selections
 {
     /// <summary>
-    /// What is always true of an encounter, wherever it is generated: its level, the creature types it is sure to have,
+    /// What is always true of an encounter, wherever it is generated: its level, the creature types it has,
     /// when it is about, and which kinds of places it belongs to.
     /// </summary>
     internal class EncounterDataSelection : DataSelection<EncounterDataSelection>

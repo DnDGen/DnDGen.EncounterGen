@@ -414,7 +414,7 @@ expansion; integration tests see members with the group in their description.
 
 - [X] T055 (Done in Phase 4, T042) If nothing calls `IEncounterFormatter` any more, delete it, `EncounterFormatter`, its
   binding in `SelectorsModule`, `EncounterFormatterTests`, and its IoC case
-- [ ] T055a Sweep for leftovers (maintainer, Phase 3b review), deleting each with its tests:
+- [X] T055a Sweep for leftovers (maintainer, Phase 3b review), deleting each with its tests:
   - `EncounterCreatureConstants` no table or code uses, such as the old partial names
     (`Aasimar`, `Adept_Doctor`, `Bugbear`, and the like, commented out in the group tests)
   - temporary code (`RolledCreature` if T050b missed it, the "Dominated creature" collection name
@@ -425,9 +425,15 @@ expansion; integration tests see members with the group in their description.
     simplification (duplicated helpers, dead branches, tests that overlap, needless indirection).
     Report each finding with where it is and what the change would be, and do none of them until
     the maintainer picks which to do
-- [ ] T056 [US2] Confirm SC-001: a search of `DnDGen.EncounterGen` for `EncounterFormatter`,
+
+  Done: picks 3, 4, 5, 7, 9, 10, and 11. Following from them, set items became `ItemDataSelection`,
+  the creatures were renamed to their SRD names, and `EncounterCollectionSelector` reads a new
+  `EncounterData` table instead of working out group membership with set operations (it replaces
+  `AverageEncounterLevels`; see [data-model.md](data-model.md))
+- [X] T056 [US2] Confirm SC-001: a search of `DnDGen.EncounterGen` for `EncounterFormatter`,
   `TreasureRatesSelector`, `AverageChallengeRatings`, `SubCreature`, `RequiresSubcreature`, and
-  `/`-splitting finds nothing; record the result here
+  `/`-splitting finds nothing; record the result here. **Result** (`55c4285`): nothing found in the
+  code, tables, or project file, and no `'/'` or `"/"` split anywhere
 - [ ] T056a Remove the last regeneration loop in `EncounterGenerator.Generate` (research R13,
   items 2–4; after Phases 3b and 5, because characters' real CRs and the groups change what an
   encounter can roll). Unit tests first; get the maintainer's agreement on R13 before starting:
@@ -454,7 +460,7 @@ expansion; integration tests see members with the group in their description.
   `CreatureDataConstants` row's new spelling ([contracts/public-api.md](contracts/public-api.md)),
   as far as the README documents them today
 - [ ] T061 Replace `<PackageReleaseNotes>` in `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj` with
-  7.0.0 notes covering the .NET 10 work and the three public changes
+  7.0.0 notes covering the .NET 10 work and the public changes in [contracts/public-api.md](contracts/public-api.md)
 - [ ] T062 [US4] Verify, and record the final coverage row
 - [ ] T063 Commit and stop: "7.0.0 release notes: creature data and Infrastructure selectors"
 - [ ] T064 Write the PR #100 description from the diff against `main` (250 words or fewer):
