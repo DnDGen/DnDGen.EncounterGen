@@ -466,14 +466,14 @@ expansion; integration tests see members with the group in their description.
 
 ## Phase 7: Polish: release (commit 7)
 
-- [ ] T059 Run the stress tests ten times as in T004 and record the "after" column of **Stress log**
-- [ ] T060 Update `README.md`: document `Creature` without `SubCreature`, and the
+- [X] T059 Run the stress tests ten times as in T004 and record the "after" column of **Stress log**
+- [X] T060 Update `README.md`: document `Creature` without `SubCreature`, and the
   `CreatureDataConstants` row's new spelling ([contracts/public-api.md](contracts/public-api.md)),
   as far as the README documents them today
-- [ ] T061 Replace `<PackageReleaseNotes>` in `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj` with
+- [X] T061 Replace `<PackageReleaseNotes>` in `DnDGen.EncounterGen/DnDGen.EncounterGen.csproj` with
   7.0.0 notes covering the .NET 10 work and the public changes in [contracts/public-api.md](contracts/public-api.md)
-- [ ] T062 [US4] Verify, and record the final coverage row
-- [ ] T063 Commit and stop: "7.0.0 release notes: creature data and Infrastructure selectors"
+- [X] T062 [US4] Verify, and record the final coverage row
+- [X] T063 Commit and stop: "7.0.0 release notes: creature data and Infrastructure selectors"
 - [ ] T064 Write the PR #100 description from the diff against `main` (250 words or fewer):
   what changed, what was verified, what wasn't; closes #75 and #81. Show it to the maintainer
   before `gh pr edit 100`
@@ -535,6 +535,7 @@ Measured on `c515c83` (T003), comparing the deterministic tiers (unit, IoC, tabl
 | Encounter creatures as type and amount (Phase 4) | 99.69% (634/636) | 100.00% (202/202) merged; 98.74% (235/238) union | Same 5 uncovered lines and 3 branches as Phase 3b; the formatter is gone, so the totals drop |
 | Group creatures replace sub-creatures (Phase 5) | 99.67% (608/610) | 100.00% (218/218) merged; 98.66% (221/224) union | Same uncovered lines and branches as Phase 4, at new line numbers |
 | Cleanup, encounter data, and no regeneration (Phase 6) | 100.00% (616/616) | 100.00% (226/226) merged; 100.00% (226/226) union | No gaps, and nothing only the random tiers reach. Measured with SDK 11.0.101, after an installer replaced 10.0.401 |
+| Release (Phase 7) | 100.00% (616/616) | 100.00% (226/226) merged; 100.00% (226/226) union | Same as Phase 6: Phase 7 changed only the README, the release notes, and the specs |
 
 *The merged branch rate isn't stable. `dotnet-coverage merge` drops the branch data of some lines
 whose tiers report different hit counts, and which lines it drops changes from run to run: 6 lines
@@ -549,11 +550,18 @@ and the merged figure is recorded because it is what CI compares.*
 default Debug configuration, no coverage, on the local machine. Every run passed all 6 tests. The
 spread is wide (min to max shown), so differences within about ±10% mean nothing (I.2.b).*
 
-| Stress test | Before (`c515c83`) | Before min–max | After |
-|---|---|---|---|
-| `BUG_StressEncounterInProblematicEnvironment` | 107.35 | 70.79–122.00 | |
-| `BUG_StressHighLevelEncounter` | 13.05 | 10.08–19.18 | |
-| `StressEncounterGenerator` | 20.62 | 10.02–25.90 | |
-| `StressEncounterGeneratorWithFilter` | 15.69 | 10.70–28.13 | |
-| `StressEncounterVerification` | 211.98 | 121.85–257.95 | |
-| `StressEncounterVerificationWithFilter` | 183.58 | 122.54–191.22 | |
+| Stress test | Before (`c515c83`) | Before min–max | After (`111e2a1`) | After min–max |
+|---|---|---|---|---|
+| `BUG_StressEncounterInProblematicEnvironment` | 107.35 | 70.79–122.00 | 156.88 | 119.87–180.75 |
+| `BUG_StressHighLevelEncounter` | 13.05 | 10.08–19.18 | 16.15 | 10.76–22.99 |
+| `StressEncounterGenerator` | 20.62 | 10.02–25.90 | 22.32 | 17.99–38.74 |
+| `StressEncounterGeneratorWithFilter` | 15.69 | 10.70–28.13 | 19.11 | 14.28–22.67 |
+| `StressEncounterVerification` | 211.98 | 121.85–257.95 | 16,351.05 | 15,262.36–17,729.38 |
+| `StressEncounterVerificationWithFilter` | 183.58 | 122.54–191.22 | 1,650.44 | 1,488.92–1,789.47 |
+
+*After: every run passed all 6 tests. Validation is about 77 times faster unfiltered and 9 times
+faster filtered: `EncounterExists` reads one `EncounterData` entry per candidate and stops at the
+first valid one, instead of building every possible encounter with set operations. Generation is
+8–24% faster, within overlapping ranges, and 46% faster in the problematic environment; generating
+characters and treasure dominates it, and nothing is rerolled any more. Measured with SDK 11.0.101 (the tests still target .NET 10), after an
+installer replaced 10.0.401.*
