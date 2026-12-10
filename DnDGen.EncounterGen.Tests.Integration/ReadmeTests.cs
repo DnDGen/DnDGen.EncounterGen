@@ -179,7 +179,7 @@ namespace DnDGen.EncounterGen.Tests.Integration
         public void Constructors_AreAllDocumented()
         {
             var constructors = PublicTypes
-                .Where(type => !IsConstantsClass(type))
+                .Where(type => !IsConstantsClass(type) && !HasOnlyStaticMembers(type))
                 .SelectMany(type => type.GetConstructors().Select(constructor => $"{WriteTypeName(type)}.{WriteMember(constructor)}"));
 
             Assert.That(GetDocumented("Constructor"), Is.EquivalentTo(constructors));
@@ -220,6 +220,21 @@ namespace DnDGen.EncounterGen.Tests.Integration
         private static bool IsConstantsClass(Type type) => type.IsAbstract
             && type.IsSealed
             && (type.Name.EndsWith("Constants") || (type.DeclaringType != null && IsConstantsClass(type.DeclaringType)));
+
+        //INFO: A class whose only members are static has nothing to construct, so its implicit constructor is not documented
+        private static bool HasOnlyStaticMembers(Type type)
+        {
+            var members = type.GetMembers(DeclaredPublicMembers).Where(member => member is not ConstructorInfo).ToArray();
+            return members.Length > 0 && members.All(IsStatic);
+        }
+
+        private static bool IsStatic(MemberInfo member) => member switch
+        {
+            MethodInfo method => method.IsStatic,
+            PropertyInfo property => property.GetMethod?.IsStatic ?? property.SetMethod.IsStatic,
+            FieldInfo field => field.IsStatic,
+            _ => false,
+        };
 
         private static bool OverridesObject(MethodInfo method) => method.GetBaseDefinition().DeclaringType == typeof(object);
 

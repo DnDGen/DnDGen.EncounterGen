@@ -114,11 +114,7 @@ Thrown by `Generate` when no encounter fits the specifications. It has no messag
 
 #### EncounterGenModuleLoader
 
-Loads EncounterGen, and its dependencies, into a Ninject kernel.
-
-| Constructor |
-| --- |
-| `EncounterGenModuleLoader()` |
+Loads EncounterGen, and its dependencies, into a Ninject kernel. Its only method is static, so there is nothing to construct.
 
 | Method | Returns |
 | --- | --- |
