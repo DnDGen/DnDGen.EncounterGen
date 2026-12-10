@@ -31,21 +31,16 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             var uncommon = new List<string>();
             var rare = new List<string>();
 
-            void SortByRarity(Rarity rarity, string encounterName)
-            {
-                switch (rarity)
-                {
-                    case Rarity.Rare: rare.Add(encounterName); break;
-                    case Rarity.Uncommon: uncommon.Add(encounterName); break;
-                    case Rarity.Common:
-                    default: common.Add(encounterName); break;
-                }
-            }
-
             foreach (var encounter in validEncounters)
             {
                 var rarity = GetRarity(encounter, encounterSpecifications);
-                SortByRarity(rarity, encounter.Name);
+                var tier = rarity switch
+                {
+                    Rarity.Rare => rare,
+                    Rarity.Uncommon => uncommon,
+                    _ => common,
+                };
+                tier.Add(encounter.Name);
             }
 
             return collectionSelector.SelectRandomFrom(common, uncommon, rare);
@@ -151,7 +146,7 @@ namespace DnDGen.EncounterGen.Selectors.Collections
             if (encounter.IsExtraplanar)
                 return Rarity.Rare;
 
-            //INFO: This is so that character-class indead (such as Vampires, Ghosts, and Liches) don't oversaturate the Character encounter groups
+            //INFO: This is so that character-class undead (such as Vampires, Ghosts, and Liches) don't oversaturate the Character encounter groups
             if (isCivilized && encounter.CreatureTypes.Contains(EncounterCreatureConstants.Types.Undead))
                 return Rarity.Rare;
 
