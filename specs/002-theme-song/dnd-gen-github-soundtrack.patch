@@ -1,0 +1,23 @@
+diff --git a/profile/README.md b/profile/README.md
+index 3e02453..68cba18 100644
+--- a/profile/README.md
++++ b/profile/README.md
+@@ -37,4 +37,5 @@ So DnDGen tests heavily: over 100,000 tests, plus stress tests that run each gen
+ | <a href="https://github.com/DnDGen/DnDGen.Infrastructure/blob/main/docs/theme-song/README.md"><img src="https://github.com/DnDGen/DnDGen.Infrastructure/raw/main/docs/theme-song/cover.png" alt="Credo of the Tables album art" width="80"></a> | **Credo of the Tables** -DnDGen.Infrastructure Theme- | | [Listen](https://suno.com/s/xemh9NeqXMYfCxrq) · [Lyrics and notes](https://github.com/DnDGen/DnDGen.Infrastructure/blob/main/docs/theme-song/README.md) |
+ | <a href="https://github.com/DnDGen/DnDGen.TreasureGen/blob/main/docs/theme-song/README.md"><img src="https://github.com/DnDGen/DnDGen.TreasureGen/raw/main/docs/theme-song/cover.png" alt="Haul Away album art" width="80"></a> | **Haul Away** -DnDGen.TreasureGen Theme- | *Argenteus Re* | [Listen](https://suno.com/s/1srFPYgfd6VuVpzh) · [Lyrics and notes](https://github.com/DnDGen/DnDGen.TreasureGen/blob/main/docs/theme-song/README.md) |
+ | <a href="https://github.com/DnDGen/DnDGen.CreatureGen/blob/main/docs/theme-song/README.md"><img src="https://github.com/DnDGen/DnDGen.CreatureGen/raw/main/docs/theme-song/cover.png" alt="Wake the Bestiary album art" width="80"></a> | **Wake the Bestiary** -DnDGen.CreatureGen Theme- | *Centaur Rege* | [Listen](https://suno.com/s/idhKDWtBG8g26Ar3) · [Lyrics and notes](https://github.com/DnDGen/DnDGen.CreatureGen/blob/main/docs/theme-song/README.md) |
++| <a href="https://github.com/DnDGen/DnDGen.EncounterGen/blob/main/docs/theme-song/README.md"><img src="https://github.com/DnDGen/DnDGen.EncounterGen/raw/main/docs/theme-song/cover.png" alt="Who Comes Down the Road album art" width="80"></a> | **Who Comes Down the Road** -DnDGen.EncounterGen Theme- | *Enge Nocturne* | [Listen](SUNO_LINK) · [Lyrics and notes](https://github.com/DnDGen/DnDGen.EncounterGen/blob/main/docs/theme-song/README.md) |
+ | <a href="https://github.com/DnDGen/DnDGen.Web/blob/main/docs/theme-song/README.md"><img src="https://github.com/DnDGen/DnDGen.Web/raw/main/docs/theme-song/cover.png" alt="Generate! album art" width="80"></a> | **Generate!** -DnDGen.Web Theme- | | [Listen](https://suno.com/s/ragoh4wenmvNWsgv) · [Lyrics and notes](https://github.com/DnDGen/DnDGen.Web/blob/main/docs/theme-song/README.md) |
+diff --git a/theme-song/README.md b/theme-song/README.md
+index a563197..ade1505 100644
+--- a/theme-song/README.md
++++ b/theme-song/README.md
+@@ -139,7 +139,7 @@ These genres are proposals until each song is written; a written song's row link
+ | [TreasureGen](https://github.com/DnDGen/DnDGen.TreasureGen) | Pirate shanty: [listen](https://suno.com/s/1srFPYgfd6VuVpzh) · [lyrics and notes](https://github.com/DnDGen/DnDGen.TreasureGen/blob/main/docs/theme-song/README.md) | The treasure hunt |
+ | [CreatureGen](https://github.com/DnDGen/DnDGen.CreatureGen) | Dark Nordic folk: [listen](https://suno.com/s/idhKDWtBG8g26Ar3) · [lyrics and notes](https://github.com/DnDGen/DnDGen.CreatureGen/blob/main/docs/theme-song/README.md) | The bestiary |
+ | [CharacterGen](https://github.com/DnDGen/DnDGen.CharacterGen) | Troubadour ballad: [listen](https://suno.com/s/O6DdI9XM2aseiaaO) · [lyrics and notes](https://github.com/DnDGen/DnDGen.CharacterGen/blob/main/docs/theme-song/README.md) | One hero's story |
+-| [EncounterGen](https://github.com/DnDGen/DnDGen.EncounterGen) | Epic battle theme | Combat |
++| [EncounterGen](https://github.com/DnDGen/DnDGen.EncounterGen) | Crossroads blues: [listen](SUNO_LINK) · [lyrics and notes](https://github.com/DnDGen/DnDGen.EncounterGen/blob/main/docs/theme-song/README.md) | The chance encounter: not always a fight |
+ | [DungeonGen](https://github.com/DnDGen/DnDGen.DungeonGen) | Dungeon synth | The dungeon crawl |
+ | [Web](https://github.com/DnDGen/DnDGen.Web) | Cabaret opening number: [listen](https://suno.com/s/ragoh4wenmvNWsgv) · [lyrics and notes](https://github.com/DnDGen/DnDGen.Web/blob/main/docs/theme-song/README.md) | Announcing it all to the public |
+ 
