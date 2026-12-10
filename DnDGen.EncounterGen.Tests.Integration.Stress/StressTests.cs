@@ -111,7 +111,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
 
             var specifications = DrawSpecifications(level, environment, temperature, timeOfDay);
             var validEncounterExists = encounterValidator.ValidEncounterExists(specifications);
-            Assert.That(validEncounterExists, Is.True, specifications.Description);
+            Assert.That(validEncounterExists, Is.True, specifications.Summary);
 
             if (!useFilter)
                 return specifications;
@@ -135,7 +135,7 @@ namespace DnDGen.EncounterGen.Tests.Integration.Stress
                     validFilters.Add(filter);
             }
 
-            Assert.That(validFilters, Is.Not.Empty, specifications.Description);
+            Assert.That(validFilters, Is.Not.Empty, specifications.Summary);
             return validFilters;
         }
 

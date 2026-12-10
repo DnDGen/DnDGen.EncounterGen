@@ -115,7 +115,7 @@ namespace DnDGen.EncounterGen.Tests.Unit.Selectors.Collections
             data.AverageLevel = 90210;
 
             Assert.That(() => encounterCollectionSelector.SelectRandomEncounterFrom(specifications),
-                Throws.ArgumentException.With.Message.EqualTo($"No valid encounters exist for {specifications.Description}"));
+                Throws.ArgumentException.With.Message.EqualTo($"No valid encounters exist for {specifications.Summary}"));
         }
 
         [TestCase(environment, false, false,

@@ -21,7 +21,7 @@ namespace DnDGen.EncounterGen.Generators
             get { return Temperature + Environment; }
         }
 
-        public string Description
+        public string Summary
         {
             get
             {
@@ -45,7 +45,7 @@ namespace DnDGen.EncounterGen.Generators
             Environment = string.Empty;
             TimeOfDay = string.Empty;
             Temperature = string.Empty;
-            CreatureTypeFilters = Enumerable.Empty<string>();
+            CreatureTypeFilters = [];
         }
 
         public bool IsValid()
@@ -64,14 +64,16 @@ namespace DnDGen.EncounterGen.Generators
 
         public EncounterSpecifications Clone()
         {
-            var clone = new EncounterSpecifications();
-            clone.AllowAquatic = AllowAquatic;
-            clone.AllowUnderground = AllowUnderground;
-            clone.CreatureTypeFilters = CreatureTypeFilters.ToArray();
-            clone.Environment = Environment;
-            clone.Level = Level;
-            clone.Temperature = Temperature;
-            clone.TimeOfDay = TimeOfDay;
+            var clone = new EncounterSpecifications
+            {
+                AllowAquatic = AllowAquatic,
+                AllowUnderground = AllowUnderground,
+                CreatureTypeFilters = [.. CreatureTypeFilters],
+                Environment = Environment,
+                Level = Level,
+                Temperature = Temperature,
+                TimeOfDay = TimeOfDay
+            };
 
             return clone;
         }
