@@ -46,7 +46,7 @@ namespace DnDGen.EncounterGen.Generators
             return creatures;
         }
 
-        private IEnumerable<EncounterCreaturePrototype> GenerateCreatures(string creature, int quantity)
+        private List<EncounterCreaturePrototype> GenerateCreatures(string creature, int quantity)
         {
             if (quantity <= 0)
                 return [];

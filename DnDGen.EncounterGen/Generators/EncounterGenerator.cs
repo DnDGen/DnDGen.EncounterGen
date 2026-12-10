@@ -45,7 +45,7 @@ namespace DnDGen.EncounterGen.Generators
             };
         }
 
-        private static IEnumerable<EncounterCreature> MapToEncounterCreatures(IEnumerable<EncounterCreaturePrototype> creatures)
+        private static List<EncounterCreature> MapToEncounterCreatures(IEnumerable<EncounterCreaturePrototype> creatures)
         {
             var encounterCreatures = new List<EncounterCreature>();
 
