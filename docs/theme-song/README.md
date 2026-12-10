@@ -58,6 +58,8 @@ Well, you might meet a doctor in a civilized town
 Yes, you might meet a doctor in a civilized town
 Or a creature that might trade, help, or be talked around
 
+[Instrumental Break - the harmonica takes twelve bars over the stomping foot and the slide guitar]
+
 [Verse 3 - the slide guitar answers each line]
 Well, the signposts at the crossroads ask me where I might be bound
 Yes, the signposts at the crossroads ask me where I might be bound
@@ -68,12 +70,12 @@ Well, I can filter by creature type, like undead or magical beast
 Yes, I can filter by creature type, like undead or magical beast
 An encounter must include one of that kind, at the very least
 
-[Instrumental Break - the harmonica takes twelve bars over the stomping foot and the slide guitar]
-
 [Verse 5 - the slide guitar answers each line]
 Well, some combinations have no encounter, so check before you roam
 Yes, some combinations have no encounter, so check before you roam
 Always validate first, or you'll never make it home
+
+[Instrumental Break - the harmonica takes twelve bars over the stomping foot and the slide guitar]
 
 [Verse 6 - the slide guitar answers each line]
 Well, every encounter has a level, from one up to twenty-nine
@@ -84,6 +86,11 @@ Rated Very Easy to Overpowering, but Challenging would be just fine
 Well, I see so many creatures wandering down the road in a crew
 Yes, I see so many creatures wandering down the road in a crew
 Full characters for the NPCs, and their treasure too
+
+[Verse 8 - the slide guitar answers each line]
+Well, Roll Gen throws the dice, and Treasure Gen finds the gold
+Yes, Roll Gen throws the dice, and Treasure Gen finds the gold
+Character Gen builds the people, and Ninject loads them all, I'm told
 
 [Outro - the slide guitar plays one last slow turnaround and the stomping foot stops]
 Meet me at Enge Nocturne, where the roads all meet
@@ -123,19 +130,20 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 **What "crossroads blues" is.** I found nothing that defines it as a musical form of its own. It is the blues (below) plus a lyric theme: a lone traveler at a crossroads, at dusk, with a chance meeting, a bargain, or desperate loneliness. Johnson's "Cross Road Blues" is read as a historical account of a Black man alone on a rural road at night, a metaphor, or the folklore, and Wald calls its feeling "a desperate loneliness that is the flip side of a traveler's freedom" ([Voices from the Gaps, Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm); [PBS, The Blues: Crossroads](https://www.pbs.org/theblues/classroom/intcrossroads.html); [Shmoop, Cross Road Blues](https://www.shmoop.com/study-guides/cross-road-blues/songwriting.html)). So the sub-genre's pull here is the setting (a crossroads at night, the chance meeting) and the sound named in the Style, not a different lyric form. The Delta sound is an **assumption** about what listeners expect of the name.
 
 - **Researched: the verse is three lines, AAB.** In a 12-bar blues a line fills four bars, returns for the next four, and a longer concluding line closes the last four ([Popular Music, Western Washington University](https://human.libretexts.org/Courses/Western_Washington_University/Popular_Music_(Smith)/01:_Readings/1.03:_The_Blues); [PBS, The Blues: 12-bar form](https://www.pbs.org/theblues/classroom/essays12bar.html)). The Style no longer says so, because the lyrics already show it.
-- **Researched: the third line rhymes.** "Cross Road Blues" is described as two antecedents followed by a rhyming consequent ([Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm)). Rhymes: night/fight, town/around, bound/underground (a slant rhyme, from the maintainer's wording), beast/least, roam/home, twenty-nine/fine, crew/too, and the outro closes on meet. Each verse has its own rhyme.
+- **Researched: the third line rhymes.** "Cross Road Blues" is described as two antecedents followed by a rhyming consequent ([Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm)). Rhymes: night/fight, town/around, bound/underground (a slant rhyme, from the maintainer's wording), beast/least, roam/home, twenty-nine/fine, crew/too, gold/told, and the outro closes on meet. Each verse has its own rhyme.
 - **Researched: the repeat is varied and keeps its final word.** The second line swaps its first word ("Well," then "Yes,").
 - **Researched: strict form is not a rule even in the model song.** Johnson's verses run 14 to 15 bars, not 12, and the progression is often implied rather than stated ([Wikipedia](https://en.wikipedia.org/wiki/Cross_Road_Blues); [Songfacts](https://www.songfacts.com/facts/robert-johnson/cross-road-blues)). So the song's twelve-bar claim in the tags is a target, not something the genre demands.
 - **Researched: the form is strophic.** No chorus or bridge, just a run of verses; choruses and bridges are departures ([Carter, Music Theory Online](https://www.mtosmt.org/issues/mto.25.31.1/mto.25.31.1.carter.php)). So the usual "return to the chorus" advice doesn't apply.
-- **Researched, but thinly: how many verses.** Johnson recorded the song twice; the second take dropped the first take's fifth verse, so the model song is four or five verses, with no mention of a solo break ([Wikipedia](https://en.wikipedia.org/wiki/Cross_Road_Blues)). Seven verses and a break is therefore long for the genre. I found no source that lists the instrumental breaks of a crossroads blues, so one break is **assumed**: it splits the song at the half, between asking for an encounter and what you get. The variety is meant to come mostly from the content shifting each verse (the place, the doctor, the signposts, the creature types, the validation, the level, the crowd on the road), not from the music. If a take drags, cut verse 4 or verse 6 first; if it feels flat, the break is the first place to add something.
+- **Researched, but thinly: how many verses.** Johnson recorded the song twice; the second take dropped the first take's fifth verse, so the model song is four or five verses, with no mention of a solo break ([Wikipedia](https://en.wikipedia.org/wiki/Cross_Road_Blues)). Eight verses is therefore long for the genre. I found no source that lists the instrumental breaks of a crossroads blues, so the two breaks are **assumed**. They split the song into three sections: the setting (verses 1 and 2), what you ask for (verses 3 to 5), and what you get (verses 6 to 8). The variety is meant to come mostly from the content shifting each verse (the place, the doctor, the signposts, the creature types, the validation, the level, the crowd on the road), not from the music. If a take drags, cut verse 8 first, then one of the breaks; if it feels flat, the breaks are the first place to add something.
 - **Researched: the crossroads is a place for chance meetings.** The legend of meeting a stranger or the devil there belongs to Southern and Delta folklore, and was told of Tommy Johnson before Robert Johnson ([Mississippi Encyclopedia](https://mississippiencyclopedia.org/entries/crossroads-myth/); [Ted Gioia](https://tedgioia.substack.com/p/the-real-story-of-blues-legend-robert)). The song itself has no devil, so this song takes the setting, not the bargain. There is no stranger here: the crossroads is EncounterGen, and the signposts are what you choose.
 - **Assumed: the guitar answers each sung line.** No source found. It is how I know blues to work, and it is why the Style and each verse tag name the slide guitar. The verse tags say only that, since Suno already sings the lyrics; the contrast is the point.
 - **Assumed: line length.** Blues lines are loose about syllables. A lines run 10 to 14 syllables and B lines run longer, 12 to 17.
 - **Assumed: plain English.** Conversational ("Well," "Yes,") but standard grammar, no "ain't".
 - **Assumed: the leitmotif opens and closes the song.** *Enge Nocturne* is the crossroads in verse 1 and again in the outro. The main theme glosses it as "a narrow pass at night: an ambush". The Leitmotifs row may want a new meaning, such as "a narrow pass at night, where you meet whoever comes". Yours to decide.
 - **Assumed: the signposts.** The README says nothing of signposts. They stand for the Specifications the caller sets (environment, temperature, time of day, and whether to allow aquatic and underground); the signs ask "where I might be bound".
-- **Assumed: the verse order.** Ask (verses 3 and 4: the signposts, the creature type filters), then check (verse 5: validate), then get (verses 6 and 7: the level and difficulty of the encounter, then the creatures, characters and treasure). Verse 6 sings the level of the generated encounter and its difficulty against the party, not the level you ask for.
-- **Choice: vibes over technical detail.** The song sings the user experience, the contract, and leaves out the runtime version, NuGet and the dependency list (RollGen, TreasureGen, CharacterGen, Infrastructure, Ninject, and later CreatureGen). They are the details most likely to change as the library evolves, and they are not what a user lives through. This departs from the other DnDGen songs that do sing them, on purpose.
+- **Assumed: the verse order.** Three sections, each closed by a harmonica break. The setting: the crossroads, and the examples of an encounter (verses 1 and 2). What you ask for: the signposts, the creature type filters, and validating first (verses 3 to 5). What you get: the level and difficulty of the encounter, the creatures and how many, and the generators behind it (verses 6 to 8). Strictly only verses 6 and 7 are outputs; verse 8 is the technical detail, so the grouping is debatable. Verse 6 sings the level of the generated encounter and its difficulty against the party, not the level you ask for.
+- **Choice: vibes over technical detail, with one exception.** The song mostly sings the user experience, the contract, and leaves out the runtime version and NuGet. Those are the details most likely to change as the library evolves, and not what a user lives through. Verse 8 is the exception, at the maintainer's request: it sings the generators behind the encounter and Ninject. It leaves out Infrastructure, which the other generators load rather than EncounterGen, and it will need CreatureGen added when that joins. Verse 8 is the one to cut or rewrite first when the dependencies change. The other DnDGen songs sing more of these details than this one.
+- **Assumed: the generators are spoken as words** ("Roll Gen", "Treasure Gen", "Character Gen") so Suno doesn't read them as one word.
 
 ### Still untested
 
@@ -143,8 +151,8 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 - **The singer is a guess.** "Mellow, dry, conversational" is named because RollGen's lesson was to name the singer. "Dry" may sound thin, and "close to the microphone" may make it breathy.
 - **The answering guitar is the thing most likely to drop.** Infrastructure's parenthesised Latin echoes and TreasureGen's crew answers were dropped until they were assigned in the section tag and the Style. This song does the same with the guitar: it is named in the Style, and in every verse tag. If a take only has the guitar underneath the voice and not in the gaps, say so and restructure before adding more emphasis.
 - **"Enge Nocturne"** is Middle High German and Latinate. Suno may say it wrong. If it does, try a spelling that sounds right ("Engeh Nockturn") in the lyrics only, and note it here.
-- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so seven verses, a twelve-bar break, an intro, and an outro should run about 5 to 6 minutes. Record the real duration after the first generation. If it runs too long, cut verse 4 (the levels), or verse 7, first.
-- **Words Suno may mishear:** "NPCs" may be sung as letters, which is right.
+- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so eight verses, two twelve-bar breaks, an intro, and an outro should run about 7 to 8 minutes. Record the real duration after the first generation. If it runs too long, cut verse 8 (the generators) first, then one of the two breaks.
+- **Words Suno may mishear:** "NPCs" may be sung as letters, which is right; "Ninject" is the likeliest to be mangled.
 
 ## Album Art
 
