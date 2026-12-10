@@ -40,7 +40,7 @@ Who Comes Down the Road -DnDGen.EncounterGen Theme-
 ## Style
 
 ```
-Slow Delta blues, twelve-bar, one man alone on a back porch at dusk. A mellow, dry, conversational male blues singer, close to the microphone and unhurried, sings each line and a bottleneck slide guitar on an acoustic resonator answers it, line by line. A stomping foot on wooden boards keeps a steady, lazy pace, with a low thumbed bass string underneath. A reedy harmonica takes one twelve-bar break alone, between verses. Loose tuning, bent and held notes, plenty of space between the lines. Warm, dry, intimate, recorded live in one take with a little porch room tone and crickets.
+Slow Delta blues, twelve-bar, one man alone on a back porch at dusk. A mellow, dry, conversational male blues singer, close to the microphone and unhurried, sings each line and a bottleneck slide guitar on an acoustic resonator answers it, line by line. A stomping foot on wooden boards keeps a steady, lazy pace, with a low thumbed bass string underneath. A reedy harmonica takes the first twelve-bar break alone, and the slide guitar takes the second. Loose tuning, bent and held notes, plenty of space between the lines. Warm, dry, intimate, recorded live in one take with a little porch room tone and crickets.
 ```
 
 ## Lyrics
@@ -54,11 +54,11 @@ Yes, I'm standing at Enge Nocturne, the crossroads in the night
 An encounter is whatever you run into, and it's not always a fight
 
 [Verse 2 - the slide guitar answers each line]
-Well, you might meet a doctor in a civilized town
-Yes, you might meet a doctor in a civilized town
-Or a creature that might trade, help, or be talked around
+Well, you might meet a doctor on a quiet city street
+Yes, you might meet a doctor on a quiet city street
+Or a creature that may help you, distract you, or bring you to defeat
 
-[Instrumental Break - the harmonica takes twelve bars over the stomping foot and the slide guitar]
+[Instrumental Break - the harmonica takes twelve bars alone over the stomping foot]
 
 [Verse 3 - the slide guitar answers each line]
 Well, the signposts at the crossroads ask me where I might be bound
@@ -71,11 +71,11 @@ Yes, I can filter by creature type, like undead or magical beast
 An encounter must include one of that kind, at the very least
 
 [Verse 5 - the slide guitar answers each line]
-Well, some combinations have no encounter, so check before you roam
-Yes, some combinations have no encounter, so check before you roam
-Always validate first, or you'll never make it home
+Well, some combinations have no encounter, and that can break the road
+Yes, some combinations have no encounter, and that can break the road
+Always validate first, come on now, it's the least that could be owed
 
-[Instrumental Break - the harmonica takes twelve bars over the stomping foot and the slide guitar]
+[Instrumental Break - the slide guitar takes twelve bars alone over the stomping foot]
 
 [Verse 6 - the slide guitar answers each line]
 Well, every encounter has a level, from one up to twenty-nine
@@ -83,17 +83,21 @@ Yes, every encounter has a level, from one up to twenty-nine
 Rated Very Easy to Overpowering, but Challenging would be just fine
 
 [Verse 7 - the slide guitar answers each line]
-Well, I see so many creatures wandering down the road in a crew
-Yes, I see so many creatures wandering down the road in a crew
-Full characters for the NPCs, and their treasure too
+Well, I see big groups and the solitary, creatures by me they scoot
+Yes, I see big groups and the solitary, creatures by me they scoot
+Full characters and their loadout, and treasure for me to loot
 
 [Verse 8 - the slide guitar answers each line]
-Well, Roll Gen throws the dice, and Treasure Gen finds the gold
-Yes, Roll Gen throws the dice, and Treasure Gen finds the gold
-Character Gen builds the people, and Ninject loads them all, I'm told
+Well, we got a module loader, and it loads all the dependencies
+Yes, we got a module loader, and it loads all the dependencies
+Then Ninject gives them to ya, constructing everything it sees
+
+[Verse 9 - the slide guitar answers each line, the last verse swells to a big blues finish]
+Well, it all waits here at Enge Nocturne, where encounters wait for you
+Yes, it all waits here at Enge Nocturne, where encounters wait for you
+Go on, pick a place now, and see what this generator can do
 
 [Outro - the slide guitar plays one last slow turnaround and the stomping foot stops]
-Meet me at Enge Nocturne, where the roads all meet
 ```
 
 *Enge Nocturne* is the crossroads, and the crossroads is EncounterGen itself: the signposts are its parameters and the road it picks is the encounter. It is also EncounterGen's leitmotif from the main theme, so the leitmotif is where the song begins and where it ends.
@@ -130,7 +134,7 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 **What "crossroads blues" is.** I found nothing that defines it as a musical form of its own. It is the blues (below) plus a lyric theme: a lone traveler at a crossroads, at dusk, with a chance meeting, a bargain, or desperate loneliness. Johnson's "Cross Road Blues" is read as a historical account of a Black man alone on a rural road at night, a metaphor, or the folklore, and Wald calls its feeling "a desperate loneliness that is the flip side of a traveler's freedom" ([Voices from the Gaps, Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm); [PBS, The Blues: Crossroads](https://www.pbs.org/theblues/classroom/intcrossroads.html); [Shmoop, Cross Road Blues](https://www.shmoop.com/study-guides/cross-road-blues/songwriting.html)). So the sub-genre's pull here is the setting (a crossroads at night, the chance meeting) and the sound named in the Style, not a different lyric form. The Delta sound is an **assumption** about what listeners expect of the name.
 
 - **Researched: the verse is three lines, AAB.** In a 12-bar blues a line fills four bars, returns for the next four, and a longer concluding line closes the last four ([Popular Music, Western Washington University](https://human.libretexts.org/Courses/Western_Washington_University/Popular_Music_(Smith)/01:_Readings/1.03:_The_Blues); [PBS, The Blues: 12-bar form](https://www.pbs.org/theblues/classroom/essays12bar.html)). The Style no longer says so, because the lyrics already show it.
-- **Researched: the third line rhymes.** "Cross Road Blues" is described as two antecedents followed by a rhyming consequent ([Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm)). Rhymes: night/fight, town/around, bound/underground (a slant rhyme, from the maintainer's wording), beast/least, roam/home, twenty-nine/fine, crew/too, gold/told, and the outro closes on meet. Each verse has its own rhyme.
+- **Researched: the third line rhymes.** "Cross Road Blues" is described as two antecedents followed by a rhyming consequent ([Pitt](https://voices.pitt.edu/TeachersGuide/Unit7/CrossRoadBlues.htm)). Rhymes: night/fight, street/defeat, bound/underground (slant), beast/least, road/owed, twenty-nine/fine, scoot/loot, dependencies/sees (slant), you/do. Each verse has its own rhyme.
 - **Researched: the repeat is varied and keeps its final word.** The second line swaps its first word ("Well," then "Yes,").
 - **Researched: strict form is not a rule even in the model song.** Johnson's verses run 14 to 15 bars, not 12, and the progression is often implied rather than stated ([Wikipedia](https://en.wikipedia.org/wiki/Cross_Road_Blues); [Songfacts](https://www.songfacts.com/facts/robert-johnson/cross-road-blues)). So the song's twelve-bar claim in the tags is a target, not something the genre demands.
 - **Researched: the form is strophic.** No chorus or bridge, just a run of verses; choruses and bridges are departures ([Carter, Music Theory Online](https://www.mtosmt.org/issues/mto.25.31.1/mto.25.31.1.carter.php)). So the usual "return to the chorus" advice doesn't apply.
@@ -141,9 +145,10 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 - **Assumed: plain English.** Conversational ("Well," "Yes,") but standard grammar, no "ain't".
 - **Assumed: the leitmotif opens and closes the song.** *Enge Nocturne* is the crossroads in verse 1 and again in the outro. The main theme glosses it as "a narrow pass at night: an ambush". The Leitmotifs row may want a new meaning, such as "a narrow pass at night, where you meet whoever comes". Yours to decide.
 - **Assumed: the signposts.** The README says nothing of signposts. They stand for the Specifications the caller sets (environment, temperature, time of day, and whether to allow aquatic and underground); the signs ask "where I might be bound".
-- **Assumed: the verse order.** Three sections, each closed by a harmonica break. The setting: the crossroads, and the examples of an encounter (verses 1 and 2). What you ask for: the signposts, the creature type filters, and validating first (verses 3 to 5). What you get: the level and difficulty of the encounter, the creatures and how many, and the generators behind it (verses 6 to 8). Strictly only verses 6 and 7 are outputs; verse 8 is the technical detail, so the grouping is debatable. Verse 6 sings the level of the generated encounter and its difficulty against the party, not the level you ask for.
-- **Choice: vibes over technical detail, with one exception.** The song mostly sings the user experience, the contract, and leaves out the runtime version and NuGet. Those are the details most likely to change as the library evolves, and not what a user lives through. Verse 8 is the exception, at the maintainer's request: it sings the generators behind the encounter and Ninject. It leaves out Infrastructure, which the other generators load rather than EncounterGen, and it will need CreatureGen added when that joins. Verse 8 is the one to cut or rewrite first when the dependencies change. The other DnDGen songs sing more of these details than this one.
-- **Assumed: the generators are spoken as words** ("Roll Gen", "Treasure Gen", "Character Gen") so Suno doesn't read them as one word.
+- **Assumed: the verse order.** Three sections, each closed by an instrumental break, and a finale. The setting: the crossroads and the examples of an encounter (verses 1 and 2). What you ask for: the signposts, the creature type filters, and validating first (verses 3 to 5). What you get: the level and difficulty of the encounter, the creatures and how many, and the module loader and Ninject behind it (verses 6 to 8). Strictly only verses 6 and 7 are outputs; verse 8 is technical detail, so that grouping is debatable. Verse 6 sings the level of the generated encounter and its difficulty against the party, not the level you ask for. Verse 9 is the finale.
+- **Choice: vibes over technical detail, with one exception.** The song mostly sings the user experience, the contract, and leaves out the runtime version and NuGet. Verse 8 is the exception, at the maintainer's request. It does not name the dependencies (RollGen, TreasureGen, CharacterGen, and later CreatureGen), so it survives them changing; it sings that a module loader loads them and Ninject constructs everything. Naming them by their leitmotifs from the main theme (Grollen, Argenteus Re, Erchant Grace) was the alternative; I leaned away from it because three more foreign words risk being mispronounced, and CreatureGen would need a fourth. "Ya" is the one colloquial word in the song. Verse 8 is the first to cut or rewrite.
+- **Assumed: the ending.** I found no genre convention of a spoken or sung outro line. Blues endings are musical: a turnaround, or a last ending lick played after the final verse ([Guitar World](https://www.guitarworld.com/lessons/learn-five-classic-blues-turnarounds-bars-11-and-12-delta-blues-style); [Dummies](https://www.dummies.com/article/academics-the-arts/music/instruments/guitar/adding-intros-turnarounds-and-endings-to-the-12-bar-blues-progression-198092/)). So the earlier sung outro line was my invention and is gone. Verse 9 is a last AAB verse that bookends *Enge Nocturne*, and the outro is the guitar's turnaround and a stop. I found nothing on a lyric refrain or "repeat the last line" ending, so the verse's big finish is **assumed**.
+- **Assumed: the instrumental breaks.** The first is the harmonica and the second is the slide guitar, since the slide guitar is the song's lead voice and the harmonica is the lighter colour. The Style names both.
 
 ### Still untested
 
@@ -151,7 +156,7 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 - **The singer is a guess.** "Mellow, dry, conversational" is named because RollGen's lesson was to name the singer. "Dry" may sound thin, and "close to the microphone" may make it breathy.
 - **The answering guitar is the thing most likely to drop.** Infrastructure's parenthesised Latin echoes and TreasureGen's crew answers were dropped until they were assigned in the section tag and the Style. This song does the same with the guitar: it is named in the Style, and in every verse tag. If a take only has the guitar underneath the voice and not in the gaps, say so and restructure before adding more emphasis.
 - **"Enge Nocturne"** is Middle High German and Latinate. Suno may say it wrong. If it does, try a spelling that sounds right ("Engeh Nockturn") in the lyrics only, and note it here.
-- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so eight verses, two twelve-bar breaks, an intro, and an outro should run about 7 to 8 minutes. Record the real duration after the first generation. If it runs too long, cut verse 8 (the generators) first, then one of the two breaks.
+- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so nine verses, two twelve-bar breaks, an intro, and an outro should run about 8 to 9 minutes, which may be past Suno's maximum song length (I have not checked it). Record the real duration after the first generation. If it runs too long, cut verse 8 (the module loader) first, then one of the two breaks.
 - **Words Suno may mishear:** "NPCs" may be sung as letters, which is right; "Ninject" is the likeliest to be mangled.
 
 ## Album Art
