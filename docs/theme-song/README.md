@@ -108,24 +108,24 @@ Go on, pick a place now, and see what this generator can do
 
 | Lyric | From the README |
 |---|---|
-| Well, I'm standing at Enge Nocturne, the crossroads in the night<br>Yes, I'm standing at Enge Nocturne, the crossroads in the night | Not from the README: the song's setting, a crossroads at night, named for Enge Nocturne, EncounterGen's leitmotif from the DnDGen main theme (there a narrow pass at night, here the place where paths cross) |
-| An encounter is whatever you run into, and it's not always a fight | Introduction: "An encounter is whatever the party runs into" and "a fight" |
-| Well, you might meet a doctor on a quiet city street<br>Yes, you might meet a doctor on a quiet city street | Introduction: "a doctor in a civilized town". The quiet city street is a paraphrase |
-| Or a creature that may help you, distract you, or bring you to defeat | Introduction: "a creature that might trade, help, or be talked around". Distracting you and bringing you to defeat are not from the README |
-| Well, the signposts at the crossroads ask me where I might be bound<br>Yes, the signposts at the crossroads ask me where I might be bound | Use: "Describe the encounter you want". The signposts are not from the README: they stand for the specifications you set |
-| Environment, temperature, time of day, allow aquatic or underground | Specifications: "The environment", "The temperature", "The time of day", "Also allows aquatic encounters", and "Also allows underground encounters" |
-| Well, I can filter by creature type, like undead or magical beast<br>Yes, I can filter by creature type, like undead or magical beast | Use: "creature type filters". Constants: "Undead" and "Magical Beast" |
-| An encounter must include one of that kind, at the very least | Specifications: "an encounter must include at least one of them" |
-| Well, some combinations have no encounter, and that can break the road<br>Yes, some combinations have no encounter, and that can break the road | Use: "some combinations" and "have no encounters". Breaking the road is `Generate` throwing `ImpossibleEncounterException` |
-| Always validate first, come on now, it's the least that could be owed | Use: "Always validate first". The rest of the line is not from the README |
-| Well, every encounter has a level, from one up to twenty-nine<br>Yes, every encounter has a level, from one up to twenty-nine | Specifications: "the lowest level any encounter has" and "the highest level any encounter has". The song sings it as the level of the generated encounter |
-| Rated Very Easy to Overpowering, but Challenging would be just fine | Encounter: "Very Easy", "Challenging", and "Overpowering". Challenging being just fine is not from the README |
-| Well, I see big groups and the solitary, creatures by me they scoot<br>Yes, I see big groups and the solitary, creatures by me they scoot | Encounter: "(Solitary)" and "How many of the creature are in the encounter". The creatures scooting by is not from the README |
-| Full characters and their loadout, and treasure for me to loot | Introduction: "generates full characters for any that are NPCs" and "generates their treasure" |
-| Well, we got a module loader, and it loads all the dependencies<br>Yes, we got a module loader, and it loads all the dependencies | EncounterGenModuleLoader: "Loads EncounterGen, and its dependencies, into a Ninject kernel" |
-| Then Ninject gives them to you, constructing everything it sees | Getting the Generators: "Load the modules into your Ninject kernel" and "then ask the kernel for them". Ninject constructing everything is how the kernel works, not stated there |
-| Well, it's all here at Enge Nocturne, where encounters wait for you<br>Yes, it's all here at Enge Nocturne, where encounters wait for you | Not from the README: the song's closing, back at Enge Nocturne, the leitmotif where the song began |
-| Go on, pick a place now, and see what this generator can do | Not from the README: an invitation to try the generator |
+| Well, I'm standing at Enge Nocturne, the crossroads in the night<br>Yes, I'm standing at Enge Nocturne, the crossroads in the night | Not from the README: the song's setting, named for Enge Nocturne, EncounterGen's leitmotif from the DnDGen main theme |
+| An encounter is whatever you run into, and it's not always a fight | Introduction: "An encounter is whatever the party runs into: a fight, but also a doctor in a civilized town, a missionary on the road, or a creature that might trade, help, or be talked around." |
+| Well, you might meet a doctor on a quiet city street<br>Yes, you might meet a doctor on a quiet city street | Introduction: "An encounter is whatever the party runs into: a fight, but also a doctor in a civilized town, a missionary on the road, or a creature that might trade, help, or be talked around." |
+| Or a creature that may help you, distract you, or bring you to defeat | Introduction: "An encounter is whatever the party runs into: a fight, but also a doctor in a civilized town, a missionary on the road, or a creature that might trade, help, or be talked around." |
+| Well, the signposts at the crossroads ask me where I might be bound<br>Yes, the signposts at the crossroads ask me where I might be bound | Use: "Describe the encounter you want with `EncounterSpecifications`, check it with `IEncounterValidator`, and pass it to `IEncounterGenerator`:" |
+| Environment, temperature, time of day, allow aquatic or underground | Specifications: "The environment, from `EnvironmentConstants`. Empty by default", "The temperature, from `EnvironmentConstants.Temperatures`. Empty by default", "The time of day, from `EnvironmentConstants.TimesOfDay`. Empty by default", "Also allows aquatic encounters in a non-aquatic environment. False by default", and "Also allows underground encounters in a non-underground environment. False by default" |
+| Well, I can filter by creature type, like undead or magical beast<br>Yes, I can filter by creature type, like undead or magical beast | Constants: "The 15 creature types for `CreatureTypeFilters`, such as `Undead` and `Magical Beast`" |
+| An encounter must include one of that kind, at the very least | Specifications: "Creature types, from `EncounterCreatureConstants.Types`. When there are any, an encounter must include at least one of them. Empty by default, and must not be null" |
+| Well, some combinations have no encounter, and that can break the road<br>Yes, some combinations have no encounter, and that can break the road | Use: "Always validate first if the specifications come from a user: some combinations, especially with creature type filters, have no encounters, and `Generate` throws an `ImpossibleEncounterException` for them." |
+| Always validate first, come on now, it's the least that could be owed | Use: "Always validate first if the specifications come from a user: some combinations, especially with creature type filters, have no encounters, and `Generate` throws an `ImpossibleEncounterException` for them." |
+| Well, every encounter has a level, from one up to twenty-nine<br>Yes, every encounter has a level, from one up to twenty-nine | Specifications: "A constant: 1, the lowest level any encounter has" and "A constant: 29, the highest level any encounter has" |
+| Rated Very Easy to Overpowering, but Challenging would be just fine | Encounter: "Difficulty compares an encounter level to `TargetEncounterLevel`: 5 or more below is `Very Easy`, 1 to 4 below is `Easy`, equal is `Challenging`, 1 to 4 above is `Very Difficult`, and 5 or more above is `Overpowering`." |
+| Well, I see big groups and the solitary, creatures by me they scoot<br>Yes, I see big groups and the solitary, creatures by me they scoot | Encounter: "The encounter that was chosen, one of `EncounterConstants`, such as `Doctor [Level 3 Adept] (Solitary)`. Null by default" and "How many of the creature are in the encounter. 0 by default" |
+| Full characters and their loadout, and treasure for me to loot | Introduction: "EncounterGen picks the creatures, rolls how many there are, generates full characters for any that are NPCs, and generates their treasure." |
+| Well, we got a module loader, and it loads all the dependencies<br>Yes, we got a module loader, and it loads all the dependencies | EncounterGenModuleLoader: "Loads EncounterGen, and its dependencies, into a Ninject kernel." |
+| Then Ninject gives them to you, constructing everything it sees | Getting the Generators: "Load the modules into your Ninject kernel with `EncounterGenModuleLoader`, then ask the kernel for them:" |
+| Well, it's all here at Enge Nocturne, where encounters wait for you<br>Yes, it's all here at Enge Nocturne, where encounters wait for you | Not from the README: the song's closing, back at Enge Nocturne, where the song began |
+| Go on, pick a place now, and see what this generator can do | Introduction: "Generate random Dungeons & Dragons encounters" |
 
 ## Suno Notes
 
@@ -138,6 +138,9 @@ First generation: a fresh generation that Samples the main theme's "Rogante Mare
 - **The breaks work as signposts for dynamics.** Suno gives each verse its own level: verse 4 is subdued, verse 5 grows, verse 6 quiets after the second break, verse 7 gets a stomp and clap that suits the creatures scooting by, and verse 8 grows again.
 - **The guitar did not take the lead in the second break.** The harmonica is still there, so "the slide guitar takes twelve bars alone" is not fully followed. It still sounds good.
 - **The third break is the highlight.** The guitar goes all out and the harmonica runs arpeggios.
+- **The voice** came out blues-and-country, a little like Chris Stapleton, so "mellow, dry, conversational" and "close to the microphone" work.
+- **The answering guitar did not happen inside the verses.** The slide guitar named in every verse tag did not answer between the sung lines. Future songs that need an answering instrument should expect to restructure rather than add emphasis.
+- **"Enge Nocturne" was sung like the name of a small Southern town that was given a German name by its settlers, not like German.** Suno pronounced all the other words well, including "Ninject" and "NPCs".
 - **The finale did not swell.** Verse 9 comes in quiet after the break, with no stomp and a single plucked guitar string, though its tag asks for a big blues finish. If it is revised, try moving the swell into the Style, or into the third break's tag, as TreasureGen and RollGen did with their unfulfilled cues, before adding emphasis to the verse tag.
 
 ### Genre choices and assumptions
@@ -162,13 +165,6 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 - **Choice: vibes over technical detail, with one exception.** The song mostly sings the user experience, the contract, and leaves out the runtime version and NuGet. Verse 8 is the exception, at the maintainer's request. It does not name the dependencies (RollGen, TreasureGen, CharacterGen, and later CreatureGen), so it survives them changing; it sings that a module loader loads them and Ninject constructs everything. Naming them by their leitmotifs from the main theme (Grollen, Argenteus Re, Erchant Grace) was the alternative; I leaned away from it because three more foreign words risk being mispronounced, and CreatureGen would need a fourth. Verse 8 is the first to cut or rewrite.
 - **Assumed: the ending.** I found no genre convention of a spoken or sung outro line. Blues endings are musical: a turnaround, or a last ending lick played after the final verse ([Guitar World](https://www.guitarworld.com/lessons/learn-five-classic-blues-turnarounds-bars-11-and-12-delta-blues-style); [Dummies](https://www.dummies.com/article/academics-the-arts/music/instruments/guitar/adding-intros-turnarounds-and-endings-to-the-12-bar-blues-progression-198092/)). So the earlier sung outro line was my invention and is gone. Verse 9 is a last AAB verse that bookends *Enge Nocturne*, and the outro is the guitar's turnaround and a stop. I found nothing on a lyric refrain or "repeat the last line" ending, so the verse's big finish is **assumed**.
 - **Assumed: the instrumental breaks.** The first is the harmonica and the second is the slide guitar, since the slide guitar is the song's lead voice and the harmonica is the lighter colour. A third, shorter break (about eight bars) before verse 9 has the two trading phrases and then playing together, so the finale stands out and the two have a payoff after their solos. No new instrument, to keep the one-man porch setting. The Style names all three. It is the maintainer's idea; nothing researched backs break placement.
-
-### Still untested
-
-- **The singer.** "Mellow, dry, conversational" and "close to the microphone" were not reported on after the first listen.
-- **The answering guitar** was named in the Style and in every verse tag; the first listen did not say whether it answers between the lines.
-- **"Enge Nocturne"** is Middle High German and Latinate. If Suno says it wrong, try a spelling that sounds right ("Engeh Nockturn") in the lyrics only, and note it here.
-- **Words Suno may mishear:** "NPCs" may be sung as letters, which is right; "Ninject" is the likeliest to be mangled.
 
 ## Album Art
 
