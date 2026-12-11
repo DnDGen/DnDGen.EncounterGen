@@ -40,10 +40,12 @@ namespace DnDGen.EncounterGen.Generators
 
         private Treasure GenerateFor(EncounterCreaturePrototype creature, int level)
         {
-            var treasure = new Treasure();
-            treasure.Coin = GetCoin(creature.CoinRate, level);
-            treasure.Goods = GetGoods(creature.GoodsRate, level);
-            treasure.Items = GetItems(creature.ItemsRate, level, creature.Key, creature.Quantity);
+            var treasure = new Treasure
+            {
+                Coin = GetCoin(creature.CoinRate, level),
+                Goods = GetGoods(creature.GoodsRate, level),
+                Items = GetItems(creature.ItemsRate, level, creature.Key, creature.Quantity)
+            };
 
             return treasure;
         }
@@ -58,7 +60,7 @@ namespace DnDGen.EncounterGen.Generators
             return coin;
         }
 
-        private IEnumerable<Good> GetGoods(double goodsRate, int level)
+        private List<Good> GetGoods(double goodsRate, int level)
         {
             var goods = new List<Good>();
 
@@ -81,7 +83,7 @@ namespace DnDGen.EncounterGen.Generators
             return goods;
         }
 
-        private IEnumerable<Item> GetItems(double itemsRate, int level, string creatureName, int quantity)
+        private List<Item> GetItems(double itemsRate, int level, string creatureName, int quantity)
         {
             var items = new List<Item>();
 
@@ -107,7 +109,7 @@ namespace DnDGen.EncounterGen.Generators
             return items;
         }
 
-        private IEnumerable<Item> GetSetItems(string creatureName, int quantity)
+        private List<Item> GetSetItems(string creatureName, int quantity)
         {
             var setItems = new List<Item>();
             var setItemData = itemDataSelector.SelectFrom(Config.Name, TableNameConstants.TreasureGroups, creatureName);
@@ -137,7 +139,7 @@ namespace DnDGen.EncounterGen.Generators
             return mundaneGenerator.Generate(template, true);
         }
 
-        private static IEnumerable<Item> BuildTemplates(IEnumerable<ItemDataSelection> setItemData)
+        private static List<Item> BuildTemplates(IEnumerable<ItemDataSelection> setItemData)
         {
             var templates = new List<Item>();
 

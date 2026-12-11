@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>7.0.0</Version>
+    <Version>7.0.1</Version>
     <Authors>Karl M. Speer</Authors>
     <Company>DnDGen</Company>
     <Product>EncounterGen</Product>
     <Description>This generates encounters for the Dungeons and Dragons 3.5 system.  One can generate encounters of particular levels, times of day, and environments.  One can also filter creature types.  Treasure and equipment are generated.</Description>
-    <PackageReleaseNotes>.NET 10, GitHub Actions, updated package icon, and DnDGen.Infrastructure 8 selectors. Breaking: EncounterGenModuleLoader.LoadModules is static. IEncounterVerifier is renamed IEncounterValidator and keeps only ValidEncounterExists(EncounterSpecifications). Creature is deleted: EncounterCreature has Name and Description itself, with any variant or group in Description. CreatureDataConstants is renamed EncounterCreatureConstants, and its values are plain creature names. EncounterSpecifications.Description is renamed Summary, and MaximumLevel is 29, the highest level any encounter has. Validation is much faster, and generation no longer rerolls encounters.</PackageReleaseNotes>
+    <PackageReleaseNotes>The README documents the full public API, EncounterGen has a theme song, and the generators had a small cleanup. No public API changes.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/DnDGen/DnDGen.EncounterGen</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DnDGen/DnDGen.EncounterGen</RepositoryUrl>
     <PackageTags>encounter npc character equipment treasure generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>

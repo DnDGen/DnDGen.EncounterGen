@@ -19,6 +19,14 @@
     <ProjectReference Include="..\DnDGen.EncounterGen\DnDGen.EncounterGen.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\README.md" Link="README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\docs\**\*.md;..\docs\**\*.png" LinkBase="docs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
     <Service Include="{82A7F48D-3B50-4B1E-B82E-3ADA8210C358}" />
   </ItemGroup>
   <ItemGroup>
