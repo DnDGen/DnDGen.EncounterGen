@@ -1,13 +1,13 @@
 # Who Comes Down the Road -DnDGen.EncounterGen Theme-
 
-[![Who Comes Down the Road album art](cover.png)](SUNO_LINK)
+[![Who Comes Down the Road album art](cover.png)](https://suno.com/s/6bLd9WlrRIXuNcHG)
 
 The DnDGen.EncounterGen theme song: a slow crossroads blues for the encounter, because an encounter isn't always a fight.
 It is the crossroads where you read the signposts, choose your way, and meet whoever comes: a doctor, a friend, a foe, or someone to talk your way around.
 Its lyrics come from the [DnDGen.EncounterGen README](https://github.com/DnDGen/DnDGen.EncounterGen/blob/main/README.md), sung in plain English,
 and the crossroads is *Enge Nocturne*, EncounterGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
-**Listen on [Suno](SUNO_LINK).**
+**Listen on [Suno](https://suno.com/s/6bLd9WlrRIXuNcHG).**
 
 ## Updating
 
@@ -106,28 +106,39 @@ Go on, pick a place now, and see what this generator can do
 
 ## Sources
 
-**Stale: this table is for the previous draft, and is rebuilt once the lyrics are approved.**
-
 | Lyric | From the README |
 |---|---|
 | Well, I'm standing at Enge Nocturne, the crossroads in the night<br>Yes, I'm standing at Enge Nocturne, the crossroads in the night | Not from the README: the song's setting, a crossroads at night, named for Enge Nocturne, EncounterGen's leitmotif from the DnDGen main theme (there a narrow pass at night, here the place where paths cross) |
 | An encounter is whatever you run into, and it's not always a fight | Introduction: "An encounter is whatever the party runs into" and "a fight" |
-| Well, you might meet a doctor in a civilized town<br>Yes, you might meet a doctor in a civilized town | Introduction: "a doctor in a civilized town" |
-| Or a creature that might trade, help, or be talked around | Introduction: "a creature that might trade, help, or be talked around" |
-| Then a stranger said, describe the encounter you want to see<br>Yes, the stranger said, describe the encounter you want to see | Use: "Describe the encounter you want". The stranger is not from the README: he is EncounterGen, the one you meet at the crossroads |
-| Name the place, the temperature, the time of day, and leave the rest to me | Specifications: "The environment", "The temperature", and "The time of day". The promise to leave the rest is the stranger's, not from the README |
-| Well, level one is the lowest, and the highest is twenty-nine<br>Yes, level one is the lowest, and the highest is twenty-nine | Specifications: "the lowest level any encounter has" and "the highest level any encounter has" |
-| It's rated Very Easy to Overpowering, you'll know it down the line | Encounter: "Very Easy" and "Overpowering", the first and last difficulties |
-| Well, I'll pick the creatures, and I'll roll how many in the crew<br>Yes, I'll pick the creatures, and I'll roll how many in the crew | Introduction: "picks the creatures" and "rolls how many there are" |
-| Full characters for the NPCs, and their treasure too | Introduction: "generates full characters for any that are NPCs" and "generates their treasure" |
-| Well, some combinations have no encounter, so check before you roam<br>Yes, some combinations have no encounter, so check before you roam | Use: "some combinations" and "have no encounters" |
-| Always validate first, or you'll never make it home | Use: "Always validate first" |
-| Version seven and later need dot net ten<br>Yes, version seven and later need dot net ten | Installing: "Version 7 and later require .NET 10" |
-| Get it from NuGet, and I'll meet you at Enge Nocturne again | Installing: "The project is on" NuGet. Meeting again at Enge Nocturne closes the song, and is not from the README |
+| Well, you might meet a doctor on a quiet city street<br>Yes, you might meet a doctor on a quiet city street | Introduction: "a doctor in a civilized town". The quiet city street is a paraphrase |
+| Or a creature that may help you, distract you, or bring you to defeat | Introduction: "a creature that might trade, help, or be talked around". Distracting you and bringing you to defeat are not from the README |
+| Well, the signposts at the crossroads ask me where I might be bound<br>Yes, the signposts at the crossroads ask me where I might be bound | Use: "Describe the encounter you want". The signposts are not from the README: they stand for the specifications you set |
+| Environment, temperature, time of day, allow aquatic or underground | Specifications: "The environment", "The temperature", "The time of day", "Also allows aquatic encounters", and "Also allows underground encounters" |
+| Well, I can filter by creature type, like undead or magical beast<br>Yes, I can filter by creature type, like undead or magical beast | Use: "creature type filters". Constants: "Undead" and "Magical Beast" |
+| An encounter must include one of that kind, at the very least | Specifications: "an encounter must include at least one of them" |
+| Well, some combinations have no encounter, and that can break the road<br>Yes, some combinations have no encounter, and that can break the road | Use: "some combinations" and "have no encounters". Breaking the road is `Generate` throwing `ImpossibleEncounterException` |
+| Always validate first, come on now, it's the least that could be owed | Use: "Always validate first". The rest of the line is not from the README |
+| Well, every encounter has a level, from one up to twenty-nine<br>Yes, every encounter has a level, from one up to twenty-nine | Specifications: "the lowest level any encounter has" and "the highest level any encounter has". The song sings it as the level of the generated encounter |
+| Rated Very Easy to Overpowering, but Challenging would be just fine | Encounter: "Very Easy", "Challenging", and "Overpowering". Challenging being just fine is not from the README |
+| Well, I see big groups and the solitary, creatures by me they scoot<br>Yes, I see big groups and the solitary, creatures by me they scoot | Encounter: "(Solitary)" and "How many of the creature are in the encounter". The creatures scooting by is not from the README |
+| Full characters and their loadout, and treasure for me to loot | Introduction: "generates full characters for any that are NPCs" and "generates their treasure" |
+| Well, we got a module loader, and it loads all the dependencies<br>Yes, we got a module loader, and it loads all the dependencies | EncounterGenModuleLoader: "Loads EncounterGen, and its dependencies, into a Ninject kernel" |
+| Then Ninject gives them to you, constructing everything it sees | Getting the Generators: "Load the modules into your Ninject kernel" and "then ask the kernel for them". Ninject constructing everything is how the kernel works, not stated there |
+| Well, it's all here at Enge Nocturne, where encounters wait for you<br>Yes, it's all here at Enge Nocturne, where encounters wait for you | Not from the README: the song's closing, back at Enge Nocturne, the leitmotif where the song began |
+| Go on, pick a place now, and see what this generator can do | Not from the README: an invitation to try the generator |
 
 ## Suno Notes
 
-Nothing has been generated yet. This is the first draft, so everything below is a plan to test, not a lesson learned.
+First generation: a fresh generation that Samples the main theme's "Rogante Marendor" snippet (3:00.0 to 3:17.1) with Variety all the way down, per the main theme's [New Theme Songs](https://github.com/DnDGen/.github/blob/main/theme-song/README.md#new-theme-songs). It made two takes of about 4:49 and 4:47. **Version 1 is the song**: version 2 brought in the strings from the main theme, so it was less cleanly blues, and the plainer blues instrumentation of version 1 contrasts better with the Sample.
+
+### What the first generation showed
+
+- **Length was not a concern.** Both takes ran under five minutes, so my 9 to 10 minute estimate was about twice too long. Nine verses and three breaks fit with room to spare.
+- **The Sample colours the music, not the genre.** Version 1 loses a little of the normal blues feel, but the voice, the lyric structure and the instruments carry it. The main theme's tune comes through the harmonica break and the outro (the guitar plucks the main theme's arpeggios, and a fiddle-like string holds the long vocal line).
+- **The breaks work as signposts for dynamics.** Suno gives each verse its own level: verse 4 is subdued, verse 5 grows, verse 6 quiets after the second break, verse 7 gets a stomp and clap that suits the creatures scooting by, and verse 8 grows again.
+- **The guitar did not take the lead in the second break.** The harmonica is still there, so "the slide guitar takes twelve bars alone" is not fully followed. It still sounds good.
+- **The third break is the highlight.** The guitar goes all out and the harmonica runs arpeggios.
+- **The finale did not swell.** Verse 9 comes in quiet after the break, with no stomp and a single plucked guitar string, though its tag asks for a big blues finish. If it is revised, try moving the swell into the Style, or into the third break's tag, as TreasureGen and RollGen did with their unfulfilled cues, before adding emphasis to the verse tag.
 
 ### Genre choices and assumptions
 
@@ -154,11 +165,9 @@ What the sources say, and where this draft goes beyond them. **Researched** mean
 
 ### Still untested
 
-- **Drafts and the Sample.** Every draft before this song first merges is a fresh generation that Samples the main theme's "Rogante Marendor" snippet (3:00.0 to 3:17.1) with Variety all the way down, per the main theme's [New Theme Songs](https://github.com/DnDGen/.github/blob/main/theme-song/README.md#new-theme-songs). The take that merges is v1; every update from there Covers it. Expect the Sample to pull toward the orchestra and choir; the Style names a small band (one voice, slide guitar, stomping foot, harmonica) to counter it, and it is untested whether that holds.
-- **The singer is a guess.** "Mellow, dry, conversational" is named because RollGen's lesson was to name the singer. "Dry" may sound thin, and "close to the microphone" may make it breathy.
-- **The answering guitar is the thing most likely to drop.** Infrastructure's parenthesised Latin echoes and TreasureGen's crew answers were dropped until they were assigned in the section tag and the Style. This song does the same with the guitar: it is named in the Style, and in every verse tag. If a take only has the guitar underneath the voice and not in the gaps, say so and restructure before adding more emphasis.
-- **"Enge Nocturne"** is Middle High German and Latinate. Suno may say it wrong. If it does, try a spelling that sounds right ("Engeh Nockturn") in the lyrics only, and note it here.
-- **Length.** There is no measured rate for a slow blues. A slow twelve-bar verse is about 35 to 45 seconds, so nine verses, two twelve-bar breaks, one eight-bar break, an intro, and an outro should run about 9 to 10 minutes, which may be past Suno's maximum song length (I have not checked it). Record the real duration after the first generation. If it runs too long, cut verse 8 (the module loader) first, then shorten or drop a break.
+- **The singer.** "Mellow, dry, conversational" and "close to the microphone" were not reported on after the first listen.
+- **The answering guitar** was named in the Style and in every verse tag; the first listen did not say whether it answers between the lines.
+- **"Enge Nocturne"** is Middle High German and Latinate. If Suno says it wrong, try a spelling that sounds right ("Engeh Nockturn") in the lyrics only, and note it here.
 - **Words Suno may mishear:** "NPCs" may be sung as letters, which is right; "Ninject" is the likeliest to be mangled.
 
 ## Album Art

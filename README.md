@@ -2,7 +2,7 @@
 
 Generate random Dungeons & Dragons encounters
 
-[![Build Status](https://github.com/DnDGen/DnDGen.EncounterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.EncounterGen/actions/workflows/release.yml?query=branch%3Amain) [![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)](SUNO_LINK)
+[![Build Status](https://github.com/DnDGen/DnDGen.EncounterGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.EncounterGen/actions/workflows/release.yml?query=branch%3Amain) [![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)](https://suno.com/s/6bLd9WlrRIXuNcHG)
 
 An encounter is whatever the party runs into: a fight, but also a doctor in a civilized town, a missionary on the road, or a creature that might trade, help, or be talked around. EncounterGen picks the creatures, rolls how many there are, generates full characters for any that are NPCs, and generates their treasure.
 
@@ -178,6 +178,6 @@ Difficulty compares an encounter level to `TargetEncounterLevel`: 5 or more belo
 
 ## Theme Song
 
-DnDGen.EncounterGen has its own theme song: [Who Comes Down the Road -DnDGen.EncounterGen Theme-](SUNO_LINK), a slow crossroads blues for the encounter, because an encounter isn't always a fight.
+DnDGen.EncounterGen has its own theme song: [Who Comes Down the Road -DnDGen.EncounterGen Theme-](https://suno.com/s/6bLd9WlrRIXuNcHG), a slow crossroads blues for the encounter, because an encounter isn't always a fight.
 It follows this README, so a change here may need the song updated too.
 See the song's [lyrics, notes, and update procedure](https://github.com/DnDGen/DnDGen.EncounterGen/blob/main/docs/theme-song/README.md).

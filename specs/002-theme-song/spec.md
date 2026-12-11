@@ -1,6 +1,6 @@
 # Feature Specification: EncounterGen Theme Song
 
-**Created**: 2026-12-11 | **Status**: Draft, waiting on the Suno link
+**Created**: 2026-12-11 | **Status**: Generated and linked, waiting on the album art review and the pull request
 
 EncounterGen gets its theme song, following the DnDGen
 [theme song procedure](https://github.com/DnDGen/.github/blob/main/theme-song/README.md#new-theme-songs).
@@ -16,8 +16,3 @@ BattleGen. The genre is now a **crossroads blues**, in English: the chance meeti
   (`Docs/ThemeSong/ReadmeTests.cs`, and the theme song tests in `ReadmeTests.cs`).
 - `dnd-gen-github-soundtrack.patch`: the DnDGen/.github change (the profile's Soundtrack table and the
   Soundtrack Plan row). Check it with `git apply --check`, then apply it in a pull request to DnDGen/.github.
-
-## Finishing
-
-`SUNO_LINK` stands in for the Suno link in the record, the README, and the patch. Four tests fail until it is
-replaced with the published song's link; that is the signal the song isn't done.
